@@ -380,7 +380,7 @@ const priority2 = [
 
 // ---------------------------------------------------------------------------
 // NEW WEAPONS: the kids asked for "weird on-theme weapons" (design/notes/new-weapons.md).
-// The Rustfall ones are needed now (priority 2); the Frostline ones with world 2 (priority 4).
+// Spark Runners 2 keeps the Rustfall ones; the rest left with Spark Runners 1's worlds.
 // ---------------------------------------------------------------------------
 
 const newWeapons = [
@@ -395,50 +395,11 @@ const newWeapons = [
     pointedShot('player-chevron', [16, 20], 'Wishbone shot: a small cyan chevron (an arrowhead "^" shape) with a white core, pointing UP.'),
     sfx('saw-bite', '0.1', 'Wrench Saw bites a robot: a short metal grind, "rrzt". Plays several times a second, so keep it soft.'),
   ]),
-  ...section(4, 'New weapons and the Thunder Toaster: Frostline shop (Boom Tube, Nail Gun, Saw Bot, Mini Boom, Wishbone Jr)', [
-    icon('icon-nose-boom-tube', 'Nose Cannon "Boom Tube": a chunky launch tube with a fat missile peeking out of the front and a red-and-white striped tip.'),
-    icon('icon-power-thunder-toaster', 'Power Core "Thunder Toaster": a chunky chrome toaster with a lightning bolt on the side and purple sparks crackling out of the bread slots. Lots of energy (the later shop cores make even more).'),
-    icon('icon-nose-nail-gun', 'Nose Cannon "Nail Gun": a stubby, fast nail gun with a long strip of nails feeding into its side.'),
-    mount('nose-boom-tube', 40, 'Boom Tube, bolted onto the nose: one wide round launch tube pointing UP, with a dark opening and a red-and-white hazard stripe around the rim. Sits over the nose tip.'),
-    mount('nose-nail-gun', 40, 'Nail Gun, bolted onto the nose: a short square barrel pointing UP, a nail strip along one side, a tiny glowing cyan muzzle. Sits over the nose tip.'),
+  // Missiles: no part fires them yet in Spark Runners 2, but the engine still knows how (src/systems/missiles.ts)
+  ...section(4, 'Missiles (for later weapons)', [
     pointedShot('player-missile', [16, 40], 'Boom Tube missile, nose UP: chunky white-and-red missile with little fins and a cyan flame at the back. It creeps out slowly, then zooms off. The Mini Boom Wingbot fires it too, shown at 70% (11 × 28 units).', 'designer'),
-    pointedShot('player-nail', [6, 24], 'Nail Gun nail, point UP: a thin silver nail with a flat head at the bottom and a thin cyan glow around it.'),
-    img('wing-saw-bot', 'ships', 256, [56, 56], 'top-down-round',
-      'Saw Bot (Wingbot): a little round saw drone, seen from above: a small wrench-tooth saw blade around a round steel-grey body with one cyan eye in the middle. The code spins the whole picture, so keep it round. Fits either side. Also its own shop icon (about 104 units).',
-      { shape: 'circle', color: PALETTE.heroPatch }),
-    wingbot('mini-boom', 'Mini Boom (Wingbot): a stubby little launcher drone with one fat missile on top, nose up. Same style as the hero ship. Fits either side.'),
-    wingbot('wishbone-jr', 'Wishbone Jr (Wingbot): a tiny drone with a Y-shaped twin barrel at its front. Same style as the hero ship. Fits either side.'),
     sfx('missile-launch', '0.3', 'Boom Tube fires: a soft "thunk" then a rising whoosh.'),
     sfx('boom', '0.3', 'A missile goes boom: a punchy pop, smaller than a robot bursting.'),
-  ]),
-
-  // --- The depth pass: every world's shop gets a hull, a Shield Core and a Power Core,
-  // and Verdance and Coral Deep get a Nose Cannon (src/data/hulls.ts, cores.ts, noseCannons.ts)
-  ...section(4, 'Depth pass: Frostline shop (Snow Owl hull, Snow Globe shield)', [
-    ...hullLooks('snow-owl', 'Snow Owl (Frostline shop, tough and steady)', 'a round, fluffy-looking fighter with broad rounded wings like a snowy owl, two big round cyan "eye" lights on the nose, one engine. Amber enamel body (the game paints it); icy white-blue feather plates on the wing edges and tail.', 0xdfe9f5),
-    icon('icon-shield-snow-globe', 'Shield Core "Snow Globe": a glass snow globe sitting on the riveted shield base (like the other Shield Core icons), with a tiny ship and swirling snow inside.'),
-  ]),
-  ...section(4, 'Depth pass: Verdance shop (Tree Frog hull, Thistle Blaster, Firefly Jar)', [
-    ...hullLooks('tree-frog', 'Tree Frog (Verdance shop, springy and tough)', 'a stubby fighter shaped a bit like a frog seen from above: wide head-shaped nose, two bulging canopy "eyes", round sticky toe-pads on its wingtips, two engines. Amber enamel body (the game paints it); leaf-green toe-pads, canopy rims and stripes.', 0x6fcf5a),
-    icon('icon-nose-thistle-blaster', 'Nose Cannon "Thistle Blaster": a green gun with a spiky purple thistle flower at the front and two thorny barrels leaning toward each other.'),
-    mount('nose-thistle-blaster', 40, 'Thistle Blaster, bolted onto the nose: a leafy green base with two thorny barrels that lean IN toward each other (their shots cross in front of the ship), cyan tips. Sits over the nose tip.'),
-    pointedShot('player-thorn', [10, 24], 'Thistle Blaster thorn, point UP: a slim green thorn with a pale tip and a thin cyan glow around it.'),
-    icon('icon-power-firefly-jar', 'Power Core "Firefly Jar": a glass jar with a cork lid, full of happy glowing green fireflies.'),
-  ]),
-  ...section(4, 'Depth pass: Coral Deep shop (Reef Ray hull, Bubble Popper, Tide Turbine)', [
-    ...hullLooks('reef-ray', 'Reef Ray (Coral Deep shop, smooth and swift)', 'a flat fighter with very wide, smooth wings like a stingray gliding, a long thin tail fin at the back, one engine. Amber enamel body (the game paints it); sea-teal wing edges and tail fin.', 0x3fb6c8),
-    icon('icon-nose-bubble-popper', 'Nose Cannon "Bubble Popper": a round brass bubble-blower gun with a cyan band, a cluster of shiny bubbles floating out of its mouth.'),
-    mount('nose-bubble-popper', 40, 'Bubble Popper, bolted onto the nose: a short round blower pointing UP with a cyan band, a see-through bubble just coming out of the top. Sits over the nose tip.'),
-    shot('player-bubble', [20, 20], 'Bubble Popper bubble: a see-through cyan bubble with a white shiny spot. It bobs out, zooms off and pops on a robot.', 0x7fe8ff),
-    icon('icon-power-tide-turbine', 'Power Core "Tide Turbine": a little underwater turbine with sea-green blades spinning in a swirl of water and bubbles.'),
-  ]),
-  ...section(4, 'Depth pass: Neon Bazaar shop (Neon Moth hull, Arcade Reactor)', [
-    ...hullLooks('neon-moth', 'Neon Moth (Neon Bazaar shop, dazzling)', 'a slim fighter with big swept moth wings edged in glowing cyan and violet neon tubes (never pink), two feathery antennae on the nose, two engines. Amber enamel body and wings (the game paints them).', 0xd06bff),
-    icon('icon-power-arcade-reactor', 'Power Core "Arcade Reactor": the glowing heart of an arcade machine: a chunky box with a joystick, two round buttons and a bright cyan energy screen (never pink).'),
-  ]),
-  ...section(4, 'Depth pass: Null Citadel shop (Brass Beetle hull, Mighty Mainspring)', [
-    ...hullLooks('brass-beetle', 'Brass Beetle (Null Citadel shop, the toughest shop hull)', 'a round clockwork beetle fighter with a shell split down the middle, a wind-up key on its back, little rivets, two engines. Amber enamel shell (the game paints it); pale gold clockwork trim and key, never brass-orange.', 0xd9a441),
-    icon('icon-power-mighty-mainspring', 'Power Core "Mighty Mainspring": a big coiled brass clock spring with a wind-up key, gold sparks of energy around it.'),
   ]),
 ];
 

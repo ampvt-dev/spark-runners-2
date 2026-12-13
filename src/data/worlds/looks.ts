@@ -11,9 +11,7 @@
  */
 import type { Drawer } from '../../game/drawKit';
 import { RUSTFALL_LOOKS } from './rustfall/looks';
-import { PART_LOOKS } from '../../game/placeholderParts'; // the depth pass's new shop parts
 
 export const WORLD_LOOKS: Record<string, Drawer> = {
   ...RUSTFALL_LOOKS,
-  ...PART_LOOKS,
 };
