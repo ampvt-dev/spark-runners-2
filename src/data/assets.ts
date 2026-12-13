@@ -448,13 +448,6 @@ const newWeapons = [
 
 const PLANETS: [string, string][] = [
   ['rustfall', 'Rustfall: orange desert planet with scrap-heap rings.'],
-  ['frostline', 'Frostline: icy blue moon with canyon cracks.'],
-  ['verdance', 'Verdance: green jungle planet with giant trees.'],
-  ['coral-deep', 'Coral Deep: ocean planet with coral reef islands.'],
-  ['neon-bazaar', 'Neon Bazaar: a rainy night-market city of rooftops and flickering cyan and violet neon signs.'],
-  ['null-citadel', 'Null Citadel: Emperor Null\'s clockwork space station.'],
-  ['junk-dimension', 'Junk Dimension: a swirling pile of "deleted" things (hidden world).'],
-  ['far-rift', 'The Far Rift: a crackling tear in space (Supernova only).'],
 ];
 
 const priority3 = [
@@ -573,7 +566,7 @@ const sounds = [
 // ---------------------------------------------------------------------------
 
 // Rustfall's art came first, so it lives above with the shared art. Newer worlds
-// keep their own list in their folder (e.g. src/data/worlds/frostline/assets.ts).
+// keep their own list in their folder (e.g. src/data/worlds/rustfall/assets.ts).
 export const ASSETS: Asset[] = [...priority1, ...priority2, ...newWeapons, ...priority3, ...sounds, ...WORLD_ASSETS];
 
 /** Finds an asset by key. Throws if the key is misspelled, so typos are caught early. */

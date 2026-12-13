@@ -10,11 +10,13 @@ describe('the version line', () => {
     expect(versionName('1.0.0')).toBe('Version 1.0');
     expect(versionName('1.1.0')).toBe('Version 1.1');
     expect(versionName('1.0.2')).toBe('Version 1.0.2');
+    expect(versionName('2.0.0-preview.1')).toBe('Version 2.0 preview 1');
+    expect(versionName('2.0.1-preview.3')).toBe('Version 2.0.1 preview 3');
   });
 
   it('shows the game, the version, the build time and any extras', () => {
-    expect(versionLine('1.0.0', 'Dec 6, 3:12 PM', ['installed'])).toBe('Spark Runners · Version 1.0 · built Dec 6, 3:12 PM · installed');
-    expect(versionLine('1.0.0', 'Dec 6, 3:12 PM')).toBe('Spark Runners · Version 1.0 · built Dec 6, 3:12 PM');
+    expect(versionLine('1.0.0', 'Dec 6, 3:12 PM', ['installed'])).toBe('Spark Runners 2 · Version 1.0 · built Dec 6, 3:12 PM · installed');
+    expect(versionLine('1.0.0', 'Dec 6, 3:12 PM')).toBe('Spark Runners 2 · Version 1.0 · built Dec 6, 3:12 PM');
   });
 
   it('is the shipped 1.0 (or later), not a test build', () => {

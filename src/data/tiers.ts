@@ -8,6 +8,10 @@
  *
  * This is the ONE place tiers are written down. Change a number here and the
  * shop, Ship Power and the tests all follow.
+ *
+ * Spark Runners 2: only Rustfall is in the game so far. The other rows are
+ * Spark Runners 1's worlds, kept as the template for the climb: each new
+ * world takes over a row (and its tier) as it arrives.
  */
 
 export const WORLD_TIERS: Record<string, number> = {

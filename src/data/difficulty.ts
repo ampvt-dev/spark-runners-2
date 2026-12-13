@@ -2,7 +2,7 @@
  * DIFFICULTY: Cadet (for younger pilots) and Ace.
  *
  * These multiply the base numbers in the data files. They are never
- * written into the item data itself (PLAN.md section 3.5).
+ * written into the item data itself (design/spark-runners-1-plan.md section 3.5).
  */
 
 export type DifficultyId = 'cadet' | 'ace';
@@ -56,7 +56,7 @@ export const DIFFICULTY: Record<DifficultyId, Difficulty> = {
 
 /**
  * SUPERNOVA MODE: unlocked by beating the campaign. These multiply ON TOP of
- * Cadet or Ace (PLAN.md section 3.5), so a Cadet can play Supernova too:
+ * Cadet or Ace (design/spark-runners-1-plan.md section 3.5), so a Cadet can play Supernova too:
  * a Supernova Cadet's robots are about as tough as a campaign Ace's.
  * src/systems/supernova.ts puts the two together (difficultyFor).
  */

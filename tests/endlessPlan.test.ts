@@ -5,21 +5,17 @@
  * and the guards rotate so you meet every boss.
  */
 import { describe, expect, it } from 'vitest';
-import { getBoss, getEnemy, getGroundTarget, getScenery, getSong } from '../src/data/registry';
-import type { SetPieceName } from '../src/data/types';
+import { getEnemy, getGroundTarget, getScenery, getSong } from '../src/data/registry';
 import { WORLD_MODULES } from '../src/data/worlds';
 import {
   ENDLESS_WORLDS,
   ENDLESS_WORLD_LIST,
-  EVEN_OUT,
   MAX_FORMATION,
-  SKIPPED_BOSSES,
   chunksOf,
   endlessLevel,
   growWave,
   seededRng,
-  stretchAt,
-} from '../src/systems/endlessPlan';
+  stretchAt } from '../src/systems/endlessPlan';
 
 describe('the worlds in Endless', () => {
   it('are every campaign world plus the secret world and the Far Rift, in campaign order', () => {
@@ -77,14 +73,6 @@ describe('the worlds in Endless', () => {
     expect(chunks[1].waves.map((w) => w.at)).toEqual([0, 0.5]);
   });
 
-  it('bring set pieces from all over the galaxy', () => {
-    const pieces = new Set<SetPieceName>();
-    for (const w of ENDLESS_WORLD_LIST) for (const c of w.chunks) for (const wave of c.waves) if (wave.setPiece) pieces.add(wave.setPiece);
-    for (const name of ['crossfire', 'wall', 'snipers', 'rush', 'minefield', 'escort', 'ambush', 'conveyor', 'bombing-run'] as const) {
-      expect(pieces.has(name), name).toBe(true);
-    }
-  });
-
   it('use scenery and songs that exist (never upside-down or lightning scenery)', () => {
     for (const w of ENDLESS_WORLD_LIST) {
       for (const look of w.looks) {
@@ -97,38 +85,7 @@ describe('the worlds in Endless', () => {
   });
 });
 
-describe('evening out toughness', () => {
-  /** The average armor of the robots a world's trail levels send (each robot counted once per appearance). */
-  function averageArmor(worldId: string): number {
-    const mod = WORLD_MODULES.find((m) => m.world.id === worldId)!;
-    let total = 0;
-    let count = 0;
-    for (const level of mod.levels.filter((l) => mod.world.levels.includes(l.id))) {
-      for (const w of level.waves.filter((wave) => !wave.tag && !wave.supernovaOnly)) {
-        const n = w.count * (w.mirror ? 2 : 1);
-        total += getEnemy(w.enemy).armor * n;
-        count += n;
-      }
-    }
-    return total / count;
-  }
-
-  it('makes every world as tough as the Far Rift, give or take 15%', () => {
-    const farRift = averageArmor('far-rift');
-    for (const id of ENDLESS_WORLDS) {
-      const evened = averageArmor(id) * EVEN_OUT[id];
-      expect(evened / farRift, id).toBeGreaterThan(0.85);
-      expect(evened / farRift, id).toBeLessThan(1.15);
-    }
-  });
-});
-
 describe('stretches and guards', () => {
-  it('go round the worlds in order', () => {
-    const ids = Array.from({ length: 10 }, (_, i) => stretchAt(i, 42).world.id);
-    expect(ids).toEqual([...ENDLESS_WORLDS, ENDLESS_WORLDS[0], ENDLESS_WORLDS[1]]);
-  });
-
   it('are the same for the same seed', () => {
     for (let i = 0; i < 12; i++) expect(stretchAt(i, 7)).toEqual(stretchAt(i, 7));
   });
@@ -138,23 +95,6 @@ describe('stretches and guards', () => {
     expect(looks.size).toBeGreaterThan(1);
   });
 
-  it('never use the two story finales, and use every other boss within two laps', () => {
-    const met = new Set<string>();
-    for (let i = 0; i < ENDLESS_WORLDS.length * 2; i++) {
-      const boss = stretchAt(i, 3).boss;
-      expect(SKIPPED_BOSSES).not.toContain(boss);
-      expect(() => getBoss(boss)).not.toThrow();
-      met.add(boss);
-    }
-    const all = WORLD_MODULES.filter((m) => ENDLESS_WORLDS.includes(m.world.id)).flatMap((m) => m.bosses.map((b) => b.id));
-    for (const id of all.filter((b) => !SKIPPED_BOSSES.includes(b))) expect(met.has(id), id).toBe(true);
-  });
-
-  it('swap between a world’s small and big guard', () => {
-    // Rustfall: the Magnet Crane (2 phases) first, Scrapjaw (3 phases) on the next lap
-    expect(stretchAt(0, 1).boss).toBe('rustfall-magnet-crane');
-    expect(stretchAt(ENDLESS_WORLDS.length, 1).boss).toBe('rustfall-scrapjaw');
-  });
 });
 
 describe('heat makes formations grow', () => {

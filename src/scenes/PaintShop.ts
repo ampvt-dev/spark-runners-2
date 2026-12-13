@@ -63,14 +63,14 @@ const INFO_Y = 425;
 const INFO_W = 700;
 const INFO_H = 130;
 const TABS_Y = 550;
-/** Tiles: 5 to a row. Two rows fit (10 tiles a tab); more would need a smaller tile. */
+/** Tiles: 5 to a row. Two rows fit (10 tiles a tab); more switch to the smaller tiles below. */
 const PER_ROW = 5;
 const ROW_Y = 670;
 const ROW_STEP = 140;
 const TILE_W = 124;
 const TILE_H = 128;
 const TILE_STEP = 136;
-/** The Earned tab has more to show: smaller tiles, 8 to a row (two rows fit 16). */
+/** The Earned tab (or a tab with more than 10) has more to show: smaller tiles, 8 to a row (two rows fit 16). */
 const SMALL = { perRow: 8, rowStep: 128, w: 86, h: 112, step: 92 };
 
 export class PaintShop {
@@ -164,7 +164,9 @@ export class PaintShop {
     const paints = PAINTS.filter((paint) => !paint.earn && (!paint.reward || this.profile.cosmeticsOwned.includes(paint.id)));
     const decals = DECALS.filter((decal) => !decal.earn);
     const choices: Choice[] = this.tab === 'paint' ? paints : this.tab === 'decal' ? ['no-decal', ...decals] : EARNABLE;
-    const grid = this.tab === 'earned' ? SMALL : { perRow: PER_ROW, rowStep: ROW_STEP, w: TILE_W, h: TILE_H, step: TILE_STEP };
+    // More than two rows of big tiles (a Spark Runners 1 pilot's keepsake paints, say)? Then small tiles, like Earned.
+    const big = { perRow: PER_ROW, rowStep: ROW_STEP, w: TILE_W, h: TILE_H, step: TILE_STEP };
+    const grid = this.tab === 'earned' || choices.length > 2 * PER_ROW ? SMALL : big;
     choices.forEach((choice, i) => {
       // Rows of 5 (or 8), and a shorter last row sits in the middle
       const row = Math.floor(i / grid.perRow);

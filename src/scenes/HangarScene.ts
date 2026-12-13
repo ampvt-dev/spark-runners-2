@@ -38,7 +38,8 @@ import { WINGBOTS } from '../data/wingbots';
 import { addArt, loadBigArt } from '../game/art';
 import { playSound } from '../game/audio';
 import { music } from '../game/music';
-import { activeProfile, commit, shipLookOf, shipValueOf } from '../game/session';
+import { activeProfile, commit, game1SaveText, shipLookOf, shipValueOf } from '../game/session';
+import { giveKeepsakes, keepsakeLine, keepsakesFor, readGame1Save } from '../systems/keepsakes';
 import { ShipModel } from '../game/ShipModel';
 import { nextLookAt, shipLook } from '../systems/shipLook';
 import { shopPrice } from '../systems/economy';
@@ -187,7 +188,14 @@ export class HangarScene extends Phaser.Scene {
     this.lastLook = shipLookOf(this.profile);
     this.lastPower = shipPowerOf(this.profile.loadout).total;
     this.drawMain();
-    this.tips.once(this.profile, 'hangar');
+    const gifts = giveKeepsakes(this.profile, keepsakesFor(readGame1Save(game1SaveText())));
+    if (gifts.length > 0) {
+      commit();
+      this.tips.say(keepsakeLine(gifts), { mood: 'happy' });
+      playSound(this, 'sfx-unlock');
+    } else {
+      this.tips.once(this.profile, 'hangar');
+    }
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.ship?.destroy();
       this.ship = null;

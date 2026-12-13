@@ -6,7 +6,7 @@
  *   ground → mid layer → edge props → cloud shadows → weather
  * Some levels also have moving light: sunbeams, lightning, a furnace glow or
  * the northern lights. The layers for each level are listed in each world's
- * scenery file, like src/data/worlds/frostline/scenery.ts.
+ * scenery file, like src/data/worlds/rustfall/scenery.ts.
  * Neon Bazaar added rain (it mixes with any weather) and neon signs that flicker.
  * The Null Citadel added clockwork cogs that turn, and papers fluttering down.
  * The Far Rift added 'static' weather: TV-snow specks and glitchy lines at the edges.

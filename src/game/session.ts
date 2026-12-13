@@ -10,6 +10,7 @@
 import { DIFFICULTY, type DifficultyId } from '../data/difficulty';
 import { shipCost } from '../systems/hangar';
 import { shipLook, shipValue, type ShipLook } from '../systems/shipLook';
+import { GAME1_SAVE_KEY } from '../systems/keepsakes';
 import { loadSave, newProfile, writeSave, type KeyValueStore, type LoadStatus, type Profile, type SaveFile } from '../systems/save';
 
 let save: SaveFile | null = null;
@@ -69,6 +70,11 @@ export function activeProfile(): Profile {
   const s = getSave();
   if (!s.profiles[activeSlot]) s.profiles[activeSlot] = newProfile(activeSlot === 0 ? 1 : 2, 'Pilot', 'hero-1', 'cadet');
   return s.profiles[activeSlot]!;
+}
+
+/** Spark Runners 1's save on this iPad, if any (read only: game 2 never changes it). See src/systems/keepsakes.ts. */
+export function game1SaveText(): string | null {
+  return store.getItem(GAME1_SAVE_KEY);
 }
 
 /** Writes the save. If storage is full, the game keeps going. */

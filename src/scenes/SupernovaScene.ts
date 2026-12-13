@@ -82,7 +82,7 @@ export class SupernovaScene extends Phaser.Scene {
     this.ship = null;
 
     coverScreen(this, show === 'farRift' ? 0x120c28 : 0x1a1206);
-    music.play(this, show === 'farRift' ? 'far-rift' : 'victory');
+    music.play(this, 'victory'); // Spark Runners 1 played the Far Rift's song for its big news; Midnight mode (S6) gets its own
     playSound(this, 'sfx-level-clear');
     this.sparkles(show === 'farRift' ? 0xc9b8ff : PALETTE.supernovaGold);
     this.burst(cx, 250, show === 'farRift' ? 0x8897ff : PALETTE.supernovaGold);

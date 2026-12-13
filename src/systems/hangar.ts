@@ -1,5 +1,5 @@
 /**
- * HANGAR: your garage of ship parts (PLAN.md 3.4, decision D5).
+ * HANGAR: your garage of ship parts (design/spark-runners-1-plan.md 3.4, decision D5).
  *
  * The rules:
  *  - Buying a part spends scrap from your pile, puts the part in your garage

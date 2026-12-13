@@ -1,10 +1,6 @@
 /**
  * RUSTFALL 4: Scrapjaw's Den. A short run through the guards, then the
  * world's boss: Scrapjaw.
- *
- * SECRET: a cracked wall drifts past at the left edge, glowing a little
- * (tag cracked-wall). Fly right into it, and a door to the Junk Dimension
- * opens: Topsy-Turvy Night.
  */
 import type { Level } from '../../../types';
 import { MID, g, sp, w } from './helpers';
@@ -21,22 +17,6 @@ export const RUSTFALL_4: Level = {
   intro: "Scrapjaw's Den. I packed extra courage. And snacks.",
   clearLine: 'Scrapjaw is scrap! Rustfall is free! I need a nap.',
   story: { before: 'rustfall-4-before', after: 'rustfall-4-after' },
-  secrets: [
-    {
-      id: 'rustfall-4-wall',
-      kind: 'flyThrough',
-      tags: ['cracked-wall'],
-      spots: [{ tag: 'cracked-wall', at: 55, x: 70, art: 'prop-rustfall-cracked-wall' }],
-      destination: 'junk-dimension-night',
-      hint: {
-        cadet: "Fly into the cracked wall in Scrapjaw's Den.",
-        ace: 'In the Den, one wall is only pretending.',
-      },
-    },
-  ],
-  tagHints: {
-    'cracked-wall': 'That wall has a crack... Could we fly through it?',
-  },
   flyers: { enemies: ['rustfall-swooper', 'rustfall-zapper'], every: [3, 5], quietNear: 2 },
   // Things on the ground (on the right while the cracked wall goes by on the left)
   ground: [

@@ -1,7 +1,7 @@
 /**
  * DATA SHAPES: what a hull, a weapon, a robot, a boss or a level is made of.
  *
- * These grow every milestone. The full list is in PLAN.md section 3.
+ * These grow every milestone. The full list is in design/spark-runners-1-plan.md section 3.
  */
 import type { Asset } from './assetKit';
 import type { Song } from './musicKit';
@@ -169,8 +169,11 @@ export interface Paint {
   price: number; // scrap, before the difficulty discount (0 = free)
   color: number; // the paint color, 0xRRGGBB
   shimmer?: boolean; // the paint sparkles: it fades toward white and back
-  /** A reward, never sold: it stays hidden in the Paint Shop until it's given to you (the true ending's gold paint). */
-  reward?: 'trueEnding';
+  /**
+   * A reward, never sold: it stays hidden in the Paint Shop until it's given to you.
+   * 'trueEnding': the true ending's gold paint. 'keepsake': a thank-you for Spark Runners 1 pilots (src/systems/keepsakes.ts).
+   */
+  reward?: 'trueEnding' | 'keepsake';
   /** Never sold: EARNED by playing (scrap 500 robots, find every secret...). See src/systems/milestones.ts. */
   earn?: Milestone;
 }

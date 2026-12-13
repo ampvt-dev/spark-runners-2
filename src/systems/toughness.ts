@@ -40,7 +40,11 @@ export interface WorldThreat {
 
 const VERDANCE: WorldThreat = { armor: 2, punch: 2, fireRate: 1.16, bulletSpeed: 1.08, robotSpeed: 1.08 };
 
-/** Each world's threat. Rustfall is the robots as written in their files. */
+/**
+ * Each world's threat. Rustfall is the robots as written in their files.
+ * Spark Runners 2: the other rows are Spark Runners 1's worlds, kept as the
+ * template for how fast the danger climbs (see src/data/tiers.ts).
+ */
 export const THREAT: Record<string, WorldThreat> = {
   rustfall: { armor: 1, punch: 1, fireRate: 1, bulletSpeed: 1, robotSpeed: 1 }, // World 1: as written
   frostline: { armor: 1.4, punch: 1.5, fireRate: 1.08, bulletSpeed: 1.04, robotSpeed: 1.04 },

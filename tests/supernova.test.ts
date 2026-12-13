@@ -6,13 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { DIFFICULTY, SUPERNOVA, SUPERNOVA_CARRY_OVER } from '../src/data/difficulty';
-import { PAINTS } from '../src/data/cosmetics';
-import { HULLS } from '../src/data/hulls';
-import { NOSE_CANNONS } from '../src/data/noseCannons';
-import { SHIELD_CORES } from '../src/data/cores';
-import { WINGBOTS } from '../src/data/wingbots';
-import { ITEMS } from '../src/data/items';
-import { getBoss, getEnemy, getItem, getLevel, getStory } from '../src/data/registry';
+import { getLevel } from '../src/data/registry';
 import { BOSSES, ENEMIES, LEVELS, WORLDS } from '../src/data/worlds';
 import type { EnemyAttack, Level } from '../src/data/types';
 import { ECHO_DELAY, ECHO_EVERY, ELITE, SUPERNOVA_PHASE, bossFor, eliteOf, isEliteFlyer, isEliteSlot, levelFor, toughenAttack, wavesFor } from '../src/systems/elites';
@@ -24,23 +18,16 @@ import {
   FAR_RIFT_FINALE,
   FAR_RIFT_FIRST,
   FINAL_LEVEL,
-  GOLD_PAINT,
-  LEGEND_HULL,
-  NEWS_SCENES,
   chipsFound,
   difficultyFor,
   isCampaignBeaten,
   isPlaying,
-  isSupernovaPart,
   needsSupernovaIntro,
   progressOf,
   setPlaying,
-  shownInShop,
   supernovaClear,
-  unlockSupernova,
-  worldsFor,
-} from '../src/systems/supernova';
-import { isLevelOpen, isUnlocked } from '../src/systems/unlocks';
+  unlockSupernova } from '../src/systems/supernova';
+import { isLevelOpen } from '../src/systems/unlocks';
 
 const pilot = (): Profile => newProfile(1, 'Nova', 'hero-2', 'cadet');
 
@@ -111,13 +98,6 @@ describe('the Supernova switch', () => {
     expect(isLevelOpen(progressOf(p), WORLDS, 'rustfall-3')).toBe(true);
   });
 
-  it('only shows the Far Rift on the galaxy map in Supernova', () => {
-    const p = champion();
-    expect(worldsFor(p, WORLDS).map((w) => w.id)).not.toContain('far-rift');
-    unlockSupernova(p);
-    expect(worldsFor(p, WORLDS).map((w) => w.id)).toContain('far-rift');
-  });
-
   it('shows Memory Chips found in either mode, each once', () => {
     const p = champion();
     p.campaign.memoryChips = ['chip-1', 'chip-2'];
@@ -173,12 +153,6 @@ describe('elite robots', () => {
     }
   });
 
-  it("let one robot change the rule for itself (the Spark Plug's elite stays easy)", () => {
-    const plug = getEnemy('far-rift-spark-plug');
-    expect(eliteOf(plug).armor).toBe(plug.armor);
-    expect(eliteOf(plug).attack).toEqual({ kind: 'none' }); // still never shoots
-  });
-
   it('lead every formation, and every 4th loose flyer', () => {
     expect(isEliteSlot(0)).toBe(true);
     expect(isEliteSlot(1)).toBe(false);
@@ -211,12 +185,6 @@ describe('the extra boss phase', () => {
     expect(wordCount(SUPERNOVA_PHASE.line)).toBeLessThanOrEqual(MAX_WORDS);
   });
 
-  it('can be set per boss, or switched off (Static Prime)', () => {
-    const prime = getBoss('far-rift-static-prime');
-    expect(prime.supernovaPhase).toBe('none');
-    const own = { ...getBoss('rustfall-scrapjaw'), supernovaPhase: { ...getBoss('rustfall-scrapjaw').phases[0], line: 'Mine!' } };
-    expect(bossFor(own, true).phases.at(-1)?.line).toBe('Mine!');
-  });
 });
 
 describe('extra waves', () => {
@@ -251,81 +219,6 @@ describe('extra waves', () => {
     const sorted = [...l.waves].sort((a, b) => a.at - b.at);
     const echo = wavesFor(l, true)[l.waves.length];
     expect(echo.at).toBe(sorted[ECHO_EVERY - 1].at + ECHO_DELAY);
-  });
-});
-
-describe('the Supernova Hangar tier', () => {
-  const tier = ITEMS.filter(isSupernovaPart);
-
-  it('has a nose cannon, a shield core and a wingbot, plus the legendary hull', () => {
-    expect(tier.map((i) => i.id).sort()).toEqual(['hull.rift-runner', 'nose.star-shower', 'shield.halo', 'wing.twinkle'].sort());
-    expect(getItem(LEGEND_HULL).unlock).toEqual({ kind: 'trueEnding' });
-  });
-
-  it('went on the END of each list, and keeps its place (save codes number parts by place)', () => {
-    // Each Supernova part comes right after the last campaign part that was there before it...
-    expect(CATALOG.noses.indexOf('nose.star-shower')).toBe(CATALOG.noses.indexOf('nose.cog-cannon') + 1);
-    expect(CATALOG.shields.indexOf('shield.halo')).toBe(CATALOG.shields.indexOf('shield.couch-cushion') + 1);
-    expect(CATALOG.wings.indexOf('wing.twinkle')).toBe(CATALOG.wings.indexOf('wing.vac-pup') + 1);
-    expect(CATALOG.hulls.indexOf(LEGEND_HULL)).toBe(CATALOG.hulls.indexOf('hull.tin-turtle') + 1);
-    // (The gold paint was last until the earned paints came, after it: src/systems/milestones.ts)
-    expect(PAINTS.filter((p) => !p.earn).at(-1)?.id).toBe(GOLD_PAINT);
-    expect(CATALOG.paints.indexOf(GOLD_PAINT)).toBe(CATALOG.paints.indexOf('paint.robot-chrome') + 1);
-    // ...and only the depth pass's world parts came after it
-    const DEPTH_PASS = ['nose.thistle-blaster', 'nose.bubble-popper', 'shield.snow-globe'];
-    const after = (list: { id: string }[], id: string) => list.slice(list.findIndex((i) => i.id === id) + 1).map((i) => i.id);
-    for (const id of [...after(NOSE_CANNONS, 'nose.star-shower'), ...after(SHIELD_CORES, 'shield.halo')]) expect(DEPTH_PASS, id).toContain(id);
-    expect(after(WINGBOTS, 'wing.twinkle')).toEqual([]);
-    for (const hull of HULLS.slice(HULLS.findIndex((h) => h.id === LEGEND_HULL) + 1)) expect(hull.unlock.kind, hull.id).toBe('level');
-  });
-
-  it('stays a surprise until Supernova is unlocked; the legendary hull waits for the true ending', () => {
-    const p = champion();
-    const star = getItem('nose.star-shower');
-    expect(shownInShop(star, p)).toBe(false);
-    expect(isUnlocked(star.unlock, p.campaign, p.supernova)).toBe(false);
-    unlockSupernova(p);
-    expect(shownInShop(star, p)).toBe(true);
-    expect(isUnlocked(star.unlock, p.campaign, p.supernova)).toBe(true);
-    const hull = getItem(LEGEND_HULL);
-    expect(isUnlocked(hull.unlock, p.campaign, p.supernova)).toBe(false);
-    p.supernova.trueEnding = true;
-    expect(isUnlocked(hull.unlock, p.campaign, p.supernova)).toBe(true);
-    // Without the Supernova flags, Supernova parts stay locked
-    expect(isUnlocked(star.unlock, p.campaign)).toBe(false);
-  });
-
-  it('costs more than the campaign parts in the same slot (tier 2 to 3)', () => {
-    for (const part of tier.filter((i) => i.unlock.kind === 'supernova')) {
-      const campaign = ITEMS.filter((i) => i.slot === part.slot && !isSupernovaPart(i));
-      expect(part.price, part.id).toBeGreaterThan(Math.max(...campaign.map((i) => i.price)));
-    }
-  });
-});
-
-describe('the big news', () => {
-  it('opens the Far Rift the first time Emperor Null falls in Supernova', () => {
-    const p = champion();
-    unlockSupernova(p);
-    expect(supernovaClear(p, 'rustfall-1')).toBeNull();
-    expect(supernovaClear(p, FINAL_LEVEL)).toBe('farRift');
-    expect(p.supernova.farRiftUnlocked).toBe(true);
-    expect(p.supernova.levelsOpen).toContain(FAR_RIFT_FIRST);
-    expect(supernovaClear(p, FINAL_LEVEL)).toBeNull(); // only once
-  });
-
-  it('gives the true ending (and the gold paint, worn) for beating Static Prime', () => {
-    const p = champion();
-    unlockSupernova(p);
-    expect(supernovaClear(p, FAR_RIFT_FINALE)).toBe('trueEnding');
-    expect(p.supernova.trueEnding).toBe(true);
-    expect(p.cosmeticsOwned).toContain(GOLD_PAINT);
-    expect(p.loadout.paint).toBe(GOLD_PAINT);
-    expect(supernovaClear(p, FAR_RIFT_FINALE)).toBeNull();
-  });
-
-  it('plays story scenes that exist', () => {
-    for (const ids of Object.values(NEWS_SCENES)) for (const id of ids) expect(getStory(id).id).toBe(id);
   });
 });
 
@@ -380,23 +273,6 @@ describe('save codes, version 3', () => {
     expect(CODE_VERSION).toBe(4);
   });
 
-  it('brings back Supernova progress, the Far Rift and the true ending', () => {
-    const p = supernovaPilot();
-    const back = roundTrip(p);
-    expect(back.campaignBeaten).toBe(true);
-    expect(back.supernova.unlocked).toBe(true);
-    expect(back.supernova.farRiftUnlocked).toBe(true);
-    expect(back.supernova.trueEnding).toBe(true);
-    expect(back.supernova.levelsDone).toEqual(p.supernova.levelsDone);
-    expect(back.supernova.secretsFound).toEqual(p.supernova.secretsFound);
-    expect(back.supernova.memoryChips).toEqual(['chip-14', 'chip-15']);
-    expect(back.loadout.paint).toBe(GOLD_PAINT);
-    // Open levels are worked out again: the start, the Far Rift, and the secret level found
-    expect(back.supernova.levelsOpen).toEqual(expect.arrayContaining(['rustfall-1', FAR_RIFT_FIRST, 'rustfall-vault']));
-    expect(isLevelOpen(back.supernova, WORLDS, 'far-rift-2')).toBe(true); // far-rift-1 is done
-    expect(back.supernova.playing).toBe(false); // a restored pilot starts with the switch off
-  });
-
   it('keeps a beaten campaign without Supernova, and makes a code at most one letter longer', () => {
     const p = champion();
     const back = roundTrip(p);
@@ -429,12 +305,6 @@ describe('save codes, version 3', () => {
     }
     expect(roundTrip(p, 2).campaign.memoryChips).toEqual(['chip-1']);
     expect(roundTrip(p, 1).campaign.memoryChips).toEqual([]);
-  });
-
-  it('reads a real version 2 code letter for letter (from tests/saveCode.test.ts)', () => {
-    const result = readSaveCode('8B8J-0Q5S-G000-0000-0010-00C0-4268-C3', 1);
-    expect(result.ok && result.profile.campaign.levelsDone).toEqual(['rustfall-1']);
-    expect(result.ok && result.profile.supernova.unlocked).toBe(false);
   });
 
   it.runIf(CATALOG.levels.includes(FINAL_LEVEL))('knows an old code beat the campaign from its cleared levels', () => {

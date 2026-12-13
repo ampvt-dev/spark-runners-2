@@ -2,7 +2,7 @@
  * MUSIC KIT: what a song is made of, and a shortcut for typing notes.
  *
  * Shared by src/data/music.ts and by each world's own songs
- * (like src/data/worlds/frostline/music.ts). How to write a song is
+ * (like src/data/worlds/<world>/music.ts). How to write a song is
  * explained at the top of src/data/music.ts.
  */
 import type { ARP_STYLES, BASS_STYLES, DRUM_STYLES } from '../systems/notes';

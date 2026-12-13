@@ -56,11 +56,6 @@ import { playStories, replayStory } from './StoryScene';
 /** Where a secret level sits, if not beside its level (see secretSpot in src/systems/galaxy.ts). */
 const SECRET_SPOTS: Record<string, Spot> = {
   'rustfall-vault': { x: 650, y: 680 },
-  'verdance-grotto': { x: 650, y: 680 }, // its long name would cover Canopy Run's node on the left
-  // The Junk Dimension's secrets hide in Rustfall, so they sit round its one big level
-  'junk-dimension-drawer': { x: 170, y: 250 },
-  'junk-dimension-lost-found': { x: 598, y: 250 },
-  'junk-dimension-night': { x: 384, y: 660 },
 };
 
 /** The world you looked at last, so coming back from a level shows the same map. */

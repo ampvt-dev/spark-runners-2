@@ -22,7 +22,7 @@ export type { Song, SongPart } from './musicKit';
 
 /**
  * The shared songs (title, Hangar, boss, level clear) and Rustfall's songs.
- * Newer worlds keep their songs in their own folder, e.g. src/data/worlds/frostline/music.ts.
+ * Newer worlds keep their songs in their own folder, e.g. src/data/worlds/<world>/music.ts.
  */
 const MAIN_SONGS: Song[] = [
   {

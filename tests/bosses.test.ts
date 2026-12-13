@@ -41,16 +41,7 @@ function looksPink(color: number): boolean {
 
 describe('the bosses we know', () => {
   it('finds one big boss at the end of every world, and the rest are mini-bosses', () => {
-    expect(WORLD_BOSS_IDS).toEqual([
-      'rustfall-scrapjaw',
-      'frostline-cryo-sentinel',
-      'verdance-logger-walker',
-      'coral-deep-tide-dredger',
-      'neon-bazaar-ad-bot-blimp',
-      'null-citadel-emperor-null',
-      'junk-dimension-vacuum',
-      'far-rift-static-prime',
-    ]);
+    expect(WORLD_BOSS_IDS).toEqual(['rustfall-scrapjaw']); // more as Spark Runners 2's worlds arrive
     expect(miniBosses.length).toBeGreaterThan(0);
   });
 });

@@ -1,5 +1,5 @@
 /**
- * ECONOMY: scrap in, scrap out (PLAN.md 3.4).
+ * ECONOMY: scrap in, scrap out (design/spark-runners-1-plan.md 3.4).
  *  - Earning: scrap pickups, bonuses, and what you keep when your ship goes down.
  *  - Spending: shop prices and power level prices.
  *

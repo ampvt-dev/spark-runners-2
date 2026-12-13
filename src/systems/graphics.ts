@@ -25,7 +25,7 @@ export interface GraphicsSettings {
 }
 
 /** Where the settings live in the browser's storage. */
-export const GRAPHICS_KEY = 'spark-runners-graphics';
+export const GRAPHICS_KEY = 'spark-runners-2-graphics';
 
 export const DEFAULT_GRAPHICS: GraphicsSettings = { quality: 'pretty', fps: 60 };
 

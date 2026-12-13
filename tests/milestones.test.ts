@@ -47,7 +47,8 @@ describe('the earned paints and stickers', () => {
   it('come after every paint and sticker that is sold (save codes number them by place)', () => {
     const firstEarnedPaint = PAINTS.findIndex((p) => p.earn);
     const firstEarnedDecal = DECALS.findIndex((d) => d.earn);
-    expect(PAINTS.slice(firstEarnedPaint).every((p) => p.earn)).toBe(true);
+    // (Spark Runners 2's keepsake paints come after them: also never sold)
+    expect(PAINTS.slice(firstEarnedPaint).every((p) => p.earn || p.reward === 'keepsake')).toBe(true);
     expect(DECALS.slice(firstEarnedDecal).every((d) => d.earn)).toBe(true);
   });
 

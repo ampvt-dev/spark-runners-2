@@ -24,8 +24,12 @@ import type { Level, Wave, WorldModule } from '../data/types';
 import { WORLD_MODULES } from '../data/worlds';
 import { ENDLESS_LEVEL_ID } from './endless';
 
-/** The worlds Endless flies through, in this order (then round again). */
-export const ENDLESS_WORLDS = ['rustfall', 'frostline', 'verdance', 'coral-deep', 'neon-bazaar', 'null-citadel', 'junk-dimension', 'far-rift'];
+/**
+ * The worlds Endless flies through, in this order (then round again).
+ * Spark Runners 2: Endless is switched off for now (it opens after a true ending the
+ * sequel doesn't have yet), and only Rustfall is in the game. Add worlds as they arrive.
+ */
+export const ENDLESS_WORLDS = ['rustfall'];
 
 /** Seconds of robots in each world before its guard (a boss) turns up. */
 export const STRETCH_SECS = 70;
@@ -33,27 +37,16 @@ export const STRETCH_SECS = 70;
 /** Seconds of quiet while the ship warps to the next world. */
 export const WARP_SECS = 4;
 
-/**
- * Bosses Endless leaves out: the two finales are story fights (Emperor Null
- * makes speeches, and Static Prime needs the whole Spark shield story).
- */
-export const SKIPPED_BOSSES = ['null-citadel-emperor-null', 'far-rift-static-prime'];
+/** Bosses Endless leaves out: story fights (finales) that only make sense in the campaign. */
+export const SKIPPED_BOSSES: string[] = [];
 
 /**
- * Extra armor for each world's robots in Endless, so they're all about as
- * tough as the Far Rift's (whose robots are written toughest). Rustfall's
- * robots are written about 2.5 times weaker, so they get 2.5 times the armor.
- * tests/endlessPlan.test.ts checks these against the robots' real numbers.
+ * Extra armor for each world's robots in Endless, so every world's robots are
+ * about as tough as each other. (In Spark Runners 1, Rustfall's robots got 2.5
+ * times the armor to match the Far Rift's.) Retune as worlds arrive.
  */
 export const EVEN_OUT: Record<string, number> = {
   rustfall: 2.5,
-  frostline: 2.3,
-  verdance: 2.1,
-  'coral-deep': 1.6,
-  'neon-bazaar': 1.5,
-  'null-citadel': 1.4,
-  'junk-dimension': 2.6,
-  'far-rift': 1,
 };
 
 /** Waves this close together (in seconds) arrive as one bunch. */

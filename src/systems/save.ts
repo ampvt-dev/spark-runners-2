@@ -24,8 +24,10 @@ import { repairStars } from './stars';
 import { newPlayStats, repairMilestones, type PlayStats } from './milestones';
 
 export const SAVE_VERSION = 1;
-export const SAVE_KEY = 'spark-runners.save';
-export const BACKUP_KEY = 'spark-runners.save.backup';
+// Spark Runners 2 keeps its own saves. Spark Runners 1's (under 'spark-runners.save')
+// live on the same web address, so new names keep both games' pilots safe.
+export const SAVE_KEY = 'spark-runners-2.save';
+export const BACKUP_KEY = 'spark-runners-2.save.backup';
 
 /** The parts of localStorage we use. A Map-based fake works in tests. */
 export interface KeyValueStore {

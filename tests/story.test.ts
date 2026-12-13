@@ -69,7 +69,7 @@ describe('the story script', () => {
 
   it('only shows story pictures that are on the art list', () => {
     const pictures = STORY.flatMap((scene) => scene.lines.filter((line) => line.picture).map((line) => `${scene.id}: ${line.picture}`));
-    expect(pictures.length).toBeGreaterThan(0);
+    // (Spark Runners 2's opening has no pictures yet: they come with the new art.)
     for (const where of pictures) expect(imageKeys.has(where.split(': ')[1]), where).toBe(true);
   });
 

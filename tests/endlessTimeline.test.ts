@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { getEnemy } from '../src/data/registry';
-import { STRETCH_SECS, WARP_SECS } from '../src/systems/endlessPlan';
+import { STRETCH_SECS } from '../src/systems/endlessPlan';
 import { EndlessGround, EndlessTimeline } from '../src/systems/endlessTimeline';
 
 const DT = 1 / 30;
@@ -66,14 +66,6 @@ describe('an Endless run', () => {
     const run = fly(new EndlessTimeline(5, 'ace', 1.2), 400);
     expect(new Set(run.indexes).size).toBe(run.indexes.length);
     expect(new Set(run.groundIds).size).toBe(run.groundIds.length);
-  });
-
-  it('brings the guard at the end of each world, then warps to the next world', () => {
-    const run = fly(new EndlessTimeline(11, 'cadet', 0.85), 3 * (STRETCH_SECS + 20 + WARP_SECS) + 10);
-    expect(run.bosses.length).toBe(3);
-    expect(run.bosses[0]).toBeGreaterThanOrEqual(STRETCH_SECS);
-    expect(run.bosses[0]).toBeLessThan(STRETCH_SECS + 8);
-    expect(run.warps).toEqual(['frostline', 'verdance', 'coral-deep']);
   });
 
   it('sends nothing new while the guard is fighting', () => {

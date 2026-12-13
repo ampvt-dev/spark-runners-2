@@ -13,7 +13,9 @@ import { GAME_W, currentMenuLayout, isSmallScreen, setupCamera } from '../config
 import { PALETTE } from '../data/palette';
 import { commit, getSave } from '../game/session';
 import type { Profile } from '../systems/save';
-import { cleanCode, codeLines, readSaveCode } from '../systems/saveCode';
+import { cleanCode, codeLines, readGame1Code, readSaveCode } from '../systems/saveCode';
+import { pilotFromGame1 } from '../systems/keepsakes';
+import { PAINTS } from '../data/cosmetics';
 import { loadBigArt } from '../game/art';
 import { pinBottom, pinTop, spread } from '../systems/screenLayout';
 import { addText, box, Button, coverScreen } from '../ui/widgets';
@@ -29,6 +31,7 @@ export class SaveCodeScene extends Phaser.Scene {
   private codeText!: Phaser.GameObjects.Text;
   private note!: Phaser.GameObjects.Text;
   private found: Profile | null = null; // the pilot in the code, waiting for "Yes"
+  private fromGame1 = false; // a Spark Runners 1 code: the pilot comes over fresh, with keepsakes
 
   constructor() {
     super('SaveCode');
@@ -112,17 +115,28 @@ export class SaveCodeScene extends Phaser.Scene {
   }
 
   private check(): void {
-    const result = readSaveCode(this.code, this.slot === 0 ? 1 : 2);
+    const slot = this.slot === 0 ? 1 : 2;
+    const result = readSaveCode(this.code, slot);
+    const old = !result.ok && result.reason === 'game1' ? readGame1Code(this.code) : null;
+    if (old) {
+      // A Spark Runners 1 code: bring the pilot over (name, picture, Cadet/Ace) with their keepsakes
+      this.found = pilotFromGame1(old, slot);
+      this.fromGame1 = true;
+      this.drawConfirm();
+      return;
+    }
     if (!result.ok) {
       const why = {
         empty: 'Type a code first.',
         typo: 'That code has a typo. Check each letter.',
         newer: 'That code is from a newer game. Update first.',
+        game1: "That's a Spark Runners 1 code! This is game 2.",
       };
       this.note.setText(why[result.reason]);
       return;
     }
     this.found = result.profile;
+    this.fromGame1 = false;
     this.drawConfirm();
   }
 
@@ -135,13 +149,20 @@ export class SaveCodeScene extends Phaser.Scene {
     drawMenuBackground(this, false);
     coverScreen(this, 0x0c0912, 0.55);
     box(this, cx, dy + 420, 680, 420);
-    addText(this, cx, dy + 270, 'Found a pilot!', 44, '#9BE27A');
+    addText(this, cx, dy + 270, this.fromGame1 ? 'A Spark Runners 1 pilot!' : 'Found a pilot!', 44, '#9BE27A');
     addText(this, cx, dy + 350, `${p.name} (${p.difficulty === 'ace' ? 'Ace' : 'Cadet'})`, 40);
-    addText(this, cx, dy + 410, `${p.scrap.toLocaleString('en-US')} scrap · ${p.campaign.levelsDone.length} levels cleared`, 24, '#B9AECB');
+    const gifts = PAINTS.filter((paint) => paint.reward === 'keepsake' && p.cosmeticsOwned.includes(paint.id)).map((paint) => paint.name);
+    const about = this.fromGame1
+      ? gifts.length > 0
+        ? `Keepsake paint: ${gifts.join(' and ')}`
+        : 'A brand-new ship for a brand-new adventure'
+      : `${p.scrap.toLocaleString('en-US')} scrap · ${p.campaign.levelsDone.length} levels cleared`;
+    addText(this, cx, dy + 410, about, 24, this.fromGame1 ? '#FFD277' : '#B9AECB');
     const old = getSave().profiles[this.slot];
     const where = old ? `This replaces ${old.name} in Pilot ${this.slot + 1}.` : `Into Pilot ${this.slot + 1}.`;
     addText(this, cx, dy + 490, where, 26, old ? '#FF9F8F' : '#E8DCCB');
-    addText(this, cx, dy + 560, 'Their play time and checkpoint start fresh.', 20, '#7D7290');
+    const fresh = this.fromGame1 ? 'Game 2 starts fresh: new ship, new scrap.' : 'Their play time and checkpoint start fresh.';
+    addText(this, cx, dy + 560, fresh, 20, '#7D7290');
 
     const by = spread(currentMenuLayout(), 760);
     new Button(this, cx - 170, by, 'Cancel', () => this.drawKeyboardAgain(), { width: 280, height: 84, size: 28, style: 'quiet' });

@@ -36,10 +36,10 @@ export const SERVER_READY = Boolean(import.meta.env.VITE_LEADERBOARD_URL) || imp
  * For testing on a developer's computer only: with the dev server running
  * (npm run dev), typing this in the browser console turns the leaderboard on
  * even when the pairs aren't approved:
- *   localStorage.setItem('spark-runners.leaderboard-dev', 'on')
+ *   localStorage.setItem('spark-runners-2.leaderboard-dev', 'on')
  * Published builds ignore it completely.
  */
-export const DEV_SWITCH_KEY = 'spark-runners.leaderboard-dev';
+export const DEV_SWITCH_KEY = 'spark-runners-2.leaderboard-dev';
 
 /** True when the pairs are approved (or a developer switched it on while testing). */
 export function pairsApproved(): boolean {

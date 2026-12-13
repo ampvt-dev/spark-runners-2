@@ -12,7 +12,7 @@
  * They also shoot 10% more often, and bring 10% more loose flyers, for each
  * star. Scrap pays 1.5×, 2× and 3×.
  *
- * Why: Ace upgrades cost a lot on purpose (PLAN.md), so replaying levels is
+ * Why: Ace upgrades cost a lot on purpose (design/spark-runners-1-plan.md), so replaying levels is
  * how pilots save up. Stars make those replays a real challenge for a
  * powered-up ship, and pay better for it.
  *

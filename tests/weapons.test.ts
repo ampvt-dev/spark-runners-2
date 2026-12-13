@@ -4,64 +4,14 @@
  */
 import { describe, expect, it } from 'vitest';
 import { NOSE_CANNONS } from '../src/data/noseCannons';
-import { WINGBOTS } from '../src/data/wingbots';
-import { ITEMS } from '../src/data/items';
-import { WORLDS } from '../src/data/worlds';
 import type { MissileStats, NoseCannon, WeaponStats } from '../src/data/types';
 import { BiteTimer, bladeCenter, bladeTouches, underBlade } from '../src/systems/saw';
 import { KICK_RAMP, blastHits, missileDistance, missileSpeed, robotAhead } from '../src/systems/missiles';
 import { columns, vShots } from '../src/systems/shotPatterns';
-import { CATALOG, makeSaveCode, readSaveCode } from '../src/systems/saveCode';
-import { getItem } from '../src/data/registry';
-import { DIFFICULTY } from '../src/data/difficulty';
-import { buyItem, buyPowerLevel } from '../src/systems/hangar';
-import { newProfile } from '../src/systems/save';
 
-const NEW_NOSES = ['nose.wrench-saw', 'nose.boom-tube', 'nose.wishbone', 'nose.nail-gun'];
-const NEW_WINGS = ['wing.saw-bot', 'wing.mini-boom', 'wing.wishbone-jr'];
 const nose = (id: string): NoseCannon => NOSE_CANNONS.find((n) => n.id === id)!;
-/** Energy a second a gun needs to fire nonstop. */
-const drain = (w: WeaponStats) => w.fireRate * w.energyPerShot;
 
 describe('new weapon data', () => {
-  it('adds the new items at the END of their lists (save codes number them by place)', () => {
-    expect(CATALOG.noses.slice(3, 7)).toEqual(NEW_NOSES);
-    expect(CATALOG.wings.slice(2, 5)).toEqual(NEW_WINGS);
-    // A save code keeps 5 bits per part: 32 numbers (wings and tails use 0 for "none")
-    expect(CATALOG.noses.length).toBeLessThanOrEqual(32);
-    expect(CATALOG.wings.length).toBeLessThanOrEqual(31);
-  });
-
-  it('every new cannon has 11 power levels, an icon, a gun on the ship and a short blurb', () => {
-    for (const id of NEW_NOSES) {
-      const n = nose(id);
-      expect(n.levels, id).toHaveLength(11);
-      expect(n.mount, id).toBeTruthy();
-      expect(n.blurb.split(/\s+/).length, id).toBeLessThanOrEqual(12);
-    }
-    for (const item of ITEMS) expect(item.blurb.split(/\s+/).length, item.id).toBeLessThanOrEqual(12);
-  });
-
-  it('new parts unlock after real levels, spread across Rustfall and Frostline', () => {
-    const levels = WORLDS.flatMap((w) => [...w.levels, ...(w.secretLevels ?? [])]);
-    const fresh = ITEMS.filter((i) => [...NEW_NOSES, ...NEW_WINGS].includes(i.id));
-    expect(fresh).toHaveLength(7);
-    const unlockLevels = fresh.map((i) => (i.unlock.kind === 'level' ? i.unlock.level : 'start'));
-    for (const level of unlockLevels) expect(levels).toContain(level);
-    expect(unlockLevels.some((l) => l.startsWith('rustfall'))).toBe(true);
-    expect(unlockLevels.filter((l) => l.startsWith('frostline')).length).toBeGreaterThanOrEqual(4);
-  });
-
-  it('new cannons need about a Bolt Driver of energy at power 1, more at power 11, and never none', () => {
-    for (const id of NEW_NOSES) {
-      const levels = nose(id).levels;
-      expect(drain(levels[0]), id).toBeLessThanOrEqual(13.5);
-      expect(drain(levels[0]), id).toBeGreaterThanOrEqual(12);
-      expect(drain(levels[10]), id).toBeGreaterThan(drain(levels[0]) * 2.5);
-      for (const level of levels) expect(level.energyPerShot, id).toBeGreaterThan(0);
-    }
-  });
-
   it('the Wrench Saw has no bullets, grows a little, and eats shots from power 5', () => {
     const levels = nose('nose.wrench-saw').levels;
     levels.forEach((level, i) => {
@@ -76,19 +26,6 @@ describe('new weapon data', () => {
     });
     // "A little": the blade is never more than a third bigger at full power
     expect(levels[10].saw!.radius / levels[0].saw!.radius).toBeLessThanOrEqual(4 / 3 + 0.01);
-  });
-
-  it('Boom Tube missiles all fly straight ahead, kick in after 0.2–0.3 s, and get more tubes', () => {
-    const levels = nose('nose.boom-tube').levels;
-    levels.forEach((level, i) => {
-      expect(level.missile).toBeDefined();
-      expect(level.missile!.kickAfter).toBeGreaterThanOrEqual(0.2);
-      expect(level.missile!.kickAfter).toBeLessThanOrEqual(0.3);
-      for (const shot of level.shots) expect(shot.angle).toBe(0);
-      if (i > 0) expect(level.shots.length).toBeGreaterThanOrEqual(levels[i - 1].shots.length);
-    });
-    expect(levels[0].fireRate).toBeLessThan(2); // slow and heavy
-    expect(levels[10].shots.length).toBeGreaterThan(levels[0].shots.length);
   });
 
   it('the Wishbone fires a V: two-sided, nothing up the middle, arms get wider', () => {
@@ -107,52 +44,6 @@ describe('new weapon data', () => {
     for (const level of scatter) expect(Math.min(...level.shots.map((s) => Math.abs(s.angle)))).toBeLessThan(8);
   });
 
-  it('the Nail Gun only ever shoots straight ahead, very fast, in more columns as it powers up', () => {
-    const levels = nose('nose.nail-gun').levels;
-    levels.forEach((level, i) => {
-      for (const shot of level.shots) expect(shot.angle).toBe(0);
-      expect(level.fireRate).toBeGreaterThanOrEqual(14);
-      if (i > 0) expect(level.shots.length).toBeGreaterThanOrEqual(levels[i - 1].shots.length);
-    });
-    expect(levels[0].shots).toHaveLength(1);
-    expect(levels[10].shots.length).toBeGreaterThan(2);
-    // The Rivet Blaster angles out at high power; the Nail Gun never does
-    expect(nose('nose.rivet-blaster').levels[10].shots.some((s) => s.angle !== 0)).toBe(true);
-  });
-
-  it('the new Wingbots have the right kinds and do real damage on their own batteries', () => {
-    const kinds = NEW_WINGS.map((id) => WINGBOTS.find((w) => w.id === id)!.behavior.kind);
-    expect(kinds).toEqual(['saw', 'boom', 'vee']);
-    for (const id of NEW_WINGS) {
-      const b = WINGBOTS.find((w) => w.id === id)!.behavior;
-      // Roughly a third of a same-price cannon at power 1 (about 14 a second): 4 or more
-      const perSec = b.kind === 'saw' ? b.biteRate * b.damage : b.kind === 'boom' ? b.damage / b.fireEvery : b.kind === 'vee' ? b.fireRate * b.damage : 0;
-      expect(perSec, id).toBeGreaterThanOrEqual(4);
-      expect(b, id).not.toHaveProperty('energyPerShot');
-    }
-    // The Saw Bot is much weaker than the Wrench Saw
-    const sawBot = WINGBOTS.find((w) => w.id === 'wing.saw-bot')!.behavior;
-    const wrench = nose('nose.wrench-saw').levels[0];
-    if (sawBot.kind === 'saw') expect(sawBot.biteRate * sawBot.damage).toBeLessThan(wrench.fireRate * wrench.damage * 0.5);
-  });
-});
-
-describe('save codes with the new parts', () => {
-  it('bring back a ship with a new cannon, power levels and new Wingbots', () => {
-    const p = newProfile(1, 'Rivet', 'hero-2', 'ace');
-    p.scrap = 50000;
-    const mult = DIFFICULTY.ace.priceMult;
-    buyItem(p, 'nose', getItem('nose.nail-gun'), mult);
-    for (let i = 0; i < 5; i++) buyPowerLevel(p, 'nose', nose('nose.nail-gun'), mult);
-    buyItem(p, 'wingL', getItem('wing.saw-bot'), mult);
-    buyItem(p, 'wingR', getItem('wing.wishbone-jr'), mult);
-    const back = readSaveCode(makeSaveCode(p), 1);
-    expect(back.ok).toBe(true);
-    if (!back.ok) return;
-    expect(back.profile.loadout).toEqual(p.loadout);
-    expect(back.profile.loadout.noseLevel).toBe(6);
-    expect([...back.profile.partsOwned].sort()).toEqual([...p.partsOwned].sort()); // the garage comes back too
-  });
 });
 
 describe('saw rules', () => {

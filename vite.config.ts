@@ -1,7 +1,7 @@
 /**
  * Vite build settings.
  *
- * - BASE_PATH is set by the GitHub Pages workflow (e.g. "/spark-runners/").
+ * - BASE_PATH is set by the GitHub Pages workflow (e.g. "/spark-runners-2/").
  *   Locally the game runs at "/".
  * - The PWA plugin makes the game installable on the iPad home screen and
  *   playable offline.
@@ -38,8 +38,8 @@ export default defineConfig(({ command }) => ({
       injectRegister: false, // we register it ourselves in src/pwa.ts
       includeAssets: ['pwa/*.png'],
       manifest: {
-        name: 'Spark Runners',
-        short_name: 'Spark Runners',
+        name: 'Spark Runners 2: Lights Out',
+        short_name: 'Spark 2', // short, so the iPad's home screen shows the 2
         description: 'Build a starfighter from scrap and take on Emperor Null.',
         display: 'fullscreen',
         orientation: 'portrait',

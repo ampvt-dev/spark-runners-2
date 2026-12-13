@@ -111,7 +111,12 @@ export function unlockedBy(levelId: string, items: Item[]): Item[] {
   return items.filter((item) => item.unlock.kind === 'level' && item.unlock.level === levelId);
 }
 
-/** The last level of the whole campaign: Emperor Null's Throne Room. Beat him here and the story is done. */
+/**
+ * The last level of the whole campaign. Beat it and the story is done.
+ * Spark Runners 2: Countess Candela's finale arrives in milestone S6. Until then
+ * this is Spark Runners 1's last level, which isn't in this game, so the credits,
+ * Supernova and Endless stay asleep (they become Midnight mode and races later).
+ */
 export const FINAL_LEVEL = 'null-citadel-4';
 
 /**

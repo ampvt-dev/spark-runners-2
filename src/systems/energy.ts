@@ -1,5 +1,5 @@
 /**
- * ENERGY: the Power Core pool that guns and shield share (PLAN.md 3.4).
+ * ENERGY: the Power Core pool that guns and shield share (design/spark-runners-1-plan.md 3.4).
  *
  * Every frame:
  *   1. The Power Core adds energy, up to its capacity.

@@ -1,12 +1,12 @@
 /**
  * ALL THE WORLDS, in the order you play them.
  *
- * Each world has its own folder here (rustfall/, frostline/...) with its
+ * Each world has its own folder here (rustfall/, and more as they arrive) with its
  * levels, robots, bosses, story, scenery, songs and art list. This file just
  * puts them all together, so the rest of the game can find everything.
  *
  * TO ADD A WORLD:
- *   1. Make its folder (copy frostline/ and rename things).
+ *   1. Make its folder (copy rustfall/ and rename things).
  *   2. Add it to the END of WORLD_MODULES below.
  *   3. Add its looks (code-drawn pictures) to ./looks.ts.
  *
@@ -16,18 +16,9 @@
  * world exists, or old save codes would read wrong. The tests check this.)
  */
 import type { WorldModule } from '../types';
-import { FROSTLINE } from './frostline';
 import { RUSTFALL } from './rustfall';
-import { VERDANCE } from './verdance';
-import { CORAL_DEEP } from './coral-deep';
-import { NEON_BAZAAR } from './neon-bazaar';
-import { NULL_CITADEL } from './null-citadel';
-import { JUNK_DIMENSION } from './junk-dimension';
-import { FAR_RIFT } from './far-rift';
 
-export const WORLD_MODULES: WorldModule[] = [RUSTFALL, FROSTLINE, VERDANCE, CORAL_DEEP, NEON_BAZAAR, NULL_CITADEL, JUNK_DIMENSION,
-  FAR_RIFT, // World 7, Supernova only
-];
+export const WORLD_MODULES: WorldModule[] = [RUSTFALL];
 
 /** The worlds, in the order you play them. */
 export const WORLDS = WORLD_MODULES.map((m) => m.world);

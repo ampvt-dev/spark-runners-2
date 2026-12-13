@@ -110,7 +110,7 @@ class LocalLink<M extends GameMessage> extends LinkCore<M> {
     private settle: ((failure: JoinFailure | null) => void) | null,
   ) {
     super(role, code, 'connecting');
-    this.channel = new Channel(`spark-runners-${code}`);
+    this.channel = new Channel(`spark-runners-2-${code}`);
     this.channel.onmessage = (event) => this.heard(event.data as Post);
     if (role === 'host') {
       this.handleSys({ type: '_sys', event: 'welcome', role: 'host', seat: HOST_SEAT, peers: [] });

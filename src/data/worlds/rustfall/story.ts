@@ -1,10 +1,11 @@
 /**
- * THE STORY: the prologue and Chapter 1, Rustfall.
- * (Chapter 2 is in src/data/worlds/frostline/story.ts, and so on.)
+ * THE STORY: Spark Runners 2's opening, then a flashback to Rustfall.
  *
- * A junkyard kid (that's you!), a nervous droid and a grumpy old mentor
- * build a starfighter out of scrap to stop Emperor Null, a giant robot
- * brain who wants every bolt in the galaxy.
+ * It's Freedom Day, a year after Spark Runners 1, and the stars start
+ * switching off. Before the crew flies off to find out why, {mentor} has
+ * you fly the old Rustfall levels again as a warm-up: Spark Runners 1's
+ * Chapter 1, kept as a flashback until Rustfall by Night replaces it
+ * (milestone S2, design/sequel/spark-runners-2.md).
  *
  * Each scene plays once, at the right moment:
  *   prologue            → after you make a new pilot
@@ -19,25 +20,24 @@
  */
 import type { StoryScene } from '../../types';
 
-const CH1 = 'Chapter 1: Rustfall';
+const CH1 = 'Flashback: Rustfall';
 
 export const RUSTFALL_STORY: StoryScene[] = [
   {
     id: 'prologue',
-    chapter: CH1,
-    title: 'The Raid',
+    chapter: 'Spark Runners 2: Lights Out',
+    title: 'Freedom Day',
     place: 'hangar',
     music: 'title',
     lines: [
-      { who: 'mentor', mood: 'worried', text: "{pilot}! Wake up! Null's robots are raiding Rustfall again!", picture: 'scene-intro-1' },
-      { who: 'droid', mood: 'panic', text: 'Raiding? With lasers? I am extremely allergic to lasers!' },
-      { who: 'null', mood: 'happy', text: 'ATTENTION, JUNK PLANET. ALL YOUR SCRAP NOW BELONGS TO NULL.' },
-      { who: 'null', text: 'ALSO, PLEASE SORT YOUR RECYCLING. I AM VERY TIDY.' },
-      { who: 'mentor', mood: 'worried', text: "He'll melt every bolt in the galaxy. Even my teapot." },
-      { who: 'mentor', text: "That old ship out back. It's time you finished it.", picture: 'scene-intro-2' },
-      { who: 'droid', mood: 'worried', text: 'The one held together with tape and hope?' },
-      { who: 'pilot', text: 'Tape and hope. My two favorite building supplies.' },
-      { who: 'mentor', mood: 'happy', text: 'Scrap robots, grab their scrap, build a better ship. Go!', picture: 'scene-intro-3' },
+      { who: 'droid', mood: 'happy', text: 'Happy Freedom Day! I brought snacks. Mostly bolts.' },
+      { who: 'mentor', mood: 'happy', text: 'One whole year without Emperor Null. Party time!' },
+      { who: 'droid', mood: 'worried', text: 'Um. Did that star just... switch off?' },
+      { who: 'mentor', mood: 'worried', text: "Stars don't switch off. Somebody switched it off." },
+      { who: 'pilot', text: "Then we'll switch it back on. Suit up, {droid}!" },
+      { who: 'droid', mood: 'panic', text: "I'm not scared of the dark. My lights are just wobbly." },
+      { who: 'mentor', text: 'First, a warm-up. Remember how this all started?' },
+      { who: 'droid', mood: 'worried', text: 'The raid? With lasers? I am still allergic to lasers!' },
     ],
   },
 

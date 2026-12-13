@@ -90,7 +90,7 @@ describe('save codes', () => {
     const back = roundTrip(p);
     expect(back.loadout.paint).toBe('paint.robot-chrome');
     expect(back.loadout.decal).toBe('decal.zap');
-    expect([...back.cosmeticsOwned].sort()).toEqual([...p.cosmeticsOwned].sort());
+    expect(back.cosmeticsOwned).toEqual(expect.arrayContaining(p.cosmeticsOwned)); // plus any earned on the way back in
     expect(back.campaign.memoryChips).toEqual(['chip-2']);
   });
 
@@ -155,14 +155,11 @@ describe('save codes', () => {
 
   it('keep the catalog order (new things must go at the END, or old codes break)', () => {
     expect(CATALOG.hulls.slice(0, 3)).toEqual(['hull.scrapper', 'hull.dune-hopper', 'hull.tin-turtle']);
-    expect(CATALOG.noses.slice(0, 7)).toEqual([
-      'nose.rivet-blaster', 'nose.scatter-pipe', 'nose.bolt-driver',
-      'nose.wrench-saw', 'nose.boom-tube', 'nose.wishbone', 'nose.nail-gun',
-    ]);
+    expect(CATALOG.noses.slice(0, 5)).toEqual(['nose.rivet-blaster', 'nose.scatter-pipe', 'nose.bolt-driver', 'nose.wrench-saw', 'nose.wishbone']);
     expect(CATALOG.tails.slice(0, 1)).toEqual(['tail.back-blaster']);
     expect(CATALOG.shields.slice(0, 2)).toEqual(['shield.tin-dome', 'shield.hubcap']);
     expect(CATALOG.powers.slice(0, 3)).toEqual(['power.battery-can', 'power.dynamo', 'power.turbo-kettle']);
-    expect(CATALOG.wings.slice(0, 5)).toEqual(['wing.buzz-drone', 'wing.rocket-pod', 'wing.saw-bot', 'wing.mini-boom', 'wing.wishbone-jr']);
+    expect(CATALOG.wings.slice(0, 2)).toEqual(['wing.buzz-drone', 'wing.rocket-pod']);
     expect(CATALOG.levels.slice(0, 5)).toEqual(['rustfall-1', 'rustfall-2', 'rustfall-3', 'rustfall-4', 'rustfall-vault']);
     expect(CATALOG.secrets.slice(0, 1)).toEqual(['rustfall-2-glints']);
     expect(CATALOG.paints.slice(0, 2)).toEqual(['paint.amber', 'paint.rocket-red']);
@@ -170,34 +167,10 @@ describe('save codes', () => {
     expect(CATALOG.chips.slice(0, 3)).toEqual(['chip-1', 'chip-2', 'chip-3']);
   });
 
-  it('still read a version 1 code (from M4), with the starter paint', () => {
-    // A real code from the M4 game. If this test breaks, old codes are broken too!
-    const result = readSaveCode('4E8J-0Q5S-G000-0000-0010-0200', 1);
-    if (!result.ok) throw new Error(result.reason);
-    expect(result.profile.name).toBe('Bolt');
-    expect(result.profile.loadout.paint).toBe('paint.amber');
-    expect(result.profile.loadout.decal).toBeNull();
-    expect(result.profile.campaign.memoryChips).toEqual([]);
-  });
-
-  it('still read a version 2 code, letter for letter', () => {
-    // Bolt in Sky Blue with a Lucky Star, Junk Run cleared, Memory Chip 1 found.
-    const result = readSaveCode('8B8J-0Q5S-G000-0000-0010-00C0-4268-C3', 1);
-    if (!result.ok) throw new Error(result.reason);
-    expect(result.profile.name).toBe('Bolt');
-    expect(result.profile.loadout.paint).toBe('paint.sky-blue');
-    expect(result.profile.loadout.decal).toBe('decal.star');
-    expect(result.profile.cosmeticsOwned).toEqual(['paint.sky-blue', 'decal.star']);
-    expect(result.profile.campaign.levelsDone).toEqual(['rustfall-1']);
-    expect(result.profile.campaign.memoryChips).toEqual(['chip-1']);
-  });
 });
 
 // --- Version 4: the garage ---------------------------------------------------------------
 
-/** Real version 3 codes, made by the game just before the garage (Dec 6, 2026). If these break, old codes are broken too! */
-const VETERAN_V3 = 'D56T-WM33-C1E1-JH14-1302-020Z-0000-000'; // veteran() above
-const LATE_V3 = 'CCWD-00H1-J2K3-M4GT-GRM4-7385-7998-FZZZ-ZZZ4-FY66-CZ4Y-CZZZ-2KZZ-ZW7S-W00W'; // latePilot() below, before the garage
 
 /** A pilot near the end: the campaign beaten, Supernova on, the longest name, top parts powered up. */
 function latePilot(): Profile {
@@ -205,8 +178,8 @@ function latePilot(): Profile {
   p.scrap = 54321;
   const l = p.loadout;
   Object.assign(l, {
-    hull: 'hull.brass-beetle', nose: 'nose.cog-cannon', noseLevel: 8, tail: 'tail.back-splash', tailLevel: 5,
-    shield: 'shield.brass-bell', power: 'power.mighty-mainspring', wingL: 'wing.cuckoo', wingR: 'wing.cuckoo',
+    hull: 'hull.tin-turtle', nose: 'nose.wishbone', noseLevel: 8, tail: 'tail.back-blaster', tailLevel: 5,
+    shield: 'shield.hubcap', power: 'power.turbo-kettle', wingL: 'wing.rocket-pod', wingR: 'wing.rocket-pod',
     paint: CATALOG.paints[3], decal: CATALOG.decals[2],
   });
   for (const id of [l.hull, l.nose, l.tail!, l.shield, l.power, l.wingL!]) p.partsOwned.push(id);
@@ -226,7 +199,7 @@ function latePilot(): Profile {
 function ownEverything(p: Profile): void {
   const all = [CATALOG.hulls, CATALOG.noses, CATALOG.tails, CATALOG.shields, CATALOG.powers, CATALOG.wings].flat();
   for (const id of all) if (!p.partsOwned.includes(id)) p.partsOwned.push(id);
-  p.gunLevels = { 'nose.rivet-blaster': 6, 'nose.nail-gun': 7, 'nose.neon-noodle': 5, 'tail.back-blaster': 4 };
+  p.gunLevels = { 'nose.rivet-blaster': 6, 'nose.wrench-saw': 7, 'nose.bolt-driver': 5 }; // the Back Blaster's level rides on the ship
 }
 
 /** Every part a pilot owns (free parts count, like the Battery Can for a Cadet). */
@@ -303,35 +276,6 @@ describe('save codes, version 4: the garage', () => {
     }
   });
 
-  it('still read a version 3 code letter for letter, and its parts become owned', () => {
-    const result = readSaveCode(VETERAN_V3, 1);
-    if (!result.ok) throw new Error(result.reason);
-    const p = result.profile;
-    expect(p.name).toBe('Ziggy');
-    expect(p.loadout.nose).toBe('nose.bolt-driver');
-    expect(p.loadout.noseLevel).toBe(5);
-    expect(p.loadout.tailLevel).toBe(2);
-    expect(p.partsOwned).toEqual(expect.arrayContaining([
-      'hull.tin-turtle', 'nose.bolt-driver', 'tail.back-blaster', 'power.turbo-kettle', 'wing.rocket-pod', // on the ship
-      'hull.scrapper', 'nose.rivet-blaster', 'shield.tin-dome', 'power.battery-can', // the starter ship
-    ]));
-    expect(p.partsOwned).not.toContain('nose.scatter-pipe');
-    expect(p.gunLevels).toEqual({});
-  });
-
-  it('still read a late-game version 3 code, Supernova and all', () => {
-    const result = readSaveCode(LATE_V3, 2);
-    if (!result.ok) throw new Error(result.reason);
-    const p = result.profile;
-    const want = latePilot();
-    expect(p.name).toBe('Abcdefghij');
-    expect(p.scrap).toBe(54321);
-    expect(p.loadout).toEqual(want.loadout);
-    expect([...p.partsOwned].sort()).toEqual([...want.partsOwned].sort());
-    expect(p.supernova.farRiftUnlocked).toBe(true);
-    expect(p.campaign.levelsDone).toEqual(want.campaign.levelsDone);
-  });
-
   it('turn the parts on the ship into owned parts for version 1 and 2 codes too', () => {
     for (const version of [1, 2] as const) {
       const back = roundTrip(veteran(), version);
@@ -351,8 +295,8 @@ function starEverything(progress: Profile['campaign'], stars: number): void {
 describe('save codes, version 4: Star levels', () => {
   it('bring back the stars cleared in the campaign and in Supernova', () => {
     const p = latePilot();
-    p.campaign.stars = { 'rustfall-1': 3, 'rustfall-2': 1, 'frostline-cave': 2, 'junk-dimension-night': 1 };
-    p.supernova.stars = { 'rustfall-1': 2, [CATALOG.levels[19]]: 3 };
+    p.campaign.stars = { 'rustfall-1': 3, 'rustfall-2': 1, 'rustfall-vault': 2, 'rustfall-4': 1 };
+    p.supernova.stars = { 'rustfall-1': 2, [CATALOG.levels[4]]: 3 };
     const back = roundTrip(p);
     expect(back.campaign.stars).toEqual(p.campaign.stars);
     expect(back.supernova.stars).toEqual(p.supernova.stars);
@@ -404,15 +348,6 @@ describe('save codes, version 4: Star levels', () => {
     const back = roundTrip(p);
     expect(back.campaign.stars).toEqual({ 'rustfall-1': 1 });
     expect(back.supernova.stars).toEqual({});
-  });
-
-  it('read version 1–3 codes with no stars', () => {
-    for (const code of [VETERAN_V3, LATE_V3, '8B8J-0Q5S-G000-0000-0010-00C0-4268-C3', '4E8J-0Q5S-G000-0000-0010-0200']) {
-      const result = readSaveCode(code, 1);
-      if (!result.ok) throw new Error(result.reason);
-      expect(result.profile.campaign.stars, code).toEqual({});
-      expect(result.profile.supernova.stars, code).toEqual({});
-    }
   });
 
   it('bring back any stars (300 random pilots, the garage and everything else too)', () => {

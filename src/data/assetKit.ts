@@ -3,7 +3,7 @@
  * so each picture or sound fits on a line or two.
  *
  * Shared by the main list (src/data/assets.ts) and by each world's own list
- * (like src/data/worlds/frostline/assets.ts). How the list works is explained
+ * (like src/data/worlds/rustfall/assets.ts). How the list works is explained
  * at the top of src/data/assets.ts.
  */
 import { PALETTE } from './palette';

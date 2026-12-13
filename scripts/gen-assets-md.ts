@@ -81,7 +81,7 @@ function groupsOf<T extends { group: string }>(list: T[]): Map<string, T[]> {
 const out: string[] = [];
 const line = (s = '') => out.push(s);
 
-line('# Spark Runners: Asset List');
+line('# Spark Runners 2: Asset List');
 line();
 line('> **Generated file.** Don\'t edit by hand. It is made from `src/data/assets.ts` by `npm run assets`.');
 line('> ✅ means the file is already in `public/assets/`.');

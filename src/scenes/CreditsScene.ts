@@ -4,7 +4,7 @@
  * sky, then a sparkly hint says something is still waiting in the galaxy.
  *
  * Tap (or press Space) to make the roll go faster. "Skip" jumps to the end.
- * What the roll says is in src/data/worlds/null-citadel/credits.ts.
+ * What the roll says is in src/data/credits.ts.
  *
  *   this.scene.start('Credits', { next: 'Hangar' })
  */
@@ -12,7 +12,7 @@ import Phaser from 'phaser';
 import { GAME_W, currentMenuLayout, setupCamera } from '../config/display';
 import { DROID_NAME, MENTOR_NAME } from '../data/names';
 import { BOSSES, LEVELS, WORLDS } from '../data/worlds';
-import { type CreditLine, type CreditStyle, creditsRoll } from '../data/worlds/null-citadel/credits';
+import { type CreditLine, type CreditStyle, creditsRoll } from '../data/credits';
 import { addArt } from '../game/art';
 import { playSound } from '../game/audio';
 import { music } from '../game/music';

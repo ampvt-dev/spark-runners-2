@@ -97,7 +97,14 @@ const COUNT_BITS = {
 /** The code versions this game can write (the newest is the usual one; tests write the old ones too). */
 export type CodeVersion = 1 | 2 | 3 | 4;
 
-export type CodeResult = { ok: true; profile: Profile } | { ok: false; reason: 'empty' | 'typo' | 'newer' };
+export type CodeResult = { ok: true; profile: Profile } | { ok: false; reason: 'empty' | 'typo' | 'newer' | 'game1' };
+
+/**
+ * Spark Runners 2's codes start their checksum at this number (Spark Runners 1 started
+ * at 0). So a Spark Runners 1 code can never load into this game as the wrong parts:
+ * its checksum only matches the old way, and readSaveCode says "that's a game 1 code".
+ */
+export const GAME_SEED = 0x2b2;
 
 // --- Making a code ---------------------------------------------------------------
 
@@ -142,12 +149,59 @@ export function makeSaveCode(p: Profile, version: CodeVersion = CODE_VERSION): s
   while ((3 + 10 + body.length) % 5 !== 0) body.push(0);
   const all = new BitWriter();
   all.write(version, 3);
-  all.write(checksum(body), 10);
+  all.write(checksum([...bitsOf(version, 3), ...body], GAME_SEED), 10); // the version is checked too
   all.bits.push(...body);
   return groups(toLetters(all.bits));
 }
 
 // --- Reading a code ----------------------------------------------------------------
+
+/** What the start of a Spark Runners 1 code says about its pilot (for keepsakes). */
+export interface Game1Pilot {
+  name: string;
+  avatar: string;
+  difficulty: 'cadet' | 'ace';
+  levelsDone: number;
+  beatNull: boolean;
+}
+
+/** Spark Runners 1's last campaign level (Emperor Null) was number 28 on its level list, counting from 0. */
+const GAME1_FINAL_LEVEL_SPOT = 28;
+
+/** The ship's bits in a code, in order: hull, nose, its power, tail, its power, tail mode, shield, power core, two Wingbots. */
+const SHIP_BITS = [5, 5, 4, 5, 4, 1, 5, 5, 5, 5];
+
+/**
+ * Reads the start of a SPARK RUNNERS 1 code: the pilot, and which levels they
+ * cleared. Everything after that is numbered by game 1's lists, so it's skipped.
+ * Returns null if it isn't a good game 1 code.
+ */
+export function readGame1Code(code: string): Game1Pilot | null {
+  const bits = fromLetters(cleanCode(code));
+  if (!bits || bits.length < 13) return null;
+  const head = new BitReader(bits);
+  const version = head.read(3);
+  const sum = head.read(10);
+  const body = bits.slice(13);
+  if (version < 1 || version > 4 || checksum(body, 0) !== sum) return null;
+  const r = new BitReader(body);
+  const difficulty = r.read(1) === 1 ? 'ace' : 'cadet';
+  const avatar = AVATARS[r.read(3)] ?? AVATARS[0];
+  const nameLength = r.read(4);
+  let name = '';
+  for (let i = 0; i < nameLength; i++) name += String.fromCharCode(65 + r.read(5));
+  r.read(20); // scrap (game 2 starts everyone fresh)
+  for (const width of SHIP_BITS) r.read(width);
+  const count = r.read(COUNT_BITS[version as CodeVersion].levels);
+  const cleared = Array.from({ length: count }, () => r.read(1) === 1);
+  return {
+    name: name.charAt(0) + name.slice(1).toLowerCase() || 'Pilot',
+    avatar,
+    difficulty,
+    levelsDone: cleared.filter(Boolean).length,
+    beatNull: cleared[GAME1_FINAL_LEVEL_SPOT] === true,
+  };
+}
 
 export function readSaveCode(code: string, slot: 1 | 2): CodeResult {
   const clean = cleanCode(code);
@@ -158,7 +212,8 @@ export function readSaveCode(code: string, slot: 1 | 2): CodeResult {
   const version = head.read(3);
   const sum = head.read(10);
   const body = bits.slice(13);
-  if (version === 0 || checksum(body) !== sum) return { ok: false, reason: 'typo' };
+  if (version === 0) return { ok: false, reason: 'typo' };
+  if (checksum([...bitsOf(version, 3), ...body], GAME_SEED) !== sum) return { ok: false, reason: checksum(body, 0) === sum ? 'game1' : 'typo' };
   if (version > CODE_VERSION) return { ok: false, reason: 'newer' };
 
   try {
@@ -461,9 +516,14 @@ function readFlags(r: BitReader, list: string[], countBits: number): string[] {
   return out;
 }
 
-/** A 10-bit checksum (CRC-10). Catches any single typo, and two letters swapped. */
-function checksum(bits: number[]): number {
-  let crc = 0;
+/** A number's bits, biggest first (like BitWriter writes them). */
+function bitsOf(value: number, width: number): number[] {
+  return Array.from({ length: width }, (_, i) => (value >> (width - 1 - i)) & 1);
+}
+
+/** A 10-bit checksum (CRC-10). Catches any single typo, and two letters swapped. `seed` says which game made it. */
+function checksum(bits: number[], seed: number): number {
+  let crc = seed;
   for (const bit of bits) {
     const top = (crc >> 9) & 1;
     crc = (crc << 1) & 0x3ff;

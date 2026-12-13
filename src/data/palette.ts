@@ -22,16 +22,9 @@ export const PALETTE = {
   supernovaGold: 0xffd277, // Supernova Mode's star-gold theme
 } as const;
 
-/** One accent color per world, for scenery edges, briefing art and map nodes. */
+/** One accent color per world, for scenery edges, briefing art and map nodes. Add each new world's color here. */
 export const WORLD_ACCENT = {
   rustfall: 0xc78458,
-  frostline: 0xa1c7ef,
-  verdance: 0x85be6a,
-  'coral-deep': 0x49b4a7,
-  'neon-bazaar': 0x4fd8e8, // neon cyan (its signs are cyan and violet)
-  'null-citadel': 0xaf92ec,
-  'junk-dimension': 0xb1a565,
-  'far-rift': 0x8897ff,
 } as const;
 
 /** Turns 0xRRGGBB into "#RRGGBB" (for documents and CSS). */

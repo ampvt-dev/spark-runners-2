@@ -14,6 +14,10 @@
  *  5. Beat Static Prime at the end of the Far Rift for the TRUE ENDING: a
  *     legendary hull and a gold paint.
  *
+ * Spark Runners 2: Supernova is asleep. It opens after FINAL_LEVEL, which isn't in
+ * this game yet, and milestone S6 turns it into MIDNIGHT MODE (with Dawn, the true
+ * ending, instead of the Far Rift). The rules stay so the tests keep them honest.
+ *
  * No Phaser here, so tests/supernova.test.ts can check every rule.
  */
 import { DIFFICULTY, SUPERNOVA, SUPERNOVA_CARRY_OVER, type Difficulty, type DifficultyId } from '../data/difficulty';
