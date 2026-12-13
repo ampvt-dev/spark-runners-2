@@ -4,7 +4,7 @@ The sequel to [Spark Runners](https://github.com/ampvt-dev/spark-runners), an or
 
 **Play it:** https://ampvt-dev.github.io/spark-runners-2/ (Spark Runners 1 stays at https://ampvt-dev.github.io/spark-runners/).
 
-**Version 2.0 preview 1** (December 13, 2026): milestone **S1, New home**. This is an empty-but-working Spark Runners 2: the new name and address, the opening scene, separate saves, and keepsakes for Spark Runners 1 pilots. The real sequel content starts in S2. The whole plan (story, ships, weapons, roadmap and the family's picks) is in [design/sequel/spark-runners-2.md](design/sequel/spark-runners-2.md); [PLAN.md](PLAN.md) tracks the milestones. The art list for the designer is in [ASSETS.md](ASSETS.md), and the first art brief is [design/sequel/art-brief-01.md](design/sequel/art-brief-01.md).
+**Version 2.0 preview 1** (December 13, 2026): milestone **S1, New home**. This is an empty-but-working Spark Runners 2: the new name and address, the opening scene, separate saves, and keepsakes for Spark Runners 1 pilots. The real sequel content starts in S2. The whole plan (story, ships, weapons, roadmap and the family's picks) is in [design/sequel/spark-runners-2.md](design/sequel/spark-runners-2.md); [PLAN.md](PLAN.md) tracks the milestones. The art list for the designer is in [ASSETS.md](ASSETS.md), the first art brief is [design/sequel/art-brief-01.md](design/sequel/art-brief-01.md), and the makeover brief (every screen redrawn for the night) is [design/sequel/art-brief-02-makeover.md](design/sequel/art-brief-02-makeover.md).
 
 ## Run it
 

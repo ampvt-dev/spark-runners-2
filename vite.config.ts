@@ -40,7 +40,7 @@ export default defineConfig(({ command }) => ({
       manifest: {
         name: 'Spark Runners 2: Lights Out',
         short_name: 'Spark 2', // short, so the iPad's home screen shows the 2
-        description: 'Build a starfighter from scrap and take on Emperor Null.',
+        description: 'The stars are going out! Fly by lantern light and bring them home.',
         display: 'fullscreen',
         orientation: 'portrait',
         background_color: '#211A2B',
