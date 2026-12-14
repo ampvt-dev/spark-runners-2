@@ -17,7 +17,7 @@ The engine (Phaser 3.90, TypeScript, Vite, Vitest, an installable web app) comes
 
 | Milestone | Status | What's in it |
 |---|---|---|
-| S0: Kickoff | ✅ Dec 13, 2026 | Story, names and 2.0 scope picked; art brief #1 |
+| S0: Kickoff | ✅ Dec 13, 2026 | Story, names and 2.0 scope picked; art brief #1, whose five concept sheets came back and were approved ([feedback 01](design/sequel/feedback-01.md)) |
 | **S1: New home** | ✅ Dec 13, 2026 (version 2.0 preview 1) | New repo and address; Spark Runners 1's worlds stripped to a Rustfall flashback; new title (gold 2 badge, app icon, "Spark 2"); the *Freedom Day* opening; separate saves and save codes; keepsakes for game 1 pilots; deploy |
 | Makeover | Art ordered Dec 13, 2026 | Every screen outside the levels redrawn for the night: lantern-glass buttons, night menus, new title, Hangar, maps, cockpit and app icon ([art brief 02](design/sequel/art-brief-02-makeover.md)). The code follows as the art arrives |
 | S2: Feel test | Next | One night level of Rustfall with headlight and lanterns; Zipwing and Shellback with their moves; the Streak meter; three new cannons; Magpie Bots |
