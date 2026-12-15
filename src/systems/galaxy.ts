@@ -6,7 +6,7 @@
  *    one world and the next world opens; see src/systems/unlocks.ts).
  *  - Worlds you can't reach yet show as "???". A hidden world (the Junk
  *    Dimension) stays "???" until you've found enough secrets.
- *  - Each world shows its levels cleared, secrets left and Memory Chips found.
+ *  - Each world shows its levels cleared, secrets left and Night-Light Logs found.
  */
 import type { Level, World } from '../data/types';
 import type { Progress } from './save';
@@ -21,11 +21,11 @@ export interface WorldStats {
   done: number; // trail levels cleared
   total: number; // trail levels
   secretsLeft: number; // secrets in this world not found yet
-  chipsFound: number;
-  chipsTotal: number;
+  logsFound: number;
+  logsTotal: number;
 }
 
-/** Things with an id that live in a level (like Memory Chips). */
+/** Things with an id that live in a level (like Night-Light Logs). */
 interface InLevel {
   id: string;
   levelId: string;
@@ -43,13 +43,13 @@ export function worldLevelIds(world: World): string[] {
 export function worldStats(progress: Progress, world: World, levels: Level[], chips: InLevel[]): WorldStats {
   const ids = worldLevelIds(world);
   const secrets = levels.filter((l) => ids.includes(l.id)).flatMap((l) => l.secrets ?? []);
-  const chipsHere = chips.filter((c) => ids.includes(c.levelId));
+  const logsHere = chips.filter((c) => ids.includes(c.levelId));
   return {
     done: world.levels.filter((id) => progress.levelsDone.includes(id)).length,
     total: world.levels.length,
     secretsLeft: secrets.filter((s) => !progress.secretsFound.includes(s.id)).length,
-    chipsFound: chipsHere.filter((c) => progress.memoryChips.includes(c.id)).length,
-    chipsTotal: chipsHere.length,
+    logsFound: logsHere.filter((c) => progress.memoryChips.includes(c.id)).length,
+    logsTotal: logsHere.length,
   };
 }
 
@@ -80,6 +80,41 @@ export function trailSpots(count: number, top = 230, bottom = 680, left = 210, r
     x: i % 2 === 0 ? left : right,
     y: Math.round(bottom - i * step),
   }));
+}
+
+/**
+ * Where a world's levels sit on its map. Most worlds have a FORK (pick a
+ * path!), so the map is a diamond: the first level at the bottom, the two
+ * paths side by side, and the boss at the top. No fork? A plain zig-zag.
+ */
+export function mapSpots(world: World, top = 230, bottom = 650): Spot[] {
+  const fork = world.fork;
+  if (!fork || world.levels.length !== 4) return trailSpots(world.levels.length, top, bottom);
+  const middle = Math.round((top + bottom) / 2);
+  return world.levels.map((id) => {
+    if (id === fork.paths[0]) return { x: 196, y: middle };
+    if (id === fork.paths[1]) return { x: 572, y: middle };
+    return { x: 384, y: id === fork.then ? top : bottom };
+  });
+}
+
+/** The dotted lines between a world's levels: which place in the list joins to which. */
+export function mapLinks(world: World): [number, number][] {
+  const at = (id: string) => world.levels.indexOf(id);
+  const links: [number, number][] = [];
+  for (let i = 1; i < world.levels.length; i++) {
+    const fork = world.fork;
+    const id = world.levels[i];
+    if (fork?.paths.includes(id)) links.push([at(fork.after), i]);
+    else if (fork?.then === id) links.push([at(fork.paths[0]), i], [at(fork.paths[1]), i]);
+    else links.push([i - 1, i]);
+  }
+  return links;
+}
+
+/** Where a secret level sits on a map with a fork: out at the same side, a bit lower down. */
+export function forkSecretSpot(source: Spot, screenW: number): Spot {
+  return { x: source.x < screenW / 2 ? 100 : screenW - 100, y: source.y + 165 };
 }
 
 /**

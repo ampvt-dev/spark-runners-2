@@ -9,29 +9,26 @@
  * This is the ONE place tiers are written down. Change a number here and the
  * shop, Ship Power and the tests all follow.
  *
- * Spark Runners 2: only Rustfall is in the game so far. The other rows are
- * Spark Runners 1's worlds, kept as the template for the climb: each new
- * world takes over a row (and its tier) as it arrives.
+ * Some worlds here are still being built (S5 and S6 in PLAN.md). Their rows are
+ * ready, so the climb is planned all the way to the Lantern Ark.
  */
 
 export const WORLD_TIERS: Record<string, number> = {
-  rustfall: 1, // World 1: the junkyard planet
-  frostline: 2, // World 2: the icy moon
-  verdance: 3, // World 3: the jungle planet
-  'coral-deep': 4, // World 4: the ocean planet
-  'neon-bazaar': 5, // World 5: the night-market city
-  'null-citadel': 6, // World 6: Emperor Null's clockwork space station
-  // The secret world: find 5 secrets and it opens, as early as after Frostline,
-  // so its parts are a little treat from the next tier up
-  'junk-dimension': 3,
-  'far-rift': 7, // World 7: Supernova only
+  rustfall: 1, // World 1: Rustfall by Night
+  glowshroom: 2, // World 2: Glowshroom Bog
+  emberforge: 3, // World 3: Ember Forge
+  carnival: 4, // World 4: Carnival Comet
+  cloudtop: 5, // World 5: Cloudtop Isles
+  geode: 6, // World 6: Geode Mines
+  ark: 7, // World 7: the Lantern Ark, Countess Candela's nest-ship
+  darkdrawer: 6, // the secret world: the corner of Away where Dot landed
 };
 
 /** Parts you start with are tier 1. */
 export const START_TIER = 1;
 
-/** Supernova's Hangar tier (and the true ending's legendary hull) is tier 7. */
-export const SUPERNOVA_TIER = 7;
+/** The after-the-story Hangar tier (Midnight mode, S6) is tier 8. */
+export const SUPERNOVA_TIER = 8;
 
 /** The tier of a world. A world that isn't in the table counts as tier 1. */
 export function worldTier(worldId: string): number {

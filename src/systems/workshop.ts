@@ -18,6 +18,7 @@ import { HULLS } from '../data/hulls';
 import type { Hull, UnlockRule } from '../data/types';
 import { WINGMATES } from '../data/wingmates';
 import { gizmoPart } from './gizmos';
+import { platedArmor } from './plating';
 import type { Loadout, Profile } from './save';
 import { isUnlocked } from './unlocks';
 
@@ -50,11 +51,12 @@ export function pieceFrom(l: Loadout, piece: KitPiece): Hull | null {
   return id === l.hull ? null : find(id);
 }
 
-/** The whole ship in a loadout, pieces and all. */
+/** The whole ship in a loadout: pieces, plating and all. */
 export function shipOf(l: Loadout): Hull {
   const body = find(l.hull);
   if (!body) throw new Error(`No hull with id "${l.hull}"`);
-  return buildShip(body, pieceFrom(l, 'wings'), pieceFrom(l, 'engine'));
+  const ship = buildShip(body, pieceFrom(l, 'wings'), pieceFrom(l, 'engine'));
+  return l.plating ? { ...ship, armor: platedArmor(ship.armor, l.plating) } : ship;
 }
 
 /** The ships whose pieces this pilot can use: every one they own. */

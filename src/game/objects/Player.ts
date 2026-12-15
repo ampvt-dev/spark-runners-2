@@ -335,6 +335,8 @@ export class Player {
         splits: weapon.splits,
         big: weapon.big,
         freeze: weapon.freeze,
+        burn: weapon.burn && { ...weapon.burn, perSec: weapon.burn.perSec * strength },
+        string: weapon.string,
       });
     }
   }

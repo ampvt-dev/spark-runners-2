@@ -1,10 +1,13 @@
 /**
  * BOSSES: big robots with phases. Knock out one phase's armor and the boss
  * changes what it does. The health bar shows one segment per phase.
- * These are Rustfall's: the Magnet Crane (mini-boss) and Scrapjaw.
+ * These are Rustfall's: the Magnet Crane (mini-boss), Clawdius the claw machine
+ * (the world's boss), and Scrapjaw, who runs the secret snack bar these days.
  *
  * SIGNATURE MOVES (src/systems/bossMoves.ts) and PARTS (src/systems/bossParts.ts):
  *   Magnet Crane: its magnet wave SWEEPS down the lanes. Fly through the gap!
+ *   Clawdius: two padlocks guard his prize box: they're WEAK POINTS. His claw
+ *     shoots down on a chain (a LUNGE), and he DROPS prize capsules that pop.
  *   Scrapjaw: armor plates bolted on his jaws are WEAK POINTS: shoot them off
  *     before his middle can be hurt. He fires his chomper jaw on a chain at
  *     you (a LUNGE), and when he's falling apart he DROPS junk that pops.
@@ -16,6 +19,16 @@ import type { Boss, BossPart } from '../../types';
 
 /** The Magnet Crane's magnet wave: a crackly violet beam. */
 const MAGNET_WAVE = 0x9b8cff;
+
+/** Clawdius's claw (on a chain), and the prize capsules he drops. */
+const CLAW = 'bosspart-rustfall-clawdius-claw';
+const CAPSULE = 'bosspart-rustfall-clawdius-capsule';
+
+/** The padlocks on Clawdius's prize box. Weak points: they guard his middle. */
+const PADLOCKS: BossPart[] = [
+  { id: 'lock-left', sprite: 'bosspart-rustfall-clawdius-lock', x: -74, y: 112, hitRadius: 40, share: 0.15, weakPoint: true },
+  { id: 'lock-right', sprite: 'bosspart-rustfall-clawdius-lock', x: 74, y: 112, hitRadius: 40, share: 0.15, weakPoint: true, flip: true },
+];
 
 /** Scrapjaw's chomper: a little jaw on a chain that shoots out from between his big jaws. */
 const CHOMPER = 'bosspart-rustfall-scrapjaw-chomper';
@@ -62,11 +75,58 @@ export const RUSTFALL_BOSSES: Boss[] = [
     ],
   },
   {
+    id: 'rustfall-clawdius',
+    name: 'Clawdius',
+    hitRadius: 150,
+    scrap: 400,
+    intro: "A giant claw machine! And WE'RE the teddy!",
+    phases: [
+      {
+        armor: 150,
+        sprite: 'boss-rustfall-clawdius',
+        move: { y: 190, range: 150, rate: 0.5 },
+        line: 'Two padlocks guard his prize box! Shoot those first!',
+        parts: PADLOCKS,
+        attacks: [
+          { kind: 'spread', every: [1.6, 2.2], bulletSpeed: 240, count: 5, angle: 14, at: [{ x: 0, y: 130 }] },
+          { kind: 'summon', every: [8, 10], enemy: 'rustfall-swooper', count: 3, formation: 'v', path: 'swoop' },
+          // Signature move: the claw drops down on its chain. Just like at the fair!
+          { kind: 'lunge', every: [5, 7], reach: 580, sprite: CLAW, from: { x: 0, y: 60 }, say: "Here comes the claw! Don't be a prize!" },
+        ],
+      },
+      {
+        armor: 170,
+        sprite: 'boss-rustfall-clawdius-attack',
+        move: { y: 210, range: 190, rate: 0.7 },
+        line: 'His prize door is open! Aim for the middle!',
+        attacks: [
+          { kind: 'ring', every: [2.2, 2.8], bulletSpeed: 200, count: 14 },
+          { kind: 'aimed', every: [0.9, 1.3], bulletSpeed: 300, at: [{ x: -120, y: 90 }, { x: 120, y: 90 }] },
+          // Prize capsules roll out, blink, and pop. Nobody wants what's inside
+          { kind: 'drop', every: [6, 8], sprite: CAPSULE, count: 2, shots: 6, say: 'Prize capsules! They pop, so keep back!' },
+        ],
+      },
+      {
+        armor: 190,
+        sprite: 'boss-rustfall-clawdius-damaged',
+        move: { y: 190, range: 220, rate: 0.9 },
+        line: "He's stuck on FREE PLAY! One more big push!",
+        attacks: [
+          { kind: 'spiral', every: [0.15, 0.15], bulletSpeed: 200, arms: 3, turn: 17 },
+          { kind: 'lunge', every: [4, 5.5], reach: 620, sprite: CLAW, from: { x: 0, y: 60 } },
+          { kind: 'summon', every: [10, 12], enemy: 'rustfall-catcher', count: 2, formation: 'line', path: 'sway' },
+          { kind: 'drop', every: [7, 9], sprite: CAPSULE, count: 3, shots: 6 },
+        ],
+      },
+    ],
+  },
+  {
+    // He's really sorry about this. He gets like this when he's hungry.
     id: 'rustfall-scrapjaw',
     name: 'Scrapjaw',
     hitRadius: 150,
     scrap: 400,
-    intro: 'Scrapjaw! It eats ships for breakfast. And lunch.',
+    intro: 'Uh-oh. Scrapjaw skipped lunch. And now WE look tasty!',
     phases: [
       {
         armor: 150,

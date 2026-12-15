@@ -23,7 +23,7 @@ import { ParentsScene } from './scenes/ParentsScene';
 import { PlayTimeScene } from './scenes/PlayTimeScene';
 import { SaveCodeScene } from './scenes/SaveCodeScene';
 import { CoopScene } from './scenes/CoopScene';
-import { MemoryChipsScene } from './scenes/MemoryChipsScene';
+import { NightLogsScene } from './scenes/NightLogsScene';
 import { GalaxyScene } from './scenes/GalaxyScene';
 import { CreditsScene } from './scenes/CreditsScene';
 import { SupernovaScene } from './scenes/SupernovaScene';
@@ -67,7 +67,7 @@ const game = new Phaser.Game({
     PlayTimeScene,
     SaveCodeScene,
     CoopScene,
-    MemoryChipsScene,
+    NightLogsScene,
     GalaxyScene,
     LevelScene,
     PauseScene,

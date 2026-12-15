@@ -18,7 +18,7 @@ import {
   FAR_RIFT_FINALE,
   FAR_RIFT_FIRST,
   FINAL_LEVEL,
-  chipsFound,
+  logsFound,
   difficultyFor,
   isCampaignBeaten,
   isPlaying,
@@ -42,7 +42,7 @@ function champion(): Profile {
 
 describe('unlocking Supernova', () => {
   it('reads the end of the campaign from ONE place (FINAL_LEVEL)', () => {
-    expect(FINAL_LEVEL).toBe('null-citadel-4');
+    expect(FINAL_LEVEL).toBe('ark-4');
   });
 
   it('opens when the campaign is beaten: by the flag, or by clearing the final level', () => {
@@ -98,11 +98,11 @@ describe('the Supernova switch', () => {
     expect(isLevelOpen(progressOf(p), WORLDS, 'rustfall-3')).toBe(true);
   });
 
-  it('shows Memory Chips found in either mode, each once', () => {
+  it('shows Night-Light Logs found in either mode, each once', () => {
     const p = champion();
-    p.campaign.memoryChips = ['chip-1', 'chip-2'];
-    p.supernova.memoryChips = ['chip-2', 'chip-14'];
-    expect(chipsFound(p)).toEqual(['chip-1', 'chip-2', 'chip-14']);
+    p.campaign.memoryChips = ['log-1', 'log-2'];
+    p.supernova.memoryChips = ['log-2', 'log-14'];
+    expect(logsFound(p)).toEqual(['log-1', 'log-2', 'log-14']);
   });
 });
 
@@ -259,7 +259,7 @@ describe('save codes, version 3', () => {
     supernovaClear(p, FAR_RIFT_FINALE);
     p.supernova.levelsDone = ['rustfall-1', 'rustfall-2', 'far-rift-1'];
     p.supernova.secretsFound = [CATALOG.secrets[0]];
-    p.supernova.memoryChips = ['chip-14', 'chip-15'];
+    p.supernova.memoryChips = ['log-14', 'log-15'];
     return p;
   }
 
@@ -295,7 +295,7 @@ describe('save codes, version 3', () => {
   it('still reads version 1 and version 2 codes (made by this game today)', () => {
     const p = supernovaPilot();
     p.campaign.levelsDone = ['rustfall-1', 'rustfall-2'];
-    p.campaign.memoryChips = ['chip-1'];
+    p.campaign.memoryChips = ['log-1'];
     for (const version of [1, 2] as const) {
       const back = roundTrip(p, version);
       expect(back.name, `v${version}`).toBe('Nova');
@@ -303,7 +303,7 @@ describe('save codes, version 3', () => {
       expect(back.campaign.levelsDone).toEqual(['rustfall-1', 'rustfall-2']);
       expect(back.supernova.unlocked).toBe(false); // old codes know nothing of Supernova
     }
-    expect(roundTrip(p, 2).campaign.memoryChips).toEqual(['chip-1']);
+    expect(roundTrip(p, 2).campaign.memoryChips).toEqual(['log-1']);
     expect(roundTrip(p, 1).campaign.memoryChips).toEqual([]);
   });
 

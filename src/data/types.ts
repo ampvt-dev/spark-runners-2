@@ -87,6 +87,10 @@ export interface WeaponStats {
   splits?: number; // a shot that's done hitting splits in two, each doing this share of the damage
   big?: number; // its shots are this many times bigger (to look at and to hit)
   freeze?: number; // robots it hits are chilly (slow) for this many seconds
+  /** FIRE: robots it hits keep burning, for this many seconds, at this much damage a second (src/systems/elements.ts). */
+  burn?: { secs: number; perSec: number };
+  /** The boomerang is on a STRING: you can see it, and it snaps straight back (the Yo-Yo Cannon). */
+  string?: boolean;
 }
 
 /** How far lightning hops. */
@@ -252,7 +256,7 @@ export type EnemyAttack =
   /** A ring of shots in every direction. */
   | { kind: 'ring'; every: [number, number]; bulletSpeed: number; count: number };
 
-export type PickupKind = 'scrap' | 'scrap-big' | 'power' | 'shield' | 'repair' | 'spark-shard' | 'memory-chip' | BoostKind;
+export type PickupKind = 'scrap' | 'scrap-big' | 'power' | 'shield' | 'repair' | 'spark-shard' | 'night-log' | BoostKind;
 
 export interface Enemy {
   id: string;
@@ -277,6 +281,16 @@ export interface Enemy {
   pitches?: string[];
   /** It's a THIEF (the Magpie Bot): it snatches loose scrap and flies off with it. Scrap it to get it all back! See src/systems/magpie.ts. */
   thief?: ThiefStats;
+  /** It's a MOTH DRONE: it flies toward the nearest light, and a lit lantern beats your headlight. See src/systems/moths.ts. */
+  moth?: MothStats;
+  /**
+   * It's a CATCHER, carrying a glass jar. Scrap it and what's inside gets out:
+   *   'glow-bugs': they light up the night for a few seconds.
+   *   'star':      a LOST STAR, the level's big prize. See src/systems/lostStars.ts.
+   */
+  jar?: 'glow-bugs' | 'star';
+  /** WEAK to fire, frost or zap: those shots do half again the damage. A little icon shows it. See src/systems/elements.ts. */
+  weakTo?: Element;
   /** It's an unlit LANTERN: shoot it and it lights up, with this picture (made from a ground target by src/systems/groundTargets.ts). */
   lantern?: string;
   /**
@@ -286,6 +300,16 @@ export interface Enemy {
    */
   elite?: EliteOverride;
 }
+
+/** How a moth flies. */
+export interface MothStats {
+  turn: number; // how quickly it turns toward a light, radians per second
+  reach: number; // it notices lights this far away
+  orbit: number; // it flutters round a lit lantern at this distance
+}
+
+/** The three kinds of special damage. Plain shots have none. */
+export type Element = 'fire' | 'frost' | 'zap';
 
 /** How greedy a thief is. */
 export interface ThiefStats {
@@ -403,6 +427,7 @@ export type Formation = 'single' | 'line' | 'v' | 'arc' | 'column' | 'box' | 'pi
 export type PathName = 'straight' | 'sway' | 'swoop' | 'hover' | 'zigzag' | 'cross' | 'ground' | 'dive'
   | 'pulse' // swims in spurts, like a jellyfish (Coral Deep)
   | 'rise' // sneaks UP from below the screen, behind you (Coral Deep)
+  | 'loiter' // comes down, weaves about near the top for a while, then zooms off up the screen (the Star Catcher)
   | 'tick' // moves in clockwork steps: a quick hop down, then stands still (Null Citadel)
   | 'parked' // sits still ON the ground and scrolls with it, exactly as fast (ground targets: src/systems/groundTargets.ts)
   | 'fork' // comes straight down, then turns off to its side at the fork, like a conveyor belt splitting
@@ -488,6 +513,22 @@ export interface Level {
    * its power-up. One or two per level. See src/systems/boosts.ts.
    */
   carriers?: Carrier[];
+  /**
+   * THE STAR CATCHER: when the robot carrying this level's Lost Star flies in,
+   * and where. Every trail level has one, except levels with a big boss (the
+   * boss has the star). See src/systems/lostStars.ts.
+   */
+  starCatcher?: { at: number; x: number };
+  /** The boss is only guarding the path: it doesn't have the Lost Star (mini-bosses). The level has a Star Catcher too. */
+  miniBoss?: boolean;
+  /** LAVA VENTS on the ground: each one glows, then spurts (Ember Forge). See src/systems/vents.ts. */
+  vents?: VentSpot[];
+}
+
+/** A lava vent: at `at` seconds it scrolls in at the top, `x` across. Write them with v(20, 300) (a world's levels/helpers.ts). */
+export interface VentSpot {
+  at: number;
+  x: number;
 }
 
 // --- Rare power-ups (src/data/boosts.ts) ------------------------------------------
@@ -588,6 +629,9 @@ export interface SecretSpot {
 
 /** Who's talking. Friends stand on the left of the screen, baddies on the right. */
 export type Speaker = 'pilot' | 'droid' | 'mentor' | 'null' | 'scrapjaw'
+  | 'candela' // Countess Candela, who collects every light there is
+  | 'dot' // the little night-light in the Night-Light Logs
+  | 'vega' // Vega Vroom, the racer
   | 'nul1' // Emperor Null after his reboot: the friendly little NUL-1 (the Null Citadel ending)
   | 'static'; // Static Prime, the crackly signal from the Far Rift
 export type StoryMood = 'neutral' | 'happy' | 'worried' | 'panic';
@@ -663,6 +707,12 @@ export interface World {
   /** The ground picture behind this world's story scenes. */
   backdrop: string;
   levels: string[];
+  /**
+   * PICK A PATH: where the trail splits in two. Clear `after` and BOTH paths
+   * open; clear EITHER one and the trail goes on to `then`. (`levels` still
+   * lists all of them, in this order.) See src/systems/unlocks.ts.
+   */
+  fork?: Fork;
   /** Secret levels: not on the trail. They open when you find their secret (see SecretTrigger). */
   secretLevels?: string[];
   /**
@@ -673,6 +723,13 @@ export interface World {
   hidden?: { secretsNeeded: number };
   /** Only in Supernova mode (the Far Rift): hidden on the campaign map, and its first level opens by a special rule (src/systems/supernova.ts). */
   supernovaOnly?: boolean;
+}
+
+/** A split in a world's trail (see World.fork). */
+export interface Fork {
+  after: string;
+  paths: [string, string];
+  then: string;
 }
 
 /**

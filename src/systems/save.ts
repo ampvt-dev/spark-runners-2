@@ -21,7 +21,11 @@ import { STARTER_BURST, getBurst } from '../data/bursts';
 import { DIFFICULTY, type DifficultyId } from '../data/difficulty';
 import { DEFAULT_BREAK_MINS, newPlayTime, type PlayTime } from './playTime';
 import { newEndlessRecord, type EndlessRecord } from './endless';
+import { LEVELS, WORLDS } from '../data/worlds';
+import { NIGHT_LOGS } from '../data/nightLogs';
 import { repairStars } from './stars';
+import { repairLostStars, starLevels } from './lostStars';
+import { repairPlating } from './plating';
 import { newPlayStats, repairMilestones, type PlayStats } from './milestones';
 import { repairGizmos } from './gizmos';
 import { repairFlights } from './wingmates';
@@ -59,6 +63,7 @@ export interface Loadout {
   noseGizmos: string[]; // gizmos plugged into the Nose Cannon's 2 sockets
   tailGizmos: string[]; // and the Tail Gun's
   mate: string | null; // the buddy flying with us
+  plating: number; // how many platings we've bought: tougher armor for every ship (src/systems/plating.ts)
 }
 
 export interface Checkpoint {
@@ -72,11 +77,13 @@ export interface Progress {
   levelsDone: string[];
   levelsOpen: string[];
   secretsFound: string[];
-  memoryChips: string[];
+  memoryChips: string[]; // Night-Light Logs found (called Memory Chips in Spark Runners 1, so old saves still fit)
   checkpoint?: Checkpoint;
   // Star levels (src/systems/stars.ts): the most stars cleared on each level, by level id (1–3; no entry = 0).
   // Always there once a save loads; optional only so older code that builds a Progress still works.
   stars?: Record<string, number>;
+  // LOST STARS brought home, by level id (src/systems/lostStars.ts). Optional for the same reason.
+  lostStars?: string[];
 }
 
 export interface Profile {
@@ -121,7 +128,7 @@ export type LoadStatus = 'loaded' | 'new' | 'recovered' | 'migrated';
 export const FIRST_LEVEL = 'rustfall-1';
 
 function newProgress(): Progress {
-  return { levelsDone: [], levelsOpen: [FIRST_LEVEL], secretsFound: [], memoryChips: [], stars: {} };
+  return { levelsDone: [], levelsOpen: [FIRST_LEVEL], secretsFound: [], memoryChips: [], stars: {}, lostStars: [] };
 }
 
 export function newProfile(slot: 1 | 2, name: string, avatar: string, difficulty: DifficultyId): Profile {
@@ -144,6 +151,7 @@ export function newProfile(slot: 1 | 2, name: string, avatar: string, difficulty
     noseGizmos: [],
     tailGizmos: [],
     mate: null,
+    plating: 0,
   };
   return {
     slot,
@@ -234,6 +242,11 @@ function repairProfile(raw: unknown, slot: 1 | 2): Profile | null {
   profile.loadout.burst = getBurst(profile.loadout.burst).id;
   repairStars(profile.campaign);
   repairStars(profile.supernova);
+  repairLostStars(profile.campaign, starLevels(WORLDS, LEVELS));
+  repairLostStars(profile.supernova, starLevels(WORLDS, LEVELS));
+  repairPlating(profile);
+  // Only pages that are really in Dot's diary (an early version kept game 1's Memory Chips here)
+  for (const p of [profile.campaign, profile.supernova]) p.memoryChips = p.memoryChips.filter((id) => NIGHT_LOGS.some((l) => l.id === id));
   repairMilestones(profile); // and hands out paints and stickers already earned
   return profile;
 }

@@ -129,14 +129,10 @@ export function drawDecal(g: G, w: number, _h: number, _ink: number, _color: num
       break;
     }
     case 'chip-reader': {
-      // A Memory Chip: a square with little legs and a glowing label
-      g.lineStyle(line * 0.6, INK, 1);
-      for (let i = 0; i < 4; i++) {
-        const t = 0.36 + i * 0.093;
-        g.lineBetween(t * w, 0.26 * w, t * w, 0.74 * w).lineBetween(0.26 * w, t * w, 0.74 * w, t * w);
-      }
-      outlined([[0.32, 0.32], [0.68, 0.32], [0.68, 0.68], [0.32, 0.68]], 0x3a3550, 1.08);
-      outlined([[0.39, 0.44], [0.61, 0.44], [0.61, 0.56], [0.39, 0.56]], 0x43edff, 1.12);
+      // Dot's diary: a midnight-blue book with a glowing star on the cover
+      outlined([[0.3, 0.26], [0.7, 0.26], [0.7, 0.74], [0.3, 0.74]], 0x2c3a6a, 1.08);
+      g.fillStyle(0x1b2444, 1).fillRect(0.3 * w, 0.26 * w, w * 0.07, w * 0.48);
+      outlined([[0.53, 0.36], [0.57, 0.46], [0.66, 0.5], [0.57, 0.54], [0.53, 0.64], [0.49, 0.54], [0.4, 0.5], [0.49, 0.46]], 0xfff3c4, 1.1);
       break;
     }
     case 'close-call': {

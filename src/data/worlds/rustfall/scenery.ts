@@ -37,43 +37,49 @@ export const RUSTFALL_SCENERY: Record<string, Scenery> = {
     clouds: 0.18,
     weather: 'dust',
   },
-  /** Level 2, Crawler Canyon: deep red rock, mining drills, sunbeams slanting in. */
+  /** Level 2, Lantern Canyon: the old crawler canyon by moonlight, drills asleep, crystals glinting. */
   'rustfall-canyon': {
     ground: 'bg-canyon-far',
     mid: 'bg-rustfall-canyon',
+    tint: 0x8a86c8, // moonlight on red rock
     props: props('canyon', ['boulder', 'drill', 'minecart', 'crystals', 'scaffold']),
+    propTint: 0xb6b2ea,
     clouds: 0.08,
     weather: 'dust',
-    shade: { color: 0x2a1840, alpha: 0.14 },
-    light: 'sunbeams',
+    night: { dark: 0.58 }, // a bit darker than level 1: you need the lanterns and the glow-bugs
   },
-  /** Level 3, Scrap Storm: grey storm flats, puddles, lightning rods and real lightning. */
+  /** Level 3, Scrap Storm: wet storm flats at midnight. The lightning shows you what's coming. */
   'rustfall-storm': {
     ground: 'bg-storm-far',
     mid: 'bg-rustfall-mid',
-    tint: 0x9aa0a8,
+    tint: 0x8088b0,
     props: props('storm', ['rod', 'dish', 'fence', 'heap', 'tower']),
+    propTint: 0xa8b0d4,
     clouds: 0.4,
     weather: 'storm',
-    shade: { color: 0x1a2438, alpha: 0.22 },
+    rain: 0.35,
     light: 'lightning',
+    night: { dark: 0.46 },
   },
-  /** Secret level, the Junk Vault: Kestrel's stash, a golden vault floor in warm light. */
-  'rustfall-vault': {
-    ground: 'bg-foundry-far',
-    tint: 0xffd88a,
-    props: props('foundry', ['barrels', 'conveyor', 'crane']).concat(props('rustfall', ['gear', 'tires'])),
-    clouds: 0,
-    light: 'sunbeams',
+  /** Level 4, The Prize Machine: an old fairground on the dunes, with every bulb switched off. */
+  'rustfall-fair': {
+    ground: 'bg-rustfall-night-far',
+    mid: 'bg-rustfall-mid',
+    tint: 0xa89ce0, // a purple fairground night
+    props: props('rustfall', ['teacup', 'prize-stand', 'bunting', 'speaker', 'stall', 'gear']),
+    propTint: 0xc4b8f0,
+    clouds: 0.15,
+    weather: 'dust',
+    night: { dark: 0.5 },
   },
-  /** Level 4, Scrapjaw's Den: a dark foundry of steel plates and glowing molten metal. */
-  'rustfall-foundry': {
+  /** Secret level, Scrapjaw's Snack Bar: his old foundry, with the ovens still warm. No night here! */
+  'rustfall-snack-bar': {
     ground: 'bg-foundry-far',
     mid: 'bg-foundry-mid',
-    props: props('foundry', ['stack', 'crusher', 'conveyor', 'barrels', 'warning', 'crane']),
-    clouds: 0.25,
+    tint: 0xffd88a,
+    props: props('foundry', ['barrels', 'conveyor', 'stack']).concat(props('rustfall', ['stall', 'speaker', 'tires'])),
+    clouds: 0,
     weather: 'embers',
-    shade: { color: 0x2a0a10, alpha: 0.18 },
     light: 'furnace',
   },
 };

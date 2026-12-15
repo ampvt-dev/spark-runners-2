@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { COSMETICS, DECALS, PAINTS } from '../src/data/cosmetics';
 import { getAsset } from '../src/data/assets';
 import { LEVELS } from '../src/data/levels';
-import { MEMORY_CHIPS } from '../src/data/memoryChips';
+import { NIGHT_LOGS } from '../src/data/nightLogs';
 import type { MilestoneStat } from '../src/data/types';
 import { buyCosmetic, equipCosmetic, ownsCosmetic } from '../src/systems/cosmetics';
 import {
@@ -38,7 +38,7 @@ describe('the earned paints and stickers', () => {
     const secrets = LEVELS.flatMap((l) => l.secrets ?? []).length;
     for (const e of EARNABLE) {
       if (e.earn.stat === 'secrets') expect(e.earn.count, e.id).toBeLessThanOrEqual(secrets);
-      if (e.earn.stat === 'chips') expect(e.earn.count, e.id).toBeLessThanOrEqual(MEMORY_CHIPS.length);
+      if (e.earn.stat === 'chips') expect(e.earn.count, e.id).toBeLessThanOrEqual(NIGHT_LOGS.length);
       if (e.earn.stat === 'stars') expect(e.earn.count, e.id).toBeLessThanOrEqual(LEVELS.length * 3);
       expect(e.earn.count, e.id).toBeGreaterThan(0);
     }

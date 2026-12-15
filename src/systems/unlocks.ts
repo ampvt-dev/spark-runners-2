@@ -6,6 +6,8 @@
  *  - The very first level is always open.
  *  - Clearing a level opens the next one on the trail. So clearing a world's
  *    last level (its boss) opens the next world's first level.
+ *  - A FORK (World.fork): one level opens two paths at once, and clearing
+ *    either of them opens the level where the paths meet again.
  *  - Secret levels aren't on the trail: finding their secret opens them
  *    (they're kept in progress.levelsOpen).
  *  - A HIDDEN world (the Junk Dimension) isn't on the trail either. It opens
@@ -31,11 +33,11 @@ export function trail(worlds: World[]): string[] {
 
 export function openLevels(progress: Progress, worlds: World[]): string[] {
   const open = new Set(progress.levelsOpen);
-  const path = trail(worlds);
-  path.forEach((id, i) => {
-    if (startsSupernovaWorld(id, worlds)) return; // opened by its own rule (already in levelsOpen if it's open)
-    if (i === 0 || progress.levelsDone.includes(path[i - 1])) open.add(id);
-  });
+  for (const id of trail(worlds)) {
+    if (startsSupernovaWorld(id, worlds)) continue; // opened by its own rule (already in levelsOpen if it's open)
+    const before = levelsBefore(id, worlds);
+    if (before.length === 0 || before.some((b) => progress.levelsDone.includes(b))) open.add(id);
+  }
   // A hidden world has its own little trail, which starts once you've found enough secrets
   for (const world of worlds) {
     if (!world.hidden || !hiddenWorldOpen(progress, world)) continue;
@@ -44,6 +46,25 @@ export function openLevels(progress: Progress, worlds: World[]): string[] {
     });
   }
   return [...open];
+}
+
+/**
+ * The levels that open this one: clear ANY of them. Usually that's just the
+ * level before it on the trail, but where two paths meet there are two.
+ * The very first level has none.
+ */
+export function levelsBefore(id: string, worlds: World[]): string[] {
+  const fork = worlds.find((w) => w.levels.includes(id))?.fork;
+  if (fork?.paths.includes(id)) return [fork.after];
+  if (fork?.then === id) return [...fork.paths];
+  const path = trail(worlds);
+  const i = path.indexOf(id);
+  return i > 0 ? [path[i - 1]] : [];
+}
+
+/** True if clearing this level lets you pick between two paths. */
+export function forksAfter(levelId: string, worlds: World[]): boolean {
+  return worlds.some((w) => w.fork?.after === levelId);
 }
 
 /**
@@ -74,6 +95,8 @@ export function isLevelOpen(progress: Progress, worlds: World[], levelId: string
 
 /** The level after this one on the trail (the next world's first level, after a world's last), or null at the very end. */
 export function nextLevel(levelId: string, worlds: World[]): string | null {
+  const fork = worlds.find((w) => w.levels.includes(levelId))?.fork;
+  if (fork?.paths.includes(levelId)) return fork.then; // (either path leads to where they meet)
   const path = trail(worlds);
   const i = path.indexOf(levelId);
   return i >= 0 ? (path[i + 1] ?? null) : null;
@@ -113,11 +136,11 @@ export function unlockedBy(levelId: string, items: Item[]): Item[] {
 
 /**
  * The last level of the whole campaign. Beat it and the story is done.
- * Spark Runners 2: Countess Candela's finale arrives in milestone S6. Until then
- * this is Spark Runners 1's last level, which isn't in this game, so the credits,
- * Supernova and Endless stay asleep (they become Midnight mode and races later).
+ * Countess Candela's finale arrives in milestone S6. Until then no level has this
+ * id, so the credits, Supernova and Endless stay asleep (they become Midnight mode
+ * and races later).
  */
-export const FINAL_LEVEL = 'null-citadel-4';
+export const FINAL_LEVEL = 'ark-4';
 
 /**
  * THE CAMPAIGN RULE: a pilot who has cleared FINAL_LEVEL has beaten the campaign.

@@ -6,10 +6,13 @@
  *  - POPCORN pops into a fan of little shots (src/systems/popcorn.ts).
  *  - A shot from a gun with a Wishbone Chip SPLITS in two (src/systems/gizmos.ts).
  *
+ *  - A YO-YO is a boomerang on a string: this draws the string.
+ *
  * (Boomerangs do their own flying: see Bullet.ts.)
  * The level scene tells this class about hits, and passes in how to hurt a robot.
  */
 import type Phaser from 'phaser';
+import { PALETTE } from '../data/palette';
 import { canBeHit } from '../systems/groundTargets';
 import { popShots, readyToPop } from '../systems/popcorn';
 import type { Point } from '../systems/motion';
@@ -27,19 +30,25 @@ const SPLIT_ANGLE = 0.6;
 
 export class NoseTricks {
   private lines: ZapLines;
+  private strings: Phaser.GameObjects.Graphics; // the Yo-Yo Cannon's strings
 
   constructor(
     private scene: Phaser.Scene,
     private fx: Effects,
   ) {
     this.lines = new ZapLines(scene);
+    this.strings = scene.add.graphics().setDepth(14.8);
   }
 
-  /** Every frame: lightning fades, and kernels that have flown far enough pop. */
+  /** Every frame: lightning fades, yo-yo strings follow, and kernels that have flown far enough pop. */
   update(dt: number, pools: BulletPool[]): void {
     this.lines.update(dt);
+    this.strings.clear().lineStyle(3, PALETTE.playerShot, 0.8);
     for (const pool of pools) {
-      for (const b of pool.live()) if (b.popcorn && readyToPop(b.age, b.popcorn)) this.pop(b, pool);
+      for (const b of pool.live()) {
+        if (b.popcorn && readyToPop(b.age, b.popcorn)) this.pop(b, pool);
+        if (b.string && b.boomerang) this.strings.lineBetween(b.boomerang.home.x, b.boomerang.home.y - 30, b.x, b.y);
+      }
     }
   }
 
@@ -58,13 +67,13 @@ export class NoseTricks {
 
   /** SNAP! A shot that's done hitting splits in two. The halves skip whatever it already hit. */
   split(b: Bullet, pool: BulletPool): void {
-    const { splits, x, y, damage, freeze } = b;
+    const { splits, x, y, damage, freeze, burn } = b;
     const alreadyHit = [...b.hits];
     const speed = Math.hypot(b.vx, b.vy);
     const way = Math.atan2(b.vy, b.vx);
     b.kill();
     for (const turn of [-SPLIT_ANGLE, SPLIT_ANGLE]) {
-      const half = pool.fire(x, y, Math.cos(way + turn) * speed, Math.sin(way + turn) * speed, { damage: damage * splits, freeze, scale: 0.75 });
+      const half = pool.fire(x, y, Math.cos(way + turn) * speed, Math.sin(way + turn) * speed, { damage: damage * splits, freeze, burn: burn ?? undefined, scale: 0.75 });
       half?.hits.push(...alreadyHit);
     }
   }

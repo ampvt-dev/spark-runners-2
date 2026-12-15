@@ -47,7 +47,7 @@ describe('a ground target in the game', () => {
   });
 
   it('a world shortcut adds the world name to short target names', () => {
-    expect(groundMaker('frostline')(20, 'snow-fort', 150)).toEqual({ at: 20, target: 'frostline-snow-fort', x: 150 });
+    expect(groundMaker('glowshroom')(20, 'snow-fort', 150)).toEqual({ at: 20, target: 'glowshroom-snow-fort', x: 150 });
   });
 });
 
@@ -132,8 +132,8 @@ describe('every world’s ground targets', () => {
     }
   });
 
-  it('gets tougher world after world along the campaign trail (the Junk Dimension is a gentle side trip)', () => {
-    const trail = WORLD_MODULES.filter((m) => m.world.id !== 'junk-dimension');
+  it('gets tougher world after world along the campaign trail (the Dark Drawer is a gentle side trip)', () => {
+    const trail = WORLD_MODULES.filter((m) => m.world.id !== 'darkdrawer');
     for (const kind of ['heap', 'turret', 'base'] as const) {
       const armor = trail.map((m) => m.groundTargets!.find((t) => t.kind === kind)!.armor);
       for (let i = 1; i < armor.length; i++) expect(armor[i], `${kind} in ${trail[i].world.id}`).toBeGreaterThan(armor[i - 1]);

@@ -341,6 +341,20 @@ const priority2 = [
     portrait('null', 'worried', 'Emperor Null, glitching and annoyed.'),
     portrait('scrapjaw', 'neutral', "Scrapjaw, Null's boss on Rustfall: a huge junk robot that is mostly jaw. Silly-menacing, matches the boss sprite."),
   ]),
+  ...section(1, 'Story characters: Spark Runners 2', [
+    portrait('candela', 'neutral', 'Countess Candela: a tall, grand, theatrical robot lady like a fancy standing lamp. A pleated lampshade for a hat, cream porcelain face-plate with one warm gold ring eye and one brass monocle, a high coral collar like a stage curtain. Grand and dramatic, never scary or mean: she truly thinks she is helping.'),
+    portrait('candela', 'happy', 'Countess Candela taking a bow: the same robot, lampshade tilted, one arm thrown wide, her light glowing bright.'),
+    portrait('candela', 'worried', 'Countess Candela, shocked: the same robot clutching a little glass jar of light to her chest, her own light flickering.'),
+    portrait('vega', 'happy', 'Vega Vroom, a young racing pilot about 12, medium brown skin, big curly dark hair squashed under a mint-green racing helmet with a white stripe, goggles up, huge grin, two thumbs up. Fast, friendly, a bit of a show-off.'),
+    portrait('vega', 'worried', 'Vega Vroom, the same racer: eyebrows up, biting her lip, helmet crooked.'),
+    portrait('dot', 'happy', 'Dot, a tiny old night-light robot: a round cream glass dome on a little wooden plug base, two small soft eyes and a tiny smile inside the glow, stubby feet. The coziest character in the game. Dark blue night behind her.'),
+    portrait('dot', 'worried', 'Dot, the same night-light, dimmer, eyes wide and looking up into the dark. Small and brave, never sad enough to upset a young child.'),
+  ]),
+  ...section(1, 'Weak spots: the little scan icon over a robot', [
+    hudIcon('weak-fire', 'Weak to fire: a small plump flame, orange with a yellow middle.'),
+    hudIcon('weak-frost', 'Weak to frost: a chunky six-point snowflake, ice blue and white.'),
+    hudIcon('weak-zap', 'Weak to zap: a fat lightning bolt, bright yellow.'),
+  ]),
   ...section(2, 'Hangar slot icons (each sets the shape family for its category)', [
     slotIcon('hull', 'Hull slot: a simple ship silhouette.'),
     slotIcon('nose', 'Nose Cannon slot: a stubby cannon barrel pointing up.'),
@@ -529,7 +543,7 @@ const priority3 = [
     decal('bolt-jar', 'Bolt Jar: a glass jar with a red lid, stuffed with silver bolts.'),
     decal('wrench', 'Wrench Master: one big chunky silver wrench, slanted.'),
     decal('treasure-map', 'Treasure Map: a little paper map, a dotted path to a red X.'),
-    decal('chip-reader', 'Chip Reader: a dark Memory Chip with little legs and a glowing cyan label.'),
+    decal('chip-reader', "Bedtime Reader: a tiny midnight-blue diary with a glowing cream star on the cover (Dot's Night-Light Log)."),
     decal('close-call', 'Close Call: a pink robot bullet zooming past, three white whoosh lines behind it.'),
     decal('not-a-scratch', 'Not a Scratch: a shiny blue shield with a big green check mark.'),
     decal('boss-buster', "Boss Buster: a boss's gold crown, knocked crooked, with a crack."),
@@ -538,9 +552,10 @@ const priority3 = [
   ...section(3, 'Paint guides (optional: paint colors are made by code, which finds the amber enamel by itself)', [
     ...['scrapper', 'dune-hopper', 'tin-turtle'].flatMap((id) => ([1, 2, 3, 4] as const).map((look) => paintGuide(id, look))),
   ]),
-  ...section(3, 'Memory Chips', [
-    icon('icon-memory-chip', 'Memory Chip: a little data chip with a glowing label. Shown on the Chips screen (56 units), faded until found.'),
-    pickup('memory-chip', 44, 'Memory Chip pickup, as it floats in a level.', PALETTE.nullRingEye),
+  ...section(1, 'Lost Stars and Night-Light Logs', [
+    pickup('lost-star', 56, 'A Lost Star, free at last: a plump five-point star, cream and gold with a warm glow inside, a sleepy happy face. Round corners. It floats up off the screen, home to the Spark Station.', 0xffe9a8),
+    icon('icon-night-log', "Night-Light Log: one page of Dot's bedtime diary: a small, round-cornered midnight-blue book with a glowing cream star on the cover and a ribbon bookmark. Shown on the Logs screen (56 units), faded until found."),
+    pickup('night-log', 44, 'Night-Light Log pickup, as it floats in a level: the same little diary, glowing softly cream.', PALETTE.nullRingEye),
   ]),
   ...section(4, 'Rare power-ups (code draws these; art optional)', [
     img('pickup-full-blast', 'pickups', 128, [52, 52], 'top-down',
@@ -598,6 +613,10 @@ const sounds = [
   ...section(3, 'Sounds: boss parts and signature moves', [
     sfx('boss-clink', '0.1', 'A shot bounces off a boss whose weak points are still on: a tiny bright metal "clink!" (plays a lot, so keep it quiet).'),
     sfx('boss-move', '0.4', 'A boss winds up its signature move: a rising "here it comes!" whoop. Exciting, not scary.'),
+  ]),
+  ...section(1, 'Sounds: Lost Stars, lava and weak spots', [
+    sfx('star-free', '1.2', 'A Lost Star gets out of its jar: a cork pop, then a happy twinkle that climbs up and away.'),
+    sfx('lava-spurt', '0.7', 'A lava vent spurts: a low bubbling "bloop" that turns into a whoosh. Fun, not scary.'),
   ]),
   ...section(4, 'Sounds: rare power-ups', [
     sfx('boost-full-blast', '0.5', 'Grabbed Full Blast: a bright power-up chord that climbs fast, "vwee-OW!"'),

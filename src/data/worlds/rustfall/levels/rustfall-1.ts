@@ -22,6 +22,7 @@ export const RUSTFALL_1: Level = {
   intro: 'Who turned off the party? I was winning at musical chairs!',
   clearLine: 'We did it! And I only screamed twice.',
   story: { before: 'rustfall-1-before', after: 'rustfall-1-after' },
+  starCatcher: { at: 98, x: 384 }, // the robot with the Lost Star (src/systems/lostStars.ts)
   flyers: { enemies: ['rustfall-swooper', 'rustfall-drone'], every: [3.5, 6], quietNear: 2 },
   // Things on the ground: nine Party Lanterns to light (light them ALL for a bonus), and a few Junk Heaps
   ground: [
@@ -63,7 +64,7 @@ export const RUSTFALL_1: Level = {
     w(85, 'magpie', 2, 'line', 'straight', MID, { spacing: 300 }), // two thieves at once
     w(88, 'drone', 6, 'pincer', 'sway', MID, { spacing: 90 }),
     w(95, 'hauler', 1, 'single', 'hover', 220, { mirror: true }),
-    w(103, 'swooper', 5, 'v', 'swoop', 200, { mirror: true }),
+    w(104, 'swooper', 5, 'v', 'swoop', 200, { mirror: true }),
     w(109, 'crawler', 3, 'column', 'ground', 115, { mirror: true, spacing: 180 }),
     w(113, 'drone', 7, 'arc', 'sway', MID, { spacing: 85 }),
 

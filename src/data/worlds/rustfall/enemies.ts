@@ -1,6 +1,7 @@
 /**
- * ROBOTS: Emperor Null's army. Every enemy is a robot.
- * This is the Rustfall gang. Numbers are for Ace; Cadet softens them
+ * ROBOTS: Rustfall's gang. Every enemy is a robot. Some are old Null drones that
+ * Countess Candela switched back on, and some are her own thieves and Catchers.
+ * Numbers are for Ace; Cadet softens them
  * (src/data/difficulty.ts).
  */
 import type { Enemy, GroundTarget } from '../../types';
@@ -100,7 +101,7 @@ export const RUSTFALL_ENEMIES: Enemy[] = [
   },
   {
     // Shiny and shy: it never shoots, it just zig-zags away. Scrap all three
-    // in Crawler Canyon to open a secret level (see secrets in rustfall-2.ts).
+    // in Lantern Canyon to open a secret level (see secrets in rustfall-2.ts).
     id: 'rustfall-glint',
     name: 'Glint Drone',
     sprite: 'enemy-rustfall-glint',
@@ -127,6 +128,38 @@ export const RUSTFALL_ENEMIES: Enemy[] = [
     attack: { kind: 'none' },
     drops: [{ kind: 'spark-shard', chance: 0.25 }],
     thief: { grabs: 5, secs: 9, bonus: 25 },
+  },
+  {
+    // A Catcher: a net in one hand, a jar of glow-bugs in the other. Scrap it and
+    // the bugs get out, and light up the night for a while. (Other worlds borrow it.)
+    id: 'rustfall-catcher',
+    name: 'Catcher',
+    sprite: 'enemy-rustfall-catcher',
+    armor: 6,
+    scrap: 12,
+    speed: 120,
+    hitRadius: 34,
+    wobble: 70,
+    attack: { kind: 'spread', every: [2.4, 3.4], bulletSpeed: 230, count: 2, angle: 20 },
+    drops: [{ kind: 'spark-shard', chance: 0.2 }],
+    jar: 'glow-bugs',
+  },
+  {
+    // THE STAR CATCHER: it has this level's LOST STAR in its jar. It weaves about
+    // near the top, then flies off. Every world's levels use this same one
+    // (src/systems/lostStars.ts sends it in).
+    id: 'rustfall-star-catcher',
+    name: 'Star Catcher',
+    sprite: 'enemy-rustfall-star-catcher',
+    armor: 34,
+    scrap: 40,
+    speed: 130,
+    hitRadius: 46,
+    wobble: 240,
+    attack: { kind: 'spread', every: [2.2, 3.0], bulletSpeed: 240, count: 3, angle: 20 },
+    drops: [{ kind: 'power', chance: 1 }],
+    upright: true,
+    jar: 'star',
   },
 ];
 

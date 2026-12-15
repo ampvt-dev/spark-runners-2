@@ -2,17 +2,17 @@
  * TOUGHNESS AND THREAT: how dangerous each world's robots are.
  *
  * Every world has five numbers (its THREAT):
- *  - armor:       × robot and boss armor. In the Null Citadel every robot has
+ *  - armor:       × robot and boss armor. In the Geode Mines every robot has
  *                 6 times the armor it would have in Rustfall.
  *  - punch:       how much each robot bullet hurts. 1 in Rustfall, 4 in the
- *                 Null Citadel. (Crashing into a robot hurts twice that.)
+ *                 Geode Mines. (Crashing into a robot hurts twice that.)
  *  - fireRate:    × how often robots and bosses shoot.
  *  - bulletSpeed: × how fast robot bullets fly.
  *  - robotSpeed:  × how fast flying robots move (ground robots drive with the ground).
  *
  * Why? Each world's shop sells stronger gear (about 1.5 times the last
  * world's, src/data/tiers.ts). Playtest feedback (Dec 2026): the robots
- * didn't keep up, so by the Null Citadel the ship was scrapping them faster
+ * didn't keep up, so by the last world the ship was scrapping them faster
  * than ever, and a 1-damage bullet against a big recharging shield did
  * nothing. Now the armor grows about as fast as the gear (so robots take
  * about as long to scrap in every world, with that world's gear), and the
@@ -38,22 +38,16 @@ export interface WorldThreat {
   robotSpeed: number;
 }
 
-const VERDANCE: WorldThreat = { armor: 2, punch: 2, fireRate: 1.16, bulletSpeed: 1.08, robotSpeed: 1.08 };
-
-/**
- * Each world's threat. Rustfall is the robots as written in their files.
- * Spark Runners 2: the other rows are Spark Runners 1's worlds, kept as the
- * template for how fast the danger climbs (see src/data/tiers.ts).
- */
+/** Each world's threat. Rustfall is the robots as written in their files. */
 export const THREAT: Record<string, WorldThreat> = {
   rustfall: { armor: 1, punch: 1, fireRate: 1, bulletSpeed: 1, robotSpeed: 1 }, // World 1: as written
-  frostline: { armor: 1.4, punch: 1.5, fireRate: 1.08, bulletSpeed: 1.04, robotSpeed: 1.04 },
-  verdance: VERDANCE,
-  'coral-deep': { armor: 2.9, punch: 2.5, fireRate: 1.24, bulletSpeed: 1.12, robotSpeed: 1.12 },
-  'neon-bazaar': { armor: 4.2, punch: 3, fireRate: 1.32, bulletSpeed: 1.16, robotSpeed: 1.16 },
-  'null-citadel': { armor: 6, punch: 4, fireRate: 1.4, bulletSpeed: 1.2, robotSpeed: 1.2 },
-  'junk-dimension': VERDANCE, // the secret world: as dangerous as Verdance (the same tier)
-  'far-rift': { armor: 8.5, punch: 5, fireRate: 1.5, bulletSpeed: 1.25, robotSpeed: 1.24 }, // World 7, Supernova only
+  glowshroom: { armor: 1.4, punch: 1.5, fireRate: 1.08, bulletSpeed: 1.04, robotSpeed: 1.04 },
+  emberforge: { armor: 2, punch: 2, fireRate: 1.16, bulletSpeed: 1.08, robotSpeed: 1.08 },
+  carnival: { armor: 2.9, punch: 2.5, fireRate: 1.24, bulletSpeed: 1.12, robotSpeed: 1.12 },
+  cloudtop: { armor: 4.2, punch: 3, fireRate: 1.32, bulletSpeed: 1.16, robotSpeed: 1.16 },
+  geode: { armor: 6, punch: 4, fireRate: 1.4, bulletSpeed: 1.2, robotSpeed: 1.2 },
+  ark: { armor: 8.5, punch: 5, fireRate: 1.5, bulletSpeed: 1.25, robotSpeed: 1.24 }, // World 7: the finale
+  darkdrawer: { armor: 6, punch: 4, fireRate: 1.4, bulletSpeed: 1.2, robotSpeed: 1.2 }, // the secret world: the same tier as the Geode Mines
 };
 
 /** A world that isn't in the table: robots as written. */
@@ -65,12 +59,15 @@ export const CADET_THREAT = 0.5;
 /** Each world's armor multiplier on its own (the "toughness"), for the galaxy map's suggestions and the tests. */
 export const TOUGHNESS: Record<string, number> = Object.fromEntries(Object.entries(THREAT).map(([id, t]) => [id, t.armor]));
 
+/** The last world. After the story, every world is at least this dangerous. */
+const TOP_WORLD = 'ark';
+
 /**
  * In SUPERNOVA you fly with your best gear, so every world is at least as
- * dangerous as the Null Citadel (Supernova's own multipliers, in
+ * dangerous as the Lantern Ark (Supernova's own multipliers, in
  * src/data/difficulty.ts, come on top of this).
  */
-export const SUPERNOVA_TOUGHNESS = TOUGHNESS['null-citadel'];
+export const SUPERNOVA_TOUGHNESS = TOUGHNESS[TOP_WORLD];
 
 /** A world's toughness (armor multiplier). A world that isn't in the table counts as 1. */
 export function toughnessOf(worldId: string): number {
@@ -79,7 +76,7 @@ export function toughnessOf(worldId: string): number {
 
 /**
  * How much tougher a world's robots are right now: the world's own number,
- * raised to the Null Citadel's in Supernova. This is what the level uses
+ * raised to the Lantern Ark's in Supernova. This is what the level uses
  * when robots and bosses arrive.
  */
 export function toughnessFor(worldId: string, supernova: boolean): number {
@@ -101,19 +98,19 @@ export function robotArmorMult(worldId: string, difficultyArmor: number, superno
 const soften = (x: number, share: number) => 1 + (x - 1) * share;
 
 /**
- * A world's threat as a level uses it: raised to the Null Citadel's in
+ * A world's threat as a level uses it: raised to the Lantern Ark's in
  * Supernova, and gentler for Cadets (everything but armor).
  */
 export function threatFor(worldId: string, difficulty: DifficultyId, supernova: boolean): WorldThreat {
   const own = THREAT[worldId] ?? AS_WRITTEN;
-  const citadel = THREAT['null-citadel'];
+  const top = THREAT[TOP_WORLD];
   const t: WorldThreat = supernova
     ? {
-        armor: Math.max(own.armor, citadel.armor),
-        punch: Math.max(own.punch, citadel.punch),
-        fireRate: Math.max(own.fireRate, citadel.fireRate),
-        bulletSpeed: Math.max(own.bulletSpeed, citadel.bulletSpeed),
-        robotSpeed: Math.max(own.robotSpeed, citadel.robotSpeed),
+        armor: Math.max(own.armor, top.armor),
+        punch: Math.max(own.punch, top.punch),
+        fireRate: Math.max(own.fireRate, top.fireRate),
+        bulletSpeed: Math.max(own.bulletSpeed, top.bulletSpeed),
+        robotSpeed: Math.max(own.robotSpeed, top.robotSpeed),
       }
     : { ...own };
   if (difficulty === 'cadet') {

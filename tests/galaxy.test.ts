@@ -31,7 +31,7 @@ describe('the galaxy map', () => {
       { id: 'c2', levelId: 'a-secret' },
       { id: 'c3', levelId: 'b1' },
     ];
-    expect(worldStats(p, worlds[0], levels, chips)).toEqual({ done: 1, total: 2, secretsLeft: 1, chipsFound: 1, chipsTotal: 2 });
+    expect(worldStats(p, worlds[0], levels, chips)).toEqual({ done: 1, total: 2, secretsLeft: 1, logsFound: 1, logsTotal: 2 });
   });
 
   it('starts on the checkpoint world, else the newest unfinished one', () => {

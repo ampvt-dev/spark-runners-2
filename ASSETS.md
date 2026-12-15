@@ -10,9 +10,9 @@ Every picture the game needs is listed here with its exact filename and size.
 
 | Priority | Designer files | Delivered |
 |---|---|---|
-| 1 | 76 | 66 |
+| 1 | 99 | 66 |
 | 2 | 145 | 106 |
-| 3 | 18 | 18 |
+| 3 | 16 | 16 |
 | 4 | 9 | 1 |
 
 ## Rules for every picture
@@ -97,6 +97,13 @@ Make the later images as edits of the first one.
 | rustfallLane | #794638 |
 | supernovaGold | #FFD277 |
 | accent: rustfall | #C78458 |
+| accent: glowshroom | #8FE36B |
+| accent: emberforge | #FF8A3C |
+| accent: carnival | #FFD84D |
+| accent: cloudtop | #7FB2FF |
+| accent: geode | #B48CFF |
+| accent: ark | #FFC46B |
+| accent: darkdrawer | #FFF0C2 |
 
 ## Priority 1: first playable (M1–M2). Make these first, top to bottom.
 
@@ -200,6 +207,26 @@ Make the later images as edits of the first one.
 |---|---|---|---|---|---|---|---|
 | ✅ | `pwa/pwa-icon.png` | 1024×1024 | full screen | — | flat | **solid** | Home-screen app icon: the hero ship on Rustfall clay. NOT transparent: iOS needs a solid square. Keep it simple and bold. |
 
+### Story characters: Spark Runners 2
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `portraits/portrait-candela-neutral.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Countess Candela: a tall, grand, theatrical robot lady like a fancy standing lamp. A pleated lampshade for a hat, cream porcelain face-plate with one warm gold ring eye and one brass monocle, a high coral collar like a stage curtain. Grand and dramatic, never scary or mean: she truly thinks she is helping. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ⬜ | `portraits/portrait-candela-happy.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Countess Candela taking a bow: the same robot, lampshade tilted, one arm thrown wide, her light glowing bright. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ⬜ | `portraits/portrait-candela-worried.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Countess Candela, shocked: the same robot clutching a little glass jar of light to her chest, her own light flickering. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ⬜ | `portraits/portrait-vega-happy.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Vega Vroom, a young racing pilot about 12, medium brown skin, big curly dark hair squashed under a mint-green racing helmet with a white stripe, goggles up, huge grin, two thumbs up. Fast, friendly, a bit of a show-off. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ⬜ | `portraits/portrait-vega-worried.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Vega Vroom, the same racer: eyebrows up, biting her lip, helmet crooked. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ⬜ | `portraits/portrait-dot-happy.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Dot, a tiny old night-light robot: a round cream glass dome on a little wooden plug base, two small soft eyes and a tiny smile inside the glow, stubby feet. The coziest character in the game. Dark blue night behind her. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ⬜ | `portraits/portrait-dot-worried.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Dot, the same night-light, dimmer, eyes wide and looking up into the dark. Small and brave, never sad enough to upset a young child. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+
+### Weak spots: the little scan icon over a robot
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ui/hud-weak-fire.png` | 128×128 | 36×36 | 7 px | flat | yes | Weak to fire: a small plump flame, orange with a yellow middle. |
+| ⬜ | `ui/hud-weak-frost.png` | 128×128 | 36×36 | 7 px | flat | yes | Weak to frost: a chunky six-point snowflake, ice blue and white. |
+| ⬜ | `ui/hud-weak-zap.png` | 128×128 | 36×36 | 7 px | flat | yes | Weak to zap: a fat lightning bolt, bright yellow. |
+
 ### Spark Runners 2 ships: Zipwing and Shellback
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
@@ -228,6 +255,14 @@ Make the later images as edits of the first one.
 | ✅ | `bullets/shot-player-kernel.png` | 128×128 | 18×18 | 14 px | top-down, any angle | yes | Popcorn Popper kernel: a round golden corn kernel with a cyan rim, so it reads as YOUR shot. |
 | ✅ | `bullets/shot-player-popcorn.png` | 128×128 | 16×16 | 16 px | top-down, any angle | yes | A popped bit of popcorn: a puffy cream-white blob with a cyan rim and a tiny butter-yellow dot. |
 
+### Lost Stars and Night-Light Logs
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `pickups/pickup-lost-star.png` | 128×128 | 56×56 | 5 px | top-down | yes | A Lost Star, free at last: a plump five-point star, cream and gold with a warm glow inside, a sleepy happy face. Round corners. It floats up off the screen, home to the Spark Station. |
+| ⬜ | `icons/icon-night-log.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Night-Light Log: one page of Dot's bedtime diary: a small, round-cornered midnight-blue book with a glowing cream star on the cover and a ribbon bookmark. Shown on the Logs screen (56 units), faded until found. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `pickups/pickup-night-log.png` | 128×128 | 44×44 | 6 px | top-down | yes | Night-Light Log pickup, as it floats in a level: the same little diary, glowing softly cream. |
+
 ### Rustfall by Night: lanterns, the Magpie Bot and party props
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
@@ -238,6 +273,21 @@ Make the later images as edits of the first one.
 | ✅ | `props/prop-rustfall-stall.png` | 512×512 | 192×192 | 5 px | top-down | yes | Party snack stall seen from above: a striped cloth roof (cream and coral), one corner flapping, a tray of bolts and buns sticking out. Night time: no lights on. |
 | ✅ | `props/prop-rustfall-bunting.png` | 512×512 | 192×192 | 5 px | top-down | yes | Two short poles with a string of little triangle flags and dark, switched-off bulbs sagging between them. Seen from above, a bit tangled. |
 | ✅ | `props/prop-rustfall-speaker.png` | 512×512 | 192×192 | 5 px | top-down | yes | A leaning stack of home-made party speakers: big round cones in scrap boxes, a tangle of cable. Seen from above. |
+
+### Rustfall by Night, the rest of Chapter 1
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `enemies/enemy-rustfall-catcher.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Catcher, a worker of Countess Candela's: a round-bodied gunmetal robot seen from above, flying DOWN the screen. A big butterfly net in one claw, and in the other a glass jar full of glowing green-gold glow-bugs (the jar must read at 96 px). One purple ring eye. A tiny lamp-shaped badge on its chest. Busy and a bit silly, never scary. |
+| ⬜ | `enemies/enemy-rustfall-star-catcher.png` | 512×512 | 128×128 | 8 px | top-down, faces DOWN | yes | Star Catcher: a fancier, bigger Catcher seen from above, facing DOWN the screen, with a little coral cape and brass trim. It hugs a BIG corked glass jar in front of it (at the bottom of the picture) with a glowing five-point star inside, cream and gold with a sleepy face. The jar is the first thing you see. One purple ring eye. |
+| ⬜ | `bosses/boss-rustfall-clawdius.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Clawdius: a giant old fairground CLAW MACHINE that got up and walked, seen from above and a bit in front, facing DOWN the screen. A glass cabinet full of teddies and capsules (and one glowing star jar), a striped coral-and-cream canopy with switched-off bulbs, two stubby gunmetal legs each side, one big purple ring eye where the sign would be. A brass prize door at the bottom middle, shut. Leave two plain brass hasps either side of the door: the padlocks are separate pictures. |
+| ⬜ | `bosses/boss-rustfall-clawdius-attack.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Clawdius, prize door OPEN: the same picture edited on the same canvas. The brass door hangs open with warm gold light pouring out, the canopy bulbs are lit, the eye is wide. |
+| ⬜ | `bosses/boss-rustfall-clawdius-damaged.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Clawdius on FREE PLAY: the same picture edited on the same canvas. Cracked glass, the canopy hanging off on one side, a spring sticking out, teddies escaping over the top, bulbs half on. Funny, not sad. |
+| ⬜ | `bosses/bosspart-rustfall-clawdius-lock.png` | 512×512 | 88×88 | 17 px | top-down, faces DOWN | yes | Clawdius's padlock: a chunky brass padlock with a steel loop and a keyhole, hung on the side of his prize door. Weak point, so it must look shootable: bright rim, a little red light. |
+| ⬜ | `bosses/bosspart-rustfall-clawdius-claw.png` | 512×512 | 104×104 | 15 px | top-down, faces DOWN | yes | Clawdius's claw: the three-fingered steel grabber from a claw machine, seen from above with its fingers spread, a ring on top for the chain. Scuffed chrome with coral tips. |
+| ⬜ | `bosses/bosspart-rustfall-clawdius-capsule.png` | 256×256 | 64×64 | 12 px | top-down, faces DOWN | yes | A prize capsule: a round plastic ball, half coral and half clear, with a tiny cross-looking wind-up toy inside and a blinking light on the seam. Round and evenly lit (the code spins it). Not pink. |
+| ⬜ | `props/prop-rustfall-teacup.png` | 512×512 | 192×192 | 5 px | top-down | yes | A fairground teacup ride seen from above: three big cups on a round turntable, sand blown over one side, bulbs round the edge all switched off. Night time. |
+| ⬜ | `props/prop-rustfall-prize-stand.png` | 512×512 | 192×192 | 5 px | top-down | yes | A little prize stall seen from above: a counter with rows of dusty teddies and rubber ducks, a coral-and-cream roof, one duck on the sand. Night time: no lights on. |
 
 ## Priority 2: Hangar + Rustfall complete (M3–M4)
 
@@ -539,13 +589,6 @@ Make the later images as edits of the first one.
 | ⬜ | `ships/hull-tin-turtle-3-paint.png` | 512×512 | 96×96 | — | top-down, faces UP | yes | *Code draws it; art optional:* Only if hull-tin-turtle-3 paints wrong: an exact copy of it with the enamel magenta #FF00FF and its shadow #CC00CC. Nothing else changed. |
 | ⬜ | `ships/hull-tin-turtle-4-paint.png` | 512×512 | 96×96 | — | top-down, faces UP | yes | *Code draws it; art optional:* Only if hull-tin-turtle-4 paints wrong: an exact copy of it with the enamel magenta #FF00FF and its shadow #CC00CC. Nothing else changed. |
 
-### Memory Chips
-
-| Done | File | Size | On screen | Ink | View | Alpha | Description |
-|---|---|---|---|---|---|---|---|
-| ✅ | `icons/icon-memory-chip.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Memory Chip: a little data chip with a glowing label. Shown on the Chips screen (56 units), faded until found. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
-| ✅ | `pickups/pickup-memory-chip.png` | 128×128 | 44×44 | 6 px | top-down | yes | Memory Chip pickup, as it floats in a level. |
-
 ## Priority 4: worlds 2–6 (M6)
 
 ### Missiles (for later weapons)
@@ -561,7 +604,7 @@ Make the later images as edits of the first one.
 | ⬜ | `decals/decal-bolt-jar.png` | 128×128 | 20×20 | 13 px | top-down | yes | Bolt Jar: a glass jar with a red lid, stuffed with silver bolts. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
 | ⬜ | `decals/decal-wrench.png` | 128×128 | 20×20 | 13 px | top-down | yes | Wrench Master: one big chunky silver wrench, slanted. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
 | ⬜ | `decals/decal-treasure-map.png` | 128×128 | 20×20 | 13 px | top-down | yes | Treasure Map: a little paper map, a dotted path to a red X. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
-| ⬜ | `decals/decal-chip-reader.png` | 128×128 | 20×20 | 13 px | top-down | yes | Chip Reader: a dark Memory Chip with little legs and a glowing cyan label. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
+| ⬜ | `decals/decal-chip-reader.png` | 128×128 | 20×20 | 13 px | top-down | yes | Bedtime Reader: a tiny midnight-blue diary with a glowing cream star on the cover (Dot's Night-Light Log). Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
 | ⬜ | `decals/decal-close-call.png` | 128×128 | 20×20 | 13 px | top-down | yes | Close Call: a pink robot bullet zooming past, three white whoosh lines behind it. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
 | ⬜ | `decals/decal-not-a-scratch.png` | 128×128 | 20×20 | 13 px | top-down | yes | Not a Scratch: a shiny blue shield with a big green check mark. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
 | ⬜ | `decals/decal-boss-buster.png` | 128×128 | 20×20 | 13 px | top-down | yes | Boss Buster: a boss's gold crown, knocked crooked, with a crack. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
@@ -693,6 +736,13 @@ Make the later images as edits of the first one.
 |---|---|---|---|---|
 | ⬜ | `audio/sfx-boss-clink.mp3` | 0.1 | no | A shot bounces off a boss whose weak points are still on: a tiny bright metal "clink!" (plays a lot, so keep it quiet). |
 | ⬜ | `audio/sfx-boss-move.mp3` | 0.4 | no | A boss winds up its signature move: a rising "here it comes!" whoop. Exciting, not scary. |
+
+### Sounds: Lost Stars, lava and weak spots
+
+| Done | File | Seconds | Loops | Description |
+|---|---|---|---|---|
+| ⬜ | `audio/sfx-star-free.mp3` | 1.2 | no | A Lost Star gets out of its jar: a cork pop, then a happy twinkle that climbs up and away. |
+| ⬜ | `audio/sfx-lava-spurt.mp3` | 0.7 | no | A lava vent spurts: a low bubbling "bloop" that turns into a whoosh. Fun, not scary. |
 
 ### Sounds: rare power-ups
 

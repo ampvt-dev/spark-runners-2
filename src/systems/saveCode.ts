@@ -7,7 +7,7 @@
  *
  * What's in a code: name, picture, Cadet or Ace, scrap, the parts on the ship
  * (with power levels), cleared levels, secrets found, paint and stickers
- * (worn and owned), Memory Chips found, Supernova progress (version 3:
+ * (worn and owned), Night-Light Logs found, Supernova progress (version 3:
  * beaten the campaign?, Supernova levels, secrets and chips, the Far Rift and
  * the true ending), the garage (version 4: every part you own, and the
  * power level of each gun resting there) and Star levels (also version 4: the
@@ -32,7 +32,7 @@ import { repairMilestones } from './milestones';
 import { HULLS } from '../data/hulls';
 import { ITEMS } from '../data/items';
 import { LEVELS } from '../data/levels';
-import { MEMORY_CHIPS } from '../data/memoryChips';
+import { NIGHT_LOGS } from '../data/nightLogs';
 import { AVATARS, NAME_MAX } from '../data/names';
 import { NOSE_CANNONS } from '../data/noseCannons';
 import { POWER_CORES, SHIELD_CORES } from '../data/cores';
@@ -46,6 +46,8 @@ import { gizmoPart, ownsGizmo, repairGizmos } from './gizmos';
 import { flightsWith, repairFlights } from './wingmates';
 import { KIT, repairPieces } from './workshop';
 import { secretSaveOrder } from './secrets';
+import { repairLostStars, starLevels } from './lostStars';
+import { repairPlating } from './plating';
 import { getItem } from '../data/registry';
 import { FIRST_LEVEL, newProfile, type Loadout, type Profile, type Progress } from './save';
 import { MAX_STARS, starsCleared } from './stars';
@@ -55,13 +57,13 @@ import { supernovaOpenExtras } from './supernova';
 /**
  * Bump this (and keep reading the old one) if the layout of a code ever changes.
  *  1: the first codes (M4).
- *  2: adds paint, stickers and Memory Chips, and room for more levels and secrets.
+ *  2: adds paint, stickers and Night-Light Logs, and room for more levels and secrets.
  *  3: adds Supernova (at the very end, so everything before reads like version 2):
  *       1 bit   campaign beaten?
  *       1 bit   Supernova unlocked?   ...and only if it is:
  *       1 bit   Far Rift unlocked?
  *       1 bit   true ending?
- *       flags   Supernova levels cleared (7-bit count), secrets (6), Memory Chips (6)
+ *       flags   Supernova levels cleared (7-bit count), secrets (6), Night-Light Logs (6)
  *     A pilot without Supernova only adds 2 bits.
  *  4: adds the garage (at the very end again, so everything before reads
  *     like version 3): every part you own, and the power level of each gun
@@ -74,6 +76,8 @@ import { supernovaOpenExtras } from './supernova';
  *     wings and engine, gizmos, buddies, and how many levels each ship and
  *     buddy has flown. See writeWorkshop below. A pilot who hasn't cleared
  *     a level or changed anything there only adds 1 bit.
+ *     Then plating and Lost Stars (see writeHome below). Version 5 hadn't
+ *     shipped yet when they were added, so they're part of it. 1 bit if there are none.
  */
 export const CODE_VERSION = 5;
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -92,7 +96,7 @@ export const CATALOG = {
   secrets: secretSaveOrder(LEVELS, WORLDS),
   paints: PAINTS.map((c) => c.id),
   decals: DECALS.map((c) => c.id),
-  chips: MEMORY_CHIPS.map((c) => c.id),
+  chips: NIGHT_LOGS.map((c) => c.id),
   bursts: BURSTS.map((b) => b.id as string),
   gizmos: GIZMOS.map((g) => g.id as string),
   mates: WINGMATES.map((m) => m.id as string),
@@ -148,7 +152,7 @@ export function makeSaveCode(p: Profile, version: CodeVersion = CODE_VERSION): s
   writeFlags(out, CATALOG.levels, p.campaign.levelsDone, bits.levels);
   writeFlags(out, CATALOG.secrets, p.campaign.secretsFound, bits.secrets);
   if ('paints' in bits) {
-    // Version 2: paint and sticker worn (sticker 0 = none), what's owned, and Memory Chips
+    // Version 2: paint and sticker worn (sticker 0 = none), what's owned, and Night-Light Logs
     out.write(indexOf(CATALOG.paints, l.paint), 5);
     out.write(l.decal ? indexOf(CATALOG.decals, l.decal) + 1 : 0, 5);
     writeFlags(out, CATALOG.paints, p.cosmeticsOwned, bits.paints);
@@ -159,6 +163,7 @@ export function makeSaveCode(p: Profile, version: CodeVersion = CODE_VERSION): s
   if (version >= 4) writeGarage(out, p);
   if (version >= 4) writeStars(out, p, COUNT_BITS[4].levels);
   if (version >= 5) writeWorkshop(out, p);
+  if (version >= 5) writeHome(out, p);
 
   // In front: the code version and a checksum of everything after it.
   // The total is padded to a whole number of letters (5 bits each).
@@ -269,6 +274,7 @@ export function readSaveCode(code: string, slot: 1 | 2): CodeResult {
     if (version >= 4) readGarage(r, profile);
     if (version >= 4) readStars(r, profile, COUNT_BITS[4].levels);
     if (version >= 5) readWorkshop(r, profile);
+    if (version >= 5) readHome(r, profile);
     fillInTheRest(profile);
     repairMilestones(profile); // counts start from what the earned paints and stickers prove
     return { ok: true, profile };
@@ -314,6 +320,8 @@ function fillInTheRest(p: Profile): void {
   repairPieces(p);
   repairGizmos(p);
   repairFlights(p);
+  repairPlating(p);
+  for (const progress of [p.campaign, sn]) repairLostStars(progress, starLevels(WORLDS, LEVELS));
 }
 
 // --- Version 3: Supernova --------------------------------------------------------------
@@ -568,6 +576,29 @@ function readWorkshop(r: BitReader, p: Profile): void {
       if (n > 0 && list[i]) p.flights[list[i]] = n;
     }
   }
+}
+
+// --- Version 5: plating and Lost Stars ---------------------------------------------------------
+
+/**
+ *   1 bit    anything to say?   ...and only if there is:
+ *   4 bits   how many platings are bought (src/data/platings.ts)
+ *   flags    the levels whose Lost Star is home (7-bit count), in the campaign
+ *            and then, only if it's unlocked, the same for Supernova
+ */
+function writeHome(out: BitWriter, p: Profile): void {
+  const lists = starLists(p).map((progress) => progress.lostStars ?? []);
+  const anything = p.loadout.plating > 0 || lists.some((list) => list.length > 0);
+  out.write(anything ? 1 : 0, 1);
+  if (!anything) return;
+  out.write(range(p.loadout.plating, 0, 15), 4);
+  for (const list of lists) writeFlags(out, CATALOG.levels, list, 7);
+}
+
+function readHome(r: BitReader, p: Profile): void {
+  if (r.read(1) === 0) return;
+  p.loadout.plating = r.read(4);
+  for (const progress of starLists(p)) progress.lostStars = readFlags(r, CATALOG.levels, 7);
 }
 
 // --- Little helpers ------------------------------------------------------------------

@@ -51,6 +51,8 @@ const SYNTHS: Record<string, Synth> = {
   'sfx-boost-zoom-juice': { wave: 'square', from: 500, to: 2200, secs: 0.3, vol: 0.07 },
   'sfx-close-call': { wave: 'sine', from: 1500, to: 2300, secs: 0.05, vol: 0.05, minGap: 0.08 },
   'sfx-unlock': { wave: 'triangle', from: 520, to: 1560, secs: 0.5, vol: 0.14 },
+  'sfx-star-free': { wave: 'sine', from: 620, to: 2480, secs: 0.9, vol: 0.2 },
+  'sfx-lava-spurt': { wave: 'noise', from: 260, to: 1900, secs: 0.5, vol: 0.16, minGap: 0.2 },
   // Spark Runners 2: new cannons, ship moves, lanterns, the Streak meter and Magpie Bots
   'sfx-zap': { wave: 'sawtooth', from: 1700, to: 420, secs: 0.07, vol: 0.035, minGap: 0.07 },
   'sfx-boomerang': { wave: 'triangle', from: 380, to: 820, secs: 0.16, vol: 0.07, minGap: 0.1 },

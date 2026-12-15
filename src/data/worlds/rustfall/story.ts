@@ -1,29 +1,28 @@
 /**
- * THE STORY: Spark Runners 2's opening, then a flashback to Rustfall.
+ * THE STORY, CHAPTER 1: Rustfall by Night.
  *
  * It's Freedom Day, a year after Spark Runners 1, and the stars start
- * switching off. Then robots crash the party and switch that off too! The
- * first level, Party Crashers, is Rustfall by Night (Chapter 1).
- *
- * The trail leads to the old canyon, so {mentor} tells you how it all began:
- * Spark Runners 1's other Rustfall levels, kept as a flashback until the
- * rest of Chapter 1 replaces them (milestone S4, design/sequel/spark-runners-2.md).
+ * switching off. Then robots crash the party and switch that off too! You
+ * find out who's collecting shiny things, and where they went next.
  *
  * Each scene plays once, at the right moment:
  *   prologue            → after you make a new pilot
  *   <level>-before      → the first time you launch that level
  *   <level>-after       → the first time you clear it
  *
+ * After Party Crashers the trail splits (Lantern Canyon or Scrap Storm), so
+ * those two stories must make sense in either order, or if you skip one.
+ *
  * Rules for writing lines (the tests check the first one):
  *   - 12 words or fewer per line.
  *   - Every scene has at least one joke.
- *   - Emperor Null and Scrapjaw talk in CAPITALS. They're robots. Loud ones.
+ *   - Robots talk in CAPITALS. (Except {droid}, and Dot, who is very small.)
+ *   - Countess Candela is grand and dramatic, but never mean. She thinks she's helping!
  *   - {pilot}, {droid} and {mentor} are swapped for their names.
  */
 import type { StoryScene } from '../../types';
 
-const NIGHT = 'Chapter 1: Rustfall by Night';
-const CH1 = 'Flashback: Rustfall';
+const CH1 = 'Chapter 1: Rustfall by Night';
 
 export const RUSTFALL_STORY: StoryScene[] = [
   {
@@ -44,10 +43,10 @@ export const RUSTFALL_STORY: StoryScene[] = [
     ],
   },
 
-  // --- Rustfall 1: Party Crashers (Rustfall by Night) -------------------------------------
+  // --- Rustfall 1: Party Crashers ---------------------------------------------------------
   {
     id: 'rustfall-1-before',
-    chapter: NIGHT,
+    chapter: CH1,
     title: 'Party Crashers',
     place: 'rustfall',
     lines: [
@@ -59,41 +58,42 @@ export const RUSTFALL_STORY: StoryScene[] = [
   },
   {
     id: 'rustfall-1-after',
-    chapter: NIGHT,
-    title: 'Shiny Thieves',
+    chapter: CH1,
+    title: 'Two Trails',
     place: 'hangar',
     lines: [
       { who: 'mentor', mood: 'happy', text: 'Nice flying, {pilot}. The party is back on!' },
       { who: 'droid', mood: 'worried', text: 'Those Magpie Bots stole my favorite bolt. It was shiny.' },
       { who: 'mentor', text: "Magpies never steal for themselves. Somebody's collecting shiny things." },
       { who: 'pilot', text: 'Shiny things... like stars?' },
-      { who: 'mentor', text: 'Spend that scrap in the Hangar. Bigger guns, kid.' },
+      { who: 'mentor', text: 'Their tracks split in two: the canyon, or the storm.' },
+      { who: 'droid', mood: 'panic', text: 'Dark hole or thunder. Can I pick the sofa?' },
     ],
   },
 
-  // --- Rustfall 2: Crawler Canyon ---------------------------------------------------------
+  // --- Rustfall 2: Lantern Canyon ---------------------------------------------------------
   {
     id: 'rustfall-2-before',
     chapter: CH1,
-    title: 'Into the Canyon',
+    title: 'Lantern Canyon',
     place: 'rustfall',
     lines: [
-      { who: 'mentor', text: 'They flew to the old canyon. Remember our first trip?' },
-      { who: 'droid', mood: 'worried', text: 'Flashback time! Everybody look at the ceiling and go wobbly.' },
-      { who: 'mentor', text: "Null's crawlers are digging in the canyon. Ground robots." },
-      { who: 'droid', mood: 'worried', text: 'Robots on the ground AND in the sky? Rude.' },
-      { who: 'pilot', text: 'Then we scrap both. Twice.' },
+      { who: 'mentor', text: 'Robots with nets are down there. Catching glow-bugs.' },
+      { who: 'droid', mood: 'worried', text: 'In JARS? Glow-bugs hate jars. They told me. In blinks.' },
+      { who: 'mentor', text: 'Scrap a Catcher and its bugs will light your way.' },
+      { who: 'pilot', text: 'Free the bugs. Bonk the robots. My favorite list.' },
     ],
   },
   {
     id: 'rustfall-2-after',
     chapter: CH1,
-    title: 'The Magnet Crane',
-    place: 'rustfall',
+    title: 'A Fancy Label',
+    place: 'hangar',
     lines: [
-      { who: 'null', mood: 'worried', text: 'A JUNKYARD KID IS BEATING MY ARMY? UNACCEPTABLE.' },
-      { who: 'null', mood: 'happy', text: 'SEND THE MAGNET CRANE. IT LOVES SHINY SHIPS.' },
-      { who: 'droid', mood: 'panic', text: 'We ARE a shiny ship! Why did we polish it?!' },
+      { who: 'droid', mood: 'happy', text: 'Every bug is free! One is asleep on my head.' },
+      { who: 'pilot', text: 'This jar has a label. "Property of the Countess."' },
+      { who: 'mentor', mood: 'worried', text: 'A Countess? Nobody on Rustfall is that fancy.' },
+      { who: 'droid', text: 'I own a bow tie. I am a little bit fancy.' },
     ],
   },
 
@@ -104,7 +104,7 @@ export const RUSTFALL_STORY: StoryScene[] = [
     title: 'Scrap Storm',
     place: 'rustfall',
     lines: [
-      { who: 'mentor', mood: 'worried', text: "A scrap storm's coming. That crane is hiding inside it." },
+      { who: 'mentor', mood: 'worried', text: 'Somebody switched the old Magnet Crane back on.' },
       { who: 'mentor', text: "If it pulls you in, fly away hard. Don't argue." },
       { who: 'droid', text: 'I never argue with magnets. They always stick to their point.' },
     ],
@@ -112,68 +112,74 @@ export const RUSTFALL_STORY: StoryScene[] = [
   {
     id: 'rustfall-3-after',
     chapter: CH1,
-    title: 'A Clue',
+    title: 'Guard Duty',
     place: 'hangar',
     lines: [
       { who: 'droid', mood: 'happy', text: 'The crane is down! I take back every scream.' },
-      { who: 'mentor', text: "Its chip says it takes orders from Scrapjaw's Den." },
-      { who: 'mentor', mood: 'worried', text: "Scrapjaw is Null's boss on Rustfall. Big jaw. Bad manners." },
-      { who: 'pilot', text: "Then that's where we're going." },
+      { who: 'mentor', text: 'It was guarding one tiny lamp. With a bow on it.' },
+      { who: 'pilot', text: 'Who puts a bow on a lamp?' },
+      { who: 'droid', mood: 'happy', text: 'Somebody who really, REALLY likes lamps.' },
     ],
   },
 
-  // --- Rustfall 4: Scrapjaw's Den ---------------------------------------------------------
+  // --- Rustfall 4: The Prize Machine ------------------------------------------------------
   {
     id: 'rustfall-4-before',
     chapter: CH1,
-    title: "Scrapjaw's Den",
+    title: 'The Prize Machine',
     place: 'rustfall',
     music: 'den',
     lines: [
-      { who: 'scrapjaw', text: 'CHOMP. I EAT SHIPS FOR BREAKFAST. AND LUNCH. AND SNACKS.' },
-      { who: 'droid', mood: 'worried', text: 'Does he ever eat vegetables? That could be his weakness.' },
-      { who: 'mentor', text: 'Fill your Spark meter, then tap Spark Burst. Kaboom.' },
-      { who: 'pilot', text: "Rustfall is our home. Let's take it back." },
+      { who: 'mentor', text: 'The old fairground. That claw machine never gave me a thing.' },
+      { who: 'droid', mood: 'worried', text: 'It is walking, {mentor}. Claw machines should not walk.' },
+      { who: 'mentor', text: "It's got the star in its prize box. Padlocked." },
+      { who: 'pilot', text: "Then let's win it back. Got any coins?" },
+      { who: 'droid', mood: 'happy', text: 'I have one button and half a biscuit!' },
     ],
   },
   {
     id: 'rustfall-4-after',
     chapter: CH1,
-    title: 'Rustfall Is Free',
+    title: 'The Countess',
     place: 'hangar',
     music: 'title',
     lines: [
-      { who: 'droid', mood: 'happy', text: 'Scrapjaw is scrap! Rustfall is free!' },
-      { who: 'mentor', mood: 'happy', text: "Proud of you, {pilot}. Don't tell anyone I said that." },
-      { who: 'null', mood: 'worried', text: 'MY BEST JUNKYARD ROBOT... BEATEN BY A TAPE SHIP?' },
-      { who: 'null', text: 'ENJOY YOUR LITTLE PLANET. THE REST OF THE GALAXY IS MINE.' },
-      { who: 'droid', mood: 'worried', text: 'The REST of the galaxy? That sounds like a lot.' },
-      { who: 'mentor', text: "Then we chase him. First stop: the ice moon, Frostline." },
-      { who: 'droid', mood: 'worried', text: 'Ice moon? Nobody told me to pack a scarf!' },
+      { who: 'droid', mood: 'happy', text: 'We beat the claw machine! Nobody EVER beats those!' },
+      { who: 'candela', text: 'WHO IS MAKING ALL THAT NOISE NEAR MY LOVELY LIGHTS?' },
+      { who: 'pilot', text: 'Who are YOU?' },
+      { who: 'candela', mood: 'happy', text: 'COUNTESS CANDELA! RESCUER OF LIGHTS! I BROUGHT MY OWN CURTAIN.' },
+      { who: 'candela', mood: 'worried', text: 'YOU LET THAT STAR GO? IN THE DARK? ALL BY ITSELF?' },
+      { who: 'candela', text: 'THE GLOW-BUGS AT THE BOG SHALL BE SAFE WITH ME!' },
+      { who: 'droid', mood: 'worried', text: 'She was polite. And sparkly. I am very confused.' },
+      { who: 'mentor', text: 'Glowshroom Bog, then. Bring boots, {pilot}.' },
     ],
-    ending: 'End of Chapter 1\nNext stop: Frostline!',
+    ending: 'End of Chapter 1\nNext stop: Glowshroom Bog!',
   },
+
+  // --- Secret: Scrapjaw's Snack Bar -------------------------------------------------------
   {
     id: 'rustfall-vault-before',
     chapter: CH1,
-    title: 'Secret: The Junk Vault',
+    title: "Secret: Scrapjaw's Snack Bar",
     place: 'rustfall',
     lines: [
-      { who: 'droid', mood: 'happy', text: 'All three gold drones! A secret door just opened!' },
-      { who: 'mentor', text: 'The Junk Vault. I hid my best scrap in there.' },
-      { who: 'mentor', mood: 'happy', text: 'Grab all you can carry. Then grab some more.' },
-      { who: 'droid', text: "I'll keep it secret. My lips are sealed. I don't have lips." },
+      { who: 'droid', mood: 'panic', text: 'That is SCRAPJAW! He ate half our ship last year!' },
+      { who: 'scrapjaw', text: 'I AM GOOD NOW. I RUN A SNACK BAR. LOOK. NAPKINS.' },
+      { who: 'scrapjaw', text: 'I ONLY EAT SNACKS. AND ONE SPOON. IT WAS AN ACCIDENT.' },
+      { who: 'mentor', mood: 'worried', text: 'Robots are after his buns. Help him out, {pilot}.' },
+      { who: 'scrapjaw', text: 'IF I GET HUNGRY... JUST BONK ME. I WILL UNDERSTAND.' },
     ],
   },
   {
     id: 'rustfall-vault-after',
     chapter: CH1,
-    title: 'Treasure!',
+    title: 'Sorry About That',
     place: 'hangar',
     lines: [
-      { who: 'droid', mood: 'happy', text: 'So much scrap! Can I roll around in it?' },
-      { who: 'mentor', text: "Spend it well, {pilot}. Null won't wait forever." },
-      { who: 'pilot', text: 'First stop: the Hangar!' },
+      { who: 'scrapjaw', text: 'SORRY. YOUR SHIP LOOKED LIKE A VERY BIG SANDWICH.' },
+      { who: 'droid', mood: 'happy', text: 'I get that a lot! Friends?' },
+      { who: 'scrapjaw', text: 'FRIENDS. SNACKS ARE FREE. PLEASE BRING BACK THE SPOON.' },
+      { who: 'mentor', mood: 'happy', text: 'Best soup on Rustfall. Only a bit crunchy.' },
     ],
   },
 ];

@@ -105,8 +105,8 @@ export function worldsFor(p: Profile, worlds: World[]): World[] {
   return isPlaying(p) ? worlds : worlds.filter((w) => !w.supernovaOnly);
 }
 
-/** Memory Chips found in either mode (the Chips screen shows them all). */
-export function chipsFound(p: Profile): string[] {
+/** Night-Light Logs found in either mode (the Chips screen shows them all). */
+export function logsFound(p: Profile): string[] {
   const all = [...p.campaign.memoryChips];
   for (const id of p.supernova.memoryChips) if (!all.includes(id)) all.push(id);
   return all;

@@ -28,11 +28,11 @@ export function shouldPlay(storySeen: string[], sceneId: string | undefined): sc
   return !!sceneId && !storySeen.includes(sceneId);
 }
 
-/** Friends stand on the left, baddies on the right. */
+/** You and your crew stand on the left. Everybody you meet stands on the right. */
 export function sideOf(who: Speaker): 'left' | 'right' {
   if (who === 'nul1') return 'right'; // after his reboot, NUL-1 stands right where Emperor Null stood
   if (who === 'static') return 'right'; // Static Prime, from the Far Rift
-  return who === 'null' || who === 'scrapjaw' ? 'right' : 'left';
+  return ['null', 'scrapjaw', 'candela', 'vega', 'dot'].includes(who) ? 'right' : 'left';
 }
 
 /** The portrait picture for a speaker. The pilot uses their own avatar. */
@@ -42,6 +42,9 @@ export function portraitKey(who: Speaker, mood: StoryMood, avatar: string): stri
   if (who === 'scrapjaw') return 'portrait-scrapjaw-neutral';
   if (who === 'null') return `portrait-null-${mood === 'panic' ? 'worried' : mood}`;
   if (who === 'nul1') return `portrait-nul1-${mood === 'worried' || mood === 'panic' ? 'worried' : 'happy'}`;
+  if (who === 'candela') return `portrait-candela-${mood === 'panic' ? 'worried' : mood}`;
+  if (who === 'vega') return `portrait-vega-${mood === 'worried' || mood === 'panic' ? 'worried' : 'happy'}`;
+  if (who === 'dot') return `portrait-dot-${mood === 'worried' || mood === 'panic' ? 'worried' : 'happy'}`;
   if (who === 'static') return `portrait-static-prime-${mood === 'panic' ? 'worried' : mood}`;
   return `portrait-droid-${mood}`;
 }

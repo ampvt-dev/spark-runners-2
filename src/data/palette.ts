@@ -25,6 +25,13 @@ export const PALETTE = {
 /** One accent color per world, for scenery edges, briefing art and map nodes. Add each new world's color here. */
 export const WORLD_ACCENT = {
   rustfall: 0xc78458,
+  glowshroom: 0x8fe36b, // glow-bug green
+  emberforge: 0xff8a3c, // ember orange
+  carnival: 0xffd84d, // light-bulb yellow
+  cloudtop: 0x7fb2ff, // dusk blue
+  geode: 0xb48cff, // crystal violet
+  ark: 0xffc46b, // candle gold
+  darkdrawer: 0xfff0c2, // night-light cream
 } as const;
 
 /** Turns 0xRRGGBB into "#RRGGBB" (for documents and CSS). */

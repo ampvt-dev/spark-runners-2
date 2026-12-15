@@ -92,17 +92,17 @@ describe('save codes', () => {
     expect(back.campaign.levelsOpen).toContain('rustfall-vault');
   });
 
-  it('bring back paint, stickers (worn and owned) and Memory Chips', () => {
+  it('bring back paint, stickers (worn and owned) and Night-Light Logs', () => {
     const p = veteran();
     p.cosmeticsOwned = ['paint.sky-blue', 'decal.zap', 'paint.robot-chrome'];
     p.loadout.paint = 'paint.robot-chrome';
     p.loadout.decal = 'decal.zap';
-    p.campaign.memoryChips = ['chip-2'];
+    p.campaign.memoryChips = ['log-2'];
     const back = roundTrip(p);
     expect(back.loadout.paint).toBe('paint.robot-chrome');
     expect(back.loadout.decal).toBe('decal.zap');
     expect(back.cosmeticsOwned).toEqual(expect.arrayContaining(p.cosmeticsOwned)); // plus any earned on the way back in
-    expect(back.campaign.memoryChips).toEqual(['chip-2']);
+    expect(back.campaign.memoryChips).toEqual(['log-2']);
   });
 
   it('bring back a pilot with no sticker on', () => {
@@ -175,7 +175,7 @@ describe('save codes', () => {
     expect(CATALOG.secrets.slice(0, 1)).toEqual(['rustfall-2-glints']);
     expect(CATALOG.paints.slice(0, 2)).toEqual(['paint.amber', 'paint.rocket-red']);
     expect(CATALOG.decals.slice(0, 2)).toEqual(['decal.star', 'decal.zap']);
-    expect(CATALOG.chips.slice(0, 3)).toEqual(['chip-1', 'chip-2', 'chip-3']);
+    expect(CATALOG.chips.slice(0, 2)).toEqual(['log-1', 'log-2']);
   });
 
 });

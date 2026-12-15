@@ -46,6 +46,9 @@ const NAME_COLORS: Record<Speaker, string> = {
   scrapjaw: '#FF9F8F',
   nul1: '#C9B6FF', // soft violet: Emperor Null after his reboot
   static: '#C7B6FF',
+  candela: '#FFB98A', // Countess Candela: candlelight
+  dot: '#FFF3C4', // Dot, the little night-light
+  vega: '#7CF2C9', // Vega Vroom: her ship's stripe
 };
 const LETTERS_PER_SEC = 45;
 const PORTRAIT = 300;
@@ -265,7 +268,13 @@ export class StoryScene extends Phaser.Scene {
       case 'nul1':
         return 'NUL-1';
       case 'static':
-        return 'Static Prime';
+        return 'Static';
+      case 'candela':
+        return 'Countess Candela';
+      case 'dot':
+        return 'Dot';
+      case 'vega':
+        return 'Vega Vroom';
     }
   }
 }

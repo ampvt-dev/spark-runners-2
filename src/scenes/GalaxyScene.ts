@@ -2,7 +2,7 @@
  * THE GALAXY MAP: every world on one screen.
  *
  * Open worlds show their name and how far you've got (levels cleared,
- * secrets still hidden, Memory Chips found). Worlds you can't reach yet are
+ * secrets still hidden, Night-Light Logs found). Worlds you can't reach yet are
  * a dark "???" planet. Tap an open world to see its levels.
  * A hidden world (the Junk Dimension) is off the flight path: a "???" planet
  * that says how many more secrets you need, until you've found enough.
@@ -27,7 +27,7 @@
 import Phaser from 'phaser';
 import { GAME_W, setupCamera } from '../config/display';
 import { LEVELS } from '../data/levels';
-import { MEMORY_CHIPS } from '../data/memoryChips';
+import { NIGHT_LOGS } from '../data/nightLogs';
 import { PALETTE, WORLD_ACCENT } from '../data/palette';
 import type { World } from '../data/types';
 import { WORLDS } from '../data/worlds';
@@ -86,9 +86,9 @@ export class GalaxyScene extends Phaser.Scene {
     const p = activeProfile();
     const worlds = worldsFor(p, WORLDS); // the Far Rift only shows in Supernova
     if (p.supernova.unlocked) this.supernovaSwitch(pinTop(m, 116));
-    else addText(this, cx, pinTop(m, 112), "Emperor Null's robots are everywhere. Pick a world!", 22, '#E8DCCB');
+    else addText(this, cx, pinTop(m, 112), "Somebody is switching off the stars. Pick a world!", 22, '#E8DCCB');
     new Button(this, 100, pinTop(m, 60), '< Hangar', () => this.scene.start('Hangar'), { width: 170, height: 60, size: 22, style: 'quiet' });
-    new Button(this, GAME_W - 100, pinTop(m, 60), 'Chips', () => this.scene.start('Chips'), { width: 170, height: 60, size: 22 });
+    new Button(this, GAME_W - 100, pinTop(m, 60), 'Logs', () => this.scene.start('NightLogs'), { width: 170, height: 60, size: 22 });
 
     this.drawStars();
     const spots = galaxySpots(worlds.length, GAME_W, spread(m, 235), spread(m, 815));
@@ -163,7 +163,7 @@ export class GalaxyScene extends Phaser.Scene {
     const p = activeProfile();
     const progress = progressOf(p);
     const open = isWorldOpen(progress, worldsFor(p, WORLDS), world);
-    const stats = worldStats(progress, world, LEVELS, MEMORY_CHIPS);
+    const stats = worldStats(progress, world, LEVELS, NIGHT_LOGS);
     const finished = stats.done === stats.total;
     const r = 64;
 
@@ -190,7 +190,7 @@ export class GalaxyScene extends Phaser.Scene {
       this.label(x, y + r + 26, world.name, 28, '#FFFFFF');
       const bits = [`${stats.done}/${stats.total} levels`];
       if (stats.secretsLeft > 0) bits.push(`${stats.secretsLeft} secret${stats.secretsLeft === 1 ? '' : 's'} left`);
-      if (stats.chipsTotal > 0) bits.push(`${stats.chipsFound}/${stats.chipsTotal} chips`);
+      if (stats.logsTotal > 0) bits.push(`${stats.logsFound}/${stats.logsTotal} logs`);
       // Two short lines, so the stats fit beside the other planets
       const line = `${bits[0]}\n${bits.slice(1).join(' · ')}`;
       this.label(x, y + r + 58, line.trim(), 18, '#B9AECB', 0.25);

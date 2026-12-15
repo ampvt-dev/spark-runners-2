@@ -11,6 +11,9 @@
  * A Star level (src/systems/stars.ts) pays a bigger clear bonus, plus a
  * one-time bonus the first time you clear that star. A gold line says so.
  *
+ * Freed this level's LOST STAR (src/systems/lostStars.ts)? It comes home now, and
+ * a glowing line says so. Missed it? A quiet line tells you there's one to find.
+ *
  * Dodging pays (src/systems/closeCalls.ts): scrap for each close call, and
  * "Untouchable!" for a level where nothing hit you at all. A run that earns
  * a paint or sticker (src/systems/milestones.ts) gets a gold line too.
@@ -35,10 +38,11 @@ import { activeProfile, commit } from '../game/session';
 import { breakIsDue, startBreak, timeIsUpNow } from '../game/playClock';
 import { payout, starExtraScrap } from '../systems/economy';
 import { clearStars, starLine } from '../systems/stars';
+import { bringStarHome, starsHome } from '../systems/lostStars';
 import { countRun } from '../systems/milestones';
 import { earnedNews } from '../ui/earnedNews';
 import { PALETTE } from '../data/palette';
-import { isLevelOpen, isWorldFinale, nextLevel, unlockedBy, updateCampaignBeaten, worldOf } from '../systems/unlocks';
+import { forksAfter, isLevelOpen, isWorldFinale, nextLevel, unlockedBy, updateCampaignBeaten, worldOf } from '../systems/unlocks';
 import { NEWS_SCENES, isPlaying, progressOf, supernovaClear, worldsFor } from '../systems/supernova';
 import { showAllDoneCard, showStretchCard } from '../ui/playTimeCards';
 import { addText, Button, coverScreen, fitImage, panel } from '../ui/widgets';
@@ -81,6 +85,8 @@ export class ResultsScene extends Phaser.Scene {
     const firstClear = !progress.levelsDone.includes(level.id);
     if (firstClear) progress.levelsDone.push(level.id);
     const beatCampaign = !isPlaying(profile) && updateCampaignBeaten(profile); // true only the very first time Emperor Null is beaten
+    const starHome = !!report.starFree && bringStarHome(progress, level.id); // the first time only
+    const starMissed = !!report.hasStar && !starsHome(progress).includes(level.id);
     delete progress.checkpoint;
     const news = isPlaying(profile) ? supernovaClear(profile, level.id) : null; // the Far Rift, or the true ending!
     // Lifetime counts, and any paint or sticker they've just earned (src/systems/milestones.ts)
@@ -198,9 +204,11 @@ export class ResultsScene extends Phaser.Scene {
     // With new parts showing there's room for one: an earned paint wins, then a buddy who grew.
     const finale = isWorldFinale(level.id, WORLDS) ? `You cleared all of ${worldOf(level.id, WORLDS)?.name}!` : null;
     const lines: ((y: number) => void)[] = [];
+    if (starHome) lines.push((at) => this.starHomeLine(at, starsHome(progress).length));
     if (earned.length > 0) lines.push((at) => earnedNews(this, cx, at, earned));
     if (grew) lines.push((at) => grewNews(this, cx, at, grew, mateLevel(flightsWith(profile, grew.id))));
     if (finale) lines.push((at) => addText(this, cx, at, finale, 26, '#FFD277'));
+    if (starMissed) lines.push((at) => addText(this, cx, at, 'The Star Catcher got away! Fly again to free its star.', 22, '#B9AECB'));
     if (newParts.length > 0) lines[0]?.(newParts.length <= 4 ? 806 : 792);
     else lines.forEach((show, i) => show(690 + i * 54));
     if (beatCampaign) {
@@ -218,7 +226,9 @@ export class ResultsScene extends Phaser.Scene {
       new Button(this, cx + 150, y, label, () => playStories(this, [after], home), { width: 270, height: 88, size: 30, style: 'go' });
     } else if (next) {
       new Button(this, cx - 150, y, 'Hangar', toHangar, { width: 270, height: 88, size: 32, style: newParts.length ? 'go' : 'normal' });
-      new Button(this, cx + 150, y, 'Next level', () => toLevel(next), { width: 270, height: 88, size: 32, style: newParts.length ? 'normal' : 'go' });
+      // The trail splits here? Off to the map, to pick a path
+      if (forksAfter(level.id, worlds)) new Button(this, cx + 150, y, 'Pick a path', () => playStories(this, [after], 'Missions'), { width: 270, height: 88, size: 30, style: newParts.length ? 'normal' : 'go' });
+      else new Button(this, cx + 150, y, 'Next level', () => toLevel(next), { width: 270, height: 88, size: 32, style: newParts.length ? 'normal' : 'go' });
     } else {
       // The very end of the trail, or a secret level
       new Button(this, cx - 150, y, 'Play again', () => toLevel(level.id, stars), { width: 270, height: 88, size: 30 });
@@ -230,6 +240,14 @@ export class ResultsScene extends Phaser.Scene {
       if (timeIsUpNow()) this.allDone(toHangar);
       else if (breakIsDue()) this.stretch();
     });
+  }
+
+  /** "Lost Star is home!", with the star bobbing beside it. */
+  private starHomeLine(y: number, total: number): void {
+    const line = addText(this, GAME_W / 2 + 28, y, `A Lost Star is home! That's ${total} so far.`, 26, '#FFE9A8');
+    const star = fitImage(addArt(this, line.x - line.width / 2 - 32, y, 'pickup-lost-star'), 52);
+    this.tweens.add({ targets: star, angle: { from: -10, to: 10 }, scale: star.scale * 1.15, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    playSound(this, 'sfx-star-free');
   }
 
   /** "Star 2 cleared! +150 extra scrap", with that many gold stars in front. */

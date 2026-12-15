@@ -19,6 +19,9 @@ export interface PathParams {
 export const GROUND_SPEED = 70;
 
 const SWOOP_DEPTH = 640; // how far down a swooper comes before turning back up
+/** The 'loiter' path: how far down it comes, and how long it stays. */
+const LOITER_Y = 310;
+export const LOITER_SECS = 20;
 const HOVER_STOP = 300; // how far down a hovering robot comes before slowing to a crawl
 const DIVE_STOP = 260; // how far down a diver comes before it stops to shoot
 const DIVE_PAUSE = 0.9; // seconds it waits there
@@ -92,6 +95,15 @@ export function pathOffset(path: PathName, t: number, p: PathParams): Point {
       const x = tickX(n, p) + (tickX(n + 1, p) - tickX(n, p)) * hop;
       return { x, y: step * (n + hop) };
     }
+    case 'loiter': {
+      // Comes down, weaves from side to side for a good while (looking for lights
+      // to catch), then zooms off up the screen.
+      const down = Math.min(LOITER_Y, p.speed * 2.4 * t);
+      const leaving = Math.max(0, t - LOITER_SECS);
+      const x = Math.sin(t * 0.75) * p.wobble * p.side;
+      return { x, y: down + Math.sin(t * 1.7) * 34 - leaving * leaving * 260 };
+    }
+
     case 'parked':
       // Sits perfectly still ON the ground, so it scrolls past exactly as fast
       // as the ground does (ground targets: heaps, turrets and little bases).

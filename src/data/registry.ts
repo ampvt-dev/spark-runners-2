@@ -11,7 +11,7 @@ import { ITEMS } from './items';
 import { BOSSES, ENEMIES, GROUND_TARGETS, LEVELS, SCENERY, STORY, WORLDS } from './worlds';
 import { groundRobot } from '../systems/groundTargets';
 import { SONGS } from './music';
-import { MEMORY_CHIPS } from './memoryChips';
+import { NIGHT_LOGS } from './nightLogs';
 
 function finder<T extends { id: string }>(list: T[], what: string) {
   return (id: string): T => {
@@ -35,8 +35,8 @@ export const getBoss = finder(BOSSES, 'boss');
 export const getLevel = finder(LEVELS, 'level');
 export const getWorld = finder(WORLDS, 'world');
 export const getSong = finder(SONGS, 'song');
-// Memory Chips play like story scenes, so they're found here too
-export const getStory = finder([...STORY, ...MEMORY_CHIPS.map((c) => c.scene)], 'story scene');
+// Night-Light Logs play like story scenes, so they're found here too
+export const getStory = finder([...STORY, ...NIGHT_LOGS.map((l) => l.scene)], 'story scene');
 
 export function getScenery(id: string) {
   const found = SCENERY[id];

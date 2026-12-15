@@ -1,9 +1,9 @@
 /**
- * RUSTFALL, World 1: a desert planet made of junk. Home sweet home!
+ * RUSTFALL, World 1: a desert planet made of junk, with the lights out. Home sweet home!
  *
  * Everything Rustfall adds to the game, in one place:
  *   levels/    one file per level, plus helpers.ts (the wave shortcut)
- *   enemies.ts the Rustfall robots       bosses.ts  the Magnet Crane and Scrapjaw
+ *   enemies.ts the Rustfall robots       bosses.ts  the Magnet Crane, Clawdius and Scrapjaw
  *   story.ts   the prologue + Chapter 1  scenery.ts each level's background layers
  *   looks.ts   code-drawn grounds and props (the game loads it; see ../looks.ts)
  *
@@ -27,9 +27,10 @@ export const RUSTFALL: WorldModule = {
   world: {
     id: 'rustfall',
     name: 'Rustfall',
-    blurb: 'A desert planet made of junk. Home sweet home!',
-    backdrop: 'bg-rustfall-far',
+    blurb: 'Home sweet home! Somebody switched off the party.',
+    backdrop: 'bg-rustfall-night-far',
     levels: ['rustfall-1', 'rustfall-2', 'rustfall-3', 'rustfall-4'],
+    fork: { after: 'rustfall-1', paths: ['rustfall-2', 'rustfall-3'], then: 'rustfall-4' },
     secretLevels: ['rustfall-vault'],
   },
   // Only ever add to the END of this list: save codes number levels by their place in it.

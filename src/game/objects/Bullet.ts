@@ -23,7 +23,7 @@
  */
 import Phaser from 'phaser';
 import { GAME_W, GAME_H } from '../../config/display';
-import type { BoomerangStats, MissileStats, PopStats, ZapStats } from '../../data/types';
+import type { BoomerangStats, MissileStats, PopStats, WeaponStats, ZapStats } from '../../data/types';
 import { artScale, tex } from '../art';
 import { glowShot, wantsGlow, type GlowShot } from '../shotGlow';
 import { BLADE_LIFE, bladeSpeed, caught, comingBack, homeward } from '../../systems/boomerang';
@@ -47,6 +47,8 @@ export interface ShotOptions {
   splits?: number; // splits in two when it's done hitting; each half does this share of the damage
   big?: number; // this many times bigger, to look at AND to hit
   freeze?: number; // robots it hits are chilly for this many seconds
+  burn?: WeaponStats['burn']; // robots it hits catch fire (src/systems/elements.ts)
+  string?: boolean; // a boomerang on a string (the Yo-Yo Cannon)
 }
 
 /** A boomerang blade spins this many degrees a second. */
@@ -70,6 +72,8 @@ export class Bullet extends Phaser.GameObjects.Image {
   bounce = 0;
   splits = 0;
   freeze = 0;
+  burn: WeaponStats['burn'] | null = null;
+  string = false;
   topSpeed = 0; // a missile's or boomerang's full speed
   age = 0; // seconds since it was fired
   /** Robot bullets: it's passing close to the ship's heart (a close call, once it flies clear; src/systems/closeCalls.ts). */
@@ -220,6 +224,8 @@ export class BulletPool {
     b.bounce = opts.bounce ?? 0;
     b.splits = opts.splits ?? 0;
     b.freeze = opts.freeze ?? 0;
+    b.burn = opts.burn ?? null;
+    b.string = opts.string ?? false;
     b.topSpeed = Math.hypot(vx, vy);
     if (b.missile) {
       // A missile starts by creeping out of its tube

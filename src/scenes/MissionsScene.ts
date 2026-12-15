@@ -1,6 +1,9 @@
 /**
- * MISSIONS: the map of Rustfall. Pick a level and launch!
+ * MISSIONS: the map of one world. Pick a level and launch!
  *
+ *  - PICK A PATH: after a world's first level the trail splits in two. Clear
+ *    either path and the boss opens. (Come back for the other one's Lost Star!)
+ *  - A little star beside a level shows if its Lost Star is home yet.
  *  - Gold star = cleared.  Glowing = open.  Grey with a lock = not yet.
  *  - The boss level is the big skull-ish node at the end.
  *  - Secret levels sit off the trail. A "???" node appears once you've cleared
@@ -39,14 +42,15 @@ import { coop } from '../game/coop/coopSession';
 import { activeProfile } from '../game/session';
 import { timeIsUpNow } from '../game/playClock';
 import { crewLine, worldDifficulty } from '../systems/coop';
-import { currentWorld, isWorldOpen, secretSpot, trailSpots, type Spot } from '../systems/galaxy';
+import { currentWorld, forkSecretSpot, isWorldOpen, mapLinks, mapSpots, secretSpot, type Spot } from '../systems/galaxy';
+import { starHolder, starsHome } from '../systems/lostStars';
 import { isSecretLevel, secretSource } from '../systems/secrets';
 import { isLevelOpen } from '../systems/unlocks';
 import { isPlaying, progressOf, worldsFor } from '../systems/supernova';
 import type { Profile } from '../systems/save';
 import { pinBottom, pinTop, spread, type MenuLayout } from '../systems/screenLayout';
 import { showAllDoneCard } from '../ui/playTimeCards';
-import { addText, box, Button } from '../ui/widgets';
+import { addText, box, Button, fitImage } from '../ui/widgets';
 import { drawMenuBackground, menuBackgroundArt } from './menuBackground';
 import { starsCleared, starsToPlay, topStarOpen } from '../systems/stars';
 import { PICKER_W, pickStars, pickedStars, starMarks, starPicker } from '../ui/starPicker';
@@ -54,9 +58,7 @@ import { DroidTips } from '../ui/DroidTips';
 import { playStories, replayStory } from './StoryScene';
 
 /** Where a secret level sits, if not beside its level (see secretSpot in src/systems/galaxy.ts). */
-const SECRET_SPOTS: Record<string, Spot> = {
-  'rustfall-vault': { x: 650, y: 680 },
-};
+const SECRET_SPOTS: Record<string, Spot> = {};
 
 /** The world you looked at last, so coming back from a level shows the same map. */
 let lastWorldId: string | null = null;
@@ -107,7 +109,7 @@ export class MissionsScene extends Phaser.Scene {
     this.world = world;
     lastWorldId = world.id;
     // The trail runs up the screen (stretched taller on a phone)
-    this.spots = trailSpots(world.levels.length, spread(m, 230), spread(m, 650));
+    this.spots = mapSpots(world, spread(m, 230), spread(m, 650));
     const title = addText(this, GAME_W / 2, pinTop(m, 60), world.name, 56, '#FFD277');
     // A long world name (like The Junk Dimension) shrinks to fit between the two buttons
     const titleRoom = GAME_W - 400;
@@ -132,10 +134,10 @@ export class MissionsScene extends Phaser.Scene {
 
     // The trail between the nodes: dashes, gold where you've already been
     const g = this.add.graphics();
-    for (let i = 1; i < world.levels.length; i++) {
-      const a = this.spots[i - 1];
-      const b = this.spots[i];
-      const done = progress.levelsDone.includes(world.levels[i - 1]);
+    for (const [from, to] of mapLinks(world)) {
+      const a = this.spots[from];
+      const b = this.spots[to];
+      const done = progress.levelsDone.includes(world.levels[from]);
       g.fillStyle(done ? PALETTE.supernovaGold : 0x5a4e72, 1);
       const steps = 12;
       for (let s = 1; s < steps; s++) g.fillCircle(a.x + ((b.x - a.x) * s) / steps, a.y + ((b.y - a.y) * s) / steps, 5);
@@ -144,6 +146,13 @@ export class MissionsScene extends Phaser.Scene {
     // The level nodes, then any secret ones
     world.levels.forEach((id, i) => this.node(id, i));
     for (const id of world.secretLevels ?? []) this.secretNode(id, g);
+
+    // Standing at a fork? Say so, between the two paths
+    const fork = world.fork;
+    if (fork && progress.levelsDone.includes(fork.after) && !fork.paths.some((id) => progress.levelsDone.includes(id))) {
+      const sign = addText(this, GAME_W / 2, this.spots[world.levels.indexOf(fork.paths[0])].y - 8, 'Pick a\npath!', 30, '#FFD277');
+      this.tweens.add({ targets: sign, scale: 1.1, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    }
 
     // Start on the newest open level (or the checkpoint level, if there is one)
     const open = world.levels.filter((id) => isLevelOpen(progress, this.worlds, id));
@@ -175,6 +184,7 @@ export class MissionsScene extends Phaser.Scene {
     addText(this, x, y - 2, mark, !open ? 22 : level.boss ? 64 : 48, open ? '#FFFFFF' : '#7D7290');
     if (done) this.add.star(x + r * 0.7, y - r * 0.7, 5, 10, 24, 0xfff3b0).setStrokeStyle(4, PALETTE.outline);
     starMarks(this, x, y + r - 2, starsCleared(progress, id)); // a gold star for each Star level cleared
+    if (open && starHolder(level) !== 'nobody') this.lostStar(x - r * 0.78, y - r * 0.78, starsHome(progress).includes(id));
     addText(this, x, y + r + 26, level.name, 22, open ? '#FFFFFF' : '#7D7290');
 
     disc.setInteractive({ useHandCursor: true }).on('pointerup', () => {
@@ -185,6 +195,12 @@ export class MissionsScene extends Phaser.Scene {
       playSound(this, 'sfx-ui-tap');
       this.select(id);
     });
+  }
+
+  /** This level's Lost Star: glowing if you've brought it home, a dark little shape if it's still in a jar. */
+  private lostStar(x: number, y: number, home: boolean): void {
+    const star = fitImage(addArt(this, x, y, 'pickup-lost-star'), 46);
+    if (!home) star.setTintFill(0x2c2440).setAlpha(0.85);
   }
 
   /**
@@ -212,7 +228,7 @@ export class MissionsScene extends Phaser.Scene {
     const fixed = SECRET_SPOTS[id];
     // Its secret hides in another world (like the Junk Dimension's, in Rustfall)? Then it needs a fixed spot here.
     if (!from && !fixed) return;
-    const spot = fixed ? { x: fixed.x, y: spread(this.m, fixed.y) } : secretSpot(from!, GAME_W);
+    const spot = fixed ? { x: fixed.x, y: spread(this.m, fixed.y) } : (this.world.fork ? forkSecretSpot : secretSpot)(from!, GAME_W);
     const progress = progressOf(this.profile);
     const found = progress.secretsFound.includes(source.secret.id);
     if (!found && !progress.levelsDone.includes(source.level.id)) return; // not even a whisper yet

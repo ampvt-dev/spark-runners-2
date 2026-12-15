@@ -37,8 +37,8 @@ import { difficultyFor } from '../src/systems/supernova';
 import { SUPERNOVA_TOUGHNESS, TOUGHNESS, robotArmorMult, toughnessFor, toughnessOf } from '../src/systems/toughness';
 
 /** The campaign worlds in the order you fly them, then World 7. */
-const CAMPAIGN = ['rustfall', 'frostline', 'verdance', 'coral-deep', 'neon-bazaar', 'null-citadel'];
-const ALL_WORLDS = [...CAMPAIGN, 'far-rift'];
+const CAMPAIGN = ['rustfall', 'glowshroom', 'emberforge', 'carnival', 'cloudtop', 'geode', 'ark'];
+const ALL_WORLDS = CAMPAIGN;
 const DIFFICULTIES: DifficultyId[] = ['cadet', 'ace'];
 const TIERS = [1, 2, 3, 4, 5, 6, 7];
 
@@ -69,13 +69,11 @@ function gearedShip(maxTier: number, noseLevel: number, tailLevel = 3): PowerPar
 }
 
 describe('tiers', () => {
-  it('are written down once: Rustfall 1 up to the Null Citadel 6, the Far Rift 7', () => {
-    expect(CAMPAIGN.map(worldTier)).toEqual([1, 2, 3, 4, 5, 6]);
-    expect(worldTier('far-rift')).toBe(7);
-    expect(SUPERNOVA_TIER).toBe(7);
-    // The Junk Dimension can open after Frostline, so its parts are a treat from the next tier up
-    expect(worldTier('junk-dimension')).toBe(3);
-    expect(Object.keys(WORLD_TIERS).sort()).toEqual([...ALL_WORLDS, 'junk-dimension'].sort());
+  it('are written down once: Rustfall 1 up to the Lantern Ark 7', () => {
+    expect(CAMPAIGN.map(worldTier)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(SUPERNOVA_TIER).toBe(8);
+    expect(worldTier('darkdrawer')).toBe(6);
+    expect(Object.keys(WORLD_TIERS).sort()).toEqual([...ALL_WORLDS, 'darkdrawer'].sort());
   });
 
 });
@@ -133,15 +131,14 @@ describe('toughness', () => {
     for (let i = 1; i < ALL_WORLDS.length; i++) {
       expect(toughnessOf(ALL_WORLDS[i]), ALL_WORLDS[i]).toBeGreaterThan(toughnessOf(ALL_WORLDS[i - 1]));
     }
-    expect(toughnessOf('junk-dimension')).toBe(toughnessOf('verdance')); // the same tier
+    expect(toughnessOf('darkdrawer')).toBe(toughnessOf('geode')); // the same tier
     expect(toughnessOf('somewhere-new')).toBe(1);
     expect(Object.keys(TOUGHNESS).sort()).toEqual(Object.keys(WORLD_TIERS).sort());
   });
 
-  it('in Supernova, every world is at least as tough as the Null Citadel', () => {
-    expect(SUPERNOVA_TOUGHNESS).toBe(toughnessOf('null-citadel'));
+  it('in Supernova, every world is at least as tough as the Lantern Ark', () => {
+    expect(SUPERNOVA_TOUGHNESS).toBe(toughnessOf('ark'));
     for (const w of CAMPAIGN) expect(toughnessFor(w, true), w).toBe(SUPERNOVA_TOUGHNESS);
-    expect(toughnessFor('far-rift', true)).toBe(toughnessOf('far-rift'));
     for (const w of CAMPAIGN) expect(toughnessFor(w, false), w).toBe(toughnessOf(w));
   });
 
@@ -204,7 +201,7 @@ describe('suggested power for each world', () => {
     }
   });
 
-  it('a brand-new ship is ready for Rustfall, but must upgrade before Frostline and after', () => {
+  it('a brand-new ship is ready for Rustfall, but must upgrade before Glowshroom Bog and after', () => {
     for (const d of DIFFICULTIES) {
       const ship = newShipPower(d);
       expect(readiness(ship, suggestedPower('rustfall', d, false)), d).toBe('ready');

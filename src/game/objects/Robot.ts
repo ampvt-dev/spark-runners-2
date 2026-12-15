@@ -15,10 +15,12 @@
  * (src/game/CarrierBadge.ts), and always drops its power-up (src/systems/boosts.ts).
  *
  * LANTERNS are ground targets that light up instead of bursting (light()).
+ * MOTH DRONES are flown by src/game/Moths.ts.
+ * A robot that's WEAK to fire, frost or zap wears a little icon (src/systems/elements.ts).
  * THIEVES (Magpie Bots) are flown by src/game/Magpies.ts, not by a path.
  */
 import Phaser from 'phaser';
-import type { BoostKind, Enemy, PathName } from '../../data/types';
+import type { BoostKind, Enemy, PathName, WeaponStats } from '../../data/types';
 import { CarrierBadge } from '../CarrierBadge';
 import { GAME_W, GAME_H } from '../../config/display';
 import { artScale, tex } from '../art';
@@ -27,6 +29,7 @@ import { fireAimed, fireFan, fireRing } from '../attacks';
 import { pathOffset } from '../../systems/paths';
 import { DIZZY_SPEED } from '../../systems/shipMoves';
 import { CHILL_SPEED } from '../../systems/gizmos';
+import { ELEMENTS, burnStep, ignite, type Burning } from '../../systems/elements';
 import type { BulletPool } from './Bullet';
 import { ELITE } from '../../systems/elites';
 
@@ -62,6 +65,8 @@ const ELITE_OUTLINE = 1.16;
 const FACES_MOTION: PathName[] = ['swoop', 'cross'];
 /** A dizzy robot looks washed out, like it's been staring at a lamp. */
 const DIZZY_TINT = 0xffe98a;
+/** A robot on fire glows orange. */
+const FIRE_TINT = 0xffa060;
 /** Chilly robots look a bit blue. */
 const CHILL_TINT = 0x8fd8ff;
 
@@ -99,6 +104,8 @@ export class Robot extends Phaser.GameObjects.Image {
   private flash = 0;
   private chillFor = 0; // seconds of being chilly (a Brr Box's shots): slow to fly and slow to shoot
   private dizzyFor = 0; // seconds of seeing stars (a Lantern Moth's Flare)
+  private fire: Burning | null = null; // it's burning (a fire gun's shots)
+  private weakIcon?: Phaser.GameObjects.Image; // what it's weak to, for everyone to see
 
   /** Sets up a pooled robot as a fresh one. */
   spawn(s: RobotSpawn): this {
@@ -116,6 +123,7 @@ export class Robot extends Phaser.GameObjects.Image {
     this.flash = 0;
     this.dizzyFor = 0;
     this.chillFor = 0;
+    this.fire = null;
     this.elite = s.elite === true;
     this.lit = false;
     this.fireIn = kind.attack.kind === 'none' ? Infinity : Phaser.Math.FloatBetween(...kind.attack.every) * 0.6;
@@ -143,6 +151,13 @@ export class Robot extends Phaser.GameObjects.Image {
       this.aura.setTexture(this.texture.key).setTintFill(ELITE.glow).setScale(this.scaleX * ELITE_OUTLINE).setDepth(this.depth - 0.5).setVisible(true);
     } else {
       this.aura?.setVisible(false);
+    }
+    if (kind.weakTo) {
+      const icon = ELEMENTS[kind.weakTo].icon;
+      if (!this.weakIcon) this.weakIcon = scene.add.image(0, 0, tex(scene, icon));
+      this.weakIcon.setTexture(tex(scene, icon)).setScale(artScale(scene, icon)).setDepth(14).setVisible(true); // (over the dark)
+    } else {
+      this.weakIcon?.setVisible(false);
     }
     this.carries = null; // (the level makes it a carrier afterwards, if it is one)
     this.badge?.hide();
@@ -177,13 +192,13 @@ export class Robot extends Phaser.GameObjects.Image {
     this.t += this.kind.ground ? dt : dt * slow; // (ground robots roll with the ground, dizzy or not)
     const before = { x: this.x, y: this.y };
     const speed = this.kind.ground || this.tag ? this.kind.speed : this.kind.speed * moveScale;
-    if (!this.kind.thief) {
+    if (!this.kind.thief && !this.kind.moth) {
       const off = pathOffset(this.path, this.t, { speed, wobble: this.kind.wobble, side: this.side, scroll: groundScroll });
       this.setPosition(this.origin.x + off.x, this.origin.y + off.y);
     }
 
     if (this.kind.spin) this.angle += this.kind.spin * dt;
-    else if (!this.kind.upright && !this.kind.thief && FACES_MOTION.includes(this.path)) {
+    else if (!this.kind.upright && !this.kind.thief && !this.kind.moth && FACES_MOTION.includes(this.path)) {
       // Point the nose (which faces down in the art) the way it's flying
       const vx = this.x - before.x;
       const vy = this.y - before.y;
@@ -196,6 +211,7 @@ export class Robot extends Phaser.GameObjects.Image {
     // The elite's gold outline follows it and gently pulses
     if (this.elite) this.aura?.setPosition(this.x, this.y).setRotation(this.rotation).setAlpha(0.45 + Math.sin(this.t * 6) * 0.2);
     if (this.carries) this.badge?.follow(this, this.t);
+    if (this.kind.weakTo) this.weakIcon?.setPosition(this.x - this.displayWidth * 0.4, this.y - this.displayHeight * 0.42 + Math.sin(this.t * 4) * 3);
     if (this.turret?.visible) {
       this.turret.setPosition(this.x, this.y);
       this.turret.setRotation(Math.atan2(player.y - this.y, player.x - this.x) - Math.PI / 2);
@@ -243,11 +259,31 @@ export class Robot extends Phaser.GameObjects.Image {
     this.chillFor = Math.max(this.chillFor, secs);
   }
 
+  /** How fast it's flying right now: 1 is normal, less when it's chilly or dizzy. */
+  get pace(): number {
+    return (this.dizzyFor > 0 ? DIZZY_SPEED : 1) * (this.chillFor > 0 ? CHILL_SPEED : 1);
+  }
+
+  /** A fire shot hit: it burns for a while. */
+  ignite(burn: NonNullable<WeaponStats['burn']>): void {
+    if (this.kind.lantern) return;
+    this.fire = ignite(this.fire, burn);
+  }
+
+  /** The fire burns on. Returns how much it hurts this frame (0 = it isn't burning). */
+  burnOn(dt: number): number {
+    if (!this.fire) return 0;
+    const { damage, fire } = burnStep(this.fire, dt);
+    this.fire = fire;
+    if (!fire) this.restoreTint();
+    return damage;
+  }
+
   private wobble(dt: number): void {
     this.dizzyFor -= dt;
     const over = this.dizzyFor <= 0;
     if (over) this.restoreTint();
-    if (this.kind.spin || this.kind.ground || this.kind.thief) return;
+    if (this.kind.spin || this.kind.ground || this.kind.thief || this.kind.moth) return;
     const lean = over ? 0 : Math.sin(this.dizzyFor * 16) * 0.22;
     if (!this.kind.upright && FACES_MOTION.includes(this.path)) this.rotation += lean;
     else this.setRotation(lean);
@@ -284,9 +320,10 @@ export class Robot extends Phaser.GameObjects.Image {
   }
 
   /** Takes damage. Returns true if this hit destroyed it. */
-  hit(damage: number): boolean {
+  hit(damage: number, flash = true): boolean {
     if (this.lit) return false; // already lit: nothing left to do to it
     this.armor -= damage;
+    if (!flash) return this.armor <= 0; // (burning: no white blink)
     this.flash = 0.06;
     this.setTintFill(0xffffff);
     this.turret?.setTintFill(0xffffff);
@@ -300,6 +337,7 @@ export class Robot extends Phaser.GameObjects.Image {
 
   private restoreTint(): void {
     if (this.dizzyFor > 0) this.setTint(DIZZY_TINT);
+    else if (this.fire) this.setTint(FIRE_TINT);
     else if (this.chillFor > 0) this.setTint(CHILL_TINT);
     else if (this.elite) this.setTint(ELITE_TINT);
     else if (this.kind.ground && groundTint !== 0xffffff) this.setTint(groundTint);
@@ -312,5 +350,6 @@ export class Robot extends Phaser.GameObjects.Image {
     this.turret?.setVisible(false);
     this.aura?.setVisible(false);
     this.badge?.hide();
+    this.weakIcon?.setVisible(false);
   }
 }

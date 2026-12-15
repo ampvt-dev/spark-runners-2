@@ -5,7 +5,7 @@
  *   robots      robots scrapped (bosses count too)
  *   scrap       scrap earned (pickups and bonuses)
  *   secrets     different secrets found (campaign and Supernova together)
- *   chips       different Memory Chips read
+ *   chips       different Night-Light Logs read
  *   closeCalls  robot bullets dodged by a whisker (src/systems/closeCalls.ts)
  *   flawless    levels cleared without losing any armor
  *   bosses      bosses beaten
@@ -96,7 +96,7 @@ export function goalText(goal: Milestone): string {
     case 'secrets':
       return goal.count === 1 ? 'Find a secret' : `Find ${n} secrets`;
     case 'chips':
-      return `Read ${n} Memory Chips`;
+      return `Read ${n} Night-Light Logs`;
     case 'closeCalls':
       return `Dodge ${n} bullets by a whisker`;
     case 'flawless':

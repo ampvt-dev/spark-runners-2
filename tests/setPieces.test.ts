@@ -143,10 +143,10 @@ describe('set pieces', () => {
   });
 
   it("a world's shortcut adds the world's name, and leaves whole names alone", () => {
-    const sp = setPieceMaker('frostline');
-    expect(sp.crossfire(10, 'skater', 2)[0].enemy).toBe('frostline-skater');
+    const sp = setPieceMaker('glowshroom');
+    expect(sp.crossfire(10, 'skater', 2)[0].enemy).toBe('glowshroom-skater');
     const [big, ring] = sp.escort(10, 'icebreaker', 'rustfall-drone');
-    expect(big.enemy).toBe('frostline-icebreaker');
+    expect(big.enemy).toBe('glowshroom-icebreaker');
     expect(ring.enemy).toBe('rustfall-drone');
   });
 });
