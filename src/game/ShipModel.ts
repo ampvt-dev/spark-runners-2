@@ -14,6 +14,10 @@
  *  - paint is a see-through layer over the hull's enamel (src/game/paintLayer.ts),
  *  - the sticker goes on both wings, at the hull's decal spot.
  *
+ * A ship built in the Workshop wears another ship's wings or engine: the outer
+ * part (or the bottom) of that ship's own picture, peeking out from behind the
+ * body. So every mix works, at every look, and wears the same paint.
+ *
  * A Wrench Saw's blade spins in front of the nose. The blade is one still
  * picture: the code turns it round and round, and makes it a little bigger
  * at higher power levels. On a big preview ship (the Hangar, the Paint Shop,
@@ -29,6 +33,7 @@ import { lookSprite, type ShipLook } from '../systems/shipLook';
 import { FANCY_FX } from '../config/display';
 import { addArt } from './art';
 import { makeGlowTexture } from './fxTextures';
+import { trailTexture, trailTint } from './engineTrails';
 import { enamelColor, paintMask } from './paintLayer';
 import { activeProfile } from './session';
 
@@ -45,6 +50,9 @@ export interface ShipModelParts {
    */
   paint?: Paint;
   decal?: Decal | null;
+  /** The ships the wings and the engine come from, if they're not the hull's own (src/systems/workshop.ts). */
+  wingsFrom?: Hull | null;
+  engineFrom?: Hull | null;
 }
 
 /** How big the engine flame is for each look. */
@@ -60,6 +68,19 @@ const BLADE_SPIN = 720;
 const BLADE_ART_PER_SIZE = 1.2;
 /** On a big preview ship the blade sits on the nose tip, this big compared to in a level. */
 const PREVIEW_BLADE = 0.85;
+/** Swapped wings: this much of each side of the other ship's picture, drawn a bit bigger and lower so they show. */
+const WING_CUT = 0.34;
+const WING_SIZE = 1.22;
+const WING_DOWN = 7;
+/** A swapped engine: this much of the bottom of the other ship's picture, this far below the body. */
+const ENGINE_CUT = 0.3;
+const ENGINE_DOWN = 9;
+
+/** A piece of another ship: its picture and its paint, and how far below the middle they sit. */
+interface KitPart {
+  images: Phaser.GameObjects.Image[];
+  down: number;
+}
 
 export class ShipModel {
   readonly hull: Phaser.GameObjects.Image;
@@ -74,6 +95,7 @@ export class ShipModel {
   private preview: boolean; // a big ship to look at (Hangar, Paint Shop), not one that flies
   private paint: Phaser.GameObjects.Image | null = null;
   private decals: Phaser.GameObjects.Image[] = [];
+  private kit: KitPart[] = []; // another ship's wings or engine, behind the body
   private shimmer: number | null = null; // the paint color, if it shimmers
   private trail: Phaser.GameObjects.Particles.ParticleEmitter | null = null;
   private flameScale: number;
@@ -127,6 +149,14 @@ export class ShipModel {
       if (paint.shimmer) this.shimmer = paint.color;
     }
 
+    // Built in the Workshop: another ship's wings and engine, peeking out from behind
+    if (parts.wingsFrom) {
+      const side = (from: number) => this.addKit(parts.wingsFrom!, paint, { x: from, y: 0, w: WING_CUT, h: 1 }, WING_SIZE, WING_DOWN);
+      side(0);
+      side(1 - WING_CUT);
+    }
+    if (parts.engineFrom) this.addKit(parts.engineFrom, paint, { x: 0.18, y: 1 - ENGINE_CUT, w: 0.64, h: ENGINE_CUT }, 1, ENGINE_DOWN);
+
     // The sticker, on both wings
     if (decal) {
       for (let i = 0; i < 2; i++) {
@@ -147,16 +177,19 @@ export class ShipModel {
     }
 
     // Looks 3 and 4: sparkles streaming from the engine
-    if (parts.look >= 3 && FANCY_FX) {
-      this.trail = scene.add.particles(0, 0, 'px-glow', {
+    // (A swapped engine shows off its own trail at any look.)
+    const engine = parts.engineFrom ?? parts.hull;
+    if ((parts.look >= 3 || parts.engineFrom) && FANCY_FX) {
+      this.trail = scene.add.particles(0, 0, trailTexture(scene, engine.id), {
         speedY: { min: 120, max: 200 },
         speedX: { min: -20, max: 20 },
-        scale: { start: 0.18 * size, end: 0 },
+        scale: { start: (trailTint(engine.id) ? 0.5 : 0.18) * size, end: 0 },
         alpha: { start: 0.8, end: 0 },
         lifespan: parts.look === 4 ? 500 : 350,
-        frequency: parts.look === 4 ? 25 : 45,
-        tint: [parts.power.flame, 0xffffff],
-        blendMode: 'ADD',
+        frequency: (parts.look === 4 ? 25 : 45) * (trailTint(engine.id) ? 1.8 : 1),
+        rotate: { min: -25, max: 25 },
+        tint: trailTint(engine.id) ?? [parts.power.flame, 0xffffff],
+        blendMode: trailTint(engine.id) ? 'NORMAL' : 'ADD',
       });
       this.trail.setDepth(d - 1.5);
     }
@@ -176,7 +209,9 @@ export class ShipModel {
     this.hull.setPosition(x, y);
     this.shadow?.setPosition(x + 14 * s, y + 20 * s);
     this.glow?.setPosition(x, y);
-    this.flame.setPosition(x + thruster.x * s, y + thruster.y * s);
+    const engineDown = this.parts.engineFrom ? ENGINE_DOWN * 0.7 : 0;
+    this.flame.setPosition(x + thruster.x * s, y + (thruster.y + engineDown) * s);
+    for (const k of this.kit) for (const image of k.images) image.setPosition(x, y + k.down * s);
     this.noseMount?.setPosition(x + muzzle.x * s, y + (muzzle.y + NOSE_MOUNT_BACK) * s);
     if (this.blade && this.saw) {
       const reach = this.preview ? 0 : this.saw.reach; // a preview's blade sits on the nose tip
@@ -212,7 +247,7 @@ export class ShipModel {
     this.shrunk = size;
     this.size *= k;
     this.flameScale *= k;
-    for (const part of [this.hull, this.paint, ...this.decals, this.shadow, this.glow, this.noseMount, this.tailMount, this.blade]) part?.setScale(part.scaleX * k, part.scaleY * k);
+    for (const part of [this.hull, this.paint, ...this.kitImages, ...this.decals, this.shadow, this.glow, this.noseMount, this.tailMount, this.blade]) part?.setScale(part.scaleX * k, part.scaleY * k);
     this.setPosition(this.x, this.y);
   }
 
@@ -231,13 +266,15 @@ export class ShipModel {
         const c = (base >> shift) & 255;
         return Math.round(c + (255 - c) * k) << shift;
       };
-      this.paint.setTint(toWhite(16) | toWhite(8) | toWhite(0));
+      const color = toWhite(16) | toWhite(8) | toWhite(0);
+      this.paint.setTint(color);
+      for (const k of this.kit) k.images[1]?.setTint(color);
     }
   }
 
   /** See-through while flashing after a hit. */
   setAlpha(a: number): void {
-    for (const part of [this.hull, this.paint, ...this.decals, this.noseMount, this.tailMount, this.blade]) part?.setAlpha(a);
+    for (const part of [this.hull, this.paint, ...this.kitImages, ...this.decals, this.noseMount, this.tailMount, this.blade]) part?.setAlpha(a);
   }
 
   /** A quick bright flash, for power-ups. */
@@ -251,13 +288,34 @@ export class ShipModel {
   }
 
   setVisible(on: boolean): void {
-    for (const part of [this.hull, this.paint, ...this.decals, this.shadow, this.flame, this.glow, this.noseMount, this.tailMount]) part?.setVisible(on);
+    for (const part of [this.hull, this.paint, ...this.kitImages, ...this.decals, this.shadow, this.flame, this.glow, this.noseMount, this.tailMount]) part?.setVisible(on);
     this.blade?.setVisible(on && this.saw !== null);
     if (this.trail) this.trail.emitting = on;
   }
 
   destroy(): void {
-    for (const part of [this.hull, this.paint, ...this.decals, this.shadow, this.flame, this.glow, this.noseMount, this.tailMount, this.blade, this.trail]) part?.destroy();
+    for (const part of [this.hull, this.paint, ...this.kitImages, ...this.decals, this.shadow, this.flame, this.glow, this.noseMount, this.tailMount, this.blade, this.trail]) part?.destroy();
+  }
+
+  // --- Pieces of other ships ----------------------------------------------------------
+
+  private get kitImages(): Phaser.GameObjects.Image[] {
+    return this.kit.flatMap((k) => k.images);
+  }
+
+  /** Part of another ship's picture (`cut` is in shares of it, 0 to 1), and the same part of its paint, behind the body. */
+  private addKit(from: Hull, paint: Paint, cut: { x: number; y: number; w: number; h: number }, bigger: number, down: number): void {
+    const key = lookSprite(from.sprites, this.parts.look);
+    const depth = this.hull.depth - 0.3;
+    const image = addArt(this.scene, this.hull.x, this.hull.y, key).setDepth(depth);
+    const across = this.hull.displayWidth * bigger;
+    const mask = paint.color === enamelColor(key) ? null : paintMask(this.scene, key);
+    const images = [image];
+    if (mask) images.push(this.scene.add.image(image.x, image.y, mask).setDepth(depth + 0.1).setTint(paint.color));
+    for (const part of images) {
+      part.setDisplaySize(across, across).setCrop(cut.x * part.width, cut.y * part.height, cut.w * part.width, cut.h * part.height);
+    }
+    this.kit.push({ images, down });
   }
 
   /** How much bigger than normal this model is drawn (the Hangar shows it big). */

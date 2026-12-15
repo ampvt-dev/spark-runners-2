@@ -10,8 +10,8 @@ Every picture the game needs is listed here with its exact filename and size.
 
 | Priority | Designer files | Delivered |
 |---|---|---|
-| 1 | 66 | 40 |
-| 2 | 106 | 106 |
+| 1 | 76 | 40 |
+| 2 | 145 | 106 |
 | 3 | 18 | 18 |
 | 4 | 9 | 1 |
 
@@ -174,6 +174,16 @@ Make the later images as edits of the first one.
 | ✅ | `ui/icon-btn-spark.png` | 128×128 | 48×48 | 5 px | flat | yes | Spark Burst symbol: a big spark. White symbol with a dark outline; sits on a round button. |
 | ⬜ | `ui/icon-move-zip-dash.png` | 128×128 | 48×48 | 5 px | flat | yes | Zip Dash (the Zipwing's move): a little ship, or an arrowhead, zooming sideways with two speed lines. White symbol with a dark outline; sits on a round button. |
 | ⬜ | `ui/icon-move-bubble-guard.png` | 128×128 | 48×48 | 5 px | flat | yes | Bubble Guard (the Shellback's move): a round soap bubble with a shiny streak and a tiny ship inside. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ui/icon-move-scrap-magnet.png` | 128×128 | 48×48 | 5 px | flat | yes | Scrap Magnet (the Magnetail's move): a fat horseshoe magnet, open end UP, pulling in two little bolts. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ui/icon-move-split.png` | 128×128 | 48×48 | 5 px | flat | yes | Split (the Twin Comet's move): two small ships side by side, flying apart, with a little pop between them. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ui/icon-move-blink.png` | 128×128 | 48×48 | 5 px | flat | yes | Blink (the Blinkfox's move): a dotted outline of a ship at the bottom, and the solid ship at the top, with an arrow between. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ui/icon-move-launch-bay.png` | 128×128 | 48×48 | 5 px | flat | yes | Launch Bay (the Hive Hauler's move): a round little bee with stubby wings and a big smile. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ui/icon-move-flare.png` | 128×128 | 48×48 | 5 px | flat | yes | Flare (the Lantern Moth's move): a light bulb, or a lantern, with bold rays all round it. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ui/icon-move-bonk.png` | 128×128 | 48×48 | 5 px | flat | yes | Bonk (the Rumble Rhino's move): a round rhino-horn bumper pointing UP, with impact stars. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ui/icon-burst-time-freeze.png` | 128×128 | 48×48 | 5 px | flat | yes | Time Freeze (a Spark Burst): an alarm clock with two bells, covered in frost, with a snowflake on its face. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ui/icon-burst-mega-beam.png` | 128×128 | 48×48 | 5 px | flat | yes | Mega Beam (a Spark Burst): one fat beam of light shooting straight UP out of a small round muzzle. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ui/icon-burst-magnet-storm.png` | 128×128 | 48×48 | 5 px | flat | yes | Magnet Storm (a Spark Burst): a three-armed whirlpool with a tiny horseshoe magnet in the middle. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ui/icon-burst-lantern-dome.png` | 128×128 | 48×48 | 5 px | flat | yes | Lantern Dome (a Spark Burst): a round paper lantern with ribs, glowing, with a tiny ship inside. White symbol with a dark outline; sits on a round button. |
 | ✅ | `ui/icon-tailmode-back.png` | 128×128 | 48×48 | 5 px | flat | yes | Tail Gun "shoot back" mode: an arrow pointing down. White symbol with a dark outline; sits on a round button. |
 | ✅ | `ui/icon-tailmode-sides.png` | 128×128 | 48×48 | 5 px | flat | yes | Tail Gun "shoot sides" mode: arrows pointing left and right. White symbol with a dark outline; sits on a round button. |
 
@@ -416,6 +426,60 @@ Make the later images as edits of the first one.
 | ✅ | `bullets/blade-wrench-saw.png` | 256×256 | 72×72 | 7 px | top-down, any angle | yes | Wrench Saw BLADE, seen from above: a round saw blade made of 8 wrenches arranged like spokes, their open jaws forming the teeth around the rim, with a bolt-head hub in the middle. Steel grey with pale gold #FFD277 trim and a few bright glints. The code spins it fast and makes it up to 96 units at full power, so keep it perfectly round and evenly lit. |
 | ⬜ | `bullets/shot-player-chevron.png` | 128×128 | 16×20 | — | top-down, faces UP | yes | *Code draws it; art optional:* Wishbone shot: a small cyan chevron (an arrowhead "^" shape) with a white core, pointing UP. |
 
+### Spark Runners 2 ships: the rest of the fleet
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ships/hull-magnetail-1.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Magnetail (its move is the Scrap Magnet), LOOK 1 "Junk": a stubby round body with two fat horseshoe-magnet arms reaching FORWARD past the nose, like a crab, and bits of scrap stuck to them. |
+| ⬜ | `ships/hull-magnetail-2.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Magnetail (its move is the Scrap Magnet), LOOK 2 "Fixed up": clean armor plates over the patches, small wingtip cannons, a second engine. The outline gets a little wider. |
+| ⬜ | `ships/hull-magnetail-3.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Magnetail (its move is the Scrap Magnet), LOOK 3 "High-tech": sleek new panels, glowing cyan energy lines, swept fins, bigger twin engines. The outline gets longer and sharper. |
+| ⬜ | `ships/hull-magnetail-4.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Magnetail (its move is the Scrap Magnet), LOOK 4 "Hero": polished white-and-amber armor, glowing power cores, longer wings with tip lights, three engines. The coolest ship on the planet. |
+| ⬜ | `ships/hull-twin-comet-1.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Twin Comet (its move is the Split), LOOK 1 "Junk": two slim hulls side by side, joined by one short bridge with the cockpit in it, so it looks like it could snap in half. It can! |
+| ⬜ | `ships/hull-twin-comet-2.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Twin Comet (its move is the Split), LOOK 2 "Fixed up": clean armor plates over the patches, small wingtip cannons, a second engine. The outline gets a little wider. |
+| ⬜ | `ships/hull-twin-comet-3.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Twin Comet (its move is the Split), LOOK 3 "High-tech": sleek new panels, glowing cyan energy lines, swept fins, bigger twin engines. The outline gets longer and sharper. |
+| ⬜ | `ships/hull-twin-comet-4.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Twin Comet (its move is the Split), LOOK 4 "Hero": polished white-and-amber armor, glowing power cores, longer wings with tip lights, three engines. The coolest ship on the planet. |
+| ⬜ | `ships/hull-blinkfox-1.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Blinkfox (its move is the Blink), LOOK 1 "Junk": a small, pointy fox: two ear-shaped fins at the front, a slim body, and a big bushy tail fin at the back. |
+| ⬜ | `ships/hull-blinkfox-2.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Blinkfox (its move is the Blink), LOOK 2 "Fixed up": clean armor plates over the patches, small wingtip cannons, a second engine. The outline gets a little wider. |
+| ⬜ | `ships/hull-blinkfox-3.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Blinkfox (its move is the Blink), LOOK 3 "High-tech": sleek new panels, glowing cyan energy lines, swept fins, bigger twin engines. The outline gets longer and sharper. |
+| ⬜ | `ships/hull-blinkfox-4.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Blinkfox (its move is the Blink), LOOK 4 "Hero": polished white-and-amber armor, glowing power cores, longer wings with tip lights, three engines. The coolest ship on the planet. |
+| ⬜ | `ships/hull-hive-hauler-1.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Hive Hauler (its move is the Launch Bay), LOOK 1 "Junk": a chunky beehive with stubby wings: three stacked rings, honeycomb hatches on both sides, and one Mini-Bee peeking out. |
+| ⬜ | `ships/hull-hive-hauler-2.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Hive Hauler (its move is the Launch Bay), LOOK 2 "Fixed up": clean armor plates over the patches, small wingtip cannons, a second engine. The outline gets a little wider. |
+| ⬜ | `ships/hull-hive-hauler-3.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Hive Hauler (its move is the Launch Bay), LOOK 3 "High-tech": sleek new panels, glowing cyan energy lines, swept fins, bigger twin engines. The outline gets longer and sharper. |
+| ⬜ | `ships/hull-hive-hauler-4.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Hive Hauler (its move is the Launch Bay), LOOK 4 "Hero": polished white-and-amber armor, glowing power cores, longer wings with tip lights, three engines. The coolest ship on the planet. |
+| ⬜ | `ships/hull-lantern-moth-1.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Lantern Moth (its move is the Flare), LOOK 1 "Junk": a soft, round moth: big rounded wings, two feathery antennae at the front, and a glowing lantern for a body. |
+| ⬜ | `ships/hull-lantern-moth-2.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Lantern Moth (its move is the Flare), LOOK 2 "Fixed up": clean armor plates over the patches, small wingtip cannons, a second engine. The outline gets a little wider. |
+| ⬜ | `ships/hull-lantern-moth-3.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Lantern Moth (its move is the Flare), LOOK 3 "High-tech": sleek new panels, glowing cyan energy lines, swept fins, bigger twin engines. The outline gets longer and sharper. |
+| ⬜ | `ships/hull-lantern-moth-4.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Lantern Moth (its move is the Flare), LOOK 4 "Hero": polished white-and-amber armor, glowing power cores, longer wings with tip lights, three engines. The coolest ship on the planet. |
+| ⬜ | `ships/hull-rumble-rhino-1.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Rumble Rhino (its move is the Bonk), LOOK 1 "Junk": a wide, heavy bruiser: a big blunt horn-shaped bumper at the front, thick shoulders, and short, strong wings. |
+| ⬜ | `ships/hull-rumble-rhino-2.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Rumble Rhino (its move is the Bonk), LOOK 2 "Fixed up": clean armor plates over the patches, small wingtip cannons, a second engine. The outline gets a little wider. |
+| ⬜ | `ships/hull-rumble-rhino-3.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Rumble Rhino (its move is the Bonk), LOOK 3 "High-tech": sleek new panels, glowing cyan energy lines, swept fins, bigger twin engines. The outline gets longer and sharper. |
+| ⬜ | `ships/hull-rumble-rhino-4.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Rumble Rhino (its move is the Bonk), LOOK 4 "Hero": polished white-and-amber armor, glowing power cores, longer wings with tip lights, three engines. The coolest ship on the planet. |
+| ⬜ | `fx/fx-mini-bee.png` | 128×128 | 34×34 | 8 px | top-down, faces UP | yes | Mini-Bee: a tiny round bee robot, yellow and dark stripes, two stubby clear wings, one big friendly cyan eye. Seen from above, facing UP. |
+
+### Spark Runners 2 Workshop: gizmos
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `icons/icon-workshop.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | The Workshop: a red wrench crossed over a little pair of amber wings. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/gizmo-bounce.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Gizmo "Bouncer": a fat metal spring with a rubber ball on top, on a small plug with two prongs. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/gizmo-pierce.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Gizmo "Pokey Tip": a shiny giant sewing needle poking through a button, on a small plug with two prongs. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/gizmo-split.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Gizmo "Wishbone Chip": a golden wishbone stuck into a green computer chip, on a small plug with two prongs. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/gizmo-seek.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Gizmo "Nosy Chip": a computer chip with one big curious cyan eye and a tiny radar dish, on a small plug with two prongs. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/gizmo-big.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Gizmo "Big Button": a huge red push button on a yellow and black striped box, on a small plug with two prongs. No letters. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/gizmo-freeze.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Gizmo "Brr Box": a tiny open fridge with frost and icicles round the door, on a small plug with two prongs. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/gizmo-zap.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Gizmo "Static Sock": one stripy wool sock standing up with little lightning zaps around it, on a small plug with two prongs. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+
+### Spark Runners 2 Wingmates: the buddies who fly with you
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ships/mate-glow-bug.png` | 256×256 | 44×44 | 12 px | top-down, faces UP | yes | Glow-Bug: a round firefly robot. Dark little head with two big happy cyan eyes, two small clear wings, and a huge glowing lime-yellow bulb for a bottom. Small on screen, so keep it simple, round and friendly. |
+| ⬜ | `ships/mate-mini-magpie.png` | 256×256 | 44×44 | 12 px | top-down, faces UP | yes | Mini Magpie: a tiny, round, friendly version of the Magpie Bot: black and white wings, a blue shine, one big cyan eye, a small beak, and a tiny red courier bag. Small on screen, so keep it simple, round and friendly. |
+| ⬜ | `ships/mate-cloud-puff.png` | 256×256 | 44×44 | 12 px | top-down, faces UP | yes | Cloud Puff: a small fluffy white cloud with a brave little face (two dark dot eyes, a smile) and two tiny brass propellers under it. Small on screen, so keep it simple, round and friendly. |
+| ⬜ | `ships/mate-owlet.png` | 256×256 | 44×44 | 12 px | top-down, faces UP | yes | Owlet: a round baby owl robot: big round amber goggle eyes, tiny warm brown metal wings, and two little ear tufts. Small on screen, so keep it simple, round and friendly. |
+| ⬜ | `ships/mate-static-jr.png` | 256×256 | 44×44 | 12 px | top-down, faces UP | yes | Static Jr: a small round radio robot: a pink speaker for a tummy, one bendy antenna, two tiny wings, and big headphones. Small on screen, so keep it simple, round and friendly. |
+| ⬜ | `fx/fx-music-note.png` | 64×64 | 22×22 | 6 px | flat | yes | A single chunky music note, white with a dark outline (the game tints it). |
+
 ### Rustfall ground targets (things on the ground to blow up)
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
@@ -522,6 +586,34 @@ Make the later images as edits of the first one.
 | Done | File | Seconds | Loops | Description |
 |---|---|---|---|---|
 | ⬜ | `audio/sfx-saw-bite.mp3` | 0.1 | no | Wrench Saw bites a robot: a short metal grind, "rrzt". Plays several times a second, so keep it soft. |
+
+### Spark Runners 2 ships: the rest of the fleet
+
+| Done | File | Seconds | Loops | Description |
+|---|---|---|---|---|
+| ⬜ | `audio/sfx-move-magnet.mp3` | 0.5 | no | Scrap Magnet: a rising "wommmm". |
+| ⬜ | `audio/sfx-move-split.mp3` | 0.2 | no | Split: a bouncy "pop-pop!". |
+| ⬜ | `audio/sfx-move-blink.mp3` | 0.2 | no | Blink: a quick "bwip!". |
+| ⬜ | `audio/sfx-move-bees.mp3` | 0.5 | no | Launch Bay: a tiny, cheerful "bzzzz". |
+| ⬜ | `audio/sfx-move-flare.mp3` | 0.5 | no | Flare: a bright, sparkling "shiiing". |
+| ⬜ | `audio/sfx-move-bonk.mp3` | 0.3 | no | Bonk: an engine revving up, "vrrRRM". |
+| ⬜ | `audio/sfx-bonk.mp3` | 0.1 | no | A robot gets bonked: a cartoon "bonk!", like a saucepan. |
+
+### Spark Runners 2 Workshop: gizmos
+
+| Done | File | Seconds | Loops | Description |
+|---|---|---|---|---|
+| ⬜ | `audio/sfx-burst-freeze.mp3` | 0.6 | no | Time Freeze: everything winds down, "vwooommp", with an icy tinkle. |
+| ⬜ | `audio/sfx-burst-beam.mp3` | 0.8 | no | Mega Beam: a big warm hum that swells, "vwaaaam". |
+| ⬜ | `audio/sfx-burst-storm.mp3` | 0.8 | no | Magnet Storm: a swirling whoosh, like a giant vacuum cleaner. |
+| ⬜ | `audio/sfx-burst-dome.mp3` | 0.6 | no | Lantern Dome: a soft chime and a "fwoomp", like a cozy lamp switching on. |
+
+### Spark Runners 2 Wingmates: the buddies who fly with you
+
+| Done | File | Seconds | Loops | Description |
+|---|---|---|---|---|
+| ⬜ | `audio/sfx-mate-squish.mp3` | 0.2 | no | Cloud Puff soaks up a bullet: a soft, wet "squish!". |
+| ⬜ | `audio/sfx-mate-song.mp3` | 1.0 | no | Static Jr starts a song: four quick, happy, chiptune notes going up. |
 
 ### Spark Runners 2 weapons: Lightning Fork, Boomerang Blades, Popcorn Popper
 

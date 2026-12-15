@@ -11,17 +11,18 @@ import type { Formation, PathName } from '../../data/types';
 import type { Loadout } from '../../systems/save';
 import type { ShipLook } from '../../systems/shipLook';
 import type { BoostKind } from '../../data/types';
+import type { BurstId } from '../../data/bursts';
 
 /**
  * Bump this if the messages change, so old and new versions don't mix.
  * (2: boss parts and signature moves. 3: up to four pilots. 4: the threat
  * pass: robots' armor changed, and both iPads must agree on it. 200: Spark
  * Runners 2, so a Spark Runners 1 iPad and a Spark Runners 2 iPad never mix.
- * 201: ship moves and lanterns.)
+ * 201: ship moves and lanterns. 202: Spark Burst types and the Workshop.)
  * The relay turns away games older than its MIN_GAME_VERSION (relay/src/protocol.ts),
  * and a guest whose version isn't the host's.
  */
-export const PROTOCOL_VERSION = 201;
+export const PROTOCOL_VERSION = 202;
 
 /** What your co-pilots need to draw your ship and show your name. */
 export interface PilotCard {
@@ -30,6 +31,7 @@ export interface PilotCard {
   difficulty: DifficultyId;
   loadout: Loadout;
   look: ShipLook;
+  mateLevel: number; // how grown up their buddy is (src/systems/wingmates.ts)
 }
 
 export type CoopMsg =
@@ -70,8 +72,8 @@ export type CoopMsg =
   | { type: 'summon'; n: number; enemy: string; count: number; formation: Formation; path: PathName; x: number }
   /** Host only: the boss starts a signature move. `slot` numbers it (see moveSlots), `at` and `pace` are its plan. */
   | { type: 'bossMove'; phase: number; slot: number; at: [number, number][]; pace: number }
-  /** I used my Spark Burst (robot damage comes in my next tick). */
-  | { type: 'spark' }
+  /** I used my Spark Burst: which one it was (robot damage comes in my next ticks). */
+  | { type: 'spark'; burst: BurstId }
   /** My ship went down / came back. */
   | { type: 'down' }
   | { type: 'up' }

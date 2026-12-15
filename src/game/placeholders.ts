@@ -16,6 +16,7 @@ import { WORLD_LOOKS } from '../data/worlds/looks';
 import { drawDecal } from './placeholderDecals';
 import { BOOST_LOOKS } from './boostLooks';
 import { NIGHT_PARTS_LOOKS } from './nightPartsLooks';
+import { WORKSHOP_LOOKS } from './workshopLooks';
 
 /** Picks a texture size: 2× the on-screen size for sprites, 1× for big backgrounds. */
 function textureSize(a: ImageAsset): [number, number] {
@@ -317,6 +318,7 @@ const SPECIAL: Record<string, Drawer> = {
     drawArrow(g, w * 0.55, h, ink, 0);
     g.translateCanvas(-w * 0.45, 0);
   },
+  ...WORKSHOP_LOOKS, // the Workshop: Spark Bursts, gizmos and Wingmates (src/game/workshopLooks.ts)
   ...NIGHT_PARTS_LOOKS, // Spark Runners 2's cannons, shots, move buttons and Streak icon (src/game/nightPartsLooks.ts)
   ...BOOST_LOOKS, // the rare power-up pickups (src/game/boostLooks.ts)
 };

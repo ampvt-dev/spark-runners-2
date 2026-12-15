@@ -4,6 +4,7 @@
  *
  *  - LIGHTNING hops on from the robot it hit to the next ones (src/systems/zap.ts).
  *  - POPCORN pops into a fan of little shots (src/systems/popcorn.ts).
+ *  - A shot from a gun with a Wishbone Chip SPLITS in two (src/systems/gizmos.ts).
  *
  * (Boomerangs do their own flying: see Bullet.ts.)
  * The level scene tells this class about hits, and passes in how to hurt a robot.
@@ -21,6 +22,8 @@ import { ZapLines } from './ZapLines';
 
 /** The little shots a kernel pops into. */
 const POPPED = 'shot-player-popcorn';
+/** A split shot's two halves fly this far apart from the old way (radians). */
+const SPLIT_ANGLE = 0.6;
 
 export class NoseTricks {
   private lines: ZapLines;
@@ -51,6 +54,19 @@ export class NoseTricks {
     this.lines.zap([first, ...chain]);
     for (const r of chain) this.fx.hitSpark(r.x, r.y);
     return chain;
+  }
+
+  /** SNAP! A shot that's done hitting splits in two. The halves skip whatever it already hit. */
+  split(b: Bullet, pool: BulletPool): void {
+    const { splits, x, y, damage, freeze } = b;
+    const alreadyHit = [...b.hits];
+    const speed = Math.hypot(b.vx, b.vy);
+    const way = Math.atan2(b.vy, b.vx);
+    b.kill();
+    for (const turn of [-SPLIT_ANGLE, SPLIT_ANGLE]) {
+      const half = pool.fire(x, y, Math.cos(way + turn) * speed, Math.sin(way + turn) * speed, { damage: damage * splits, freeze, scale: 0.75 });
+      half?.hits.push(...alreadyHit);
+    }
   }
 
   /** POP! The kernel turns into little shots. They skip whatever the kernel already hit. */

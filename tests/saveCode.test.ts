@@ -345,9 +345,14 @@ describe('save codes, version 4: Star levels', () => {
     p.supernova.levelsDone = [...CATALOG.levels];
     p.campaign.stars = Object.fromEntries(p.campaign.levelsDone.map((id, i) => [id, 1 + (i % 3)]));
     p.supernova.stars = Object.fromEntries(p.supernova.levelsDone.map((id, i) => [id, 1 + (i % 3)]));
+    // ...and everything in the Workshop, with every buddy and ship all grown up
+    p.partsOwned.push(...CATALOG.gizmos.map((id) => `gizmo.${id}`), ...CATALOG.mates);
+    Object.assign(p.loadout, { burst: 'lantern-dome', wingsFrom: 'hull.blinkfox', engineFrom: 'hull.zipwing', noseGizmos: ['zap', 'big'], tailGizmos: ['seek', 'freeze'], mate: 'mate.owlet' });
+    p.flights = Object.fromEntries([...CATALOG.hulls, ...CATALOG.mates].map((id) => [id, 15]));
     const code = makeSaveCode(p);
-    expect(cleanCode(code).length).toBeLessThanOrEqual(128); // 110 letters (src/scenes/SaveCodeScene.ts takes 128)
-    expect(codeLines(code).split('\n').length).toBeLessThanOrEqual(4);
+    expect(roundTrip(p).loadout).toEqual(p.loadout);
+    expect(cleanCode(code).length).toBeLessThanOrEqual(150); // (src/scenes/SaveCodeScene.ts takes 160)
+    expect(codeLines(code).split('\n').length).toBeLessThanOrEqual(5);
     expect(roundTrip(p).supernova.stars).toEqual(p.supernova.stars);
   });
 
@@ -389,5 +394,57 @@ describe('save codes, version 4: Star levels', () => {
     const longest = Array.from({ length: 28 }, () => 'ABCD').join('-'); // 112 letters
     const lines = codeLines(longest).split('\n');
     expect(lines.map((line) => line.split('-').length)).toEqual([7, 7, 7, 7]);
+  });
+});
+
+describe('save codes, version 5: the Workshop', () => {
+  /** A pilot with a bit of everything from the Workshop. */
+  function builder(): Profile {
+    const p = veteran();
+    const l = p.loadout;
+    p.partsOwned.push('hull.zipwing', 'hull.blinkfox', 'gizmo.bounce', 'gizmo.zap', 'gizmo.big', 'mate.cloud-puff');
+    l.burst = 'mega-beam';
+    l.wingsFrom = 'hull.blinkfox';
+    l.engineFrom = 'hull.zipwing';
+    l.noseGizmos = ['zap', 'bounce'];
+    l.tailGizmos = ['big'];
+    l.mate = 'mate.cloud-puff';
+    p.flights = { 'hull.tin-turtle': 4, 'hull.blinkfox': 12, 'mate.glow-bug': 5, 'mate.cloud-puff': 9 };
+    return p;
+  }
+
+  it('bring back the Burst, the pieces, the gizmos and the buddies', () => {
+    const p = builder();
+    const back = roundTrip(p);
+    expect(back.loadout).toEqual(p.loadout);
+    expect(back.flights).toEqual(p.flights);
+    expect(back.partsOwned).toEqual(expect.arrayContaining(['gizmo.bounce', 'gizmo.zap', 'gizmo.big', 'mate.cloud-puff']));
+    expect(back.partsOwned).not.toContain('gizmo.seek');
+  });
+
+  it('remember flights up to 15 (nothing needs more)', () => {
+    const p = builder();
+    p.flights['mate.glow-bug'] = 400;
+    expect(roundTrip(p).flights['mate.glow-bug']).toBe(15);
+  });
+
+  it('still read a version 4 code: everything there, and an untouched Workshop', () => {
+    const p = builder();
+    const back = roundTrip(p, 4);
+    expect(back.loadout.nose).toBe(p.loadout.nose);
+    expect(back.partsOwned).toContain('hull.blinkfox');
+    expect(back.loadout).toMatchObject({ burst: 'nova', wingsFrom: null, engineFrom: null, noseGizmos: [], tailGizmos: [], mate: null });
+    expect(back.flights).toEqual({});
+  });
+
+  it('cost a pilot with nothing in the Workshop at most one letter', () => {
+    const p = veteran();
+    const grew = cleanCode(makeSaveCode(p, 5)).length - cleanCode(makeSaveCode(p, 4)).length;
+    expect(grew).toBeLessThanOrEqual(1);
+  });
+
+  it('have room for a lot more of everything', () => {
+    expect(CATALOG.bursts.length).toBeLessThanOrEqual(16);
+    for (const list of [CATALOG.gizmos, CATALOG.mates, CATALOG.hulls]) expect(list.length).toBeLessThanOrEqual(31);
   });
 });

@@ -4,7 +4,7 @@ The sequel to [Spark Runners](https://github.com/ampvt-dev/spark-runners), an or
 
 **Play it:** https://ampvt-dev.github.io/spark-runners-2/ (Spark Runners 1 stays at https://ampvt-dev.github.io/spark-runners/).
 
-**Version 2.0 preview 2** (December 15, 2026): milestone **S2, Feel test**. The first night level, two ships with special moves, three new cannons, the Streak meter and Magpie Bots. The new pieces use code-drawn pictures until the designer's art arrives. The whole plan (story, ships, weapons, roadmap and the family's picks) is in [design/sequel/spark-runners-2.md](design/sequel/spark-runners-2.md); [PLAN.md](PLAN.md) tracks the milestones. The art list for the designer is in [ASSETS.md](ASSETS.md), the first art brief is [design/sequel/art-brief-01.md](design/sequel/art-brief-01.md), and the makeover brief (every screen redrawn for the night) is [design/sequel/art-brief-02-makeover.md](design/sequel/art-brief-02-makeover.md).
+**Version 2.0 preview 3** (December 15, 2026): milestone **S3, the Workshop**. Build your own ship from the ships you own, plug gizmos into your guns, pick a Spark Burst and bring a buddy who grows. The new pieces use code-drawn pictures until the designer's art arrives. The whole plan (story, ships, weapons, roadmap and the family's picks) is in [design/sequel/spark-runners-2.md](design/sequel/spark-runners-2.md); [PLAN.md](PLAN.md) tracks the milestones. The art list for the designer is in [ASSETS.md](ASSETS.md), the first art brief is [design/sequel/art-brief-01.md](design/sequel/art-brief-01.md), and the makeover brief (every screen redrawn for the night) is [design/sequel/art-brief-02-makeover.md](design/sequel/art-brief-02-makeover.md).
 
 ## Run it
 
@@ -21,10 +21,18 @@ Open http://localhost:5173 on this computer.
 - Drag anywhere to fly. Firing is automatic.
 - When the ring around the **Spark** button (bottom right of the cockpit) is full, tap it for a **Spark Burst**.
 - Once you own a Tail Gun, tap the weapon screen (the middle of the cockpit) to switch between shooting backwards and sideways.
-- If your ship has a special move (**ZIP** or **BUBBLE**), its button sits next to Spark. The ring shows when it's rested and ready.
+- If your ship has a special move (**ZIP**, **BUBBLE**, **BONK**...), its button sits next to Spark. The ring shows when it's rested and ready.
 - On a computer you can also use the arrow keys or WASD, B for Spark Burst, V for the ship's move, T to switch the Tail Gun, and P to pause.
 
-**New in preview 2 (the feel test):**
+**New in preview 3 (the Workshop):** tap **Workshop** in the Hangar, left of the Hull.
+- **Six more ships, so all eight have a move** (`src/data/shipMoves.ts`): **Magnetail** (Scrap Magnet), **Twin Comet** (Split), **Blinkfox** (Blink), **Hive Hauler** (Launch Bay), **Lantern Moth** (Flare) and **Rumble Rhino** (Bonk).
+- **Build your own ship** (`src/systems/workshop.ts`): the body brings the move, and the **wings** and **engine** can come from any ship you own. Wings share the armor, the engine is most of the speed and brings its own trail. Mixed ships get silly names, like *Zipback*. Swaps are free.
+- **Seven gizmos** (`src/data/gizmos.ts`): Bouncer, Pokey Tip, Wishbone Chip, Nosy Chip, Big Button, Brr Box and Static Sock. Two plug into the Nose Cannon and two into the Tail Gun. They change how shots fly, and make the gun a bit hungrier.
+- **Five Spark Bursts** (`src/data/bursts.ts`): Nova, Time Freeze, Mega Beam, Magnet Storm and Lantern Dome. Earn one by clearing a level, then pick which one the SPARK button does.
+- **Five Wingmates** (`src/data/wingmates.ts`): Glow-Bug, Mini Magpie, Cloud Puff, Owlet and Static Jr. One flies with you, and every level you clear together helps them grow, up to level 5.
+- **Save codes version 5** keep all of it. Older codes still work.
+
+**From preview 2 (the feel test):**
 - **Party Crashers**, the first night level: robots switched off the Freedom Day party. Your ship has a **headlight**, and 9 **Party Lanterns** light up when you shoot them (light all 9 for 75 scrap). Robots' eyes, your shots, pickups and robot bullets always glow, so the dark never hides danger (`src/systems/light.ts`).
 - **Two new free ships, each with a move** (`src/data/shipMoves.ts`): the **Zipwing** (new pilots start in it) dashes sideways straight through bullets, and the **Shellback** opens a bubble that eats bullets in front for 2 seconds.
 - **Three new cannons:** **Lightning Fork** (zaps hop from robot to robot), **Boomerang Blades** (they fly back to you and hit twice) and **Popcorn Popper** (kernels pop into little shots).
@@ -64,7 +72,7 @@ The code changes as the pilot plays, so copy a fresh one now and then. It gets a
 
 **Spark Runners 2 codes** use the same layout as game 1's version 4 codes, but their checksum starts from a different number, so a code always says which game made it. A game 1 code typed into Restore brings the pilot over with their keepsakes (above) instead of loading game 1's parts.
 
-Codes keep the pilot's name and picture, Cadet or Ace, scrap, the ship and garage with each gun's power level, cleared levels, secrets, Memory Chips, paint and stickers (bought, earned and keepsakes) and Star levels. A pilot with nothing special in the garage and no Star levels only adds a bit or two. The counts behind earned paints and stickers (robots, scrap, close calls...) aren't in codes, so a restored pilot's counts start from what their earned paints and stickers prove, and nothing earned is lost. The restore screen takes up to 128 letters.
+Codes keep the pilot's name and picture, Cadet or Ace, scrap, the ship and garage with each gun's power level, cleared levels, secrets, Memory Chips, paint and stickers (bought, earned and keepsakes), Star levels, and the Workshop (Spark Burst, wings, engine, gizmos, buddies and how much they've grown). A pilot with nothing special in the garage and no Star levels only adds a bit or two. The counts behind earned paints and stickers (robots, scrap, close calls...) aren't in codes, so a restored pilot's counts start from what their earned paints and stickers prove, and nothing earned is lost. The restore screen takes up to 160 letters.
 
 ## For grown-ups: play time
 

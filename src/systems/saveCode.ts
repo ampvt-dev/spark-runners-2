@@ -11,7 +11,8 @@
  * beaten the campaign?, Supernova levels, secrets and chips, the Far Rift and
  * the true ending), the garage (version 4: every part you own, and the
  * power level of each gun resting there) and Star levels (also version 4: the
- * most stars cleared on each level, in the campaign and in Supernova).
+ * most stars cleared on each level, in the campaign and in Supernova), and the
+ * Workshop (version 5: the Spark Burst, wings, engine, gizmos and buddies).
  * Everything else is worked out again when the code is read (which story
  * scenes you've seen...).
  * Play time and checkpoints aren't kept.
@@ -38,6 +39,12 @@ import { POWER_CORES, SHIELD_CORES } from '../data/cores';
 import { TAIL_GUNS } from '../data/tailGuns';
 import { WINGBOTS } from '../data/wingbots';
 import { WORLDS } from '../data/worlds';
+import { BURSTS } from '../data/bursts';
+import { GIZMOS } from '../data/gizmos';
+import { WINGMATES } from '../data/wingmates';
+import { gizmoPart, ownsGizmo, repairGizmos } from './gizmos';
+import { flightsWith, repairFlights } from './wingmates';
+import { KIT, repairPieces } from './workshop';
 import { secretSaveOrder } from './secrets';
 import { getItem } from '../data/registry';
 import { FIRST_LEVEL, newProfile, type Loadout, type Profile, type Progress } from './save';
@@ -63,8 +70,12 @@ import { supernovaOpenExtras } from './supernova';
  *     Then Star levels, at the very end (see writeStars below). Version 4
  *     hadn't shipped yet when stars were added, so they're part of it.
  *     A pilot with no Star levels cleared only adds 1 bit.
+ *  5: adds the Workshop (at the very end again): the Spark Burst, swapped
+ *     wings and engine, gizmos, buddies, and how many levels each ship and
+ *     buddy has flown. See writeWorkshop below. A pilot who hasn't cleared
+ *     a level or changed anything there only adds 1 bit.
  */
-export const CODE_VERSION = 4;
+export const CODE_VERSION = 5;
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const MAX_SCRAP = 2 ** 20 - 1; // about a million: more than anyone will hold
 
@@ -82,6 +93,9 @@ export const CATALOG = {
   paints: PAINTS.map((c) => c.id),
   decals: DECALS.map((c) => c.id),
   chips: MEMORY_CHIPS.map((c) => c.id),
+  bursts: BURSTS.map((b) => b.id as string),
+  gizmos: GIZMOS.map((g) => g.id as string),
+  mates: WINGMATES.map((m) => m.id as string),
 };
 
 /**
@@ -93,10 +107,11 @@ const COUNT_BITS = {
   2: { levels: 7, secrets: 6, paints: 5, decals: 5, chips: 6 },
   3: { levels: 7, secrets: 6, paints: 5, decals: 5, chips: 6 },
   4: { levels: 7, secrets: 6, paints: 5, decals: 5, chips: 6 },
+  5: { levels: 7, secrets: 6, paints: 5, decals: 5, chips: 6 },
 } as const;
 
 /** The code versions this game can write (the newest is the usual one; tests write the old ones too). */
-export type CodeVersion = 1 | 2 | 3 | 4;
+export type CodeVersion = 1 | 2 | 3 | 4 | 5;
 
 export type CodeResult = { ok: true; profile: Profile } | { ok: false; reason: 'empty' | 'typo' | 'newer' | 'game1' };
 
@@ -143,6 +158,7 @@ export function makeSaveCode(p: Profile, version: CodeVersion = CODE_VERSION): s
   if (version >= 3) writeSupernova(out, p, COUNT_BITS[3]);
   if (version >= 4) writeGarage(out, p);
   if (version >= 4) writeStars(out, p, COUNT_BITS[4].levels);
+  if (version >= 5) writeWorkshop(out, p);
 
   // In front: the code version and a checksum of everything after it.
   // The total is padded to a whole number of letters (5 bits each).
@@ -252,6 +268,7 @@ export function readSaveCode(code: string, slot: 1 | 2): CodeResult {
     if (version >= 3) readSupernova(r, profile, COUNT_BITS[3]);
     if (version >= 4) readGarage(r, profile);
     if (version >= 4) readStars(r, profile, COUNT_BITS[4].levels);
+    if (version >= 5) readWorkshop(r, profile);
     fillInTheRest(profile);
     repairMilestones(profile); // counts start from what the earned paints and stickers prove
     return { ok: true, profile };
@@ -291,8 +308,12 @@ function fillInTheRest(p: Profile): void {
   p.campaign.levelsOpen = [FIRST_LEVEL, ...found.map((s) => s.destination)];
   const done = LEVELS.filter((l) => p.campaign.levelsDone.includes(l.id) || sn.levelsDone.includes(l.id));
   p.storySeen = ['prologue', ...done.flatMap((l) => [l.story?.before, l.story?.after]).filter((s): s is string => !!s)];
-  p.shopSeen = ITEMS.map((i) => i.id);
+  p.shopSeen = [...ITEMS, ...KIT].map((i) => i.id);
   updateCampaignBeaten(p);
+  // Only what this pilot really has can be on the ship
+  repairPieces(p);
+  repairGizmos(p);
+  repairFlights(p);
 }
 
 // --- Version 3: Supernova --------------------------------------------------------------
@@ -487,6 +508,65 @@ function readStars(r: BitReader, p: Profile, countBits: number): void {
       if (id && n > 0) stars[id] = n;
     }
     progress.stars = stars;
+  }
+}
+
+// --- Version 5: the Workshop ---------------------------------------------------------------
+
+/** Flights are written up to here. Nothing needs more (buddies and ships are all grown up by then). */
+const MAX_FLIGHTS = 15;
+
+/**
+ * Writes the Workshop (src/systems/workshop.ts, gizmos.ts and wingmates.ts):
+ *   1 bit    anything to say?   ...and only if there is:
+ *   4 bits   the Spark Burst
+ *   5 + 5    the ships the wings and the engine come from (0 = the body's own)
+ *   flags    gizmos owned (5-bit count), then 4 sockets of 5 bits (nose, nose, tail, tail; 0 = empty)
+ *   flags    buddies owned (5-bit count), then 5 bits for the one who's flying (0 = nobody)
+ *   flights  for the ships, then the buddies: a 5-bit count, then 4 bits each, up to 15
+ */
+function writeWorkshop(out: BitWriter, p: Profile): void {
+  const block = new BitWriter();
+  const l = p.loadout;
+  const orNone = (list: string[], id: string | null | undefined) => (id ? list.indexOf(id) + 1 : 0);
+  block.write(indexOf(CATALOG.bursts, l.burst), 4);
+  block.write(orNone(CATALOG.hulls, l.wingsFrom), 5);
+  block.write(orNone(CATALOG.hulls, l.engineFrom), 5);
+  writeFlags(block, CATALOG.gizmos, CATALOG.gizmos.filter((id) => ownsGizmo(p, id)), 5);
+  for (const sockets of [l.noseGizmos, l.tailGizmos]) for (const i of [0, 1]) block.write(orNone(CATALOG.gizmos, sockets[i]), 5);
+  writeFlags(block, CATALOG.mates, p.partsOwned, 5);
+  block.write(orNone(CATALOG.mates, l.mate), 5);
+  for (const list of [CATALOG.hulls, CATALOG.mates]) {
+    const flights = list.map((id) => Math.min(MAX_FLIGHTS, flightsWith(p, id)));
+    let count = flights.length;
+    while (count > 0 && flights[count - 1] === 0) count--;
+    block.write(count, 5);
+    for (const n of flights.slice(0, count)) block.write(n, 4);
+  }
+  const anything = block.bits.some((bit) => bit === 1); // (everything left alone is all 0s)
+  out.write(anything ? 1 : 0, 1);
+  if (anything) out.bits.push(...block.bits);
+}
+
+/** Reads the Workshop back (see writeWorkshop). Things from a newer game are skipped. */
+function readWorkshop(r: BitReader, p: Profile): void {
+  if (r.read(1) === 0) return;
+  const l = p.loadout;
+  l.burst = CATALOG.bursts[r.read(4)] ?? l.burst;
+  l.wingsFrom = CATALOG.hulls[r.read(5) - 1] ?? null;
+  l.engineFrom = CATALOG.hulls[r.read(5) - 1] ?? null;
+  p.partsOwned.push(...readFlags(r, CATALOG.gizmos, 5).map(gizmoPart));
+  const socket = () => CATALOG.gizmos[r.read(5) - 1];
+  l.noseGizmos = [socket(), socket()].filter(Boolean);
+  l.tailGizmos = [socket(), socket()].filter(Boolean);
+  p.partsOwned.push(...readFlags(r, CATALOG.mates, 5));
+  l.mate = CATALOG.mates[r.read(5) - 1] ?? null;
+  for (const list of [CATALOG.hulls, CATALOG.mates]) {
+    const count = r.read(5);
+    for (let i = 0; i < count; i++) {
+      const n = r.read(4);
+      if (n > 0 && list[i]) p.flights[list[i]] = n;
+    }
   }
 }
 

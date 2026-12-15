@@ -81,12 +81,19 @@ export interface WeaponStats {
   boomerang?: BoomerangStats;
   /** The shots are POPCORN (the Popcorn Popper): each one pops into little shots. See src/systems/popcorn.ts. */
   popcorn?: PopStats;
+  // What GIZMOS add (src/data/gizmos.ts and src/systems/gizmos.ts). No gun has these by itself.
+  bounce?: number; // its shots bounce off the edges of the screen this many times
+  seek?: number; // its shots curve toward robots, radians per second
+  splits?: number; // a shot that's done hitting splits in two, each doing this share of the damage
+  big?: number; // its shots are this many times bigger (to look at and to hit)
+  freeze?: number; // robots it hits are chilly (slow) for this many seconds
 }
 
-/** How far lightning hops. Every robot it zaps takes the same damage. */
+/** How far lightning hops. */
 export interface ZapStats {
   robots: number; // the most robots one bolt can zap, counting the first
   reach: number; // it can hop this far to the next robot
+  share?: number; // robots it hops to take this share of the damage (all of it, if not set)
 }
 
 /** How a boomerang flies. */

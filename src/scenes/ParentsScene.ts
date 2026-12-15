@@ -113,7 +113,8 @@ export class ParentsScene extends Phaser.Scene {
     const fourLines = lines.split('\n').length > 3; // the very longest (Star levels everywhere too): smaller still
     if (!threeLines || (look.showLabel3 && !fourLines)) addText(this, cx, y + look.labelY, 'Save code', 18, '#7D7290');
     const codeY = fourLines ? look.codeY4 : threeLines ? look.codeY3 : look.codeY;
-    addText(this, cx, y + codeY, lines, fourLines ? 18 : threeLines ? 22 : 26, '#FFFFFF')
+    const fiveLines = lines.split('\n').length > 4; // everything there is, in the Workshop too
+    addText(this, cx, y + codeY, lines, fiveLines ? 15 : fourLines ? 18 : threeLines ? 22 : 26, '#FFFFFF')
       .setAlign('center')
       .setLineSpacing(fourLines ? 0 : threeLines ? 2 : 4);
 

@@ -14,6 +14,7 @@
  * connection stays here, so you can go from the lobby to a level to the
  * results and back without reconnecting.
  */
+import { activeMateLevel } from '../../systems/wingmates';
 import { activeProfile, shipLookOf } from '../session';
 import { HOST_SEAT, launchCrew, trusted } from '../../systems/coop';
 import { PROTOCOL_VERSION, type CoopLink, type CoopMsg, type PilotCard } from './protocol';
@@ -195,7 +196,7 @@ class CoopSession {
 /** The active pilot, as the co-pilots will see them. */
 export function myPilotCard(): PilotCard {
   const p = activeProfile();
-  return { name: p.name, avatar: p.avatar, difficulty: p.difficulty, loadout: { ...p.loadout }, look: shipLookOf(p) };
+  return { name: p.name, avatar: p.avatar, difficulty: p.difficulty, loadout: { ...p.loadout }, look: shipLookOf(p), mateLevel: activeMateLevel(p) };
 }
 
 export const coop = new CoopSession();

@@ -129,6 +129,10 @@ const glyph = (key: string, desc: string) =>
     color: 0xffffff,
   });
 
+/** A Wingmate. It flies at about 44 units, and shows at 70 in the Workshop. */
+const mate = (id: string, desc: string) =>
+  img(`mate-${id}`, 'ships', 256, [44, 44], 'top-down-up', `${desc} Small on screen, so keep it simple, round and friendly.`, { shape: 'circle', color: PALETTE.canopy });
+
 const slotIcon = (slot: string, desc: string) =>
   img(`slot-${slot}`, 'ui', 256, [72, 72], 'three-quarter', desc, { shape: 'diamond', color: PALETTE.heroPatch });
 
@@ -225,6 +229,10 @@ const priority1 = [
     glyph('icon-move-launch-bay', 'Launch Bay (the Hive Hauler\'s move): a round little bee with stubby wings and a big smile.'),
     glyph('icon-move-flare', 'Flare (the Lantern Moth\'s move): a light bulb, or a lantern, with bold rays all round it.'),
     glyph('icon-move-bonk', 'Bonk (the Rumble Rhino\'s move): a round rhino-horn bumper pointing UP, with impact stars.'),
+    glyph('icon-burst-time-freeze', 'Time Freeze (a Spark Burst): an alarm clock with two bells, covered in frost, with a snowflake on its face.'),
+    glyph('icon-burst-mega-beam', 'Mega Beam (a Spark Burst): one fat beam of light shooting straight UP out of a small round muzzle.'),
+    glyph('icon-burst-magnet-storm', 'Magnet Storm (a Spark Burst): a three-armed whirlpool with a tiny horseshoe magnet in the middle.'),
+    glyph('icon-burst-lantern-dome', 'Lantern Dome (a Spark Burst): a round paper lantern with ribs, glowing, with a tiny ship inside.'),
     glyph('icon-tailmode-back', 'Tail Gun "shoot back" mode: an arrow pointing down.'),
     glyph('icon-tailmode-sides', 'Tail Gun "shoot sides" mode: arrows pointing left and right.'),
   ]),
@@ -425,6 +433,31 @@ const newWeapons = [
     sfx('move-flare', '0.5', 'Flare: a bright, sparkling "shiiing".'),
     sfx('move-bonk', '0.3', 'Bonk: an engine revving up, "vrrRRM".'),
     sfx('bonk', '0.1', 'A robot gets bonked: a cartoon "bonk!", like a saucepan.'),
+  ]),
+  // The Workshop (milestone S3): wings and engines from other ships are cut out of the hull pictures by the code
+  ...section(2, 'Spark Runners 2 Workshop: gizmos', [
+    icon('icon-workshop', 'The Workshop: a red wrench crossed over a little pair of amber wings.'),
+    icon('gizmo-bounce', 'Gizmo "Bouncer": a fat metal spring with a rubber ball on top, on a small plug with two prongs.'),
+    icon('gizmo-pierce', 'Gizmo "Pokey Tip": a shiny giant sewing needle poking through a button, on a small plug with two prongs.'),
+    icon('gizmo-split', 'Gizmo "Wishbone Chip": a golden wishbone stuck into a green computer chip, on a small plug with two prongs.'),
+    icon('gizmo-seek', 'Gizmo "Nosy Chip": a computer chip with one big curious cyan eye and a tiny radar dish, on a small plug with two prongs.'),
+    icon('gizmo-big', 'Gizmo "Big Button": a huge red push button on a yellow and black striped box, on a small plug with two prongs. No letters.'),
+    icon('gizmo-freeze', 'Gizmo "Brr Box": a tiny open fridge with frost and icicles round the door, on a small plug with two prongs.'),
+    icon('gizmo-zap', 'Gizmo "Static Sock": one stripy wool sock standing up with little lightning zaps around it, on a small plug with two prongs.'),
+    sfx('burst-freeze', '0.6', 'Time Freeze: everything winds down, "vwooommp", with an icy tinkle.'),
+    sfx('burst-beam', '0.8', 'Mega Beam: a big warm hum that swells, "vwaaaam".'),
+    sfx('burst-storm', '0.8', 'Magnet Storm: a swirling whoosh, like a giant vacuum cleaner.'),
+    sfx('burst-dome', '0.6', 'Lantern Dome: a soft chime and a "fwoomp", like a cozy lamp switching on.'),
+  ]),
+  ...section(2, 'Spark Runners 2 Wingmates: the buddies who fly with you', [
+    mate('glow-bug', 'Glow-Bug: a round firefly robot. Dark little head with two big happy cyan eyes, two small clear wings, and a huge glowing lime-yellow bulb for a bottom.'),
+    mate('mini-magpie', 'Mini Magpie: a tiny, round, friendly version of the Magpie Bot: black and white wings, a blue shine, one big cyan eye, a small beak, and a tiny red courier bag.'),
+    mate('cloud-puff', 'Cloud Puff: a small fluffy white cloud with a brave little face (two dark dot eyes, a smile) and two tiny brass propellers under it.'),
+    mate('owlet', 'Owlet: a round baby owl robot: big round amber goggle eyes, tiny warm brown metal wings, and two little ear tufts.'),
+    mate('static-jr', 'Static Jr: a small round radio robot: a pink speaker for a tummy, one bendy antenna, two tiny wings, and big headphones.'),
+    fx('music-note', 64, 22, 'A single chunky music note, white with a dark outline (the game tints it).', 'flat'),
+    sfx('mate-squish', '0.2', 'Cloud Puff soaks up a bullet: a soft, wet "squish!".'),
+    sfx('mate-song', '1.0', 'Static Jr starts a song: four quick, happy, chiptune notes going up.'),
   ]),
   ...section(1, 'Spark Runners 2 weapons: Lightning Fork, Boomerang Blades, Popcorn Popper', [
     icon('icon-nose-lightning-fork', 'Nose Cannon "Lightning Fork": a giant dinner fork wired up with coils, a little zap jumping between its prongs.'),

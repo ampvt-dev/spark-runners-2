@@ -26,6 +26,7 @@ import type { Point } from '../../systems/motion';
 import { fireAimed, fireFan, fireRing } from '../attacks';
 import { pathOffset } from '../../systems/paths';
 import { DIZZY_SPEED } from '../../systems/shipMoves';
+import { CHILL_SPEED } from '../../systems/gizmos';
 import type { BulletPool } from './Bullet';
 import { ELITE } from '../../systems/elites';
 
@@ -61,6 +62,8 @@ const ELITE_OUTLINE = 1.16;
 const FACES_MOTION: PathName[] = ['swoop', 'cross'];
 /** A dizzy robot looks washed out, like it's been staring at a lamp. */
 const DIZZY_TINT = 0xffe98a;
+/** Chilly robots look a bit blue. */
+const CHILL_TINT = 0x8fd8ff;
 
 /** Ground robots get a little darker in tinted scenery, like the ground they sit on. */
 let groundTint = 0xffffff;
@@ -94,6 +97,7 @@ export class Robot extends Phaser.GameObjects.Image {
   private entered = false;
   private fireIn = 0;
   private flash = 0;
+  private chillFor = 0; // seconds of being chilly (a Brr Box's shots): slow to fly and slow to shoot
   private dizzyFor = 0; // seconds of seeing stars (a Lantern Moth's Flare)
 
   /** Sets up a pooled robot as a fresh one. */
@@ -111,6 +115,7 @@ export class Robot extends Phaser.GameObjects.Image {
     this.entered = false;
     this.flash = 0;
     this.dizzyFor = 0;
+    this.chillFor = 0;
     this.elite = s.elite === true;
     this.lit = false;
     this.fireIn = kind.attack.kind === 'none' ? Infinity : Phaser.Math.FloatBetween(...kind.attack.every) * 0.6;
@@ -167,7 +172,9 @@ export class Robot extends Phaser.GameObjects.Image {
    */
   step(dt: number, player: Point, bullets: BulletPool, bulletSpeedScale: number, fireRate = 1, moveScale = 1): boolean {
     const dizzy = this.dizzyFor > 0;
-    this.t += dizzy && !this.kind.ground ? dt * DIZZY_SPEED : dt; // (ground robots roll with the ground, dizzy or not)
+    const chilly = this.chillFor > 0;
+    const slow = (dizzy ? DIZZY_SPEED : 1) * (chilly ? CHILL_SPEED : 1);
+    this.t += this.kind.ground ? dt : dt * slow; // (ground robots roll with the ground, dizzy or not)
     const before = { x: this.x, y: this.y };
     const speed = this.kind.ground || this.tag ? this.kind.speed : this.kind.speed * moveScale;
     if (!this.kind.thief) {
@@ -199,7 +206,11 @@ export class Robot extends Phaser.GameObjects.Image {
       if (this.flash <= 0) this.clearFlash();
     }
 
-    if (!dizzy) this.fireIn -= dt * fireRate;
+    if (chilly) {
+      this.chillFor -= dt;
+      if (this.chillFor <= 0) this.restoreTint();
+    }
+    if (!dizzy) this.fireIn -= dt * fireRate * (chilly ? CHILL_SPEED : 1);
     if (this.fireIn <= 0 && this.kind.attack.kind !== 'none') {
       this.fireIn = Phaser.Math.FloatBetween(...this.kind.attack.every);
       this.shoot(player, bullets, bulletSpeedScale);
@@ -212,11 +223,24 @@ export class Robot extends Phaser.GameObjects.Image {
     return !(this.entered && gone) && this.t < 40;
   }
 
+  /** Time is frozen: the robot hangs there, and only the white flash of a hit fades. */
+  holdStill(dt: number): void {
+    if (this.flash <= 0) return;
+    this.flash -= dt;
+    if (this.flash <= 0) this.clearFlash();
+  }
+
   /** A Flare went off: this robot sees stars. It slows down, wobbles, and can't shoot for `secs` seconds. */
   dizzy(secs: number): void {
     if (this.kind.lantern) return;
     this.dizzyFor = Math.max(this.dizzyFor, secs);
     this.restoreTint();
+  }
+
+  /** Brr! A shot from a gun with a Brr Box: this robot is slow for `secs` seconds. */
+  chill(secs: number): void {
+    if (this.kind.lantern) return;
+    this.chillFor = Math.max(this.chillFor, secs);
   }
 
   private wobble(dt: number): void {
@@ -276,6 +300,7 @@ export class Robot extends Phaser.GameObjects.Image {
 
   private restoreTint(): void {
     if (this.dizzyFor > 0) this.setTint(DIZZY_TINT);
+    else if (this.chillFor > 0) this.setTint(CHILL_TINT);
     else if (this.elite) this.setTint(ELITE_TINT);
     else if (this.kind.ground && groundTint !== 0xffffff) this.setTint(groundTint);
     else this.clearTint();

@@ -8,7 +8,9 @@
  *      Locked:  clear a level (or beat a boss) to unlock it.
  *    Guns also have power levels to buy, and each gun keeps its own.
  *    If a slot has more parts than fit, the shop has pages (the < and > buttons).
- *  - Tap Paint (beside the Hull) for the Paint Shop: paint jobs and stickers
+ *  - Tap Workshop (left of the Hull) to build your own ship, plug in gizmos,
+ *    pick a Spark Burst and bring a buddy (src/scenes/Workshop.ts).
+ *  - Tap Paint (right of the Hull) for the Paint Shop: paint jobs and stickers
  *    (src/scenes/PaintShop.ts).
  *  - The energy meter shows if your Power Core can keep up with your guns
  *    and shield (green = plenty, yellow = just enough, red = guns slow down).
@@ -28,8 +30,11 @@ import { DIFFICULTY } from '../data/difficulty';
 import { itemsFor } from '../data/items';
 import { avatarPortrait } from '../data/names';
 import { PALETTE } from '../data/palette';
-import { getHull, getItem, getLevel, getNoseCannon, getPowerCore, getShieldCore, getTailGun, getWingbot } from '../data/registry';
+import { getItem, getLevel, getNoseCannon, getTailGun, getWingbot } from '../data/registry';
 import type { Item, PoweredWeapon, WeaponStats } from '../data/types';
+import { findWingmate } from '../data/wingmates';
+import { shipPartsFor } from '../game/shipParts';
+import { freshKit } from '../systems/workshop';
 import { HULLS } from '../data/hulls';
 import { NOSE_CANNONS } from '../data/noseCannons';
 import { TAIL_GUNS } from '../data/tailGuns';
@@ -43,7 +48,7 @@ import { giveKeepsakes, keepsakeLine, keepsakesFor, readGame1Save } from '../sys
 import { ShipModel } from '../game/ShipModel';
 import { nextLookAt, shipLook } from '../systems/shipLook';
 import { shopPrice } from '../systems/economy';
-import { readMeter, type MeterColor, type MeterReading } from '../systems/energy';
+import type { MeterColor, MeterReading } from '../systems/energy';
 import {
   buyItem,
   buyPowerLevel,
@@ -61,7 +66,7 @@ import {
   type WeaponSlot,
 } from '../systems/hangar';
 import { isUnlocked } from '../systems/unlocks';
-import { gunDamage, shipPowerOf, tailDamage, wingDamage } from '../systems/power';
+import { energyOf, gunDamage, shipPowerOf, tailDamage, wingDamage } from '../systems/power';
 import { isSupernovaPart, shownInShop } from '../systems/supernova';
 import { wornDecal, wornPaint } from '../systems/cosmetics';
 import type { Profile } from '../systems/save';
@@ -70,6 +75,7 @@ import { DroidTips, TIPS } from '../ui/DroidTips';
 import { addText, box, Button, coverScreen, fitImage } from '../ui/widgets';
 import { drawMenuBackground, menuBackgroundArt } from './menuBackground';
 import { PaintShop, paintBlob } from './PaintShop';
+import { Workshop } from './Workshop';
 
 const SLOT_NAMES: Record<HangarSlot, string> = {
   hull: 'Hull',
@@ -142,6 +148,7 @@ export class HangarScene extends Phaser.Scene {
   private confirm: { button: Button; label: string; timer?: Phaser.Time.TimerEvent } | null = null;
   private ship: ShipModel | null = null;
   private paintShop: PaintShop | null = null; // the Paint Shop panel, when it's open
+  private workshop: Workshop | null = null; // and the Workshop's
   private bob = 0;
   private m!: MenuLayout; // where things go on this screen (see setupCamera)
   private card = CARD_LOOKS.ipad;
@@ -167,6 +174,7 @@ export class HangarScene extends Phaser.Scene {
     this.shopSlot = null;
     this.confirm = null;
     this.paintShop = null;
+    this.workshop = null;
     drawMenuBackground(this, true, undefined, this.shipY - 240); // the workbench follows the ship
     music.duck(false);
     music.play(this, 'hangar');
@@ -201,6 +209,8 @@ export class HangarScene extends Phaser.Scene {
       this.ship = null;
       this.paintShop?.destroy();
       this.paintShop = null;
+      this.workshop?.destroy();
+      this.workshop = null;
     });
   }
 
@@ -213,6 +223,7 @@ export class HangarScene extends Phaser.Scene {
       this.ship.update(dt);
     }
     this.paintShop?.update(dt);
+    this.workshop?.update(dt);
   }
 
   // --- The main view ----------------------------------------------------------------
@@ -236,16 +247,7 @@ export class HangarScene extends Phaser.Scene {
       this,
       cx,
       shipY,
-      {
-        hull: getHull(p.loadout.hull),
-        look: shipLookOf(p),
-        nose: getNoseCannon(p.loadout.nose),
-        noseLevel: p.loadout.noseLevel,
-        tail: p.loadout.tail ? getTailGun(p.loadout.tail) : null,
-        power: getPowerCore(p.loadout.power),
-        paint: wornPaint(p.loadout),
-        decal: wornDecal(p.loadout),
-      },
+      { ...shipPartsFor(p.loadout, shipLookOf(p), 0), paint: wornPaint(p.loadout), decal: wornDecal(p.loadout) },
       { depth: 5, scale: 2, shadow: false },
     );
     this.lookMeter(keep);
@@ -263,7 +265,7 @@ export class HangarScene extends Phaser.Scene {
     const left = cx - meterW / 2;
     const width = (share: number) => meterW * Math.min(1, share / 1.5); // the bar's right end is 150%
     const my = spread(this.m, 420) - 420; // how far the meter moved on a phone (0 on an iPad)
-    keep(addText(this, cx, my + 395, 'Energy use', 22, '#E8DCCB'));
+    keep(addText(this, cx, my + 395, 'Energy use', 22, '#E8DCCB').setDepth(6)); // (in front of the ship's flame)
     const g = keep(this.add.graphics());
     g.fillStyle(PALETTE.outline, 1).fillRoundedRect(left - 4, my + 414, meterW + 8, 30, 12);
     g.fillStyle(0x3a2f4a, 1).fillRoundedRect(left, my + 418, meterW, 22, 9);
@@ -285,6 +287,13 @@ export class HangarScene extends Phaser.Scene {
       this.slotTile(slot, x, y, keep);
     });
     this.paintTile(keep);
+    this.workshopTile(keep);
+    // The buddy who's coming along
+    const buddy = findWingmate(p.loadout.mate);
+    if (buddy) {
+      const pal = keep(fitImage(addArt(this, cx - 92, shipY + 92, buddy.icon), 64).setDepth(6));
+      this.tweens.add({ targets: pal, y: shipY + 80, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    }
   }
 
   /** The Paint Shop tile, to the right of the Hull: paint jobs and stickers. */
@@ -300,14 +309,51 @@ export class HangarScene extends Phaser.Scene {
     tile.add(paintBlob(this, blobX, 0, wornPaint(this.profile.loadout).color, phone ? 15 : 20));
     tile.add(addText(this, wordsX, -14, 'Paint', 26).setOrigin(0, 0.5));
     tile.add(addText(this, wordsX, 16, 'Stickers', 18, '#B9AECB').setOrigin(0, 0.5));
+    this.tapTile(tile, w, h, () => this.openPaintShop());
+  }
+
+  /** The Workshop tile, to the left of the Hull: wings, engine, gizmos, Bursts and buddies. */
+  private workshopTile(keep: <T extends Phaser.GameObjects.GameObject>(o: T) => T): void {
+    const w = 164;
+    const h = isSmallScreen() ? TILE_H.phone : TILE_H.ipad;
+    const tile = keep(this.add.container(GAME_W - 652, spread(this.m, 828), [box(this, 0, 0, w, h, PALETTE.heroEnamel)]));
+    tile.add(fitImage(addArt(this, 0, -14, 'icon-workshop'), h * 0.56));
+    tile.add(addText(this, 0, h / 2 - 20, 'Workshop', 22));
+    if (freshKit(this.profile).length > 0) this.newBadge(tile, w / 2 - 34, -h / 2 + 10);
+    this.tapTile(tile, w, h, () => this.openWorkshop());
+  }
+
+  /** Makes a tile tappable: it squishes a little, and then does its thing. */
+  private tapTile(tile: Phaser.GameObjects.Container, w: number, h: number, tap: () => void): void {
     tile.setSize(w, h).setInteractive(new Phaser.Geom.Rectangle(0, 0, w, h), Phaser.Geom.Rectangle.Contains);
     tile.on('pointerdown', () => tile.setScale(0.96));
     tile.on('pointerout', () => tile.setScale(1));
     tile.on('pointerup', () => {
       tile.setScale(1);
       playSound(this, 'sfx-ui-tap');
-      this.openPaintShop();
+      tap();
     });
+  }
+
+  /** A gold NEW badge that pulses, on a tile. */
+  private newBadge(tile: Phaser.GameObjects.Container, x: number, y: number): void {
+    const bg = this.add.graphics().fillStyle(PALETTE.outline, 1).fillRoundedRect(-33, -15, 66, 30, 10);
+    bg.fillStyle(PALETTE.supernovaGold, 1).fillRoundedRect(-30, -12, 60, 24, 8);
+    const word = addText(this, 0, 0, 'NEW', 18);
+    if (word.width > 50) word.setScale(50 / word.width); // (a phone's letters are bigger)
+    const badge = this.add.container(x, y, [bg, word]);
+    tile.add(badge);
+    this.tweens.add({ targets: badge, scale: 1.15, duration: 500, yoyo: true, repeat: -1 });
+  }
+
+  private openWorkshop(): void {
+    this.workshop = new Workshop(this, this.profile, this.priceMult, () => {
+      this.workshop?.destroy();
+      this.workshop = null;
+      this.lastMeter = this.energyUse().color;
+      this.drawMain(); // the workbench shows what you built
+    });
+    this.tips.once(this.profile, 'workshop');
   }
 
   private openPaintShop(): void {
@@ -338,21 +384,8 @@ export class HangarScene extends Phaser.Scene {
       if (powerBelow) tile.add(addText(this, -w / 2 + 84, nameY + 34, power, 18, '#8FF3FF').setOrigin(0, 0.5));
       else tile.add(addText(this, w / 2 - 18, top, power, 18, '#8FF3FF').setOrigin(1, 0.5));
     }
-    if (this.hasNew(slot)) {
-      const badgeBg = this.add.graphics().fillStyle(PALETTE.outline, 1).fillRoundedRect(-33, -15, 66, 30, 10);
-      badgeBg.fillStyle(PALETTE.supernovaGold, 1).fillRoundedRect(-30, -12, 60, 24, 8);
-      const badge = this.add.container(w / 2 - 44, h / 2 - 23, [badgeBg, addText(this, 0, 0, 'NEW', 18)]);
-      tile.add(badge);
-      this.tweens.add({ targets: badge, scale: 1.15, duration: 500, yoyo: true, repeat: -1 });
-    }
-    tile.setSize(w, h).setInteractive(new Phaser.Geom.Rectangle(0, 0, w, h), Phaser.Geom.Rectangle.Contains);
-    tile.on('pointerdown', () => tile.setScale(0.96));
-    tile.on('pointerout', () => tile.setScale(1));
-    tile.on('pointerup', () => {
-      tile.setScale(1);
-      playSound(this, 'sfx-ui-tap');
-      this.openShop(slot);
-    });
+    if (this.hasNew(slot)) this.newBadge(tile, w / 2 - 44, h / 2 - 23);
+    this.tapTile(tile, w, h, () => this.openShop(slot));
   }
 
   /** "Ship look ★★☆☆": how cool the ship looks, and how much more it needs for the next look. */
@@ -429,18 +462,7 @@ export class HangarScene extends Phaser.Scene {
   private energyUse(tryLevel?: { slot: WeaponSlot; level: number }): MeterReading {
     const l = { ...this.profile.loadout };
     if (tryLevel) l[tryLevel.slot === 'nose' ? 'noseLevel' : 'tailLevel'] = tryLevel.level;
-    const tail = l.tail ? getTailGun(l.tail) : null;
-    const tailStats = tail
-      ? [tail.modes[0], tail.modes[1]]
-          .map((m) => m.levels[l.tailLevel - 1])
-          .reduce((a, b) => (a.fireRate * a.energyPerShot >= b.fireRate * b.energyPerShot ? a : b))
-      : null;
-    return readMeter({
-      nose: getNoseCannon(l.nose).levels[l.noseLevel - 1],
-      tail: tailStats,
-      shield: getShieldCore(l.shield),
-      power: getPowerCore(l.power),
-    });
+    return energyOf(l);
   }
 
   // --- The shop panel -------------------------------------------------------------------

@@ -22,10 +22,12 @@
  * No Phaser here, so tests/power.test.ts can check every rule.
  */
 import { DIFFICULTY, type DifficultyId } from '../data/difficulty';
-import { getHull, getLevel, getNoseCannon, getPowerCore, getShieldCore, getTailGun, getWingbot } from '../data/registry';
+import { getLevel, getNoseCannon, getPowerCore, getShieldCore, getTailGun, getWingbot } from '../data/registry';
 import { START_TIER, SUPERNOVA_TIER, worldTier } from '../data/tiers';
 import type { Hull, Item, NoseCannon, PowerCore, ShieldCore, TailGun, WeaponStats, WingBehavior, Wingbot } from '../data/types';
-import { gunDrain } from './energy';
+import { gunDrain, readMeter, type MeterReading } from './energy';
+import { noseWithGizmos, tailWithGizmos } from './gizmos';
+import { shipOf } from './workshop';
 import { type Loadout, newProfile } from './save';
 import { kernelDamage } from './popcorn';
 import { robotArmorMult } from './toughness';
@@ -62,9 +64,11 @@ export function gunDamage(w: WeaponStats): number {
   const blast = (w.missile?.blastDamage ?? 0) * BLAST_COUNTS;
   const back = w.boomerang ? w.damage * BACK_COUNTS : 0;
   const hit = w.popcorn ? kernelDamage(w.damage, w.popcorn) : w.damage; // (a kernel's little shots fan out, so half of them count)
-  const extraRobots = Math.min(PIERCE_MOST, (w.zap?.robots ?? w.pierce ?? 1) - 1);
+  const hops = w.zap ? (w.zap.robots - 1) * (w.zap.share ?? 1) : 0;
+  const extraRobots = Math.min(PIERCE_MOST, hops + (w.pierce ?? 1) - 1);
   const pierce = 1 + extraRobots * PIERCE_BONUS;
-  return w.fireRate * w.shots.length * (hit + blast + back) * pierce;
+  const halves = w.damage * (w.splits ?? 0); // a Wishbone Chip's two halves: one of them usually hits something
+  return w.fireRate * w.shots.length * (hit + blast + back + halves) * pierce;
 }
 
 /** A Tail Gun's damage a second at one power level: its stronger mode. */
@@ -143,15 +147,29 @@ export function partsOf(l: Loadout): PowerParts {
   if (l.wingL) wings.push(getWingbot(l.wingL));
   if (l.wingR) wings.push(getWingbot(l.wingR));
   return {
-    hull: getHull(l.hull),
-    nose: getNoseCannon(l.nose),
+    hull: shipOf(l),
+    nose: noseWithGizmos(getNoseCannon(l.nose), l.noseGizmos),
     noseLevel: l.noseLevel,
-    tail: l.tail ? getTailGun(l.tail) : null,
+    tail: l.tail ? tailWithGizmos(getTailGun(l.tail), l.tailGizmos) : null,
     tailLevel: l.tailLevel,
     shield: getShieldCore(l.shield),
     power: getPowerCore(l.power),
     wings,
   };
+}
+
+/**
+ * How hard a loadout's guns and shield work its Power Core (what the Hangar's
+ * energy meter shows). A Tail Gun counts its hungrier mode.
+ */
+export function energyOf(l: Loadout): MeterReading {
+  const parts = partsOf(l);
+  const tail = parts.tail
+    ? parts.tail.modes
+        .map((m) => m.levels[parts.tailLevel - 1])
+        .reduce((a, b) => (a.fireRate * a.energyPerShot >= b.fireRate * b.energyPerShot ? a : b))
+    : null;
+  return readMeter({ nose: parts.nose.levels[parts.noseLevel - 1], tail, shield: parts.shield, power: parts.power });
 }
 
 /** Ship Power for a saved loadout (what the Hangar shows). */

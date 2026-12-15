@@ -204,6 +204,15 @@ export class BossRobot {
     this.parts.place(this.sprite.x, this.sprite.y, dt);
   }
 
+  /** Time is frozen: the boss hangs there, and only the white flash of a hit fades. */
+  holdStill(dt: number): void {
+    if (this.flash > 0) {
+      this.flash -= dt;
+      if (this.flash <= 0) this.restoreTint();
+    }
+    this.parts.place(this.sprite.x, this.sprite.y, dt);
+  }
+
   /** Where the boss is, for its moves. */
   private get spot(): { x: number; y: number; radius: number } {
     return { x: this.sprite.x, y: this.sprite.y, radius: this.data.hitRadius };

@@ -29,6 +29,7 @@ export interface HudSetup {
   wings: [string | null, string | null]; // Wingbot names, left and right
   onPause: () => void;
   onSpark: () => void;
+  sparkIcon: string; // the picture on the Spark button: your Spark Burst
   onTail: () => void;
   move: { icon: string; label: string; color: number } | null; // the ship's special move (null = it doesn't have one)
   onMove: () => void;
@@ -162,7 +163,7 @@ export class Hud {
       addText(scene, this.movePos.x, d + 146, setup.move.label, 16, '#E8DCCB').setDepth(102);
     }
     this.ring = scene.add.graphics().setDepth(101);
-    this.sparkButton = roundButton(scene, this.sparkPos.x, this.sparkPos.y, 'icon-btn-spark', setup.onSpark).setDepth(102);
+    this.sparkButton = roundButton(scene, this.sparkPos.x, this.sparkPos.y, setup.sparkIcon, setup.onSpark).setDepth(102);
     this.sparkLabel = addText(scene, this.sparkPos.x, d + 148, 'SPARK', 16, '#E8DCCB').setDepth(102);
 
     // --- Top strip: progress, level name, scrap, pause

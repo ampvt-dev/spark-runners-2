@@ -120,6 +120,12 @@ import { EndlessRun } from '../game/endless/EndlessRun';
 import { ENDLESS_LEVEL_ID } from '../systems/endless';
 import { starsToPlay, withStars } from '../systems/stars';
 import { SPARK_PER_CLOSE_CALL, cheerFor, closeCallStep } from '../systems/closeCalls';
+import { novaBossDamage, novaDamage } from '../systems/bursts';
+import { getBurst } from '../data/bursts';
+import { SparkBursts } from '../game/SparkBursts';
+import { Buddies } from '../game/WingmateBuddy';
+import { findWingmate } from '../data/wingmates';
+import { activeMateLevel } from '../systems/wingmates';
 import { countRun } from '../systems/milestones';
 import { SHIP_MOVES } from '../data/shipMoves';
 import { GROUND_TARGETS } from '../data/worlds';
@@ -210,6 +216,8 @@ export class LevelScene extends Phaser.Scene {
   private streak = new StreakMeter();
   private lanternsInLevel = 0;
   private bonked = new Set<object>(); // what this Bonk has already knocked over
+  private buddies!: Buddies; // wingmates: ours, and our friends'
+  private bursts!: SparkBursts; // Spark Bursts that take a while: Time Freeze, Mega Beam...
   private clock: LevelClock | null = null; // the countdown, in a level with a time limit
   private boostBars!: BoostBars; // timers for rare power-ups, top left
   private lagMeter = new LagMeter(GRAPHICS.fps);
@@ -321,6 +329,25 @@ export class LevelScene extends Phaser.Scene {
     this.pickups = new PickupPool(this);
     this.fx = new Effects(this);
     this.tricks = new NoseTricks(this, this.fx);
+    this.buddies = new Buddies(this, {
+      robots: () => this.liveRobots(),
+      bullets: () => this.enemyBullets.live(),
+      pickups: () => this.pickups.live(),
+      shots: (mine) => (mine ? this.playerBullets : this.remoteShots),
+      collect: (item) => this.collect(item),
+      hitRobot: (r, damage) => this.hitRobot(r, damage),
+      sparkle: (x, y) => this.fx.hitSpark(x, y),
+      revealSecrets: () => this.spots.reveal(0.4),
+    });
+    this.bursts = new SparkBursts(this, {
+      robots: () => this.liveRobots(),
+      bullets: () => this.enemyBullets.live(),
+      boss: () => this.boss,
+      bossFight: () => this.bossFight,
+      hitRobot: (r, damage) => this.hitRobot(r, damage),
+      hitBoss: (damage) => this.hitBoss(damage),
+      sparkle: (x, y) => this.fx.hitSpark(x, y),
+    });
     this.magpies = new Magpies(this, this.pickups, () => this.tips.once(this.profile, 'magpie', { mood: 'worried' }));
     this.createHud(); // first, because it decides how low the ship can fly
     this.createPlayer();
@@ -401,6 +428,7 @@ export class LevelScene extends Phaser.Scene {
       wings: [loadout.wingL ? getWingbot(loadout.wingL).name : null, loadout.wingR ? getWingbot(loadout.wingR).name : null],
       onPause: () => this.pauseGame(),
       onSpark: () => this.sparkBurst(),
+      sparkIcon: getBurst(loadout.burst).icon,
       onTail: () => this.switchTail(),
       move: move ? { icon: move.icon, label: move.label, color: move.color } : null,
       onMove: () => this.useMove(),
@@ -413,6 +441,8 @@ export class LevelScene extends Phaser.Scene {
     const { hull, nose, wingL, wingR } = this.profile.loadout;
     const move = getHull(hull).move;
     if (move) this.tips.once(this.profile, MOVE_TIPS[move], { pointAt: this.hud.movePos, secs: 4 });
+    const buddy = findWingmate(this.profile.loadout.mate);
+    if (buddy) this.tips.sayOnce(this.profile, buddy.id, buddy.hello);
     for (const id of [nose, wingL, wingR]) {
       const tip = id ? PART_TIPS[id] : undefined;
       if (tip) this.tips.once(this.profile, tip);
@@ -488,43 +518,60 @@ export class LevelScene extends Phaser.Scene {
     this.net?.update(realDt);
     const dt = realDt * (this.net?.warp ?? 1);
 
-    this.scenery.update(dt);
+    const still = this.bursts.frozen; // a Time Freeze: the world stops, but ships and their shots don't
+    const worldDt = still ? 0 : dt;
+    this.scenery.update(worldDt);
     this.updateKeyboard(realDt);
 
     const targets = this.targets();
-    this.pullTowardBoss(dt);
+    this.pullTowardBoss(worldDt);
     this.player.update(dt, targets);
     this.crew?.update(dt, targets);
     this.updateReboot(realDt);
+    this.updateBuddies(dt, targets);
 
-    if (!this.downed && !this.ending) this.runTimeline(dt);
-    this.spots.update(dt, this.timeline.time, this.downed || this.player.destroyed ? null : this.player);
+    if (!this.downed && !this.ending && !still) this.runTimeline(dt);
+    this.spots.update(worldDt, this.timeline.time, this.downed || this.player.destroyed ? null : this.player);
     this.clock?.update(this.level.lengthSecs - this.timeline.time);
 
+    this.playerBullets.steer(targets, dt); // a Nosy Chip's shots, and buddies' sparks
     this.playerBullets.step(dt);
     this.rockets.steer(targets, dt);
     this.rockets.step(dt);
+    if (this.crew) this.remoteShots.steer(targets, dt);
     this.remoteShots.step(dt);
     this.remoteRockets.steer(targets, dt);
     this.remoteRockets.step(dt);
-    this.enemyBullets.step(dt);
+    this.enemyBullets.step(worldDt);
+    this.bursts.update(dt);
+    this.player.domed = this.bursts.covers(this.player);
+    if (this.bursts.any) this.night?.sparkBurst(); // daylight for as long as it lasts
     this.tricks.update(dt, [this.playerBullets, this.remoteShots]);
-    this.magpies.update(dt, this.worldDiff.robotSpeed);
+    this.magpies.update(worldDt, this.worldDiff.robotSpeed);
     for (const robot of this.liveRobots()) {
-      if (!robot.step(dt, this.aimFor(robot), this.enemyBullets, this.worldDiff.bulletSpeed, this.worldDiff.enemyFireRate, this.worldDiff.robotSpeed)) {
+      if (still) robot.holdStill(dt);
+      else if (!robot.step(dt, this.aimFor(robot), this.enemyBullets, this.worldDiff.bulletSpeed, this.worldDiff.enemyFireRate, this.worldDiff.robotSpeed)) {
         if (robot.group) robot.group.escaped++;
         this.removeRobot(robot);
       }
     }
-    if (this.boss) this.boss.step(dt, this.aimFor(this.boss), this.enemyBullets, this.worldDiff.bulletSpeed, this.worldDiff.enemyFireRate);
-    this.updateSparkShield(dt);
+    if (still) this.boss?.holdStill(dt);
+    else if (this.boss) this.boss.step(dt, this.aimFor(this.boss), this.enemyBullets, this.worldDiff.bulletSpeed, this.worldDiff.enemyFireRate);
+    this.updateSparkShield(worldDt);
     this.updatePickups(dt);
     if (!this.downed) this.checkHits();
     this.updateStreak(dt);
-    this.night?.update(dt, this.shipsWithLights(), this.liveRobots());
+    this.night?.update(dt, this.shipsWithLights(), this.liveRobots(), this.buddies.lamps());
     this.checkLevelEnd(dt);
     this.updateHud(dt);
     this.boostBars.update(this.player.boosts, dt);
+  }
+
+  /** Wingmates fly along with every ship that has one (src/game/WingmateBuddy.ts). */
+  private updateBuddies(dt: number, targets: Point[]): void {
+    const friends = (this.crew?.living() ?? []).map((s) => ({ seat: s.seat, ship: s.ship, mate: findWingmate(s.pilot.loadout.mate), level: s.pilot.mateLevel, mine: false }));
+    const us = { seat: this.mySeat, ship: this.player, mate: findWingmate(this.profile.loadout.mate), level: activeMateLevel(this.profile), mine: true };
+    this.buddies.update(dt, this.downed ? friends : [us, ...friends], targets);
   }
 
   /** Every ship with a headlight: ours, the co-pilots', and any twins. */
@@ -892,6 +939,7 @@ export class LevelScene extends Phaser.Scene {
   private checkHits(): void {
     const robots = this.liveRobots();
     const p = this.player;
+    const still = this.bursts.frozen;
     if (p.isBonking) this.bonk(robots);
 
     // Our bullets and rockets vs robots and the boss
@@ -902,7 +950,8 @@ export class LevelScene extends Phaser.Scene {
           this.fx.hitSpark(b.x, b.y - 6);
           if (!this.hitRobot(r, b.popcorn ? kernelDamage(b.damage, b.popcorn) : b.damage)) playSound(this, 'sfx-hit');
           b.hits.push(r);
-          for (const next of this.tricks.zap(b, r, robots)) this.hitRobot(next, b.damage); // lightning hops on
+          if (b.freeze) r.chill(b.freeze); // brr!
+          for (const next of this.tricks.zap(b, r, robots)) this.hitRobot(next, b.damage * (b.zap?.share ?? 1)); // lightning hops on
           if (--b.pierce <= 0) {
             if (b.missile) this.missileBoom(b, robots, true, false);
             this.spent(b, pool);
@@ -919,7 +968,7 @@ export class LevelScene extends Phaser.Scene {
         }
         if (boss.solid && circlesOverlap(b.x, b.y, b.radius, boss.x, boss.y, boss.data.hitRadius)) {
           if (b.missile) this.missileBoom(b, robots, true, true);
-          for (const next of this.tricks.zap(b, boss, robots)) this.hitRobot(next, b.damage);
+          for (const next of this.tricks.zap(b, boss, robots)) this.hitRobot(next, b.damage * (b.zap?.share ?? 1));
           this.spent(b, pool, boss);
           this.fx.hitSpark(b.x, b.y - 6);
           if (boss.vulnerable) {
@@ -951,6 +1000,11 @@ export class LevelScene extends Phaser.Scene {
         const dist = Math.hypot(b.x - p.x, b.y - p.y);
         if (dist <= touch && p.isDashing) {
           b.close = true; // we zipped right through it: that's a close call, once it's clear
+          continue;
+        }
+        if (dist <= touch && still) {
+          this.fx.hitSpark(b.x, b.y); // frozen solid: it just crumbles
+          b.kill();
           continue;
         }
         if (dist <= touch) {
@@ -999,6 +1053,7 @@ export class LevelScene extends Phaser.Scene {
     if (b.boomerang && target) return b.bounceOff(target);
     if (target) b.hits.push(target); // (so the little shots don't all hit the boss again)
     if (b.popcorn) this.tricks.pop(b, pool);
+    else if (b.splits > 0 && !b.missile) this.tricks.split(b, pool); // a Wishbone Chip: snap!
     else b.kill();
   }
 
@@ -1027,6 +1082,7 @@ export class LevelScene extends Phaser.Scene {
           if (!r.active || !canBeHit(r) || b.hits.includes(r) || !circlesOverlap(b.x, b.y, b.radius, r.x, r.y, r.kind.hitRadius)) continue;
           this.fx.hitSpark(b.x, b.y - 6);
           b.hits.push(r);
+          if (b.freeze) r.chill(b.freeze);
           this.tricks.zap(b, r, robots);
           if (--b.pierce <= 0) {
             if (b.missile) this.missileBoom(b, robots, false, false);
@@ -1088,6 +1144,7 @@ export class LevelScene extends Phaser.Scene {
         for (const r of touching) {
           // Sparks fly where the blade meets the robot
           this.fx.hitSpark((blade.x + r.x) / 2, (blade.y + r.y) / 2);
+          if (blade.freeze) r.chill(blade.freeze);
           if (mine) this.hitRobot(r, blade.damage);
         }
         if (onBoss && boss) {
@@ -1117,6 +1174,7 @@ export class LevelScene extends Phaser.Scene {
       }
     }
     if (!this.player.destroyed || this.downed || this.rebootIn > 0) return;
+    this.bursts.stop(this.mySeat);
     if (this.net) this.coopDown();
     else this.shipDown();
   }
@@ -1264,7 +1322,7 @@ export class LevelScene extends Phaser.Scene {
   private updatePickups(dt: number): void {
     const p = this.player;
     for (const item of this.pickups.live()) {
-      if (!item.step(dt, p, this.downed ? 0 : this.diff.magnet, this.ending || p.isMagnet)) {
+      if (!item.step(dt, p, this.downed ? 0 : this.diff.magnet, this.ending || p.isMagnet || this.bursts.storming)) {
         item.setActive(false).setVisible(false);
         continue;
       }
@@ -1351,7 +1409,7 @@ export class LevelScene extends Phaser.Scene {
     if (!wasFull && this.spark >= 1) this.tips.once(this.profile, 'spark', { pointAt: this.hud.sparkPos, secs: 5 });
   }
 
-  /** Full Spark meter: clear every robot bullet and blast every robot on screen (and the boss). */
+  /** Full Spark meter: set off the Burst this pilot picked in the Workshop (src/data/bursts.ts). */
   private sparkBurst(): void {
     if (this.downed || this.player.destroyed || !this.scene.isActive()) return;
     if (this.spark < 1) {
@@ -1360,24 +1418,30 @@ export class LevelScene extends Phaser.Scene {
     }
     this.spark = 0;
     this.night?.sparkBurst(); // daylight for a moment
-    playSound(this, 'sfx-spark-burst');
     this.cameras.main.flash(350, 255, 240, 190);
+    const burst = this.bursts.start(this.mySeat, this.player, this.profile.loadout.burst, true);
+    if (burst.id === 'nova') this.nova();
+    // Static Prime's Spark shield: a Spark Burst (any kind) is the only thing that breaks it
+    if (this.boss?.breakShield()) this.shieldBroken();
+    if (!this.boss?.shielded) this.hud.banner(burst.id === 'nova' ? 'Spark Burst!' : `${burst.name}!`, toHex(burst.color));
+    this.net?.send({ type: 'spark', burst: burst.id });
+  }
+
+  /** The Nova: blast every robot on the screen (and the boss), and pop every bullet. */
+  private nova(): void {
     this.cameras.main.shake(250, 0.008);
+    const { noseDamage } = this.player;
     // Robots first, THEN the bullets, so a Puffer Bot popping can't hurt you
     for (const r of this.liveRobots()) {
       const onScreen = r.x > 0 && r.x < GAME_W && r.y > 0 && r.y < GAME_H;
-      if (onScreen) this.hitRobot(r, T.SPARK_BURST_DAMAGE);
+      if (onScreen) this.hitRobot(r, novaDamage(noseDamage));
     }
     for (const b of this.enemyBullets.live()) {
       this.fx.hitSpark(b.x, b.y);
       b.kill();
     }
-    // Static Prime's Spark shield: a Spark Burst is the only thing that breaks it
-    if (this.boss?.breakShield()) this.shieldBroken();
-    this.bossFight?.spark(T.SPARK_BURST_BOSS_DAMAGE); // it knocks the boss's parts too
-    this.hitBoss(T.SPARK_BURST_BOSS_DAMAGE);
-    if (!this.boss?.shielded) this.hud.banner('Spark Burst!', '#FFD277');
-    this.net?.send({ type: 'spark' });
+    this.bossFight?.spark(novaBossDamage(noseDamage)); // it knocks the boss's parts too
+    this.hitBoss(novaBossDamage(noseDamage));
   }
 
   // --- Checkpoints, winning and losing ------------------------------------------------
@@ -1617,11 +1681,15 @@ export class LevelScene extends Phaser.Scene {
         this.boss?.followMove(msg.phase, msg.slot, { at: msg.at, pace: msg.pace }, coop.rttMs / 2000);
         break;
       case 'spark':
-        // Their Spark Burst clears robot bullets on our screen too (the robot damage comes in their tick)
+        // Their Spark Burst works on our screen too (the robot damage comes in their ticks)
         this.cameras.main.flash(250, 255, 240, 190);
         this.night?.sparkBurst();
-        for (const b of this.enemyBullets.live()) b.kill();
-        this.hud.banner(`${name}: Spark Burst!`, '#FFD277');
+        if (msg.burst === 'nova') for (const b of this.enemyBullets.live()) b.kill();
+        {
+          const ship = this.crew?.get(from)?.ship;
+          if (ship) this.bursts.start(from, ship, msg.burst, false);
+        }
+        this.hud.banner(`${name}: ${getBurst(msg.burst).name}!`, toHex(getBurst(msg.burst).color));
         if (this.boss?.breakShield()) this.shieldBroken(); // it breaks Static Prime's shield on our screen too
         break;
       case 'down': {
@@ -1630,6 +1698,7 @@ export class LevelScene extends Phaser.Scene {
           const { x, y } = ship;
           for (let i = 0; i < 3; i++) this.time.delayedCall(i * 140, () => this.fx.burst(x + Phaser.Math.Between(-30, 30), y + Phaser.Math.Between(-30, 30), 120));
           ship.down();
+          this.bursts.stop(from);
           playSound(this, 'sfx-explode');
           this.hud.banner(`${name} is rebooting!`, '#9BE7FF');
         }
@@ -1681,6 +1750,7 @@ export class LevelScene extends Phaser.Scene {
   private pilotGone(seat: number): void {
     const ship = this.crew?.remove(seat);
     if (!ship) return;
+    this.bursts.stop(seat);
     this.hud.banner(`${ship.pilot.name} left. Keep going!`, '#9BE7FF');
     this.changePauses(() => this.pauses.resume(seat)); // don't leave us stuck on their pause screen
     this.checkAllDown(); // maybe everyone still here is down

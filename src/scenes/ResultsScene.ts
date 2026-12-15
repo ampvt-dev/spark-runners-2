@@ -24,6 +24,9 @@
 import Phaser from 'phaser';
 import { GAME_W, isSmallScreen, setupCamera } from '../config/display';
 import { ITEMS } from '../data/items';
+import type { Wingmate } from '../data/wingmates';
+import { countFlight, flightsWith, mateLevel } from '../systems/wingmates';
+import { kitUnlockedBy } from '../systems/workshop';
 import { getLevel } from '../data/registry';
 import { WORLDS } from '../data/worlds';
 import { addArt, hasRealArt } from '../game/art';
@@ -42,6 +45,14 @@ import { addText, Button, coverScreen, fitImage, panel } from '../ui/widgets';
 import { coopHome } from './CoopScene';
 import type { RunReport } from './LevelScene';
 import { playStories } from './StoryScene';
+
+/** "Glow-Bug is level 3! Sunglasses, anyone?", with their picture in front. */
+function grewNews(scene: Phaser.Scene, cx: number, y: number, mate: Wingmate, level: number): void {
+  const line = addText(scene, cx + 26, y, `Level ${level}! ${mate.grew}`, 22, '#9BE27A');
+  if (line.width > 530) line.setScale(530 / line.width);
+  const face = fitImage(addArt(scene, line.x - line.displayWidth / 2 - 30, y, mate.icon), 46);
+  scene.tweens.add({ targets: face, scale: face.scale * 1.15, duration: 400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+}
 
 /** How long the results show before a play-time card comes up, in milliseconds. */
 const CARD_DELAY_MS = 1500;
@@ -81,6 +92,7 @@ export class ResultsScene extends Phaser.Scene {
       bosses: level.boss ? 1 : 0,
       secs: report.secs,
     });
+    const grew = countFlight(profile); // the ship and the buddy each flew one more level
     commit();
 
     const cx = GAME_W / 2;
@@ -154,12 +166,15 @@ export class ResultsScene extends Phaser.Scene {
     });
 
     // Clearing a level for the first time adds parts to the shop
-    const newParts = firstClear ? unlockedBy(level.id, ITEMS) : [];
+    const newParts = firstClear ? [...unlockedBy(level.id, ITEMS), ...kitUnlockedBy(level.id)] : [];
     if (newParts.length > 0) {
-      addText(this, cx, 664, 'New in the shop!', 28, '#9BE27A');
+      // Only a few? Say their names. A whole pile? Just show the pictures (the NEW badges point the way)
+      const named = newParts.length <= 4;
+      addText(this, cx, 664, named ? 'New in the Hangar!' : `${newParts.length} new things in the Hangar!`, 28, '#9BE27A');
       newParts.forEach((item, i) => {
-        const x = cx + (i - (newParts.length - 1) / 2) * 150;
-        fitImage(addArt(this, x, 726, item.icon), 64);
+        const x = cx + (i - (newParts.length - 1) / 2) * (named ? 150 : Math.min(90, 580 / newParts.length));
+        fitImage(addArt(this, x, named ? 726 : 728, item.icon), 64);
+        if (!named) return;
         const name = addText(this, x, 772, item.name, 18, '#E8DCCB');
         if (isSmallScreen()) name.setWordWrapWidth(145).setOrigin(0.5, 0.3); // bigger text on a phone: two lines, so names don't bump
       });
@@ -180,15 +195,14 @@ export class ResultsScene extends Phaser.Scene {
     // The end of a world's trail (secret levels aren't on the trail, so they don't count).
     // "Next level" then flies on to the next world.
     // Lines under the shop news: a world finished, a paint or sticker earned.
-    // With new parts showing there's room for one, and an earned paint wins.
+    // With new parts showing there's room for one: an earned paint wins, then a buddy who grew.
     const finale = isWorldFinale(level.id, WORLDS) ? `You cleared all of ${worldOf(level.id, WORLDS)?.name}!` : null;
-    if (newParts.length > 0) {
-      if (earned.length > 0) earnedNews(this, cx, 810, earned);
-      else if (finale) addText(this, cx, 806, finale, 26, '#FFD277');
-    } else {
-      if (finale) addText(this, cx, 700, finale, 26, '#FFD277');
-      if (earned.length > 0) earnedNews(this, cx, finale ? 756 : 700, earned);
-    }
+    const lines: ((y: number) => void)[] = [];
+    if (earned.length > 0) lines.push((at) => earnedNews(this, cx, at, earned));
+    if (grew) lines.push((at) => grewNews(this, cx, at, grew, mateLevel(flightsWith(profile, grew.id))));
+    if (finale) lines.push((at) => addText(this, cx, at, finale, 26, '#FFD277'));
+    if (newParts.length > 0) lines[0]?.(newParts.length <= 4 ? 806 : 792);
+    else lines.forEach((show, i) => show(690 + i * 54));
     if (beatCampaign) {
       // The campaign is beaten! The ending story plays, then the credits roll, then home.
       const home = report.partner ? coopHome() : 'Hangar';

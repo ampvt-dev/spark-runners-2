@@ -14,6 +14,7 @@
  *  - zap: when it hits, lightning hops on to more robots (Lightning Fork)
  *  - popcorn: pops into little shots after a moment (Popcorn Popper)
  *    (For both of those, the level scene does the hopping and popping.)
+ *  - GIZMOS (src/systems/gizmos.ts) add more: bounce, split in two, big, freeze
  *
  * DRAW ORDER: every bullet is drawn at its pool's depth. Player shots (15)
  * fly over all the scenery, the ground targets and the robots, and they wear
@@ -41,6 +42,11 @@ export interface ShotOptions {
   zap?: ZapStats;
   popcorn?: PopStats;
   scale?: number; // drawn this much bigger or smaller than usual (1 = normal size)
+  // What gizmos add
+  bounce?: number; // bounces off the edges this many times
+  splits?: number; // splits in two when it's done hitting; each half does this share of the damage
+  big?: number; // this many times bigger, to look at AND to hit
+  freeze?: number; // robots it hits are chilly for this many seconds
 }
 
 /** A boomerang blade spins this many degrees a second. */
@@ -61,6 +67,9 @@ export class Bullet extends Phaser.GameObjects.Image {
   boomerang: { stats: BoomerangStats; home: Point } | null = null;
   zap: ZapStats | null = null;
   popcorn: PopStats | null = null;
+  bounce = 0;
+  splits = 0;
+  freeze = 0;
   topSpeed = 0; // a missile's or boomerang's full speed
   age = 0; // seconds since it was fired
   /** Robot bullets: it's passing close to the ship's heart (a close call, once it flies clear; src/systems/closeCalls.ts). */
@@ -73,10 +82,26 @@ export class Bullet extends Phaser.GameObjects.Image {
     if (this.missile) this.missileThrust();
     this.x += this.vx * dt;
     this.y += this.vy * dt;
+    if (this.bounce > 0) this.bounceEdge();
     const margin = 40;
     if (this.y < -margin || this.y > GAME_H + margin || this.x < -margin || this.x > GAME_W + margin) {
       this.kill();
     }
+  }
+
+  /** A Bouncer's shot: boing, off the sides and the top. Then it can hit everybody again. */
+  private bounceEdge(): void {
+    const side = (this.x < 0 && this.vx < 0) || (this.x > GAME_W && this.vx > 0);
+    const top = this.y < 0 && this.vy < 0;
+    if (!side && !top) return;
+    if (side) this.vx = -this.vx;
+    if (top) {
+      this.vy = -this.vy;
+      if (Math.abs(this.vx) < 60) this.vx = (this.x < GAME_W / 2 ? 1 : -1) * 130; // not straight back down the same line
+    }
+    this.bounce--;
+    this.hits.length = 0;
+    this.setRotation(Math.atan2(this.vx, -this.vy));
   }
 
   /** Turns a homing bullet a little toward `target`, keeping its speed. */
@@ -176,7 +201,8 @@ export class BulletPool {
     const look = this.lookOf(opts.texture ?? this.textureKey);
     const b = this.group.get(x, y, look.key) as Bullet | null;
     if (!b) return null;
-    b.setTexture(look.key).setActive(true).setVisible(true).setScale(look.scale * (opts.scale ?? 1));
+    b.clearTint(); // (a Glow-Bug's sparks are tinted)
+    b.setTexture(look.key).setActive(true).setVisible(true).setScale(look.scale * (opts.scale ?? 1) * (opts.big ?? 1));
     b.setDepth(this.depth); // (a group's setDepth only reaches bullets that already exist, so each one is set here)
     b.setPosition(x, y);
     b.vx = vx;
@@ -191,6 +217,9 @@ export class BulletPool {
     b.boomerang = opts.boomerang ?? null;
     b.zap = opts.zap ?? null;
     b.popcorn = opts.popcorn ?? null;
+    b.bounce = opts.bounce ?? 0;
+    b.splits = opts.splits ?? 0;
+    b.freeze = opts.freeze ?? 0;
     b.topSpeed = Math.hypot(vx, vy);
     if (b.missile) {
       // A missile starts by creeping out of its tube
@@ -198,7 +227,7 @@ export class BulletPool {
       b.vx *= k;
       b.vy *= k;
     }
-    b.radius = opts.boomerang?.stats.size ?? this.radius;
+    b.radius = opts.boomerang?.stats.size ?? this.radius * (opts.big ?? 1);
     // Point long bullets the way they're flying (0 rad = up the screen)
     b.setRotation(Math.atan2(vx, -vy));
     return b;

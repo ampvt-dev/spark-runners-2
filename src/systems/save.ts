@@ -17,11 +17,15 @@
  *
  * No Phaser in here: the storage is passed in, so tests can use a fake one.
  */
+import { STARTER_BURST, getBurst } from '../data/bursts';
 import { DIFFICULTY, type DifficultyId } from '../data/difficulty';
 import { DEFAULT_BREAK_MINS, newPlayTime, type PlayTime } from './playTime';
 import { newEndlessRecord, type EndlessRecord } from './endless';
 import { repairStars } from './stars';
 import { newPlayStats, repairMilestones, type PlayStats } from './milestones';
+import { repairGizmos } from './gizmos';
+import { repairFlights } from './wingmates';
+import { repairPieces } from './workshop';
 
 export const SAVE_VERSION = 1;
 // Spark Runners 2 keeps its own saves. Spark Runners 1's (under 'spark-runners.save')
@@ -48,6 +52,13 @@ export interface Loadout {
   wingR: string | null;
   paint: string;
   decal: string | null;
+  burst: string; // which Spark Burst the SPARK button sets off (src/data/bursts.ts)
+  // The Workshop (src/systems/workshop.ts, gizmos.ts and wingmates.ts)
+  wingsFrom: string | null; // the ship whose wings these are (null = the hull's own)
+  engineFrom: string | null; // the ship whose engine this is (null = the hull's own)
+  noseGizmos: string[]; // gizmos plugged into the Nose Cannon's 2 sockets
+  tailGizmos: string[]; // and the Tail Gun's
+  mate: string | null; // the buddy flying with us
 }
 
 export interface Checkpoint {
@@ -85,6 +96,7 @@ export interface Profile {
   tutorialsSeen: string[];
   shopSeen: string[]; // parts this pilot has already seen in the shop (the rest get a NEW badge)
   storySeen: string[]; // story scenes this pilot has watched (each plays once; Missions can replay them)
+  flights: Record<string, number>; // levels cleared with each ship and each buddy, by id (src/systems/wingmates.ts)
   stats: PlayStats; // counts over all play: robots, scrap, close calls... (src/systems/milestones.ts)
   playTime: PlayTime; // today's play and the daily limit (on this iPad only, never in save codes; see playTime.ts)
   endless: EndlessRecord; // Endless mode: best score and leaderboard callsign (on this iPad only, never in save codes; see endless.ts)
@@ -126,6 +138,12 @@ export function newProfile(slot: 1 | 2, name: string, avatar: string, difficulty
     wingR: null,
     paint: 'paint.amber',
     decal: null,
+    burst: STARTER_BURST,
+    wingsFrom: null,
+    engineFrom: null,
+    noseGizmos: [],
+    tailGizmos: [],
+    mate: null,
   };
   return {
     slot,
@@ -143,6 +161,7 @@ export function newProfile(slot: 1 | 2, name: string, avatar: string, difficulty
     tutorialsSeen: [],
     shopSeen: [],
     storySeen: [],
+    flights: {},
     stats: newPlayStats(),
     playTime: newPlayTime(),
     endless: newEndlessRecord(),
@@ -209,6 +228,10 @@ function repairProfile(raw: unknown, slot: 1 | 2): Profile | null {
   profile.loadout.tailLevel = Math.min(11, Math.max(1, Math.floor(profile.loadout.tailLevel)));
   profile.loadout.tailMode = profile.loadout.tailMode === 1 ? 1 : 0;
   repairGarage(profile);
+  repairPieces(profile);
+  repairGizmos(profile);
+  repairFlights(profile);
+  profile.loadout.burst = getBurst(profile.loadout.burst).id;
   repairStars(profile.campaign);
   repairStars(profile.supernova);
   repairMilestones(profile); // and hands out paints and stickers already earned

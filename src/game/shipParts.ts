@@ -3,18 +3,22 @@
  * parts a ship flies with. Used for your own ship, and in co-op for your
  * co-pilot's ship.
  */
-import { getHull, getNoseCannon, getPowerCore, getShieldCore, getTailGun, getWingbot } from '../data/registry';
+import { getNoseCannon, getPowerCore, getShieldCore, getTailGun, getWingbot } from '../data/registry';
 import type { Loadout } from '../systems/save';
 import type { ShipLook } from '../systems/shipLook';
+import { noseWithGizmos, tailWithGizmos } from '../systems/gizmos';
+import { pieceFrom, shipOf } from '../systems/workshop';
 import type { ShipParts } from './objects/Player';
 
 export function shipPartsFor(loadout: Loadout, look: ShipLook, shieldBonus: number): ShipParts {
   return {
-    hull: getHull(loadout.hull),
+    hull: shipOf(loadout), // the body, with any swapped wings and engine mixed in
+    wingsFrom: pieceFrom(loadout, 'wings'),
+    engineFrom: pieceFrom(loadout, 'engine'),
     look,
-    nose: getNoseCannon(loadout.nose),
+    nose: noseWithGizmos(getNoseCannon(loadout.nose), loadout.noseGizmos),
     noseLevel: loadout.noseLevel,
-    tail: loadout.tail ? getTailGun(loadout.tail) : null,
+    tail: loadout.tail ? tailWithGizmos(getTailGun(loadout.tail), loadout.tailGizmos) : null,
     tailLevel: loadout.tailLevel,
     tailMode: loadout.tailMode,
     wings: [loadout.wingL ? getWingbot(loadout.wingL) : null, loadout.wingR ? getWingbot(loadout.wingR) : null],

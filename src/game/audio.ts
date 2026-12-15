@@ -70,6 +70,14 @@ const SYNTHS: Record<string, Synth> = {
   'sfx-streak-full': { wave: 'triangle', from: 780, to: 1960, secs: 0.45, vol: 0.13 },
   'sfx-streak-lost': { wave: 'triangle', from: 520, to: 200, secs: 0.3, vol: 0.1 },
   'sfx-magpie-snatch': { wave: 'square', from: 1700, to: 900, secs: 0.08, vol: 0.06, minGap: 0.05 },
+  // Spark Burst types (src/data/bursts.ts; a Nova uses sfx-spark-burst)
+  'sfx-burst-freeze': { wave: 'sine', from: 2400, to: 300, secs: 0.9, vol: 0.2 },
+  'sfx-burst-beam': { wave: 'sawtooth', from: 90, to: 240, secs: 2.4, vol: 0.16 },
+  'sfx-burst-storm': { wave: 'noise', from: 400, to: 3200, secs: 1.6, vol: 0.28 },
+  'sfx-burst-dome': { wave: 'triangle', from: 320, to: 960, secs: 0.8, vol: 0.2 },
+  // Wingmates
+  'sfx-mate-squish': { wave: 'sine', from: 520, to: 180, secs: 0.14, vol: 0.16 },
+  'sfx-mate-song': { wave: 'square', from: 660, to: 1320, secs: 0.6, vol: 0.06 },
   'sfx-boost-end': { wave: 'triangle', from: 700, to: 260, secs: 0.3, vol: 0.12, minGap: 0.2 },
 };
 

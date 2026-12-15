@@ -59,6 +59,9 @@ export interface ShipParts {
   shield: ShieldCore;
   power: PowerCore;
   shieldBonus: number; // Cadets get a bigger shield
+  // Built in the Workshop: the ships these pieces come from (see src/systems/workshop.ts)
+  wingsFrom?: Hull | null;
+  engineFrom?: Hull | null;
 }
 
 /** The bullet pools the ship's guns fire into. */
@@ -105,11 +108,15 @@ export class Player {
   noseLevel: number;
   /** The power level you've got: what you bought, plus power-ups grabbed in this level. */
   private earnedLevel: number;
+  /** Extra power levels from Static Jr's song (0 when it isn't playing). */
+  private songPower = 0;
   /** Rare power-ups, and how long each one has left. */
   readonly boosts = new BoostTimers();
   private aura: BoostAura; // the Shimmer Shell bubble and power-up glows
   private bounceWait = 0; // Shimmer Shell: a short wait between bounced hits, like the flash after a real hit
   destroyed = false;
+  /** Safe under a Lantern Dome (ours or a friend's): nothing can hurt us. The level scene sets it. */
+  domed = false;
   target: Point;
   /** The ship's special move and its rest timer (null if this ship doesn't have one). */
   readonly move: MoveTimer | null;
@@ -167,7 +174,7 @@ export class Player {
   }
   /** True for a moment after each hit, while the ship flashes and can't be hurt (and after the Shimmer Shell bounces one). */
   get isFlashing(): boolean {
-    return this.hurtTimer > 0 || this.bounceWait > 0 || this.isDashing;
+    return this.hurtTimer > 0 || this.bounceWait > 0 || this.isDashing || this.domed;
   }
   /** Zip Dashing, Blinking or Bonking (or only just landed): everything flies right through us. */
   get isDashing(): boolean {
@@ -199,7 +206,11 @@ export class Player {
   }
   /** What a Bonk does to each robot. */
   get bonkDamage(): number {
-    return bonkDamage(gunDamage(this.weapon));
+    return bonkDamage(this.noseDamage);
+  }
+  /** The Nose Cannon's damage a second right now (a Bonk, the Mini-Bees and Spark Bursts all grow with it). */
+  get noseDamage(): number {
+    return gunDamage(this.weapon);
   }
   get weapon(): WeaponStats {
     return this.parts.nose.levels[this.noseLevel - 1];
@@ -245,7 +256,7 @@ export class Player {
     this.model.setPosition(next.x, next.y);
     this.model.update(dt);
     this.updateTwin(dt);
-    this.bees?.update(dt, next, targets, this.guns.shots, gunDamage(this.weapon));
+    this.bees?.update(dt, next, targets, this.guns.shots, this.noseDamage);
     this.moveFx?.update(dt);
     this.bubble.setPosition(next.x, next.y);
     this.heart?.setPosition(next.x, next.y);
@@ -319,6 +330,11 @@ export class Player {
         zap: weapon.zap,
         popcorn: popcorn && { ...popcorn, damage: popcorn.damage * strength },
         boomerang: weapon.boomerang ? { stats: weapon.boomerang, home: ship } : undefined,
+        homing: weapon.seek,
+        bounce: weapon.bounce,
+        splits: weapon.splits,
+        big: weapon.big,
+        freeze: weapon.freeze,
       });
     }
   }
@@ -446,6 +462,10 @@ export class Player {
         damage: weapon.damage * strength,
         texture,
         missile: missile && { ...missile, blastDamage: missile.blastDamage * strength },
+        homing: weapon.seek,
+        bounce: weapon.bounce,
+        big: weapon.big,
+        freeze: weapon.freeze,
       });
     }
   }
@@ -485,6 +505,7 @@ export class Player {
         radius: saw.radius,
         damage: this.weapon.damage,
         eatsShots: saw.eatsShots ?? false,
+        freeze: this.weapon.freeze,
         tryBite: () => this.trySawBite(),
       });
     }
@@ -516,7 +537,7 @@ export class Player {
    * or if we're still flashing from the last hit).
    */
   hurt(damage: number): number {
-    if (this.hurtTimer > 0 || this.destroyed || this.isDashing) return 0;
+    if (this.hurtTimer > 0 || this.destroyed || this.isDashing || this.domed) return 0;
     if (this.boosts.has('shimmer-shell')) return this.bounceHit();
     this.hitsTaken++;
     const lost = Math.min(this.armor, absorbHit(this.energy, this.parts.shield, damage));
@@ -537,7 +558,7 @@ export class Player {
   powerUp(): boolean {
     if (this.earnedLevel >= this.parts.nose.levels.length) return false;
     this.earnedLevel++;
-    if (!this.boosts.has('full-blast')) this.setLevelNow(this.earnedLevel); // (during Full Blast it's already at the top)
+    if (!this.boosts.has('full-blast')) this.setLevelNow(this.usualLevel); // (during Full Blast it's already at the top)
     this.model.flash();
     return true;
   }
@@ -560,8 +581,21 @@ export class Player {
     const blastOver = hadBlast && !this.boosts.has('full-blast');
     const shellOver = hadShell && !this.boosts.has('shimmer-shell');
     const zoomOver = hadZoom && !this.boosts.has('zoom-juice');
-    if (blastOver) this.setLevelNow(this.earnedLevel);
+    if (blastOver) this.setLevelNow(this.usualLevel);
     if ((blastOver || shellOver || zoomOver) && !this.opts.quiet) playSound(this.scene, BOOST_END_SOUND);
+  }
+
+  /** The power level without a Full Blast: what we've got, plus Static Jr's song. */
+  private get usualLevel(): number {
+    return Math.min(this.parts.nose.levels.length, this.earnedLevel + this.songPower);
+  }
+
+  /** Static Jr starts a song (`power` extra levels, free like any power-up) or finishes one (0). */
+  sing(power: number): void {
+    if (power === this.songPower) return;
+    if (power > 0) this.model.flash();
+    this.songPower = power;
+    if (!this.boosts.has('full-blast')) this.setLevelNow(this.usualLevel);
   }
 
   /** Changes the power level the Nose Cannon shoots at (a Wrench Saw's blade grows or shrinks to match). */
@@ -608,6 +642,7 @@ export class Player {
     this.heart?.setScale(1);
     this.bees?.hide();
     this.boosts.clear(); // rare power-ups are lost when the ship bursts (they don't come back with a co-op reboot)
+    this.songPower = 0;
     this.setLevelNow(this.earnedLevel);
     for (const wing of this.wings) wing.hide();
   }

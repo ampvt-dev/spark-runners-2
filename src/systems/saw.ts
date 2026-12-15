@@ -29,6 +29,7 @@ export function bladeCenter(muzzle: Point, reach: number): Point {
 export interface Blade extends Circle {
   damage: number; // per bite, to every robot touching it
   eatsShots: boolean; // also chews up robot bullets
+  freeze?: number; // robots it bites are chilly for this many seconds (a Brr Box gizmo)
   /** Takes a bite if the blade is ready (and, for the Wrench Saw, if there's energy). True if it bit. */
   tryBite(): boolean;
 }

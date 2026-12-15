@@ -269,8 +269,8 @@ describe('save codes, version 3', () => {
     return result.profile;
   }
 
-  it('is version 4 (the garage came after Supernova)', () => {
-    expect(CODE_VERSION).toBe(4);
+  it('is older than the code version now (the garage and the Workshop came after Supernova)', () => {
+    expect(CODE_VERSION).toBe(5);
   });
 
   it('keeps a beaten campaign without Supernova, and makes a code at most one letter longer', () => {

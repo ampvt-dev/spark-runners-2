@@ -24,12 +24,12 @@ import Phaser from 'phaser';
 import { GAME_W, currentMenuLayout } from '../config/display';
 import { DECALS, PAINTS } from '../data/cosmetics';
 import { PALETTE } from '../data/palette';
-import { getHull, getNoseCannon, getPowerCore, getTailGun } from '../data/registry';
 import type { Cosmetic, Decal, Paint } from '../data/types';
 import { addArt } from '../game/art';
 import { playSound } from '../game/audio';
 import { darken, INK } from '../game/drawKit';
 import { commit, shipLookOf } from '../game/session';
+import { shipPartsFor } from '../game/shipParts';
 import { ShipModel } from '../game/ShipModel';
 import {
   buyCosmetic,
@@ -139,20 +139,11 @@ export class PaintShop {
 
     // The ship, wearing what you're trying on
     this.keep(scene.add.ellipse(cx, this.y.ship + 112, 300, 56, 0x000000, 0.3).setDepth(COVER_DEPTH + 1));
-    const l = p.loadout;
     this.ship = new ShipModel(
       scene,
       cx,
       this.y.ship,
-      {
-        hull: getHull(l.hull),
-        look: shipLookOf(p),
-        nose: getNoseCannon(l.nose),
-        tail: l.tail ? getTailGun(l.tail) : null,
-        power: getPowerCore(l.power),
-        paint: this.tryPaint,
-        decal: this.tryDecal,
-      },
+      { ...shipPartsFor(p.loadout, shipLookOf(p), 0), paint: this.tryPaint, decal: this.tryDecal },
       { depth: SHIP_DEPTH, scale: 1.8, shadow: false },
     );
     this.update(0);
@@ -339,7 +330,8 @@ export class PaintShop {
     g.fillStyle(PALETTE.outline, 1).fillRoundedRect(-31, -15, 62, 30, 11);
     g.fillStyle(0xe8443a, 1).fillRoundedRect(-28, -12, 56, 24, 9);
     this.keep(g);
-    this.keep(addText(this.scene, x, y, 'NEW', 16, '#FFFFFF').setDepth(UI + 2));
+    const word = this.keep(addText(this.scene, x, y, 'NEW', 16, '#FFFFFF').setDepth(UI + 2));
+    if (word.width > 46) word.setScale(46 / word.width); // (a phone's letters are bigger)
   }
 
   private buy(item: Cosmetic): void {

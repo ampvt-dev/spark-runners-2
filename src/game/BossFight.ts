@@ -11,6 +11,7 @@
  *
  * The boss itself is in src/game/objects/Boss.ts.
  */
+import { inBeam } from '../systems/bursts';
 import type Phaser from 'phaser';
 import type { SignatureMove } from '../data/types';
 import { BULLET_DAMAGE } from '../config/tuning';
@@ -101,6 +102,11 @@ export class BossFight {
   /** A Rumble Rhino's Bonk knocks every part it touches. */
   bonk(at: { x: number; y: number }, radius: number, damage: number): void {
     for (const part of this.boss.partsIn(at.x, at.y, radius)) this.hitPart(part, damage);
+  }
+
+  /** A Mega Beam (from `ship`, straight up) burns every part in it. */
+  beam(ship: { x: number; y: number }, damage: number): void {
+    for (const part of this.boss.liveParts) if (inBeam(ship, part, part.radius)) this.hitPart(part, damage);
   }
 
   /** A saw blade bites every part it touches (call this only when the blade took a bite). */

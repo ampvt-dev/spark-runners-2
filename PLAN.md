@@ -21,8 +21,8 @@ The engine (Phaser 3.90, TypeScript, Vite, Vitest, an installable web app) comes
 | **S1: New home** | ✅ Dec 13, 2026 (version 2.0 preview 1) | New repo and address; Spark Runners 1's worlds stripped to a Rustfall flashback; new title (gold 2 badge, app icon, "Spark 2"); the *Freedom Day* opening; separate saves and save codes; keepsakes for game 1 pilots; deploy |
 | Makeover | Art ordered Dec 13, 2026 | Every screen outside the levels redrawn for the night: lantern-glass buttons, night menus, new title, Hangar, maps, cockpit and app icon ([art brief 02](design/sequel/art-brief-02-makeover.md)). The code follows as the art arrives |
 | **S2: Feel test** | ✅ Built Dec 15, 2026 (version 2.0 preview 2); art still code-drawn | One night level of Rustfall (Party Crashers) with headlight and lanterns; Zipwing and Shellback with their moves; the Streak meter; three new cannons; Magpie Bots |
-| S3: The Workshop | Next | All 8 ship moves; the Workshop; Gizmo mods; Spark Burst types; Wingmates |
-| S4: Chapters 1 to 3 | | Rustfall by Night, Glowshroom Bog, Ember Forge; Spark Station; the branching map; Night-Light Logs 1 to 6 |
+| **S3: The Workshop** | ✅ Built Dec 15, 2026 (version 2.0 preview 3); art still code-drawn | All 8 ship moves; the Workshop (wings and engines from any ship you own); 7 Gizmos; 5 Spark Bursts; 5 Wingmates who grow; save codes version 5 |
+| S4: Chapters 1 to 3 | Next | Rustfall by Night, Glowshroom Bog, Ember Forge; Spark Station; the branching map; Night-Light Logs 1 to 6 |
 | S5: Chapters 4 to 6 | | Carnival Comet, Cloudtop Isles, Geode Mines; weapon evolution; the Sticker Book |
 | S6: The finale and Midnight | | The Lantern Ark, Countess Candela, the ending and credits; Midnight mode, the Dark Drawer, the true ending "Dawn" |
 | S7: Together | | Co-op 2.0; Spark Runs race mode with ghosts and leaderboards |

@@ -72,6 +72,7 @@ export const TIPS = {
   bonk: 'Tap BONK to charge! Bowling, but the pins are robots.',
   lightningFork: 'Lightning Fork zaps hop between robots. Aim for a crowd!',
   boomerangBlades: 'Boomerang Blades come back! Move to steer them home.',
+  workshop: 'The Workshop! Turtle wings on a fox? Yes please!',
   popcornPopper: 'Popcorn Popper! Kernels pop into little shots. I smell butter.',
 } as const;
 
@@ -125,10 +126,15 @@ export class DroidTips {
 
   /** Says a tip only the first time this pilot ever sees it. */
   once(profile: Profile, id: keyof typeof TIPS, opts: TipOptions = {}): void {
+    this.sayOnce(profile, id, TIPS[id], opts);
+  }
+
+  /** The same, for a line that's kept somewhere else (a buddy's hello). `id` is what's remembered. */
+  sayOnce(profile: Profile, id: string, text: string, opts: TipOptions = {}): void {
     if (profile.tutorialsSeen.includes(id)) return;
     profile.tutorialsSeen.push(id);
     commit();
-    this.say(TIPS[id], opts);
+    this.say(text, opts);
   }
 
   private next(): void {

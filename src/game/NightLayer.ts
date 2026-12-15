@@ -39,6 +39,11 @@ export interface NightRobot extends Point {
   lit?: boolean;
 }
 
+/** A round light that isn't a ship or a robot (a Glow-Bug). */
+interface Lamp extends Point {
+  radius: number;
+}
+
 export class NightLayer {
   private readonly depth = FANCY_FX ? DARK_DEPTH : FAST_DARK_DEPTH;
   private dark: Phaser.GameObjects.RenderTexture | Phaser.GameObjects.Rectangle;
@@ -67,13 +72,13 @@ export class NightLayer {
   }
 
   /** Every frame: where the ships, robots and lanterns are now. */
-  update(dt: number, ships: Point[], robots: NightRobot[]): void {
+  update(dt: number, ships: Point[], robots: NightRobot[], lamps: Lamp[] = []): void {
     this.time += dt;
     this.sinceBurst += dt;
     for (const f of this.flashes) f.age += dt;
     this.flashes = this.flashes.filter((f) => f.age < FLASH_SECS);
     this.dark.setAlpha(darknessNow(this.night.dark, this.sinceBurst));
-    if (this.dark instanceof Phaser.GameObjects.RenderTexture) this.cutLights(this.dark, ships, robots);
+    if (this.dark instanceof Phaser.GameObjects.RenderTexture) this.cutLights(this.dark, ships, robots, lamps);
     this.colorLights(ships, robots);
   }
 
@@ -89,7 +94,7 @@ export class NightLayer {
 
   // --- Cutting the light out of the dark ------------------------------------------------
 
-  private cutLights(rt: Phaser.GameObjects.RenderTexture, ships: Point[], robots: NightRobot[]): void {
+  private cutLights(rt: Phaser.GameObjects.RenderTexture, ships: Point[], robots: NightRobot[], lamps: Lamp[]): void {
     this.used = 0;
     for (const ship of ships) {
       this.eraser('px-headlight', ship.x, ship.y, 1).setOrigin(0.5, 1).setDisplaySize((beamWidth() / SHRINK), HEADLIGHT.reach / SHRINK);
@@ -99,6 +104,7 @@ export class NightLayer {
       if (r.kind.lantern) this.round(r.x, r.y, r.lit ? LANTERN_GLOW * this.flicker(r.x) : r.kind.hitRadius * 2, r.lit ? 1 : LANTERN_GLINT);
       else this.round(r.x, r.y, r.kind.hitRadius * ROBOT_GLOW.size, ROBOT_GLOW.strength);
     }
+    for (const lamp of lamps) this.round(lamp.x, lamp.y, lamp.radius, 0.9);
     for (const f of this.flashes) this.round(f.x, f.y, f.size * 1.8, flashLeft(f.age));
     rt.clear();
     rt.fill(this.night.color ?? NIGHT_BLUE, 1);
