@@ -24,6 +24,14 @@ Open http://localhost:5173 on this computer.
 - If your ship has a special move (**ZIP**, **BUBBLE**, **BONK**...), its button sits next to Spark. The ring shows when it's rested and ready.
 - On a computer you can also use the arrow keys or WASD, B for Spark Burst, V for the ship's move, T to switch the Tail Gun, and P to pause.
 
+**From preview 4 (Chapters 1 to 3):**
+- **Three whole worlds at night:** **Rustfall by Night** (Clawdius, a claw machine that walks), **Glowshroom Bog** (moths that chase lights, and King Croak) and **Ember Forge** (lava vents that hurt robots too, and Old Smelty). 15 levels, with a fork in every trail: pick a path, and come back for the other one.
+- **Lost Stars:** Countess Candela keeps the stars in jars. Every trail level has one: scrap the Star Catcher, or beat the boss.
+- **The Spark Station** (`src/data/station.ts`): a dollhouse in space with ten dark rooms. Every few stars light up another one, and each room does something (tap them!).
+- **Weak spots:** a little icon shows which robots hate fire, frost or zaps. The **Snowball Cannon** and **Ember Spitter** are made for it.
+- **Plating** (the Workshop's Ship tab): tougher armor for every ship you own, so your favorite never gets left behind.
+- **Dot's Night-Light Logs** 1 to 6, hidden in the levels.
+
 **New in preview 3 (the Workshop):** tap **Workshop** in the Hangar, left of the Hull.
 - **Six more ships, so all eight have a move** (`src/data/shipMoves.ts`): **Magnetail** (Scrap Magnet), **Twin Comet** (Split), **Blinkfox** (Blink), **Hive Hauler** (Launch Bay), **Lantern Moth** (Flare) and **Rumble Rhino** (Bonk).
 - **Build your own ship** (`src/systems/workshop.ts`): the body brings the move, and the **wings** and **engine** can come from any ship you own. Wings share the armor, the engine is most of the speed and brings its own trail. Mixed ships get silly names, like *Zipback*. Swaps are free.
@@ -41,7 +49,7 @@ Open http://localhost:5173 on this computer.
 
 **From preview 1:**
 - **A new title:** the logo wears a gold **2** badge, and the app icon has one too, so the two games look different side by side on the iPad. The Home Screen name is **Spark 2**.
-- **The opening, *Freedom Day*:** the party, the first star switching off, and the party crashers. After the night level comes a **flashback** to Spark Runners 1's Rustfall (Crawler Canyon, Scrap Storm, Scrapjaw's Den, the secret Vault and Memory Chips 1 to 3), kept until the rest of **Rustfall by Night** replaces it in S4.
+- **The opening, *Freedom Day*:** the party, the first star switching off, and the party crashers. (Preview 1 flew over Spark Runners 1's Rustfall after that. Preview 4 replaced it with Rustfall by Night.)
 - **Its own saves:** Spark Runners 2 saves under new names (`spark-runners-2.save`), so Spark Runners 1's pilots on the same iPad stay safe. Its save codes are different too: a Spark Runners 1 code can never load the wrong parts.
 - **Keepsakes for Spark Runners 1 pilots** (looks only, `src/systems/keepsakes.ts`): **Veteran Teal** paint for anyone who cleared a level in game 1, and shimmering **Null Buster** paint for beating Emperor Null. They arrive two ways:
   - on the same iPad and browser, the Hangar finds game 1's save by itself (it only reads it) and the droid announces the gift;
@@ -65,14 +73,14 @@ While developing, add `?safe=47,34` to the address to pretend the screen has a n
 
 Hold the **Spark Runners 2 logo** on the title screen for 3 seconds, then answer the grown-up question (a sum like "23 × 4" on a number pad; a wrong answer gets a new one), to open the **Grown-ups** area. For each pilot it shows:
 
-- a **save code** like `8B8J-0Q5S-G000-0000-0010-00C0-4268-C3`. Write it down (or tap **Copy code**). If Safari clears the game, or you get a new iPad, tap **Restore** and type it in to get the pilot back with their scrap, ship parts, paint and stickers, cleared levels, secrets and Memory Chips. A typo is caught, so a wrong code never loads the wrong pilot. Codes written down before (from the M4 version) still work.
+- a **save code** like `8B8J-0Q5S-G000-0000-0010-00C0-4268-C3`. Write it down (or tap **Copy code**). If Safari clears the game, or you get a new iPad, tap **Restore** and type it in to get the pilot back with their scrap, ship parts, paint and stickers, cleared levels, secrets, Lost Stars and Night-Light Logs. A typo is caught, so a wrong code never loads the wrong pilot. Codes written down before (from the M4 version) still work.
 - **Make Ace / Make Cadet** to change difficulty, and **Delete** (tap twice).
 
 The code changes as the pilot plays, so copy a fresh one now and then. It gets a little longer as the game grows.
 
 **Spark Runners 2 codes** use the same layout as game 1's version 4 codes, but their checksum starts from a different number, so a code always says which game made it. A game 1 code typed into Restore brings the pilot over with their keepsakes (above) instead of loading game 1's parts.
 
-Codes keep the pilot's name and picture, Cadet or Ace, scrap, the ship and garage with each gun's power level, cleared levels, secrets, Memory Chips, paint and stickers (bought, earned and keepsakes), Star levels, and the Workshop (Spark Burst, wings, engine, gizmos, buddies and how much they've grown). A pilot with nothing special in the garage and no Star levels only adds a bit or two. The counts behind earned paints and stickers (robots, scrap, close calls...) aren't in codes, so a restored pilot's counts start from what their earned paints and stickers prove, and nothing earned is lost. The restore screen takes up to 160 letters.
+Codes keep the pilot's name and picture, Cadet or Ace, scrap, the ship and garage with each gun's power level, cleared levels, secrets, Lost Stars, Night-Light Logs, plating, paint and stickers (bought, earned and keepsakes), Star levels, and the Workshop (Spark Burst, wings, engine, gizmos, buddies and how much they've grown). A pilot with nothing special in the garage and no Star levels only adds a bit or two. The counts behind earned paints and stickers (robots, scrap, close calls...) aren't in codes, so a restored pilot's counts start from what their earned paints and stickers prove, and nothing earned is lost. The restore screen takes up to 160 letters.
 
 ## For grown-ups: play time
 
@@ -163,7 +171,7 @@ Files already at the right size can go straight into `public/assets/` instead. A
 
 | Folder | What's in it |
 |---|---|
-| `src/data/` | All game content: hulls, weapons, cores, songs, **paint and stickers** (`cosmetics.ts`), **Memory Chips** (`memoryChips.ts`), the droid and mentor names (`names.ts`), the asset list. Safe to edit! |
+| `src/data/` | All game content: hulls, weapons, cores, songs, **paint and stickers** (`cosmetics.ts`), **Night-Light Logs** (`nightLogs.ts`), the Spark Station (`station.ts`), one folder per world (`worlds/`), the droid and mentor names (`names.ts`), the asset list. Safe to edit! |
 | `src/data/worlds/` | **One folder per world** (`rustfall/` so far; each new world copies it): its levels, robots, bosses, story chapter, scenery, songs, art list and code-drawn looks. `worlds/index.ts` puts them together in play order |
 | `src/config/` | Tuning numbers (speeds, spawn rates), screen settings, and the relay's address (`net.ts`) |
 | `src/net/` | How two iPads talk: through the relay (`relayLink.ts`), between two browser tabs for testing (`localLink.ts`, add `?link=local` to the address), or a fake one for tests |
@@ -171,7 +179,7 @@ Files already at the right size can go straight into `public/assets/` instead. A
 | `relay/` | The co-op relay server (a Cloudflare Worker). Its own README says how to deploy and test it |
 | `src/systems/` | Pure game rules with no Phaser, covered by the tests: saving, **save codes** (`saveCode.ts`), **secrets** (`secrets.ts`), energy, scrap, the shop, unlocks, ship looks, paint and stickers (`cosmetics.ts`, `paintMask.ts`), graphics settings, **play time** (`playTime.ts`: break reminders, daily limits, the grown-up question), story rules, music notes, formations, paths, the level timeline |
 | `src/game/` | Things that live in the game world: the ship (`ShipModel.ts`), robots, bosses, bullets, effects, scenery layers and lights, the music player, and the code-drawn placeholder art |
-| `src/scenes/` | One file per screen: title, pilots, hangar, missions, story, level, pause, settings, the galaxy map (`GalaxyScene.ts`), the co-op lobby (`CoopScene.ts`), Memory Chips (`MemoryChipsScene.ts`), the Paint Shop (`PaintShop.ts`), the grown-ups area (`ParentsScene.ts`), its code keyboard (`SaveCodeScene.ts`) and play time (`PlayTimeScene.ts`)... |
+| `src/scenes/` | One file per screen: title, pilots, hangar, missions, story, level, pause, settings, the galaxy map (`GalaxyScene.ts`), the co-op lobby (`CoopScene.ts`), Dot's logs (`NightLogsScene.ts`), the Spark Station (`StationScene.ts`), the Workshop (`Workshop.ts`), the Paint Shop (`PaintShop.ts`), the grown-ups area (`ParentsScene.ts`), its code keyboard (`SaveCodeScene.ts`) and play time (`PlayTimeScene.ts`)... |
 | `src/ui/` | The cockpit dashboard, droid tips, buttons and text |
 | `public/assets/` | The designer's art and sounds |
 | `design/` | Design reviews and feedback for the designer, plus notes on each world (`design/notes/`) |

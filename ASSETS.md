@@ -12,7 +12,7 @@ Every picture the game needs is listed here with its exact filename and size.
 |---|---|---|
 | 1 | 99 | 66 |
 | 2 | 195 | 106 |
-| 3 | 79 | 16 |
+| 3 | 81 | 16 |
 | 4 | 9 | 1 |
 
 ## Rules for every picture
@@ -653,6 +653,8 @@ Make the later images as edits of the first one.
 |---|---|---|---|---|---|---|---|
 | ✅ | `backgrounds/bg-galaxy-map.png` | 1024×1536 | full screen | — | illustration | **solid** | Galaxy map backdrop: deep space with soft nebulas. The game places planets and routes on top. |
 | ✅ | `map/planet-rustfall.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Rustfall: orange desert planet with scrap-heap rings. |
+| ⬜ | `map/planet-glowshroom.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Glowshroom Bog: a round, dark-teal swamp planet with fat glowing mushrooms growing out of its edge and lily-pad continents. Same size and drawing style as planet-rustfall. |
+| ⬜ | `map/planet-emberforge.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Ember Forge: a dark volcanic planet with warm orange lava cracks and one chimney puffing a smoke ring. Same size and drawing style as planet-rustfall. |
 | ✅ | `map/map-node-level.png` | 256×256 | 112×112 | 5 px | flat | yes | Level stop on a world map. The game writes the number or LOCK on it. |
 | ✅ | `map/map-node-secret.png` | 256×256 | 96×96 | 5 px | flat | yes | Secret level stop: the game writes "???" on it until found. |
 | ✅ | `map/map-node-boss.png` | 256×256 | 148×148 | 3 px | flat | yes | Boss stop: a ring-eye badge. The game may write "!" on it. |

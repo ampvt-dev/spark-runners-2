@@ -563,6 +563,8 @@ const newWeapons = [
 
 const PLANETS: [string, string][] = [
   ['rustfall', 'Rustfall: orange desert planet with scrap-heap rings.'],
+  ['glowshroom', 'Glowshroom Bog: a round, dark-teal swamp planet with fat glowing mushrooms growing out of its edge and lily-pad continents. Same size and drawing style as planet-rustfall.'],
+  ['emberforge', 'Ember Forge: a dark volcanic planet with warm orange lava cracks and one chimney puffing a smoke ring. Same size and drawing style as planet-rustfall.'],
 ];
 
 const priority3 = [
