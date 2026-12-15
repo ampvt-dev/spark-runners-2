@@ -300,4 +300,44 @@ export const NOSE_CANNONS: NoseCannon[] = [
       { from: 8, fireRate: 4.5, seek: 2.2, shots: fan(700, -30, -12, 0, 12, 30) },
     ]),
   },
+  // --- Ember Forge (tier 3) -----------------------------------------------------------
+  {
+    // SNOWBALLS: big, slow and COLD. Robots they hit get chilly and slow down, and
+    // most of the Forge's robots are weak to frost.
+    id: 'nose.snowball-cannon',
+    slot: 'nose',
+    name: 'Snowball Cannon',
+    blurb: 'Big cold snowballs. Robots go "brrr" and slow down.',
+    icon: 'icon-nose-snowball-cannon',
+    price: 3000,
+    powerPrice: 270,
+    shotSprite: 'shot-player-snowball',
+    mount: 'mount-nose-snowball-cannon',
+    unlock: { kind: 'level', level: 'emberforge-1' },
+    levels: climb(3, 0.92, [
+      { from: 1, fireRate: 3.2, freeze: 1.2, shots: [s(0, 0, 820)] },
+      { from: 3, fireRate: 3.4, freeze: 1.3, shots: [s(-2, -13, 820), s(2, 13, 820)] },
+      { from: 7, fireRate: 3.6, freeze: 1.4, shots: [s(-7, -22, 820), s(0, 0, 840), s(7, 22, 820)] },
+      { from: 10, fireRate: 4, freeze: 1.5, shots: [s(-11, -30, 820), s(-3, -11, 840), s(3, 11, 840), s(11, 30, 820)] },
+    ]),
+  },
+  {
+    // EMBER SPITTER: quick little embers that set robots on fire. They keep burning
+    // after you've stopped shooting at them, so spread it around!
+    id: 'nose.ember-spitter',
+    slot: 'nose',
+    name: 'Ember Spitter',
+    blurb: 'Spits embers. Robots keep burning. Toast, anyone?',
+    icon: 'icon-nose-ember-spitter',
+    price: 3400,
+    powerPrice: 280,
+    shotSprite: 'shot-player-ember',
+    mount: 'mount-nose-ember-spitter',
+    unlock: { kind: 'level', level: 'emberforge-3' },
+    levels: climb(3, 1, [
+      { from: 1, fireRate: 6, burn: { secs: 2, perSec: 0.5 }, shots: [s(-3, -8, 980), s(3, 8, 980)] },
+      { from: 4, fireRate: 6.5, burn: { secs: 2, perSec: 0.5 }, shots: fan(980, -8, 0, 8) },
+      { from: 8, fireRate: 7, burn: { secs: 2.5, perSec: 0.5 }, shots: fan(1000, -13, -6, 0, 6, 13) },
+    ]),
+  },
 ];

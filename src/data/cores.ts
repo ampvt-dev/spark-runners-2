@@ -54,6 +54,20 @@ export const SHIELD_CORES: ShieldCore[] = [
     energyPerPoint: 4,
     rechargeDelay: 1.2,
   },
+  {
+    // Ember Forge (World 3)
+    id: 'shield.oven-glove',
+    slot: 'shield',
+    name: 'Oven Glove',
+    blurb: 'Catches hot things. Has a picture of a duck on it.',
+    icon: 'icon-shield-oven-glove',
+    price: 1800,
+    unlock: { kind: 'level', level: 'emberforge-2' },
+    capacity: 23,
+    rechargePerSec: 5,
+    energyPerPoint: 4,
+    rechargeDelay: 1.2,
+  },
 ];
 
 export const POWER_CORES: PowerCore[] = [
@@ -106,5 +120,18 @@ export const POWER_CORES: PowerCore[] = [
     outputPerSec: 56,
     flame: 0x9be86b, // swampy green
     capacity: 104,
+  },
+  {
+    // Ember Forge (World 3): runs any Forge cannon at power 11
+    id: 'power.lava-lamp',
+    slot: 'power',
+    name: 'Lava Lamp',
+    blurb: 'Hot, blobby and very relaxing. Do not drink it.',
+    icon: 'icon-power-lava-lamp',
+    price: 3200,
+    unlock: { kind: 'level', level: 'emberforge-1' },
+    outputPerSec: 74,
+    flame: 0xff6a3c, // lava red
+    capacity: 130,
   },
 ];

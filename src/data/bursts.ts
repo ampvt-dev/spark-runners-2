@@ -54,7 +54,7 @@ export const BURSTS: SparkBurst[] = [
     secs: 2.5,
     color: 0x43edff,
     sound: 'sfx-burst-beam',
-    unlock: { kind: 'level', level: 'rustfall-4' },
+    unlock: { kind: 'level', level: 'emberforge-4' },
   },
   {
     id: 'magnet-storm',

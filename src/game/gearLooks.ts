@@ -12,6 +12,7 @@ const BRASS = 0xc9913f;
 const PAPER = 0xfdfbf2;
 const CORAL = 0xe46a53;
 const GLOW = 0x8fe36b;
+const ICE = 0xb8dcf0;
 
 /** Fills a shape and outlines it in ink. */
 function poly(g: G, w: number, h: number, pts: [number, number][], color: number, ink: number): void {
@@ -45,6 +46,35 @@ const plane: Drawer = (g, w, h, ink) => {
   g.lineStyle(ink, CYAN).lineBetween(w * 0.5, h * 0.1, w * 0.5, h * 0.84);
 };
 
+const snowball: Drawer = (g, w, h, ink) => {
+  ball(g, w / 2, h / 2, w * 0.44, 0xf2fbff, ink);
+  g.lineStyle(ink * 1.6, CYAN).strokeCircle(w / 2, h / 2, w * 0.36);
+};
+
+/** A drop of fire, or a spark: pointed at both ends, hot in the middle. */
+const drop = (outside: number, inside: number): Drawer => (g, w, h, ink) => {
+  poly(g, w, h, [[0.5, 0.02], [0.9, 0.56], [0.72, 0.88], [0.5, 0.97], [0.28, 0.88], [0.1, 0.56]], outside, ink);
+  poly(g, w, h, [[0.5, 0.24], [0.7, 0.6], [0.5, 0.84], [0.3, 0.6]], inside, 0.01);
+};
+
+const toast: Drawer = (g, w, h, ink) => {
+  poly(g, w, h, [[0.12, 0.3], [0.22, 0.08], [0.78, 0.08], [0.88, 0.3], [0.8, 0.44], [0.8, 0.94], [0.2, 0.94], [0.2, 0.44]], 0xe0a860, ink);
+  g.lineStyle(ink, CYAN).strokeRect(w * 0.28, h * 0.22, w * 0.44, h * 0.62);
+  g.fillStyle(0xffe98a).fillRect(w * 0.38, h * 0.42, w * 0.24, h * 0.2);
+};
+
+/** A garden sprinkler: three brass arms with a drop of light on each. */
+const sprinkler: Drawer = (g, w, h, ink) => {
+  for (let i = 0; i < 3; i++) {
+    const a = Math.PI / 2 + (i / 3) * Math.PI * 2;
+    const [x, y] = [w / 2 + Math.cos(a) * w * 0.36, h / 2 + Math.sin(a) * h * 0.36];
+    g.lineStyle(ink * 4, INK).lineBetween(w / 2, h / 2, x, y);
+    g.lineStyle(ink * 2, BRASS).lineBetween(w / 2, h / 2, x, y);
+    ball(g, x, y, w * 0.09, CYAN, ink);
+  }
+  ball(g, w / 2, h / 2, w * 0.17, BRASS, ink);
+};
+
 const lantern: Drawer = (g, w, h, ink) => {
   poly(g, w, h, [[0.3, 0.3], [0.7, 0.3], [0.78, 0.84], [0.22, 0.84]], BRASS, ink);
   ball(g, w / 2, h * 0.6, w * 0.19, GLOW, ink);
@@ -52,6 +82,48 @@ const lantern: Drawer = (g, w, h, ink) => {
 };
 
 export const GEAR_LOOKS: Record<string, Drawer> = {
+  // --- Ember Forge ---
+  'shot-player-snowball': snowball,
+  'icon-nose-snowball-cannon': (g, w, h, ink) => {
+    barrel(g, w, h * 1.2, ink, ICE, 0.3);
+    snowball(g, w, h * 0.66, ink, 0, '');
+  },
+  'mount-nose-snowball-cannon': (g, w, h, ink) => barrel(g, w, h, ink, ICE, 0.28),
+  'shot-player-ember': drop(0xffa53c, 0xfff6d8),
+  'icon-nose-ember-spitter': (g, w, h, ink) => {
+    poly(g, w, h, [[0.4, 0.36], [0.6, 0.36], [0.62, 0.54], [0.38, 0.54]], BRASS, ink);
+    ball(g, w / 2, h * 0.72, w * 0.24, 0x4a4654, ink);
+    poly(g, w, h, [[0.4, 0.7], [0.6, 0.7], [0.6, 0.82], [0.4, 0.82]], 0xffa53c, ink);
+    for (const [x, y] of [[0.3, 0.22], [0.5, 0.12], [0.7, 0.24]]) ball(g, w * x, h * y, w * 0.07, 0xffa53c, ink);
+  },
+  'mount-nose-ember-spitter': (g, w, h, ink) => barrel(g, w, h, ink, 0x4a4654),
+  'shot-player-spark': drop(CYAN, 0xffffff),
+  'icon-tail-spark-sprinkler': sprinkler,
+  'mount-tail-spark-sprinkler': sprinkler,
+  'icon-tailmode-ring': (g, w, h, ink) => {
+    for (let i = 0; i < 6; i++) {
+      const [x, y] = [Math.cos((i / 6) * Math.PI * 2 + 0.5), Math.sin((i / 6) * Math.PI * 2 + 0.5)];
+      for (const [wide, color] of [[4, INK], [2, 0xffffff]]) g.lineStyle(ink * wide, color).lineBetween(w * (0.5 + x * 0.18), h * (0.5 + y * 0.18), w * (0.5 + x * 0.42), h * (0.5 + y * 0.42));
+    }
+  },
+  'icon-shield-oven-glove': (g, w, h, ink) => {
+    poly(g, w, h, [[0.28, 0.5], [0.12, 0.36], [0.2, 0.24], [0.34, 0.34], [0.36, 0.14], [0.52, 0.06], [0.72, 0.14], [0.78, 0.36], [0.74, 0.7], [0.3, 0.7]], 0xd9534a, ink);
+    poly(g, w, h, [[0.26, 0.7], [0.78, 0.7], [0.78, 0.92], [0.26, 0.92]], PAPER, ink);
+    ball(g, w * 0.54, h * 0.42, w * 0.11, 0xffd84a, ink); // the duck
+  },
+  'icon-power-lava-lamp': (g, w, h, ink) => {
+    poly(g, w, h, [[0.4, 0.08], [0.6, 0.08], [0.72, 0.66], [0.28, 0.66]], 0x6a2c58, ink);
+    for (const [x, y, r] of [[0.5, 0.2, 0.06], [0.46, 0.38, 0.09], [0.56, 0.54, 0.1]]) g.fillStyle(0xff8a3c).fillCircle(w * x, h * y, w * r);
+    poly(g, w, h, [[0.26, 0.66], [0.74, 0.66], [0.64, 0.8], [0.76, 0.94], [0.24, 0.94], [0.36, 0.8]], BRASS, ink);
+  },
+  'wing-toaster-bot': (g, w, h, ink) => {
+    for (const s of [1, -1]) poly(g, w, h, [[0.5 + 0.3 * s, 0.44], [0.5 + 0.48 * s, 0.54], [0.5 + 0.46 * s, 0.74], [0.5 + 0.3 * s, 0.72]], BRASS, ink);
+    for (const x of [0.36, 0.64]) poly(g, w, h, [[x - 0.1, 0.08], [x + 0.1, 0.08], [x + 0.1, 0.4], [x - 0.1, 0.4]], 0xe0a860, ink);
+    poly(g, w, h, [[0.18, 0.34], [0.82, 0.34], [0.86, 0.84], [0.14, 0.84]], STEEL, ink);
+    for (const x of [0.36, 0.64]) ball(g, w * x, h * 0.58, w * 0.09, CYAN, ink);
+  },
+  'shot-player-toast': toast,
+
   // --- Glowshroom Bog ---
   'shot-player-yoyo': yoyo,
   'icon-nose-yoyo-cannon': (g, w, h, ink) => {

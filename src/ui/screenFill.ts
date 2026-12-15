@@ -2,7 +2,7 @@
  * SCREEN FILL: full-screen pictures on any screen shape.
  *
  * The designer's big pictures (the title, the Hangar, the galaxy map, story
- * pictures) are made for an iPad. On an iPad they're shown exactly as before.
+ * pictures) fill an iPad's whole screen, edge to edge.
  * On a taller phone screen the picture is shown as wide as the screen, and the
  * strip of picture at its top and bottom edges is stretched to fill the rest,
  * fading darker toward the screen's edge.
@@ -12,7 +12,7 @@
  */
 import Phaser from 'phaser';
 import { GAME_W, GAME_H, currentMenuLayout } from '../config/display';
-import { addArt, tex } from '../game/art';
+import { tex } from '../game/art';
 
 /** How many rows of the picture's edge get stretched. */
 const EDGE_ROWS = 4;
@@ -24,11 +24,12 @@ const EDGE_ROWS = 4;
  */
 export function fullScreenPicture(scene: Phaser.Scene, key: string, shiftY = 0): Phaser.GameObjects.Image {
   const m = currentMenuLayout();
-  if (m.bottom - m.top <= GAME_H) return addArt(scene, GAME_W / 2, GAME_H / 2, key); // an iPad: as before
-
   const k = tex(scene, key);
   const source = scene.textures.get(k).getSourceImage();
   const scale = GAME_W / source.width; // as wide as the screen
+  // An iPad: a picture that's as wide as the screen already covers it (a tall one just loses a bit at the top and bottom)
+  if (m.bottom - m.top <= GAME_H) return scene.add.image(GAME_W / 2, GAME_H / 2, k).setScale(Math.max(scale, GAME_H / source.height));
+
   const centerY = GAME_H / 2 + shiftY;
   const picture = scene.add.image(GAME_W / 2, centerY, k).setScale(scale);
   const top = centerY - (source.height * scale) / 2;

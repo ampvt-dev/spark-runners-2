@@ -98,4 +98,36 @@ export const TAIL_GUNS: TailGun[] = [
       },
     ],
   },
+  {
+    // Ember Forge (World 3)
+    id: 'tail.spark-sprinkler',
+    slot: 'tail',
+    name: 'Spark Sprinkler',
+    blurb: 'Waters the garden with sparks. The garden is robots.',
+    icon: 'icon-tail-spark-sprinkler',
+    price: 1500,
+    powerPrice: 200,
+    shotSprite: 'shot-player-spark',
+    mount: 'mount-tail-spark-sprinkler',
+    unlock: { kind: 'level', level: 'emberforge-2' },
+    modes: [
+      {
+        label: 'Sides',
+        icon: 'icon-tailmode-sides',
+        levels: climbTail(3, [
+          { from: 1, fireRate: 3, shots: at(950, -90, 90) },
+          { from: 4, fireRate: 3.2, shots: at(950, -100, -80, 80, 100) },
+          { from: 8, fireRate: 3.4, shots: at(950, -115, -90, -65, 65, 90, 115) },
+        ]),
+      },
+      {
+        label: 'All round',
+        icon: 'icon-tailmode-ring',
+        levels: climbTail(3, [
+          { from: 1, fireRate: 2, shots: at(850, 60, 120, 180, 240, 300) },
+          { from: 6, fireRate: 2.2, shots: at(850, 45, 90, 135, 180, 225, 270, 315) },
+        ]),
+      },
+    ],
+  },
 ];

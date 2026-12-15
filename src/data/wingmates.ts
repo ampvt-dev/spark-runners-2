@@ -80,8 +80,8 @@ export const WINGMATES: Wingmate[] = [
     icon: 'mate-static-jr',
     hello: 'Static Jr knows one song. It is a really good one.',
     grew: 'Static Jr learned a new bit of the song!',
-    price: 900,
-    unlock: { kind: 'level', level: 'rustfall-4' },
+    price: 1500,
+    unlock: { kind: 'level', level: 'emberforge-2' },
     color: 0xff9fd8,
   },
 ];

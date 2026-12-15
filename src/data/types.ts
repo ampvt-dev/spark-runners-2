@@ -182,7 +182,7 @@ export type WingBehavior =
   /** Always shooting straight ahead. */
   | { kind: 'drone'; fireRate: number; damage: number; shotSpeed: number }
   /** Launches homing rockets at robots, until it runs out for this level. */
-  | { kind: 'launcher'; ammo: number; fireEvery: number; damage: number; shotSpeed: number; turn: number; reload?: number } // reload: seconds to make one new rocket
+  | { kind: 'launcher'; ammo: number; fireEvery: number; damage: number; shotSpeed: number; turn: number; reload?: number; shot?: string } // reload: seconds to make one new rocket. shot: its picture, if it isn't a rocket
   /** Spins a little saw next to your ship. It bites robots that touch it, `biteRate` times a second. */
   | { kind: 'saw'; biteRate: number; damage: number; radius: number }
   /** Fires a slow-start missile straight ahead every `fireEvery` seconds. It goes boom, too. */

@@ -85,7 +85,8 @@ export class MissionsScene extends Phaser.Scene {
 
   /** Loads this screen's big background picture before it's drawn. */
   preload(): void {
-    const { worldId } = this.scene.settings.data as { worldId?: string };
+    this.profile = activeProfile(); // which worlds you see depends on who's playing
+    const { worldId } = (this.scene.settings.data ?? {}) as { worldId?: string };
     loadBigArt(this, menuBackgroundArt(false, this.pickWorld(worldId).backdrop));
   }
 
@@ -105,7 +106,6 @@ export class MissionsScene extends Phaser.Scene {
       return;
     }
     const m = (this.m = setupCamera(this));
-    this.profile = activeProfile();
     const world = this.pickWorld(data.worldId);
     drawMenuBackground(this, false, world.backdrop); // the ground of the world you're looking at
     music.play(this, 'hangar');
@@ -168,7 +168,7 @@ export class MissionsScene extends Phaser.Scene {
 
     // Beaten a level? The droid explains Star levels (once), up at the top, clear of the level's panel.
     // Not in co-op: they're for flying alone
-    this.tips = new DroidTips(this, pinTop(m, 150), 250);
+    this.tips = new DroidTips(this, pinTop(m, 126), 250);
     if (!together && progress.levelsDone.length > 0) this.tips.once(this.profile, 'starLevels');
   }
 

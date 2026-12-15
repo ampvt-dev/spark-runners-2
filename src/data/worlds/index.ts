@@ -16,10 +16,11 @@
  * world exists, or old save codes would read wrong. The tests check this.)
  */
 import type { WorldModule } from '../types';
+import { EMBERFORGE } from './emberforge';
 import { GLOWSHROOM } from './glowshroom';
 import { RUSTFALL } from './rustfall';
 
-export const WORLD_MODULES: WorldModule[] = [RUSTFALL, GLOWSHROOM];
+export const WORLD_MODULES: WorldModule[] = [RUSTFALL, GLOWSHROOM, EMBERFORGE];
 
 /** The worlds, in the order you play them. */
 export const WORLDS = WORLD_MODULES.map((m) => m.world);

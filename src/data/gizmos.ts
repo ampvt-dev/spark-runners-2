@@ -76,9 +76,9 @@ export const GIZMOS: Gizmo[] = [
     name: 'Brr Box',
     blurb: 'Robots you hit get chilly and slow. Bring mittens.',
     icon: 'gizmo-freeze',
-    price: 700,
+    price: 1400,
     energy: 0.2,
-    unlock: { kind: 'level', level: 'rustfall-3' },
+    unlock: { kind: 'level', level: 'emberforge-1' },
   },
   {
     id: 'zap',

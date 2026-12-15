@@ -62,6 +62,21 @@ export const NIGHT_LOGS: NightLog[] = [
     { who: 'droid', mood: 'worried', text: 'Where does the box go? {pilot}? WHERE DOES THE BOX GO?' },
     { who: 'mentor', mood: 'worried', text: 'Let me find my hanky. For the dust. In my eye.' },
   ]),
+  log(5, 'emberforge-2', 72, 690, 'Away', [
+    { who: 'dot', text: 'night log five. the box went on a truck. then a rocket.' },
+    { who: 'dot', mood: 'worried', text: 'then they opened the door. i think this is AWAY.' },
+    { who: 'dot', text: 'it is very dark here. i can only see the sock.' },
+    { who: 'dot', mood: 'happy', text: 'so i glowed. the sock says thank you.' },
+    { who: 'droid', mood: 'worried', text: 'I am not crying. I have oil in my lenses.' },
+  ]),
+  log(6, 'emberforge-4', 64, 90, 'The First Light', [
+    { who: 'dot', text: 'night log six. a glow-bug came by. it was lost too.' },
+    { who: 'dot', text: 'it got sleepy. i said stay. it is warmer with two.' },
+    { who: 'dot', mood: 'happy', text: 'i put it in a jar so it could not blow away.' },
+    { who: 'dot', text: 'now there are two lights. two is better than one.' },
+    { who: 'dot', mood: 'happy', text: 'i wonder how good THREE would be.' },
+    { who: 'droid', text: 'Three is very good. Four is a party.' },
+  ]),
 ];
 
 /** The pages hidden in one level. */

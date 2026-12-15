@@ -50,4 +50,16 @@ export const WINGBOTS: Wingbot[] = [
     // 12 damage a second if both sides hit: tier 2's best Wingbot
     behavior: { kind: 'vee', fireRate: 3, damage: 2, shotSpeed: 1000, angle: 9 },
   },
+  {
+    id: 'wing.toaster-bot',
+    slot: 'wing',
+    name: 'Toaster Bot',
+    blurb: 'Fires toast that finds robots. Crusts on. Sorry.',
+    icon: 'wing-toaster-bot',
+    sprite: 'wing-toaster-bot',
+    price: 2200,
+    unlock: { kind: 'level', level: 'emberforge-3' },
+    // 18 damage a second while it has bread: tier 3's best Wingbot. DING!
+    behavior: { kind: 'launcher', ammo: 14, fireEvery: 0.9, damage: 16, shotSpeed: 600, turn: 4.5, reload: 2.4, shot: 'shot-player-toast' },
+  },
 ];

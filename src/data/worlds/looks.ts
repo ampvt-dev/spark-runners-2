@@ -10,10 +10,12 @@
  * To add a world: import its looks below and add them to WORLD_LOOKS.
  */
 import type { Drawer } from '../../game/drawKit';
+import { EMBERFORGE_LOOKS } from './emberforge/looks';
 import { GLOWSHROOM_LOOKS } from './glowshroom/looks';
 import { RUSTFALL_LOOKS } from './rustfall/looks';
 
 export const WORLD_LOOKS: Record<string, Drawer> = {
   ...RUSTFALL_LOOKS,
   ...GLOWSHROOM_LOOKS,
+  ...EMBERFORGE_LOOKS,
 };

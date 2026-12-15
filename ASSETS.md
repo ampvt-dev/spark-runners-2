@@ -12,7 +12,7 @@ Every picture the game needs is listed here with its exact filename and size.
 |---|---|---|
 | 1 | 99 | 66 |
 | 2 | 194 | 106 |
-| 3 | 16 | 16 |
+| 3 | 69 | 16 |
 | 4 | 9 | 1 |
 
 ## Rules for every picture
@@ -612,6 +612,25 @@ Make the later images as edits of the first one.
 
 ## Priority 3: story + galaxy map (M5)
 
+### Gear sold in Ember Forge
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `icons/icon-nose-snowball-cannon.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Snowball Cannon": a fat pale-blue mortar with frost on the rim and one big snowball in its mouth. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-nose-ember-spitter.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Ember Spitter": a little black iron stove with a brass spout, warm embers flying out. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-tail-spark-sprinkler.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Tail Gun "Spark Sprinkler": a brass garden sprinkler with three spinning arms, throwing cyan sparks. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-shield-oven-glove.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Shield Core "Oven Glove": a puffy quilted red oven glove with a little yellow duck on it, inside a shiny see-through bubble. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-power-lava-lamp.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Power Core "Lava Lamp": a glass lava lamp with fat orange blobs in it, on a brass base with a plug. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `ui/icon-tailmode-ring.png` | 128×128 | 48×48 | 5 px | flat | yes | Tail Gun "all round" mode: six short lines pointing out from the middle, like a sun with no face. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ships/mount-nose-snowball-cannon.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Snowball Cannon, bolted onto the nose: a short fat pale-blue barrel with a frosty rim, pointing UP. Sits over the nose tip. |
+| ⬜ | `ships/mount-nose-ember-spitter.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Ember Spitter, bolted onto the nose: a small black iron pot with a brass spout, pointing UP. Sits over the nose tip. |
+| ⬜ | `ships/mount-tail-spark-sprinkler.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Spark Sprinkler, on the tail: a small brass three-armed garden sprinkler seen from above. |
+| ⬜ | `ships/wing-toaster-bot.png` | 256×256 | 48×48 | 11 px | top-down, faces UP | yes | Wingbot "Toaster Bot": a tiny friendly chrome toaster robot seen from above, facing UP, two slots with toast poking out, two cyan eyes on the front, little stub wings. Also its own shop icon (about 104 units). |
+| ⬜ | `bullets/shot-player-snowball.png` | 128×128 | 30×30 | 9 px | top-down, any angle | yes | Snowball: a round packed white snowball with pale-blue shading and a cyan #43EDFF rim, thin dark outline. Evenly lit. |
+| ⬜ | `bullets/shot-player-ember.png` | 128×128 | 14×26 | — | top-down, faces UP | yes | *Code draws it; art optional:* Ember, pointing UP: a small warm-gold teardrop of fire with a white middle and a cyan #43EDFF edge, so it reads as YOURS. Not pink. |
+| ⬜ | `bullets/shot-player-spark.png` | 128×128 | 12×24 | — | top-down, faces UP | yes | *Code draws it; art optional:* Spark Sprinkler shot, pointing UP: a small bright four-pointed cyan spark, stretched a bit. |
+| ⬜ | `bullets/shot-player-toast.png` | 128×128 | 26×30 | 9 px | top-down | yes | A slice of toast, the rounded top pointing UP: golden brown with a darker crust, a pat of butter in the middle, a thin cyan #43EDFF outline. |
+
 ### Galaxy map
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
@@ -659,6 +678,62 @@ Make the later images as edits of the first one.
 | ⬜ | `ships/hull-tin-turtle-2-paint.png` | 512×512 | 96×96 | — | top-down, faces UP | yes | *Code draws it; art optional:* Only if hull-tin-turtle-2 paints wrong: an exact copy of it with the enamel magenta #FF00FF and its shadow #CC00CC. Nothing else changed. |
 | ⬜ | `ships/hull-tin-turtle-3-paint.png` | 512×512 | 96×96 | — | top-down, faces UP | yes | *Code draws it; art optional:* Only if hull-tin-turtle-3 paints wrong: an exact copy of it with the enamel magenta #FF00FF and its shadow #CC00CC. Nothing else changed. |
 | ⬜ | `ships/hull-tin-turtle-4-paint.png` | 512×512 | 96×96 | — | top-down, faces UP | yes | *Code draws it; art optional:* Only if hull-tin-turtle-4 paints wrong: an exact copy of it with the enamel magenta #FF00FF and its shadow #CC00CC. Nothing else changed. |
+
+### Ember Forge: the places
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `backgrounds/bg-emberforge-rock-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | Ember Forge at night, seen from straight above: dark purple-black volcanic rock in big plates, thin dull-orange cracks between them (mostly toward the edges), the middle plain. Warm and calm, not scary. No bright glows: the game adds the light. |
+| ⬜ | `backgrounds/bg-emberforge-lava-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | A slow river of lava seen from straight above, flowing down the middle between dark rock banks: deep orange-red with soft cooled skin plates floating on it, even enough to see robots and pink bullets over. The banks take up the outer quarter on each side. |
+| ⬜ | `backgrounds/bg-emberforge-works-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The floor of a bottle factory at night, seen from straight above: dark riveted iron plates, two long conveyor belts running top to bottom near the edges, grates with a faint warm glow under them. The middle plain. No writing. |
+| ⬜ | `backgrounds/bg-emberforge-mallow-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The floor of a marshmallow mine, seen from straight above: soft cream-and-vanilla puffy ground with toasted brown patches, little mine-cart tracks near the edges, a dusting of sugar. The middle plain and not too bright, so white shots still show. |
+| ⬜ | `backgrounds/bg-emberforge-mid.png` | 1024×1536 | 768×1152 | 3 px | top-down | yes | Jagged dark volcanic rocks leaning in from the left and right edges, a thin warm orange rim on the side toward the middle. The middle 60% completely empty. |
+| ⬜ | `props/prop-emberforge-spire.png` | 512×512 | 192×192 | 5 px | top-down | yes | A twisty spire of black volcanic rock seen from above, one glowing crack. |
+| ⬜ | `props/prop-emberforge-cooled-lava.png` | 512×512 | 192×192 | 5 px | top-down | yes | A puddle of cooled lava like a burnt pancake, seen from above, with a warm edge. |
+| ⬜ | `props/prop-emberforge-bucket.png` | 512×512 | 192×192 | 5 px | top-down | yes | A huge iron bucket on a chain, half full of cooling metal, seen from above. |
+| ⬜ | `props/prop-emberforge-warning-sign.png` | 512×512 | 192×192 | 5 px | top-down | yes | A bent yellow-and-black warning sign with a picture of a hot foot on it, seen from above and a bit in front. No writing. |
+| ⬜ | `props/prop-emberforge-spoon.png` | 512×512 | 192×192 | 5 px | top-down | yes | One enormous half-finished spoon lying on the rock, seen from above. |
+| ⬜ | `props/prop-emberforge-bridge.png` | 512×512 | 192×192 | 5 px | top-down | yes | A short broken plank bridge with rope sides, seen from above. |
+| ⬜ | `props/prop-emberforge-bottles.png` | 512×512 | 192×192 | 5 px | top-down | yes | A wooden crate of round glass bottles with ribbons on their necks, each with a faint warm glow inside, seen from above. |
+| ⬜ | `props/prop-emberforge-pipes.png` | 512×512 | 192×192 | 5 px | top-down | yes | A knot of fat copper pipes with a pressure dial and a puff of steam, seen from above. |
+| ⬜ | `props/prop-emberforge-press.png` | 512×512 | 192×192 | 5 px | top-down | yes | A giant stamping press, seen from above: a square iron head on four posts, with a spoon shape cut into it. |
+| ⬜ | `props/prop-emberforge-mallow-pile.png` | 512×512 | 192×192 | 5 px | top-down | yes | A wobbly heap of big marshmallows, some toasted, seen from above. |
+| ⬜ | `props/prop-emberforge-biscuits.png` | 512×512 | 192×192 | 5 px | top-down | yes | Two giant square biscuits leaning on each other, seen from above. |
+| ⬜ | `props/prop-emberforge-campfire.png` | 512×512 | 192×192 | 5 px | top-down | yes | A little ring of stones with a campfire and three long forks stuck round it, seen from above. |
+
+### Ember Forge: the robots
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-emberforge-vent.png` | 512×512 | 120×120 | 9 px | top-down | yes | Lava vent: a round cracked hole in dark rock seen from above, the crack rim crusted and a dull dark-red inside. Quiet: the game draws the glow and the spurt. No ring eye. |
+| ⬜ | `ground/ground-emberforge-lantern.png` | 512×512 | 96×96 | 11 px | top-down | yes | Miner's Lamp, UNLIT: a stout iron miner's lamp with thick glass on a stone block, seen from above, its glass dark with one tiny glint. A friendly thing to light up, not a robot: no ring eye. |
+| ⬜ | `ground/ground-emberforge-lantern-lit.png` | 512×512 | 96×96 | 11 px | top-down | yes | Miner's Lamp, LIT: the same lamp edited on the same canvas, so the two line up exactly. The glass now glows warm gold #FFD27A. Keep the glow INSIDE the glass: the game adds the light around it. |
+| ⬜ | `enemies/enemy-emberforge-cinder.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Cinder: a round lump of coal with little iron wings and a warm orange crack across it, seen from above, facing DOWN. One purple ring eye. Grumpy and small. |
+| ⬜ | `enemies/enemy-emberforge-tongs.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Tongs: a flying pair of blacksmith's tongs seen from above, jaws pointing DOWN and open, two little rotors on the handles, one purple ring eye at the hinge. |
+| ⬜ | `enemies/enemy-emberforge-anvil.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Anvil: a solid iron anvil hanging under one small, struggling propeller, seen from above. One sleepy purple ring eye on its front (the bottom). It must look very heavy. |
+| ⬜ | `enemies/enemy-emberforge-bottler.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Bottler: a round gunmetal worker robot in a little apron, seen from above, facing DOWN, hugging a big round corked bottle with warm orange glow inside and a ribbon on its neck. The bottle must read at 96 px. One purple ring eye. |
+| ⬜ | `enemies/enemy-emberforge-sparkler.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Sparkler: a round hub with six short sparking rods sticking out like a wheel, seen from above, one purple ring eye in the middle. The code spins it, so light it evenly. |
+| ⬜ | `enemies/enemy-emberforge-kiln.png` | 512×512 | 128×128 | 8 px | top-down, faces DOWN | yes | Kiln: a flying brick-and-iron oven seen from above, facing DOWN, an arched door with a little window at the front (the bottom) and a warm glow behind it, two stubby chimneys, one big purple ring eye above the door. |
+| ⬜ | `enemies/enemy-emberforge-cart.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Coal Cart body: a chunky iron mine cart full of coal on four wheels, seen from above, facing DOWN, one purple ring eye on the front edge. The coal is flat and plain in the middle: the gun is a separate picture on top. |
+| ⬜ | `enemies/enemy-emberforge-cart-turret.png` | 256×256 | 48×48 | 11 px | top-down, any angle | yes | Coal Cart gun: a small round iron dome with one short fat barrel pointing DOWN. The code spins it to aim, so make it round and evenly lit. |
+| ⬜ | `enemies/enemy-emberforge-mallow.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Mallow: a happy, squishy marshmallow robot with tiny stick arms, holding a long fork, seen from the front and a bit above. Cream white with a golden toasted top that glints, one big friendly purple ring eye and a smile. |
+| ⬜ | `bosses/miniboss-emberforge-huff-and-puff.png` | 512×512 | 224×224 | 7 px | top-down, faces DOWN | yes | Huff and Puff: two giant leather-and-brass fireplace bellows bolted together side by side, seen from above, nozzles pointing DOWN. Each has its own purple ring eye and eyebrow rivets: the left one is puffed up fat and cross, the right one is squeezed flat and cross. Funny. |
+| ⬜ | `bosses/boss-emberforge-old-smelty.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Old Smelty: a giant old blast furnace that got up and walked, seen from above and a bit in front, facing DOWN the screen. A round riveted iron belly with an arched oven door (shut, warm light round its edges), two bent chimneys like ears, a moustache made of brushes, four stubby iron legs, one big purple ring eye above the door. A knitted scarf round his middle. Leave two plain pipe ends low on either side of the door: the taps are separate pictures. |
+| ⬜ | `bosses/boss-emberforge-old-smelty-attack.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Old Smelty, oven door OPEN: the same picture edited on the same canvas. The door hangs open with bright orange fire and a row of glowing bottles inside, steam from the chimneys. |
+| ⬜ | `bosses/boss-emberforge-old-smelty-damaged.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Old Smelty, worn out: the same picture edited on the same canvas. One chimney bent right over, rivets popped, the door hanging by one hinge, bottles rolling out, scarf undone. Funny, not sad. |
+| ⬜ | `bosses/bosspart-emberforge-smelty-tap.png` | 512×512 | 88×88 | 17 px | top-down, faces DOWN | yes | Old Smelty's tap: a big brass tap with a red wheel handle and a drip of orange. Weak point, so it must look shootable: bright rim, a little red light. |
+| ⬜ | `bosses/bosspart-emberforge-smelty-ladle.png` | 512×512 | 104×104 | 15 px | top-down, faces DOWN | yes | Old Smelty's ladle: the round iron bowl of a giant soup ladle seen from above, a splash of orange soup in it, a ring on top for the chain. |
+| ⬜ | `bosses/bosspart-emberforge-smelty-bottle.png` | 256×256 | 64×64 | 12 px | top-down, faces DOWN | yes | A bottle of lava glow: a small round corked glass bottle full of bright orange with a ribbon on its neck and a blinking light on the cork. Round and evenly lit (the code spins it). Not pink. |
+| ⬜ | `bosses/bosspart-emberforge-coal.png` | 256×256 | 64×64 | 12 px | top-down, faces DOWN | yes | A hot coal: a round lump of black coal with orange cracks and one blinking light. Round and evenly lit (the code spins it). Not pink. |
+
+### Ember Forge ground targets (things on the ground to blow up)
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-emberforge-spoon-heap.png` | 512×512 | 96×96 | 11 px | top-down | yes | Spoon Heap: a shiny heap of reject spoons (bent ones, ones with holes), with bright glints so it looks worth blasting. No eye: it is just junk. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+| ⬜ | `ground/ground-emberforge-spit-pipe.png` | 512×512 | 96×96 | 11 px | top-down | yes | Spit Pipe body: a round iron collar bolted onto hot rock with four fat rivets and a pressure dial, one ring eye on its front edge (the bottom). Body only: the gun is a separate picture on top, so leave the middle plain. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+| ⬜ | `ground/ground-emberforge-spit-pipe-gun.png` | 256×256 | 64×64 | 8 px | top-down, any angle | yes | Spit Pipe gun: a small round copper dome with one short, sooty barrel. The code spins it to aim, so make it round and evenly lit, barrel pointing DOWN. |
+| ⬜ | `ground/ground-emberforge-oven-fort.png` | 512×512 | 128×128 | 8 px | top-down | yes | Oven Fort: a square brick oven turned into a little fort, a gun slit at the front (the bottom), a chimney with a tiny tattered orange flag, and one big ring eye on the roof. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
 
 ## Priority 4: worlds 2–6 (M6)
 
@@ -839,3 +914,12 @@ Make the later images as edits of the first one.
 | ⬜ | `audio/music-soggy.mp3` | 60–120, loops | yes | Soggy Bottom and the Croak Pond: slow, rainy, a bit spooky in a friendly way. |
 | ⬜ | `audio/music-croak.mp3` | 60–120, loops | yes | King Croak's boss song: a stompy frog march with a croaky bass. |
 | ⬜ | `audio/music-disco.mp3` | 60–120, loops | yes | The Glow-Bug Disco: cheerful disco with a bouncing bass line. |
+
+### Ember Forge: songs
+
+| Done | File | Seconds | Loops | Description |
+|---|---|---|---|---|
+| ⬜ | `audio/music-forge.mp3` | 60–120, loops | yes | Ember Forge's main song: fast and clanky, hammers keeping time. |
+| ⬜ | `audio/music-bottles.mp3` | 60–120, loops | yes | The Bottle Works: a busy factory tune going round and round like a conveyor belt. |
+| ⬜ | `audio/music-smelty.mp3` | 60–120, loops | yes | Old Smelty's boss song: big, slow, heavy feet, with a deep brass tune. |
+| ⬜ | `audio/music-mallow.mp3` | 60–120, loops | yes | The Marshmallow Mine: a cosy campfire song. |

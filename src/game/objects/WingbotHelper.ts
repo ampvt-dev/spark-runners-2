@@ -92,7 +92,7 @@ export class WingbotHelper {
     } else if (this.ammo > 0 && targets.some((t) => t.y > 0 && t.y < ship.y)) {
       this.cooldown = b.fireEvery;
       this.ammo--;
-      rockets.fire(this.sprite.x, this.sprite.y - 16, this.side * 120, -b.shotSpeed, { damage: b.damage, homing: b.turn });
+      rockets.fire(this.sprite.x, this.sprite.y - 16, this.side * 120, -b.shotSpeed, { damage: b.damage, homing: b.turn, ...(b.shot ? { texture: b.shot } : {}) });
     } else {
       this.cooldown = 0.2; // nothing to shoot at yet: check again soon
     }
