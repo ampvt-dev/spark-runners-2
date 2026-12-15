@@ -77,6 +77,7 @@ export class ShipModel {
   private shimmer: number | null = null; // the paint color, if it shimmers
   private trail: Phaser.GameObjects.Particles.ParticleEmitter | null = null;
   private flameScale: number;
+  private shrunk = 1; // see resize()
   private time = 0;
 
   constructor(
@@ -201,6 +202,17 @@ export class ShipModel {
     if (!saw) return;
     const across = saw.radius * 2 * BLADE_ART_PER_SIZE * (this.preview ? PREVIEW_BLADE : this.size);
     this.blade.setScale(across / this.blade.width);
+    this.setPosition(this.x, this.y);
+  }
+
+  /** Makes the whole ship bigger or smaller: 1 is normal size (a Split makes it 0.7). */
+  resize(size: number): void {
+    const k = size / this.shrunk;
+    if (k === 1) return;
+    this.shrunk = size;
+    this.size *= k;
+    this.flameScale *= k;
+    for (const part of [this.hull, this.paint, ...this.decals, this.shadow, this.glow, this.noseMount, this.tailMount, this.blade]) part?.setScale(part.scaleX * k, part.scaleY * k);
     this.setPosition(this.x, this.y);
   }
 

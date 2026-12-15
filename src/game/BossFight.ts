@@ -98,6 +98,11 @@ export class BossFight {
     }
   }
 
+  /** A Rumble Rhino's Bonk knocks every part it touches. */
+  bonk(at: { x: number; y: number }, radius: number, damage: number): void {
+    for (const part of this.boss.partsIn(at.x, at.y, radius)) this.hitPart(part, damage);
+  }
+
   /** A saw blade bites every part it touches (call this only when the blade took a bite). */
   bite(blade: Blade, mine: boolean): void {
     for (const part of this.boss.liveParts) {

@@ -649,6 +649,12 @@ const HULL_SHAPES: Record<string, { body: number; nose: number; tail: number; ro
   // Spark Runners 2
   zipwing: { body: 0.065, nose: 0.07, tail: 0.88, root: 0.36, tip: 0.8, span: 0.4, engines: 1 }, // a slim dart, wings swept right back
   shellback: { body: 0.25, nose: 0.2, tail: 0.82, root: 0.44, tip: 0.56, span: 0.36, engines: 2 }, // almost a ball
+  magnetail: { body: 0.16, nose: 0.2, tail: 0.84, root: 0.4, tip: 0.2, span: 0.34, engines: 1 }, // wings reach forward, like a crab's arms
+  'twin-comet': { body: 0.1, nose: 0.12, tail: 0.86, root: 0.5, tip: 0.56, span: 0.4, engines: 2 }, // long and level
+  blinkfox: { body: 0.1, nose: 0.1, tail: 0.94, root: 0.56, tip: 0.86, span: 0.28, engines: 1 }, // small, wings right at the back
+  'hive-hauler': { body: 0.22, nose: 0.14, tail: 0.9, root: 0.4, tip: 0.6, span: 0.38, engines: 3 }, // a fat barrel
+  'lantern-moth': { body: 0.11, nose: 0.16, tail: 0.82, root: 0.28, tip: 0.5, span: 0.47, engines: 1 }, // big wide wings
+  'rumble-rhino': { body: 0.2, nose: 0.08, tail: 0.84, root: 0.34, tip: 0.5, span: 0.36, engines: 2 }, // all shoulders
   'brass-beetle': { body: 0.16, nose: 0.14, tail: 0.84, root: 0.42, tip: 0.6, span: 0.36, engines: 2 }, // a round shell
 };
 

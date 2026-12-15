@@ -25,6 +25,7 @@ import { artScale, tex } from '../art';
 import type { Point } from '../../systems/motion';
 import { fireAimed, fireFan, fireRing } from '../attacks';
 import { pathOffset } from '../../systems/paths';
+import { DIZZY_SPEED } from '../../systems/shipMoves';
 import type { BulletPool } from './Bullet';
 import { ELITE } from '../../systems/elites';
 
@@ -58,6 +59,8 @@ const ELITE_TINT = 0xffe8b0;
 const ELITE_OUTLINE = 1.16;
 
 const FACES_MOTION: PathName[] = ['swoop', 'cross'];
+/** A dizzy robot looks washed out, like it's been staring at a lamp. */
+const DIZZY_TINT = 0xffe98a;
 
 /** Ground robots get a little darker in tinted scenery, like the ground they sit on. */
 let groundTint = 0xffffff;
@@ -91,6 +94,7 @@ export class Robot extends Phaser.GameObjects.Image {
   private entered = false;
   private fireIn = 0;
   private flash = 0;
+  private dizzyFor = 0; // seconds of seeing stars (a Lantern Moth's Flare)
 
   /** Sets up a pooled robot as a fresh one. */
   spawn(s: RobotSpawn): this {
@@ -106,6 +110,7 @@ export class Robot extends Phaser.GameObjects.Image {
     this.t = 0;
     this.entered = false;
     this.flash = 0;
+    this.dizzyFor = 0;
     this.elite = s.elite === true;
     this.lit = false;
     this.fireIn = kind.attack.kind === 'none' ? Infinity : Phaser.Math.FloatBetween(...kind.attack.every) * 0.6;
@@ -161,7 +166,8 @@ export class Robot extends Phaser.GameObjects.Image {
    * ground, and secret robots (with a tag) keep their written speed, so their puzzles stay fair.
    */
   step(dt: number, player: Point, bullets: BulletPool, bulletSpeedScale: number, fireRate = 1, moveScale = 1): boolean {
-    this.t += dt;
+    const dizzy = this.dizzyFor > 0;
+    this.t += dizzy && !this.kind.ground ? dt * DIZZY_SPEED : dt; // (ground robots roll with the ground, dizzy or not)
     const before = { x: this.x, y: this.y };
     const speed = this.kind.ground || this.tag ? this.kind.speed : this.kind.speed * moveScale;
     if (!this.kind.thief) {
@@ -177,6 +183,8 @@ export class Robot extends Phaser.GameObjects.Image {
       if (vx * vx + vy * vy > 0.01) this.setRotation(Math.atan2(vy, vx) - Math.PI / 2);
     }
 
+    if (dizzy) this.wobble(dt);
+
     this.shadow?.setPosition(this.x + 18, this.y + 24).setRotation(this.rotation);
     // The elite's gold outline follows it and gently pulses
     if (this.elite) this.aura?.setPosition(this.x, this.y).setRotation(this.rotation).setAlpha(0.45 + Math.sin(this.t * 6) * 0.2);
@@ -191,7 +199,7 @@ export class Robot extends Phaser.GameObjects.Image {
       if (this.flash <= 0) this.clearFlash();
     }
 
-    this.fireIn -= dt * fireRate;
+    if (!dizzy) this.fireIn -= dt * fireRate;
     if (this.fireIn <= 0 && this.kind.attack.kind !== 'none') {
       this.fireIn = Phaser.Math.FloatBetween(...this.kind.attack.every);
       this.shoot(player, bullets, bulletSpeedScale);
@@ -202,6 +210,23 @@ export class Robot extends Phaser.GameObjects.Image {
     const m = 140;
     const gone = this.x < -m || this.x > GAME_W + m || this.y < -m - 60 || this.y > GAME_H + m;
     return !(this.entered && gone) && this.t < 40;
+  }
+
+  /** A Flare went off: this robot sees stars. It slows down, wobbles, and can't shoot for `secs` seconds. */
+  dizzy(secs: number): void {
+    if (this.kind.lantern) return;
+    this.dizzyFor = Math.max(this.dizzyFor, secs);
+    this.restoreTint();
+  }
+
+  private wobble(dt: number): void {
+    this.dizzyFor -= dt;
+    const over = this.dizzyFor <= 0;
+    if (over) this.restoreTint();
+    if (this.kind.spin || this.kind.ground || this.kind.thief) return;
+    const lean = over ? 0 : Math.sin(this.dizzyFor * 16) * 0.22;
+    if (!this.kind.upright && FACES_MOTION.includes(this.path)) this.rotation += lean;
+    else this.setRotation(lean);
   }
 
   private shoot(player: Point, bullets: BulletPool, speedScale: number): void {
@@ -250,7 +275,8 @@ export class Robot extends Phaser.GameObjects.Image {
   }
 
   private restoreTint(): void {
-    if (this.elite) this.setTint(ELITE_TINT);
+    if (this.dizzyFor > 0) this.setTint(DIZZY_TINT);
+    else if (this.elite) this.setTint(ELITE_TINT);
     else if (this.kind.ground && groundTint !== 0xffffff) this.setTint(groundTint);
     else this.clearTint();
   }

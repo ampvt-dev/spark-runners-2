@@ -128,7 +128,7 @@ import { NightLayer } from '../game/NightLayer';
 import { NoseTricks } from '../game/NoseTricks';
 import { countLanterns } from '../systems/light';
 import { kernelDamage } from '../systems/popcorn';
-import { guardEats } from '../systems/shipMoves';
+import { BONK_RADIUS, bonkTouches, dizzySecs, guardEats } from '../systems/shipMoves';
 import { StreakMeter } from '../systems/streak';
 import { MOVE_TIPS } from '../ui/DroidTips';
 
@@ -209,6 +209,7 @@ export class LevelScene extends Phaser.Scene {
   private tricks!: NoseTricks; // lightning that hops, and popcorn that pops
   private streak = new StreakMeter();
   private lanternsInLevel = 0;
+  private bonked = new Set<object>(); // what this Bonk has already knocked over
   private clock: LevelClock | null = null; // the countdown, in a level with a time limit
   private boostBars!: BoostBars; // timers for rare power-ups, top left
   private lagMeter = new LagMeter(GRAPHICS.fps);
@@ -302,6 +303,7 @@ export class LevelScene extends Phaser.Scene {
     this.rebootText = null;
 
     this.streak = new StreakMeter();
+    this.bonked.clear();
     this.lanternsInLevel = countLanterns(this.level.ground, GROUND_TARGETS);
 
     const scenery = getScenery(this.level.scenery);
@@ -519,10 +521,17 @@ export class LevelScene extends Phaser.Scene {
     this.updatePickups(dt);
     if (!this.downed) this.checkHits();
     this.updateStreak(dt);
-    this.night?.update(dt, [this.player, ...(this.crew?.living() ?? [])].filter((ship) => ship !== this.player || !this.player.destroyed), this.liveRobots());
+    this.night?.update(dt, this.shipsWithLights(), this.liveRobots());
     this.checkLevelEnd(dt);
     this.updateHud(dt);
     this.boostBars.update(this.player.boosts, dt);
+  }
+
+  /** Every ship with a headlight: ours, the co-pilots', and any twins. */
+  private shipsWithLights(): Point[] {
+    const ships = (this.crew?.living() ?? []).map((s) => s.ship);
+    if (!this.player.destroyed) ships.unshift(this.player);
+    return ships.flatMap((ship) => [ship, ship.twinAt]).filter((spot): spot is Point => spot !== null);
   }
 
   /** Robots shoot at the closest ship that's still flying. */
@@ -597,8 +606,50 @@ export class LevelScene extends Phaser.Scene {
   /** The round button next to Spark: our ship's special move (src/systems/shipMoves.ts). */
   private useMove(): void {
     if (this.downed || this.player.destroyed || !this.player.move || !this.scene.isActive()) return;
-    if (this.player.useMove(this.bounds)) this.net?.send({ type: 'move' });
-    else playSound(this, 'sfx-ui-error'); // still resting
+    if (!this.player.useMove(this.bounds)) {
+      playSound(this, 'sfx-ui-error'); // still resting
+      return;
+    }
+    this.net?.send({ type: 'move' });
+    this.bonked.clear();
+    if (this.player.move.move.id === 'flare') this.flare(this.player.move.move.secs);
+  }
+
+  /** A Lantern Moth's Flare (ours or a co-pilot's): daylight, dizzy robots, and secrets shine. */
+  private flare(secs: number): void {
+    this.night?.sparkBurst();
+    this.cameras.main.flash(260, 255, 244, 200);
+    this.spots.reveal(secs);
+    for (const r of this.liveRobots()) {
+      if (r.x > 0 && r.x < GAME_W && r.y > 0 && r.y < GAME_H) r.dizzy(dizzySecs(secs, r.kind.armor));
+    }
+  }
+
+  /**
+   * A Rumble Rhino's Bonk: it bats away bullets, and knocks every flying robot
+   * it touches (and the boss) once each.
+   */
+  private bonk(robots: Robot[]): void {
+    const p = this.player;
+    for (const b of this.enemyBullets.live()) {
+      if (!bonkTouches(p, b, b.radius)) continue;
+      this.fx.hitSpark(b.x, b.y);
+      b.kill();
+    }
+    for (const r of robots) {
+      if (!r.active || r.kind.ground || this.bonked.has(r) || !bonkTouches(p, r, r.kind.hitRadius)) continue;
+      this.bonked.add(r);
+      this.fx.hitSpark(r.x, r.y);
+      playSound(this, 'sfx-bonk');
+      this.hitRobot(r, p.bonkDamage);
+    }
+    const boss = this.boss;
+    if (!boss?.solid || this.bonked.has(boss) || !bonkTouches(p, boss, boss.data.hitRadius)) return;
+    this.bonked.add(boss);
+    playSound(this, 'sfx-bonk');
+    this.cameras.main.shake(160, 0.006);
+    this.bossFight?.bonk(p, BONK_RADIUS, p.bonkDamage); // parts first, like a blast
+    this.hitBoss(p.bonkDamage);
   }
 
   // --- The Streak meter (src/systems/streak.ts) ------------------------------------
@@ -841,6 +892,7 @@ export class LevelScene extends Phaser.Scene {
   private checkHits(): void {
     const robots = this.liveRobots();
     const p = this.player;
+    if (p.isBonking) this.bonk(robots);
 
     // Our bullets and rockets vs robots and the boss
     for (const pool of [this.playerBullets, this.rockets]) {
@@ -895,7 +947,7 @@ export class LevelScene extends Phaser.Scene {
         continue;
       }
       if (!p.destroyed) {
-        const touch = b.radius + p.hull.hitRadius;
+        const touch = b.radius + p.hitRadius;
         const dist = Math.hypot(b.x - p.x, b.y - p.y);
         if (dist <= touch && p.isDashing) {
           b.close = true; // we zipped right through it: that's a close call, once it's clear
@@ -912,26 +964,26 @@ export class LevelScene extends Phaser.Scene {
         if (step.closeCall) this.closeCall(b.x, b.y);
         if (dist < HEART_TIP_DIST) this.tips.once(this.profile, 'heart', { secs: 4 });
       }
-      if (them.some((s) => circlesOverlap(b.x, b.y, b.radius, s.x, s.y, s.ship.hull.hitRadius))) {
+      if (them.some((s) => circlesOverlap(b.x, b.y, b.radius, s.x, s.y, s.ship.hitRadius))) {
         b.kill(); // their iPad decides if it hurt
       }
     }
 
     // Flying robots (and the boss) crashing into us. Ground robots drive underneath.
     if (p.isFlashing || p.destroyed) return;
-    if (this.boss?.solid && circlesOverlap(this.boss.x, this.boss.y, this.boss.data.hitRadius * 0.85, p.x, p.y, p.hull.hitRadius)) {
+    if (this.boss?.solid && circlesOverlap(this.boss.x, this.boss.y, this.boss.data.hitRadius * 0.85, p.x, p.y, p.hitRadius)) {
       this.damageShip(T.CRASH_DAMAGE * this.worldDiff.punch);
       return;
     }
     // A boss's signature move (a lunging jaw, a sweeping beam) bonks us
-    const bonk = this.bossFight?.touchesShip(p.x, p.y, p.hull.hitRadius) ?? 0;
+    const bonk = this.bossFight?.touchesShip(p.x, p.y, p.hitRadius) ?? 0;
     if (bonk > 0) {
       this.damageShip(bonk * this.worldDiff.punch);
       return;
     }
     for (const r of robots) {
       if (!r.active || r.kind.ground) continue;
-      if (circlesOverlap(r.x, r.y, r.kind.hitRadius * 0.8, p.x, p.y, p.hull.hitRadius)) {
+      if (circlesOverlap(r.x, r.y, r.kind.hitRadius * 0.8, p.x, p.y, p.hitRadius)) {
         this.hitRobot(r, T.CRASH_HURTS_ROBOT);
         this.damageShip(T.CRASH_DAMAGE * this.worldDiff.punch);
         break;
@@ -1212,7 +1264,7 @@ export class LevelScene extends Phaser.Scene {
   private updatePickups(dt: number): void {
     const p = this.player;
     for (const item of this.pickups.live()) {
-      if (!item.step(dt, p, this.downed ? 0 : this.diff.magnet, this.ending)) {
+      if (!item.step(dt, p, this.downed ? 0 : this.diff.magnet, this.ending || p.isMagnet)) {
         item.setActive(false).setVisible(false);
         continue;
       }
@@ -1606,7 +1658,11 @@ export class LevelScene extends Phaser.Scene {
         else this.pilotGone(from);
         break;
       case 'move':
-        this.crew?.get(from)?.ship.showMove(); // their Zip Dash trail, or their Bubble Guard
+        {
+          const ship = this.crew?.get(from)?.ship;
+          ship?.showMove(); // their Zip Dash trail, their Bubble Guard, their twin...
+          if (ship?.move?.move.id === 'flare') this.flare(ship.move.move.secs); // robots get dizzy on every iPad
+        }
         break;
       case 'boost':
         // Their rare power-up only changes their ship. Ours copies it, to draw it right (the shimmer, the speed).

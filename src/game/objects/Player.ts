@@ -12,9 +12,12 @@
  *  - the Boom Tube fires missiles that start slow (fireMissiles()).
  *
  * SHIP MOVES (src/systems/shipMoves.ts): Spark Runners 2's ships have a
- * special trick on the button next to Spark (useMove()). During a Zip Dash
- * the ship flies itself, and nothing can touch it. The Bubble Guard eats
- * bullets in front (the level scene checks guardEats()).
+ * special trick on the button next to Spark (useMove()). During a Zip Dash, a
+ * Blink or a Bonk the ship flies itself (a "trip"), and nothing can touch it.
+ * A Split adds a twin ship, and the Launch Bay's Mini-Bees live in
+ * src/game/MiniBees.ts. The level scene does the parts that touch other
+ * things: bullets a Bubble Guard eats, robots a Bonk knocks over, pickups the
+ * Scrap Magnet pulls in, and robots a Flare makes dizzy.
  *
  * Power-ups grabbed in a level make the guns stronger for free: they still use
  * energy like the power you bought in the Hangar (shotCost in src/systems/energy.ts).
@@ -22,16 +25,22 @@
  * gun at power 11, Shimmer Shell bounces every hit, Zoom Juice doubles the speed.
  */
 import Phaser from 'phaser';
+import type { MoveId } from '../../data/shipMoves';
 import type { BoostKind, Hull, NoseCannon, PowerCore, ShieldCore, TailGun, WeaponStats, Wingbot } from '../../data/types';
 import { ShipModel } from '../ShipModel';
 import type { ShipLook } from '../../systems/shipLook';
-import { stepToward, shotVelocity, type Point } from '../../systems/motion';
+import { stepToward, shotVelocity, type Bounds, type Point } from '../../systems/motion';
 import { absorbHit, chargePool, newEnergyState, rechargeShield, shotCost, trySpend, type EnergyState } from '../../systems/energy';
 import { BiteTimer, bladeCenter, type Blade } from '../../systems/saw';
 import { BoostTimers, MAX_POWER, powerLevelNow, topSpeed } from '../../systems/boosts';
 import { BOOST_END_SOUND } from '../../data/boosts';
 import { SHIP_MOVES } from '../../data/shipMoves';
-import { DASH_GRACE, MoveTimer, SteerMemory, dashDirection, dashEnd, dashX } from '../../systems/shipMoves';
+import {
+  DASH_GRACE, MoveTimer, SPLIT_SIZE, SteerMemory, TWIN_DAMAGE, blinkEnd, bonkAhead, bonkDamage, dashDirection, dashEnd, dashX, twinX,
+} from '../../systems/shipMoves';
+import { GAME_W } from '../../config/display';
+import { gunDamage } from '../../systems/power';
+import { MiniBees } from '../MiniBees';
 import type { BulletPool } from './Bullet';
 import { playSound } from '../audio';
 import { BoostAura } from '../BoostAura';
@@ -106,8 +115,13 @@ export class Player {
   readonly move: MoveTimer | null;
   private moveFx: MoveFx | null = null;
   private steering = new SteerMemory(); // which way you just steered, so a dash knows where to go
-  private lastTargetX: number;
-  private dash: { from: number; to: number } | null = null; // a Zip Dash that's happening now
+  private steeringUpDown = new SteerMemory(); // the same, up and down (for a Blink)
+  private lastTarget: Point;
+  private trip: { from: Point; to: Point; minY: number } | null = null; // a Zip Dash, Blink or Bonk that's happening now
+  private twin: ShipModel | null = null; // a Split's second ship
+  private twinSpot: Point; // where it is
+  private twinSaw = new BiteTimer(1); // if it has a Wrench Saw, that bites by itself
+  private bees: MiniBees | null = null; // the Launch Bay's helpers
   private dashGrace = 0; // still untouchable for a blink after a dash
 
   constructor(
@@ -135,9 +149,11 @@ export class Player {
     if (!opts.quiet) this.heart = heartMarker(scene, x, y, parts.hull.hitRadius, depth + 2);
     this.aura = new BoostAura(scene, depth);
     this.target = { x, y };
-    this.lastTargetX = x;
+    this.lastTarget = { x, y };
+    this.twinSpot = { x, y };
     this.move = parts.hull.move ? new MoveTimer(SHIP_MOVES[parts.hull.move]) : null;
     if (this.move) this.moveFx = new MoveFx(scene, this.model, this.move, depth);
+    if (this.move?.move.id === 'launch-bay') this.bees = new MiniBees(scene, this.move, depth);
     parts.wings.forEach((wing, i) => {
       if (wing) this.wings.push(new WingbotHelper(scene, wing, i === 0 ? -1 : 1, { x, y }));
     });
@@ -153,13 +169,37 @@ export class Player {
   get isFlashing(): boolean {
     return this.hurtTimer > 0 || this.bounceWait > 0 || this.isDashing;
   }
-  /** Zip Dashing (or only just landed): everything flies right through us. */
+  /** Zip Dashing, Blinking or Bonking (or only just landed): everything flies right through us. */
   get isDashing(): boolean {
-    return this.dash !== null || this.dashGrace > 0;
+    return this.trip !== null || this.dashGrace > 0;
+  }
+  /** Is this move happening right now? */
+  private doing(move: MoveId): boolean {
+    return this.move?.move.id === move && this.move.active && !this.destroyed;
   }
   /** The Bubble Guard is up: it eats bullets in front (see guardEats in src/systems/shipMoves.ts). */
   get isGuarding(): boolean {
-    return this.move?.move.id === 'bubble-guard' && this.move.active && !this.destroyed;
+    return this.doing('bubble-guard');
+  }
+  /** Charging forward: the level scene knocks over every robot we touch. */
+  get isBonking(): boolean {
+    return this.doing('bonk');
+  }
+  /** The Scrap Magnet is on: every pickup on the screen flies to us. */
+  get isMagnet(): boolean {
+    return this.doing('scrap-magnet');
+  }
+  /** The twin ship, during a Split (null the rest of the time). */
+  get twinAt(): Point | null {
+    return this.doing('split') ? this.twinSpot : null;
+  }
+  /** How big the spot is that bullets can hit: smaller while we're split in two. */
+  get hitRadius(): number {
+    return this.hull.hitRadius * (this.doing('split') ? SPLIT_SIZE : 1);
+  }
+  /** What a Bonk does to each robot. */
+  get bonkDamage(): number {
+    return bonkDamage(gunDamage(this.weapon));
   }
   get weapon(): WeaponStats {
     return this.parts.nose.levels[this.noseLevel - 1];
@@ -201,10 +241,11 @@ export class Player {
 
     // Fly toward the target, no faster than the hull's top speed (twice that with Zoom Juice)
     const speed = topSpeed(this.hull.speed, this.boosts.has('zoom-juice'));
-    const next = stepToward(this.model, this.target, speed, dt);
-    next.x = this.tickMove(dt) ?? next.x; // a Zip Dash flies the ship sideways by itself
+    const next = this.tickMove(dt, stepToward(this.model, this.target, speed, dt)); // (during a trip the ship flies itself)
     this.model.setPosition(next.x, next.y);
     this.model.update(dt);
+    this.updateTwin(dt);
+    this.bees?.update(dt, next, targets, this.guns.shots, gunDamage(this.weapon));
     this.moveFx?.update(dt);
     this.bubble.setPosition(next.x, next.y);
     this.heart?.setPosition(next.x, next.y);
@@ -255,21 +296,29 @@ export class Player {
     for (const wing of this.wings) wing.update(dt, this, this.guns.shots, this.guns.rockets, targets);
   }
 
-  /** Fires one volley of `weapon` from (muzzleX, muzzleY) relative to the ship. */
+  /** Fires one volley of `weapon` from (muzzleX, muzzleY) relative to the ship. During a Split the twin's Nose Cannon fires too. */
   private fire(weapon: WeaponStats, texture: string, muzzleY: number, muzzleX: number): void {
+    this.volley(this, weapon, texture, muzzleY, muzzleX, 1);
+    const twin = weapon === this.weapon ? this.twinAt : null;
+    if (twin) this.volley(twin, weapon, texture, muzzleY * SPLIT_SIZE, muzzleX * SPLIT_SIZE, TWIN_DAMAGE);
+  }
+
+  /** One volley from `ship` (us, or our twin). `strength` makes every shot weaker or stronger. */
+  private volley(ship: Point, weapon: WeaponStats, texture: string, muzzleY: number, muzzleX: number, strength: number): void {
     if (weapon.missile) {
-      this.fireMissiles(weapon, texture, muzzleY, muzzleX);
+      this.fireMissiles(ship, weapon, texture, muzzleY, muzzleX, strength);
       return;
     }
+    const { popcorn } = weapon;
     for (const shot of weapon.shots) {
       const v = shotVelocity(shot.angle, shot.speed);
-      this.guns.shots.fire(this.x + muzzleX + shot.offsetX, this.y + muzzleY, v.x, v.y, {
-        damage: weapon.damage,
+      this.guns.shots.fire(ship.x + muzzleX + shot.offsetX, ship.y + muzzleY, v.x, v.y, {
+        damage: weapon.damage * strength,
         texture,
         pierce: weapon.pierce,
         zap: weapon.zap,
-        popcorn: weapon.popcorn,
-        boomerang: weapon.boomerang ? { stats: weapon.boomerang, home: this } : undefined,
+        popcorn: popcorn && { ...popcorn, damage: popcorn.damage * strength },
+        boomerang: weapon.boomerang ? { stats: weapon.boomerang, home: ship } : undefined,
       });
     }
   }
@@ -277,22 +326,27 @@ export class Player {
   // --- The ship's special move (src/systems/shipMoves.ts) -----------------------
 
   /** Does the ship's move, if it has one and it's rested. `bounds` is how far it can fly. Returns false if it can't yet. */
-  useMove(bounds: { minX: number; maxX: number }): boolean {
+  useMove(bounds: Bounds): boolean {
     if (!this.move || this.destroyed || !this.move.use()) return false;
-    if (this.move.move.id === 'zip-dash') {
-      const to = dashEnd(this.x, dashDirection(this.x, this.steering.recent, bounds), bounds);
-      this.dash = { from: this.x, to };
-      this.target = { x: to, y: this.target.y }; // land there, and carry on steering from there
-      this.lastTargetX = to;
+    const from = { x: this.x, y: this.y };
+    const id = this.move.move.id;
+    if (id === 'zip-dash') {
+      this.startTrip(from, { x: dashEnd(from.x, dashDirection(from.x, this.steering.recent, bounds), bounds), y: this.target.y }, bounds);
+    } else if (id === 'blink') {
+      this.startTrip(from, { x: this.target.x, y: blinkEnd(from.y, this.steeringUpDown.recent, bounds) }, bounds);
+      this.moveFx?.puff(from);
+    } else if (id === 'bonk') {
+      this.trip = { from, to: from, minY: bounds.minY }; // it springs back by itself, so your finger keeps its place
     }
     playSound(this.scene, this.move.move.sound);
     return true;
   }
 
-  /** Co-op: the co-pilot used their ship's move. Show it (their iPad flies the dash itself). */
+  /** Co-op: the co-pilot used their ship's move. Show it (their iPad flies a dash, a Blink or a Bonk itself). */
   showMove(): void {
     this.move?.reset();
     this.move?.use();
+    if (this.move?.move.id === 'blink') this.moveFx?.puff(this);
   }
 
   /** The Bubble Guard just ate a bullet. */
@@ -300,22 +354,81 @@ export class Player {
     this.moveFx?.ate();
   }
 
-  /** The move's timer, every frame. During a Zip Dash, returns where the ship is now (x). */
-  private tickMove(dt: number): number | null {
+  /** Off we go! The ship lands at `to`, and you carry on steering from there. */
+  private startTrip(from: Point, to: Point, bounds: Bounds): void {
+    this.trip = { from, to, minY: bounds.minY };
+    this.target = { ...to };
+    this.lastTarget = { ...to };
+  }
+
+  /**
+   * The move's timer, every frame. `next` is where steering wants the ship to
+   * go. Returns where it really goes: during a trip, the ship flies itself.
+   */
+  private tickMove(dt: number, next: Point): Point {
     this.steering.tick(dt);
-    this.steering.steer(this.target.x - this.lastTargetX);
-    this.lastTargetX = this.target.x;
+    this.steeringUpDown.tick(dt);
+    this.steering.steer(this.target.x - this.lastTarget.x);
+    this.steeringUpDown.steer(this.target.y - this.lastTarget.y);
+    this.lastTarget = { ...this.target };
     this.dashGrace = Math.max(0, this.dashGrace - dt);
-    if (!this.move) return null;
+    if (!this.move) return next;
     const over = this.move.tick(dt);
-    if (!this.dash) return null;
-    const { from, to } = this.dash;
+    if (!this.trip) return next;
+    const { from, to, minY } = this.trip;
+    const id = this.move.move.id;
+    const progress = over ? 1 : this.move.progress;
     if (over) {
-      this.dash = null;
+      this.trip = null;
       this.dashGrace = DASH_GRACE;
-      return to;
     }
-    return dashX(from, to, this.move.progress);
+    if (id === 'bonk') return { x: next.x, y: Math.max(minY, from.y - bonkAhead(progress)) };
+    if (id === 'blink') {
+      this.model.setAlpha(over ? 1 : 0.15); // barely there on the way
+      if (over) this.moveFx?.puff(to);
+      return { x: next.x, y: dashX(from.y, to.y, progress) };
+    }
+    return { x: dashX(from.x, to.x, progress), y: next.y };
+  }
+
+  // --- Split: the twin ship ---------------------------------------------------------
+
+  /** During a Split both ships are small, and the twin flies mirror-image. */
+  private updateTwin(dt: number): void {
+    if (this.move?.move.id !== 'split') return;
+    const on = this.doing('split');
+    if (!on) {
+      if (this.twin?.hull.visible) {
+        this.twin.setVisible(false);
+        this.model.resize(1);
+        this.heart?.setScale(1);
+        this.moveFx?.puff(this.twinSpot);
+      }
+      return;
+    }
+    if (!this.twin) {
+      this.twin = new ShipModel(this.scene, this.x, this.y, this.parts, { depth: (this.opts.depth ?? 30) - 1 });
+      this.twin.resize(SPLIT_SIZE);
+      this.twin.setVisible(false);
+    }
+    if (!this.twin.hull.visible) {
+      // Pop! It starts right where we are, then swings over to its side
+      this.twin.setVisible(true);
+      this.model.resize(SPLIT_SIZE);
+      this.heart?.setScale(SPLIT_SIZE);
+      this.twinSpot.x = this.x;
+      this.twinSpot.y = this.y;
+      this.moveFx?.puff(this);
+    }
+    const k = Math.min(1, dt * 11);
+    this.twinSpot.x += (twinX(this.x, GAME_W) - this.twinSpot.x) * k;
+    this.twinSpot.y += (this.y - this.twinSpot.y) * k;
+    this.twin.setNoseLevel(this.noseLevel);
+    this.twin.setPosition(this.twinSpot.x, this.twinSpot.y);
+    this.twin.setAlpha(0.85);
+    this.twin.update(dt);
+    this.twinSaw.perSec = this.weapon.fireRate;
+    this.twinSaw.tick(dt);
   }
 
   // --- The Boom Tube ---------------------------------------------------------
@@ -324,14 +437,15 @@ export class Player {
    * Missiles go into the rocket pool. Each one creeps out of its tube, then
    * its rocket kicks in (src/systems/missiles.ts). The level scene makes the boom.
    */
-  private fireMissiles(weapon: WeaponStats, texture: string, muzzleY: number, muzzleX: number): void {
+  private fireMissiles(ship: Point, weapon: WeaponStats, texture: string, muzzleY: number, muzzleX: number, strength: number): void {
     if (!this.opts.quiet) playSound(this.scene, 'sfx-missile-launch');
+    const { missile } = weapon;
     for (const shot of weapon.shots) {
       const v = shotVelocity(shot.angle, shot.speed);
-      this.guns.rockets.fire(this.x + muzzleX + shot.offsetX, this.y + muzzleY, v.x, v.y, {
-        damage: weapon.damage,
+      this.guns.rockets.fire(ship.x + muzzleX + shot.offsetX, ship.y + muzzleY, v.x, v.y, {
+        damage: weapon.damage * strength,
         texture,
-        missile: weapon.missile,
+        missile: missile && { ...missile, blastDamage: missile.blastDamage * strength },
       });
     }
   }
@@ -372,6 +486,22 @@ export class Player {
         damage: this.weapon.damage,
         eatsShots: saw.eatsShots ?? false,
         tryBite: () => this.trySawBite(),
+      });
+    }
+    const twin = this.twinAt;
+    if (saw && twin) {
+      const middle = bladeCenter({ x: twin.x, y: twin.y + this.hull.muzzle.y * SPLIT_SIZE }, saw.reach * SPLIT_SIZE);
+      list.push({
+        x: middle.x,
+        y: middle.y,
+        radius: saw.radius * SPLIT_SIZE,
+        damage: this.weapon.damage * TWIN_DAMAGE,
+        eatsShots: false,
+        tryBite: () => {
+          if (!this.twinSaw.ready) return false;
+          this.twinSaw.bite();
+          return true;
+        },
       });
     }
     for (const wing of this.wings) {
@@ -472,7 +602,11 @@ export class Player {
     this.aura.hide();
     this.moveFx?.hide();
     this.move?.reset();
-    this.dash = null;
+    this.trip = null;
+    this.twin?.setVisible(false);
+    this.model.resize(1);
+    this.heart?.setScale(1);
+    this.bees?.hide();
     this.boosts.clear(); // rare power-ups are lost when the ship bursts (they don't come back with a co-op reboot)
     this.setLevelNow(this.earnedLevel);
     for (const wing of this.wings) wing.hide();
@@ -492,7 +626,7 @@ export class Player {
     this.bubble.setVisible(true).setPosition(x, y);
     this.heart?.setVisible(true).setPosition(x, y);
     this.target = { x, y };
-    this.lastTargetX = x;
+    this.lastTarget = { x, y };
     this.hurtTimer = safeSecs;
     for (const wing of this.wings) wing.show(this);
   }
@@ -504,6 +638,8 @@ export class Player {
     this.heart?.destroy();
     this.aura.destroy();
     this.moveFx?.destroy();
+    this.twin?.destroy();
+    this.bees?.destroy();
     for (const wing of this.wings) wing.sprite.destroy();
   }
 }

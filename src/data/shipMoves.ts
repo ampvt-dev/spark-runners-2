@@ -3,10 +3,17 @@
  * Spark does it (or the V key on a computer), then it needs a short rest.
  *
  * Which ship has which move is in src/data/hulls.ts. How the moves work is in
- * src/systems/shipMoves.ts. More ships and moves arrive with the Workshop
- * (milestone S3, design/sequel/spark-runners-2.md section 4).
+ * src/systems/shipMoves.ts.
  */
-export type MoveId = 'zip-dash' | 'bubble-guard';
+export type MoveId =
+  | 'zip-dash' // Zipwing
+  | 'bubble-guard' // Shellback
+  | 'scrap-magnet' // Magnetail
+  | 'split' // Twin Comet
+  | 'blink' // Blinkfox
+  | 'launch-bay' // Hive Hauler
+  | 'flare' // Lantern Moth
+  | 'bonk'; // Rumble Rhino
 
 export interface ShipMove {
   id: MoveId;
@@ -42,5 +49,71 @@ export const SHIP_MOVES: Record<MoveId, ShipMove> = {
     rest: 6,
     color: 0x9fe8ff,
     sound: 'sfx-move-bubble',
+  },
+  'scrap-magnet': {
+    id: 'scrap-magnet',
+    name: 'Scrap Magnet',
+    label: 'MAGNET',
+    blurb: 'Everything shiny on the screen flies to you!',
+    icon: 'icon-move-scrap-magnet',
+    secs: 2.5,
+    rest: 8,
+    color: 0xff9f5a,
+    sound: 'sfx-move-magnet',
+  },
+  split: {
+    id: 'split',
+    name: 'Split',
+    label: 'SPLIT',
+    blurb: 'Pop! Now there are two of you, both shooting.',
+    icon: 'icon-move-split',
+    secs: 6,
+    rest: 10,
+    color: 0xc79bff,
+    sound: 'sfx-move-split',
+  },
+  blink: {
+    id: 'blink',
+    name: 'Blink',
+    label: 'BLINK',
+    blurb: 'Hop! You were there. Now you are here.',
+    icon: 'icon-move-blink',
+    secs: 0.14,
+    rest: 3.5,
+    color: 0xffb347,
+    sound: 'sfx-move-blink',
+  },
+  'launch-bay': {
+    id: 'launch-bay',
+    name: 'Launch Bay',
+    label: 'BEES',
+    blurb: 'Four Mini-Bees zip out and help. Buzz buzz!',
+    icon: 'icon-move-launch-bay',
+    secs: 8,
+    rest: 12,
+    color: 0xffd24a,
+    sound: 'sfx-move-bees',
+  },
+  flare: {
+    id: 'flare',
+    name: 'Flare',
+    label: 'FLARE',
+    blurb: 'A giant flash! Small robots get dizzy and stop shooting.',
+    icon: 'icon-move-flare',
+    secs: 2.5,
+    rest: 9,
+    color: 0xfff3b0,
+    sound: 'sfx-move-flare',
+  },
+  bonk: {
+    id: 'bonk',
+    name: 'Bonk',
+    label: 'BONK',
+    blurb: 'Charge! Knock robots over like bowling pins.',
+    icon: 'icon-move-bonk',
+    secs: 0.75,
+    rest: 5,
+    color: 0xff7a5a,
+    sound: 'sfx-move-bonk',
   },
 };

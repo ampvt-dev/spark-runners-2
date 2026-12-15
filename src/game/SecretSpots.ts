@@ -43,6 +43,7 @@ export class SecretSpots {
   private waiting: { spot: SecretSpot; kind: SpotKind }[] = []; // not on the screen yet
   private shown: Shown[] = [];
   private clock = 0; // for the glow's slow pulse
+  private shine = 0; // seconds of shining brightly (a Lantern Moth's Flare)
 
   /**
    * `startAt`: where this go starts (a checkpoint skips the spots before it).
@@ -70,9 +71,15 @@ export class SecretSpots {
     }
   }
 
+  /** A Flare went off: every secret on the screen shines brightly for a moment. */
+  reveal(secs: number): void {
+    this.shine = secs;
+  }
+
   /** Every frame: bring in spots whose time has come, move them, and check the ship. `ship` is null while it's down. */
   update(dt: number, levelTime: number, ship: Point | null): void {
     this.clock += dt;
+    this.shine = Math.max(0, this.shine - dt);
     const due = this.waiting.filter((w) => levelTime >= w.spot.at);
     this.waiting = this.waiting.filter((w) => levelTime < w.spot.at);
     for (const w of due) this.show(w.spot, w.kind);
@@ -81,7 +88,7 @@ export class SecretSpots {
       const speed = s.kind === 'key' ? KEY_SPEED : T.PROP_SCROLL_SPEED;
       s.art.y += speed * dt;
       s.glow.y = s.art.y;
-      s.glow.setAlpha(0.55 + 0.3 * Math.sin(this.clock * 4));
+      s.glow.setAlpha(this.shine > 0 ? 1 : 0.55 + 0.3 * Math.sin(this.clock * 4));
       if (s.kind === 'key') s.art.setAngle(Math.sin(this.clock * 3) * 12); // a little wobble, so it catches the eye
 
       if (ship && this.touching(s, ship)) this.grab(s);

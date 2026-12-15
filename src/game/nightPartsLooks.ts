@@ -56,6 +56,19 @@ function fork(g: G, x: number, y: number, s: number, ink: number): void {
   for (const px of [-0.2, 0, 0.2]) g.fillCircle(x + px * s, y - 0.43 * s, 0.06 * s);
 }
 
+/** A Mini-Bee from above, facing up: a stripy ball with stubby wings and one big eye. */
+function bee(g: G, x: number, y: number, r: number, ink: number): void {
+  for (const side of [-1, 1]) {
+    g.fillStyle(0xe8fbff, 0.85).fillEllipse(x + side * r * 0.8, y - r * 0.1, r * 0.9, r * 0.6);
+    g.lineStyle(ink, INK).strokeEllipse(x + side * r * 0.8, y - r * 0.1, r * 0.9, r * 0.6);
+  }
+  g.fillStyle(BUTTER).fillEllipse(x, y + r * 0.1, r * 1.2, r * 1.6);
+  g.fillStyle(INK).fillRect(x - r * 0.56, y + r * 0.16, r * 1.12, r * 0.2).fillRect(x - r * 0.46, y + r * 0.52, r * 0.92, r * 0.18);
+  g.lineStyle(ink * 1.2, INK).strokeEllipse(x, y + r * 0.1, r * 1.2, r * 1.6);
+  g.fillStyle(0xffffff).fillCircle(x, y - r * 0.3, r * 0.28);
+  g.fillStyle(PALETTE.playerShot).fillCircle(x, y - r * 0.34, r * 0.16);
+}
+
 export const NIGHT_PARTS_LOOKS: Record<string, Drawer> = {
   // --- Lightning Fork ---
   'shot-player-zap': (g, w, h, ink) => {
@@ -121,6 +134,43 @@ export const NIGHT_PARTS_LOOKS: Record<string, Drawer> = {
     poly(g, w, h, [[0.5, 0.3], [0.7, 0.68], [0.5, 0.6], [0.3, 0.68]], 0xffffff, ink);
     g.lineStyle(ink * 1.8, 0xffffff).beginPath().arc(w / 2, h / 2, w * 0.31, Math.PI * 1.08, Math.PI * 1.36).strokePath();
   },
+
+  'icon-move-scrap-magnet': (g, w, h, ink) => {
+    const arc = (width: number, color: number) => {
+      g.lineStyle(width, color).beginPath().arc(w / 2, h * 0.56, w * 0.26, 0, Math.PI).strokePath();
+      g.lineBetween(w * 0.24, h * 0.57, w * 0.24, h * 0.3).lineBetween(w * 0.76, h * 0.57, w * 0.76, h * 0.3);
+    };
+    arc(w * 0.22, INK);
+    arc(w * 0.15, 0xffffff);
+    for (const x of [0.24, 0.76]) g.fillStyle(0xff9f5a).fillRect(w * x - w * 0.075, h * 0.27, w * 0.15, h * 0.1);
+    for (const [x, y] of [[0.42, 0.16], [0.6, 0.26]]) g.fillStyle(INK).fillCircle(w * x, h * y, w * 0.07).fillStyle(0xffd277).fillCircle(w * x, h * y, w * 0.045);
+  },
+  'icon-move-split': (g, w, h, ink) => {
+    for (const x of [-0.24, 0.24]) poly(g, w, h, [[0.5 + x, 0.22], [0.7 + x, 0.74], [0.5 + x, 0.64], [0.3 + x, 0.74]], 0xffffff, ink);
+    for (const y of [0.14, 0.3, 0.86]) g.fillStyle(0xc79bff).fillCircle(w / 2, h * y, w * 0.045);
+  },
+  'icon-move-blink': (g, w, h, ink) => {
+    poly(g, w, h, [[0.5, 0.06], [0.72, 0.48], [0.5, 0.4], [0.28, 0.48]], 0xffffff, ink);
+    for (const [x, y] of [[0.5, 0.58], [0.6, 0.73], [0.7, 0.9], [0.4, 0.73], [0.3, 0.9], [0.5, 0.86]]) {
+      g.fillStyle(INK).fillCircle(w * x, h * y, w * 0.065).fillStyle(0xffb347).fillCircle(w * x, h * y, w * 0.04);
+    }
+  },
+  'icon-move-launch-bay': (g, w, h, ink) => bee(g, w / 2, h / 2, w * 0.42, ink),
+  'icon-move-flare': (g, w, h, ink) => {
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const ray = (from: number, to: number) => [w / 2 + Math.cos(a) * w * from, h / 2 + Math.sin(a) * h * from, w / 2 + Math.cos(a) * w * to, h / 2 + Math.sin(a) * h * to] as const;
+      g.lineStyle(ink * 4, INK).lineBetween(...ray(0.3, 0.47));
+      g.lineStyle(ink * 2.2, 0xfff3b0).lineBetween(...ray(0.31, 0.46));
+    }
+    g.fillStyle(0xffffff).fillCircle(w / 2, h / 2, w * 0.22);
+    g.lineStyle(ink * 1.4, INK).strokeCircle(w / 2, h / 2, w * 0.22);
+  },
+  'icon-move-bonk': (g, w, h, ink) => {
+    poly(g, w, h, [[0.5, 0.1], [0.66, 0.42], [0.84, 0.6], [0.78, 0.9], [0.22, 0.9], [0.16, 0.6], [0.34, 0.42]], 0xffffff, ink);
+    for (const [x, y] of [[0.16, 0.22], [0.84, 0.22], [0.28, 0.06], [0.72, 0.06]]) g.fillStyle(INK).fillCircle(w * x, h * y, w * 0.07).fillStyle(0xff7a5a).fillCircle(w * x, h * y, w * 0.045);
+  },
+  'fx-mini-bee': (g, w, h, ink) => bee(g, w / 2, h / 2, w * 0.42, ink),
 
   // --- The Streak meter: a shooting star ---
   'hud-streak': (g, w, h, ink) => {

@@ -64,6 +64,12 @@ export const TIPS = {
   magpie: 'Magpie Bot! It steals scrap. Blast it to get it back!',
   zipDash: 'Tap ZIP to dash sideways. Bullets go right through us!',
   bubbleGuard: 'Tap BUBBLE to eat bullets in front. Tastes like pink!',
+  scrapMagnet: 'Tap MAGNET and all the shiny stuff comes to us!',
+  splitShip: 'Tap SPLIT! Our twin flies on the other side. Hi, twin!',
+  blinkHop: 'Tap BLINK to hop ahead. Steer back first to hop back!',
+  launchBay: 'Tap BEES! Four tiny helpers. They work for honey.',
+  flare: 'Tap FLARE! Small robots get dizzy and forget to shoot.',
+  bonk: 'Tap BONK to charge! Bowling, but the pins are robots.',
   lightningFork: 'Lightning Fork zaps hop between robots. Aim for a crowd!',
   boomerangBlades: 'Boomerang Blades come back! Move to steer them home.',
   popcornPopper: 'Popcorn Popper! Kernels pop into little shots. I smell butter.',
@@ -94,6 +100,12 @@ export const PART_TIPS: Record<string, keyof typeof TIPS> = {
 export const MOVE_TIPS: Record<MoveId, keyof typeof TIPS> = {
   'zip-dash': 'zipDash',
   'bubble-guard': 'bubbleGuard',
+  'scrap-magnet': 'scrapMagnet',
+  split: 'splitShip',
+  blink: 'blinkHop',
+  'launch-bay': 'launchBay',
+  flare: 'flare',
+  bonk: 'bonk',
 };
 
 export class DroidTips {
