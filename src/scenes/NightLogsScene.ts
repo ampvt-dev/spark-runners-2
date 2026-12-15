@@ -36,6 +36,7 @@ const LOOKS = {
 
 export class NightLogsScene extends Phaser.Scene {
   private page = 0;
+  private back = 'Galaxy'; // the screen you came from
 
   constructor() {
     super('NightLogs');
@@ -46,7 +47,8 @@ export class NightLogsScene extends Phaser.Scene {
     loadBigArt(this, menuBackgroundArt(true));
   }
 
-  create(data: { page?: number } = {}): void {
+  create(data: { page?: number; back?: string } = {}): void {
+    this.back = data.back ?? 'Galaxy';
     setupCamera(this);
     music.play(this, 'hangar');
     this.page = data.page ?? 0;
@@ -62,7 +64,7 @@ export class NightLogsScene extends Phaser.Scene {
     const m = currentMenuLayout();
     const look = isSmallScreen() ? LOOKS.phone : LOOKS.ipad;
     addText(this, cx, pinTop(m, 70), 'Dot\'s Night-Light Logs', 46, '#FF8FD8');
-    addText(this, cx, pinTop(m, 124), `${found} of ${NIGHT_LOGS.length} found. Old logs from Null's memory.`, 22, '#E8DCCB');
+    addText(this, cx, pinTop(m, 124), `${found} of ${NIGHT_LOGS.length} found. Catch the pages that float by!`, 22, '#E8DCCB');
 
     const pages = Math.max(1, Math.ceil(NIGHT_LOGS.length / PER_PAGE));
     const onPage = NIGHT_LOGS.slice(this.page * PER_PAGE, (this.page + 1) * PER_PAGE);
@@ -79,7 +81,7 @@ export class NightLogsScene extends Phaser.Scene {
       new Button(this, cx - 200, pageY, '<', () => this.turn(-1), { width: 90, height: 64, size: 30 }).setEnabled(this.page > 0);
       new Button(this, cx + 200, pageY, '>', () => this.turn(1), { width: 90, height: 64, size: 30 }).setEnabled(this.page < pages - 1);
     }
-    new Button(this, cx, pinBottom(m, 970), 'Back to the galaxy', () => this.scene.start('Galaxy'), { width: 340, height: 70, size: 26, style: 'quiet' });
+    new Button(this, cx, pinBottom(m, 970), this.back === 'Station' ? 'Back to the Station' : 'Back to the galaxy', () => this.scene.start(this.back), { width: 340, height: 70, size: 26, style: 'quiet' });
   }
 
   /** One chip: its number, its title (or ???) and a Read button or a hint. */

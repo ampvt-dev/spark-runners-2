@@ -28,6 +28,7 @@ const VIEW_TEXT: Record<ImageAsset['view'], string> = {
   'top-down': 'top-down',
   'three-quarter': '3/4 view',
   flat: 'flat',
+  front: 'straight from the front',
   illustration: 'illustration',
 };
 

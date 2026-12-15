@@ -99,6 +99,20 @@ const icon = (key: string, desc: string, maker: Maker = 'designer') =>
     maker,
   });
 
+/** The Spark Station's rooms (src/data/station.ts), for the designer. */
+const STATION_PICTURES: [string, string][] = [
+  ['bedroom', 'A small, quiet bedroom: a little bed with a patchwork blanket, a window with the moon in it, and one EMPTY wooden shelf in the middle of the wall. The shelf matters most.'],
+  ['radio', 'A radio booth: a big old teal radio with two round speakers, a microphone on a bendy arm, records on the wall.'],
+  ['movies', 'A tiny movie room: a small screen with red curtains, a projector, a bowl of popcorn.'],
+  ['nest', 'A nest for small flying robot buddies: a wooden perch and a big round nest of blankets and socks.'],
+  ['trophies', 'A trophy room: two long shelves of mismatched cups, one made from a kettle, one from a boot.'],
+  ['nook', 'A reading nook: a squashy red armchair, a lamp and wonky bookshelves.'],
+  ['paint', 'A paint shop: pots of paint on a bench, splats of color on the wall, a ladder.'],
+  ['snacks', 'A snack bar run by a robot: a wooden counter, three stools, a big soup pot, exactly one spoon hanging on a hook.'],
+  ['workshop', 'A workshop: a workbench with a pair of amber ship wings on it, tools hanging on the wall.'],
+  ['door', 'The front door of a space station: a round airlock door with a porthole showing stars, a doormat, a coat hook with a tiny raincoat.'],
+];
+
 const illustration = (key: string, desc: string, color: number) =>
   img(key, 'backgrounds', [1024, 1536], 'full-screen', 'illustration', desc, { shape: 'rect', color }, {
     transparent: false,
@@ -448,8 +462,14 @@ const newWeapons = [
     sfx('move-bonk', '0.3', 'Bonk: an engine revving up, "vrrRRM".'),
     sfx('bonk', '0.1', 'A robot gets bonked: a cartoon "bonk!", like a saucepan.'),
   ]),
+  ...section(3, 'The Spark Station: ten rooms of a dollhouse in space', STATION_PICTURES.map(([id, desc]) =>
+    img(`station-${id}`, 'backgrounds', [1024, 364], [344, 122], 'front',
+      `${desc} A cozy dollhouse room seen straight from the front with its front wall missing, LIT by one warm hanging lamp, wooden floor along the bottom 18%. Keep the left quarter plain and empty (a character stands there) and nothing important in the bottom 25% (the name goes there). No people, no robots, no writing. The game tints it dark blue for "not lit yet".`,
+      { shape: 'rect', color: 0x7a4e3a }),
+  )),
   // The Workshop (milestone S3): wings and engines from other ships are cut out of the hull pictures by the code
   ...section(2, 'Spark Runners 2 Workshop: gizmos', [
+    icon('icon-plating', 'Ship plating: three shiny curved metal plates bolted on top of each other like fish scales, one of them the lid of a biscuit tin.'),
     icon('icon-workshop', 'The Workshop: a red wrench crossed over a little pair of amber wings.'),
     icon('gizmo-bounce', 'Gizmo "Bouncer": a fat metal spring with a rubber ball on top, on a small plug with two prongs.'),
     icon('gizmo-pierce', 'Gizmo "Pokey Tip": a shiny giant sewing needle poking through a button, on a small plug with two prongs.'),

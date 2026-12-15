@@ -18,6 +18,7 @@ export type View =
   | 'top-down-round' // seen from above, looks right at any angle (the code spins it)
   | 'top-down' // seen from above, direction doesn't matter (pickups, props, ground)
   | 'three-quarter' // 3/4 view (portraits, shop icons, planets)
+  | 'front' // seen straight from the front (the Spark Station's rooms)
   | 'flat' // flat graphic (UI)
   | 'illustration'; // a full-screen picture
 

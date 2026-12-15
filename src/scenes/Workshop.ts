@@ -7,7 +7,8 @@
  * itself away when you tap Done.
  *
  * Four tabs:
- *  - Ship: wings and engine from any ship you own (src/systems/workshop.ts).
+ *  - Ship: wings and engine from any ship you own (src/systems/workshop.ts), and
+ *    plating, which makes every ship you own tougher (src/systems/plating.ts).
  *  - Gizmos: gadgets that change your shots, two to a gun (src/systems/gizmos.ts).
  *  - Burst: what the big SPARK button does (src/data/bursts.ts).
  *  - Buddy: who flies along, and how grown up they are (src/systems/wingmates.ts).
@@ -17,7 +18,7 @@
  * Buying takes two taps, so a slip of the finger can't spend scrap.
  *
  * Screen layout (768 × 1024): title 60, ship 190, tabs 335, info box 440,
- * two switches 552 (wings or engine, nose or tail), tiles from 665, Done 960.
+ * the switches 552 (wings, engine or plating; nose or tail), tiles from 665, Done 960.
  * On a tall phone everything spreads out (src/systems/screenLayout.ts).
  */
 import Phaser from 'phaser';
@@ -26,6 +27,7 @@ import { BURSTS, type SparkBurst } from '../data/bursts';
 import { GIZMOS, SOCKETS, findGizmo, type Gizmo } from '../data/gizmos';
 import { HULLS } from '../data/hulls';
 import { PALETTE } from '../data/palette';
+import { PLATINGS } from '../data/platings';
 import { getLevel, getNoseCannon, getTailGun } from '../data/registry';
 import type { Hull, UnlockRule } from '../data/types';
 import { WINGMATES, type Wingmate } from '../data/wingmates';
@@ -38,6 +40,7 @@ import { shopPrice } from '../systems/economy';
 import type { MeterColor } from '../systems/energy';
 import { buyGizmo, gizmoFits, gizmoPart, ownsGizmo, pluggedIn, plugIn, unplug, type GunSlot } from '../systems/gizmos';
 import { energyOf, shipPowerOf } from '../systems/power';
+import { buyPlating, nextPlating } from '../systems/plating';
 import type { Profile } from '../systems/save';
 import { pinBottom, pinTop, spread } from '../systems/screenLayout';
 import { isUnlocked } from '../systems/unlocks';
@@ -46,6 +49,8 @@ import { burstPart, freshKit, markKitSeen, ownedShips, pieceFrom, shipName, ship
 import { addText, box, Button, coverScreen, fitImage } from '../ui/widgets';
 
 type Tab = 'ship' | KitTab;
+/** What the Ship tab's tiles are for. */
+type ShipPart = KitPiece | 'plating';
 
 // Depths, the same as the Paint Shop's: the cover hides the Hangar, then the ship, then buttons and words
 const COVER_DEPTH = 300;
@@ -86,7 +91,7 @@ export class Workshop {
   private objects: Phaser.GameObjects.GameObject[] = [];
   private ship: ShipModel | null = null;
   private tab: Tab = 'ship';
-  private piece: KitPiece = 'wings';
+  private piece: ShipPart = 'wings';
   private gun: GunSlot = 'nose';
   private gizmo: Gizmo = GIZMOS[0];
   private burst: SparkBurst;
@@ -101,12 +106,14 @@ export class Workshop {
     private profile: Profile,
     private priceMult: number,
     private onDone: () => void,
+    startOn: Tab = 'ship',
   ) {
     const m = currentMenuLayout();
     this.y = { title: pinTop(m, 60), ship: spread(m, 190), tabs: spread(m, 335), info: spread(m, 440), switches: spread(m, 552), done: pinBottom(m, 960) };
     this.burst = BURSTS.find((b) => b.id === profile.loadout.burst) ?? BURSTS[0];
     this.mate = WINGMATES.find((w) => w.id === profile.loadout.mate) ?? WINGMATES[0];
-    this.draw();
+    if (startOn === 'ship') this.draw();
+    else this.showTab(startOn);
   }
 
   /** The ship bobs gently. Call every frame. */
@@ -198,16 +205,46 @@ export class Workshop {
   // --- Ship: wings and engine ----------------------------------------------------------------
 
   private shipTab(): void {
+    this.switches([['wings', 'Wings'], ['engine', 'Engine'], ['plating', 'Plating']], this.piece, (piece) => (this.piece = piece));
+    if (this.piece === 'plating') this.platingTiles();
+    else this.swapTiles(this.piece);
+  }
+
+  /** Plating: you buy it in order, and it goes on every ship you own. */
+  private platingTiles(): void {
+    const p = this.profile;
+    const have = p.loadout.plating;
+    const next = nextPlating(p);
+    const now = have > 0 ? PLATINGS[have - 1].name : 'No plating yet';
+    if (!next) this.infoBox({ title: now, words: 'The toughest there is! Every ship you own has it.', on: true });
+    else {
+      const info: Info = { title: next.name, words: `${next.blurb} For every ship!` };
+      if (this.isOpen(next.unlock)) this.forSale(info, next.price, () => buyPlating(p, this.priceMult).ok);
+      else info.words = lockedWords(next.unlock);
+      this.infoBox(info);
+    }
+    this.tiles(
+      PLATINGS.map((plating, i): Tile => ({
+        picture: fitImage(addArt(this.scene, 0, 0, 'icon-plating'), 70),
+        ...this.tileWords(i < have || this.isOpen(plating.unlock), i < have, i === have - 1 ? 'On!' : null, plating.price, 'Yours'),
+        on: i === have - 1,
+        picked: plating === next,
+        locked: i >= have && !this.isOpen(plating.unlock),
+        tap: () => {},
+      })),
+    );
+  }
+
+  private swapTiles(piece: KitPiece): void {
     const p = this.profile;
     const l = p.loadout;
-    const from = pieceFrom(l, this.piece);
+    const from = pieceFrom(l, piece);
     const own = HULLS.find((h) => h.id === l.hull)!;
-    const what = this.piece === 'wings' ? 'Wings' : 'Engine';
+    const what = piece === 'wings' ? 'Wings' : 'Engine';
     const info: Info = from
-      ? { title: `${from.name} ${what.toLowerCase()}`, words: pieceWords(this.piece, own, from), on: true, button: { label: 'Put back', style: 'quiet', press: () => this.swap(null) } }
-      : { title: `${own.name}'s own ${what.toLowerCase()}`, words: 'Tap another ship to try its ' + (this.piece === 'wings' ? 'wings' : 'engine') + '. Swaps are free!' };
+      ? { title: `${from.name} ${what.toLowerCase()}`, words: pieceWords(piece, own, from), on: true, button: { label: 'Put back', style: 'quiet', press: () => this.swap(piece, null) } }
+      : { title: `${own.name}'s own ${what.toLowerCase()}`, words: 'Tap another ship to try its ' + (piece === 'wings' ? 'wings' : 'engine') + '. Swaps are free!' };
     this.infoBox(info);
-    this.switches([['wings', 'Wings'], ['engine', 'Engine']], this.piece, (piece) => (this.piece = piece));
     this.tiles(
       ownedShips(p).map((ship): Tile => {
         const on = ship.id === (from ?? own).id;
@@ -217,15 +254,15 @@ export class Workshop {
           color: on ? '#FFD277' : '#E8DCCB',
           on,
           picked: false,
-          tap: () => this.swap(ship),
+          tap: () => this.swap(piece, ship),
         };
       }),
     );
   }
 
-  private swap(ship: Hull | null): void {
+  private swap(piece: KitPiece, ship: Hull | null): void {
     const before = shipName(this.profile.loadout);
-    swapPiece(this.profile, this.piece, ship?.id ?? null);
+    swapPiece(this.profile, piece, ship?.id ?? null);
     commit();
     playSound(this.scene, 'sfx-ui-buy');
     this.draw();
@@ -378,12 +415,13 @@ export class Workshop {
     if (short > 0) info.note = `Need ${short} more`;
   }
 
-  /** Two buttons side by side: which piece, or which gun, the tiles are for. */
+  /** Two or three buttons side by side: which piece, or which gun, the tiles are for. */
   private switches<T extends string>(choices: [T, string][], now: T, choose: (choice: T) => void): void {
     choices.forEach(([choice, label], i) => {
-      const x = GAME_W / 2 + (i - 0.5) * 290;
+      const step = choices.length > 2 ? 226 : 290;
+      const x = GAME_W / 2 + (i - (choices.length - 1) / 2) * step;
       const style = choice === now ? 'go' : 'quiet';
-      this.keep(new Button(this.scene, x, this.y.switches, label, () => this.pick(() => choose(choice)), { width: 274, height: 58, size: 24, style, depth: UI }).container);
+      this.keep(new Button(this.scene, x, this.y.switches, label, () => this.pick(() => choose(choice)), { width: step - 16, height: 58, size: 24, style, depth: UI }).container);
     });
   }
 

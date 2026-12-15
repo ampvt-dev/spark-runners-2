@@ -11,8 +11,8 @@ Every picture the game needs is listed here with its exact filename and size.
 | Priority | Designer files | Delivered |
 |---|---|---|
 | 1 | 99 | 66 |
-| 2 | 194 | 106 |
-| 3 | 69 | 16 |
+| 2 | 195 | 106 |
+| 3 | 79 | 16 |
 | 4 | 9 | 1 |
 
 ## Rules for every picture
@@ -510,6 +510,7 @@ Make the later images as edits of the first one.
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
 |---|---|---|---|---|---|---|---|
+| ⬜ | `icons/icon-plating.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Ship plating: three shiny curved metal plates bolted on top of each other like fish scales, one of them the lid of a biscuit tin. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
 | ⬜ | `icons/icon-workshop.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | The Workshop: a red wrench crossed over a little pair of amber wings. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
 | ⬜ | `icons/gizmo-bounce.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Gizmo "Bouncer": a fat metal spring with a rubber ball on top, on a small plug with two prongs. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
 | ⬜ | `icons/gizmo-pierce.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Gizmo "Pokey Tip": a shiny giant sewing needle poking through a button, on a small plug with two prongs. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
@@ -611,6 +612,21 @@ Make the later images as edits of the first one.
 | ⬜ | `ground/ground-glowshroom-stump-fort.png` | 512×512 | 128×128 | 8 px | top-down | yes | Stump Fort: a huge hollow tree stump turned into a robot fort, metal bands round it, a gun slit at the front (the bottom), a tiny tattered green flag and one big ring eye on top. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
 
 ## Priority 3: story + galaxy map (M5)
+
+### The Spark Station: ten rooms of a dollhouse in space
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `backgrounds/station-bedroom.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | A small, quiet bedroom: a little bed with a patchwork blanket, a window with the moon in it, and one EMPTY wooden shelf in the middle of the wall. The shelf matters most. A cozy dollhouse room seen straight from the front with its front wall missing, LIT by one warm hanging lamp, wooden floor along the bottom 18%. Keep the left quarter plain and empty (a character stands there) and nothing important in the bottom 25% (the name goes there). No people, no robots, no writing. The game tints it dark blue for "not lit yet". |
+| ⬜ | `backgrounds/station-radio.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | A radio booth: a big old teal radio with two round speakers, a microphone on a bendy arm, records on the wall. A cozy dollhouse room seen straight from the front with its front wall missing, LIT by one warm hanging lamp, wooden floor along the bottom 18%. Keep the left quarter plain and empty (a character stands there) and nothing important in the bottom 25% (the name goes there). No people, no robots, no writing. The game tints it dark blue for "not lit yet". |
+| ⬜ | `backgrounds/station-movies.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | A tiny movie room: a small screen with red curtains, a projector, a bowl of popcorn. A cozy dollhouse room seen straight from the front with its front wall missing, LIT by one warm hanging lamp, wooden floor along the bottom 18%. Keep the left quarter plain and empty (a character stands there) and nothing important in the bottom 25% (the name goes there). No people, no robots, no writing. The game tints it dark blue for "not lit yet". |
+| ⬜ | `backgrounds/station-nest.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | A nest for small flying robot buddies: a wooden perch and a big round nest of blankets and socks. A cozy dollhouse room seen straight from the front with its front wall missing, LIT by one warm hanging lamp, wooden floor along the bottom 18%. Keep the left quarter plain and empty (a character stands there) and nothing important in the bottom 25% (the name goes there). No people, no robots, no writing. The game tints it dark blue for "not lit yet". |
+| ⬜ | `backgrounds/station-trophies.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | A trophy room: two long shelves of mismatched cups, one made from a kettle, one from a boot. A cozy dollhouse room seen straight from the front with its front wall missing, LIT by one warm hanging lamp, wooden floor along the bottom 18%. Keep the left quarter plain and empty (a character stands there) and nothing important in the bottom 25% (the name goes there). No people, no robots, no writing. The game tints it dark blue for "not lit yet". |
+| ⬜ | `backgrounds/station-nook.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | A reading nook: a squashy red armchair, a lamp and wonky bookshelves. A cozy dollhouse room seen straight from the front with its front wall missing, LIT by one warm hanging lamp, wooden floor along the bottom 18%. Keep the left quarter plain and empty (a character stands there) and nothing important in the bottom 25% (the name goes there). No people, no robots, no writing. The game tints it dark blue for "not lit yet". |
+| ⬜ | `backgrounds/station-paint.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | A paint shop: pots of paint on a bench, splats of color on the wall, a ladder. A cozy dollhouse room seen straight from the front with its front wall missing, LIT by one warm hanging lamp, wooden floor along the bottom 18%. Keep the left quarter plain and empty (a character stands there) and nothing important in the bottom 25% (the name goes there). No people, no robots, no writing. The game tints it dark blue for "not lit yet". |
+| ⬜ | `backgrounds/station-snacks.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | A snack bar run by a robot: a wooden counter, three stools, a big soup pot, exactly one spoon hanging on a hook. A cozy dollhouse room seen straight from the front with its front wall missing, LIT by one warm hanging lamp, wooden floor along the bottom 18%. Keep the left quarter plain and empty (a character stands there) and nothing important in the bottom 25% (the name goes there). No people, no robots, no writing. The game tints it dark blue for "not lit yet". |
+| ⬜ | `backgrounds/station-workshop.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | A workshop: a workbench with a pair of amber ship wings on it, tools hanging on the wall. A cozy dollhouse room seen straight from the front with its front wall missing, LIT by one warm hanging lamp, wooden floor along the bottom 18%. Keep the left quarter plain and empty (a character stands there) and nothing important in the bottom 25% (the name goes there). No people, no robots, no writing. The game tints it dark blue for "not lit yet". |
+| ⬜ | `backgrounds/station-door.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | The front door of a space station: a round airlock door with a porthole showing stars, a doormat, a coat hook with a tiny raincoat. A cozy dollhouse room seen straight from the front with its front wall missing, LIT by one warm hanging lamp, wooden floor along the bottom 18%. Keep the left quarter plain and empty (a character stands there) and nothing important in the bottom 25% (the name goes there). No people, no robots, no writing. The game tints it dark blue for "not lit yet". |
 
 ### Gear sold in Ember Forge
 

@@ -55,6 +55,14 @@ function wings(g: G, x: number, y: number, wide: number, tall: number, color: nu
 }
 
 export const WORKSHOP_LOOKS: Record<string, Drawer> = {
+  // Three plates on top of each other, with rivets
+  'icon-plating': (g, w, h, ink) => {
+    for (const [y, color] of [[0.56, 0x8a93a8], [0.34, 0xb8c4d8], [0.12, 0xf6a436]] as const) {
+      g.fillStyle(color).fillRoundedRect(w * 0.12, h * y, w * 0.76, h * 0.34, { tl: 4, tr: 4, bl: h * 0.16, br: h * 0.16 });
+      g.lineStyle(ink, INK).strokeRoundedRect(w * 0.12, h * y, w * 0.76, h * 0.34, { tl: 4, tr: 4, bl: h * 0.16, br: h * 0.16 });
+      for (const x of [0.22, 0.78]) g.fillStyle(INK).fillCircle(w * x, h * (y + 0.08), w * 0.03);
+    }
+  },
   'icon-workshop': (g, w, h, ink) => {
     for (const side of [-1, 1]) {
       poly(g, w, h, [[0.5, 0.3], [0.5 + side * 0.44, 0.5], [0.5 + side * 0.4, 0.7], [0.5, 0.62]], PALETTE.heroEnamel, ink);

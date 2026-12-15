@@ -18,6 +18,7 @@ import { BOOST_LOOKS } from './boostLooks';
 import { GEAR_LOOKS } from './gearLooks';
 import { NIGHT_PARTS_LOOKS } from './nightPartsLooks';
 import { STAR_LOOKS } from './starLooks';
+import { STATION_LOOKS } from './stationLooks';
 import { WORKSHOP_LOOKS } from './workshopLooks';
 
 /** Picks a texture size: 2× the on-screen size for sprites, 1× for big backgrounds. */
@@ -323,6 +324,7 @@ const SPECIAL: Record<string, Drawer> = {
   ...WORKSHOP_LOOKS, // the Workshop: Spark Bursts, gizmos and Wingmates (src/game/workshopLooks.ts)
   ...NIGHT_PARTS_LOOKS, // Spark Runners 2's cannons, shots, move buttons and Streak icon (src/game/nightPartsLooks.ts)
   ...GEAR_LOOKS, // the guns, cores and Wingbots sold from Glowshroom Bog on (src/game/gearLooks.ts)
+  ...STATION_LOOKS, // the Spark Station's ten rooms (src/game/stationLooks.ts)
   ...STAR_LOOKS, // Lost Stars, Catchers, weak-spot icons, Candela, Vega and Dot (src/game/starLooks.ts)
   ...BOOST_LOOKS, // the rare power-up pickups (src/game/boostLooks.ts)
 };

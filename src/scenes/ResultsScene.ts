@@ -39,6 +39,7 @@ import { breakIsDue, startBreak, timeIsUpNow } from '../game/playClock';
 import { payout, starExtraScrap } from '../systems/economy';
 import { clearStars, starLine } from '../systems/stars';
 import { bringStarHome, starsHome } from '../systems/lostStars';
+import { roomJustLit, starCount } from '../systems/station';
 import { countRun } from '../systems/milestones';
 import { earnedNews } from '../ui/earnedNews';
 import { PALETTE } from '../data/palette';
@@ -85,6 +86,7 @@ export class ResultsScene extends Phaser.Scene {
     const firstClear = !progress.levelsDone.includes(level.id);
     if (firstClear) progress.levelsDone.push(level.id);
     const beatCampaign = !isPlaying(profile) && updateCampaignBeaten(profile); // true only the very first time Emperor Null is beaten
+    const starsBefore = starCount(profile);
     const starHome = !!report.starFree && bringStarHome(progress, level.id); // the first time only
     const starMissed = !!report.hasStar && !starsHome(progress).includes(level.id);
     delete progress.checkpoint;
@@ -204,7 +206,7 @@ export class ResultsScene extends Phaser.Scene {
     // With new parts showing there's room for one: an earned paint wins, then a buddy who grew.
     const finale = isWorldFinale(level.id, WORLDS) ? `You cleared all of ${worldOf(level.id, WORLDS)?.name}!` : null;
     const lines: ((y: number) => void)[] = [];
-    if (starHome) lines.push((at) => this.starHomeLine(at, starsHome(progress).length));
+    if (starHome) lines.push((at) => this.starHomeLine(at, starsBefore, starCount(profile)));
     if (earned.length > 0) lines.push((at) => earnedNews(this, cx, at, earned));
     if (grew) lines.push((at) => grewNews(this, cx, at, grew, mateLevel(flightsWith(profile, grew.id))));
     if (finale) lines.push((at) => addText(this, cx, at, finale, 26, '#FFD277'));
@@ -243,9 +245,12 @@ export class ResultsScene extends Phaser.Scene {
   }
 
   /** "Lost Star is home!", with the star bobbing beside it. */
-  private starHomeLine(y: number, total: number): void {
-    const line = addText(this, GAME_W / 2 + 28, y, `A Lost Star is home! That's ${total} so far.`, 26, '#FFE9A8');
-    const star = fitImage(addArt(this, line.x - line.width / 2 - 32, y, 'pickup-lost-star'), 52);
+  private starHomeLine(y: number, before: number, total: number): void {
+    const room = roomJustLit(before, total);
+    const words = room ? `A Lost Star is home! It lit up the ${room.does === 'bedroom' ? 'last room' : room.name}!` : `A Lost Star is home! That's ${total} so far.`;
+    const line = addText(this, GAME_W / 2 + 28, y, words, 26, '#FFE9A8');
+    if (line.width > GAME_W - 130) line.setScale((GAME_W - 130) / line.width);
+    const star = fitImage(addArt(this, line.x - line.displayWidth / 2 - 32, y, 'pickup-lost-star'), 52);
     this.tweens.add({ targets: star, angle: { from: -10, to: 10 }, scale: star.scale * 1.15, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     playSound(this, 'sfx-star-free');
   }

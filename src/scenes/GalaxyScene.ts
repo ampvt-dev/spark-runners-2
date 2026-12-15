@@ -88,7 +88,7 @@ export class GalaxyScene extends Phaser.Scene {
     if (p.supernova.unlocked) this.supernovaSwitch(pinTop(m, 116));
     else addText(this, cx, pinTop(m, 112), "Somebody is switching off the stars. Pick a world!", 22, '#E8DCCB');
     new Button(this, 100, pinTop(m, 60), '< Hangar', () => this.scene.start('Hangar'), { width: 170, height: 60, size: 22, style: 'quiet' });
-    new Button(this, GAME_W - 100, pinTop(m, 60), 'Logs', () => this.scene.start('NightLogs'), { width: 170, height: 60, size: 22 });
+    new Button(this, GAME_W - 100, pinTop(m, 60), 'Station', () => this.scene.start('Station'), { width: 170, height: 60, size: 22 });
 
     this.drawStars();
     const spots = galaxySpots(worlds.length, GAME_W, spread(m, 235), spread(m, 815));

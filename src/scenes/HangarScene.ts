@@ -152,6 +152,7 @@ export class HangarScene extends Phaser.Scene {
   private bob = 0;
   private m!: MenuLayout; // where things go on this screen (see setupCamera)
   private card = CARD_LOOKS.ipad;
+  private fromStation = false; // a Spark Station room opened the panel
   private shipY = 240; // the ship on its workbench (lower or higher on a phone)
 
   constructor() {
@@ -163,7 +164,11 @@ export class HangarScene extends Phaser.Scene {
     loadBigArt(this, menuBackgroundArt(true));
   }
 
-  create(): void {
+  /** `open`: come straight in to a panel (the Spark Station's rooms do this), and go back there when it's done. */
+  create(data: { open?: 'ship' | 'buddy' | 'paint' } = {}): void {
+    const { open } = data;
+    this.scene.settings.data = {}; // (Phaser would remember it for next time)
+    this.fromStation = !!open;
     const m = (this.m = setupCamera(this));
     this.card = isSmallScreen() ? CARD_LOOKS.phone : CARD_LOOKS.ipad;
     this.shipY = spread(m, 240);
@@ -204,6 +209,8 @@ export class HangarScene extends Phaser.Scene {
     } else {
       this.tips.once(this.profile, 'hangar');
     }
+    if (open === 'paint') this.openPaintShop();
+    else if (open) this.openWorkshop(open);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.ship?.destroy();
       this.ship = null;
@@ -346,18 +353,27 @@ export class HangarScene extends Phaser.Scene {
     this.tweens.add({ targets: badge, scale: 1.15, duration: 500, yoyo: true, repeat: -1 });
   }
 
-  private openWorkshop(): void {
-    this.workshop = new Workshop(this, this.profile, this.priceMult, () => {
+  /** A panel closed. Came from the Spark Station? Then that's where you go back to. */
+  private backToStation(): boolean {
+    if (this.fromStation) this.scene.start('Station');
+    return this.fromStation;
+  }
+
+  private openWorkshop(tab: 'ship' | 'buddy' = 'ship'): void {
+    const onDone = () => {
+      if (this.backToStation()) return;
       this.workshop?.destroy();
       this.workshop = null;
       this.lastMeter = this.energyUse().color;
       this.drawMain(); // the workbench shows what you built
-    });
+    };
+    this.workshop = new Workshop(this, this.profile, this.priceMult, onDone, tab);
     this.tips.once(this.profile, 'workshop');
   }
 
   private openPaintShop(): void {
     this.paintShop = new PaintShop(this, this.profile, this.priceMult, () => {
+      if (this.backToStation()) return;
       this.paintShop?.destroy();
       this.paintShop = null;
       this.drawMain(); // the ship on the workbench shows its new paint
