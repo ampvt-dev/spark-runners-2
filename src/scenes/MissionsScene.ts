@@ -85,7 +85,15 @@ export class MissionsScene extends Phaser.Scene {
 
   /** Loads this screen's big background picture before it's drawn. */
   preload(): void {
-    loadBigArt(this, menuBackgroundArt());
+    const { worldId } = this.scene.settings.data as { worldId?: string };
+    loadBigArt(this, menuBackgroundArt(false, this.pickWorld(worldId).backdrop));
+  }
+
+  /** The world to show: the one you asked for (if it's open), or the one you're up to. */
+  private pickWorld(worldId?: string): World {
+    const progress = progressOf(activeProfile());
+    const remembered = this.worlds.find((w) => w.id === (worldId ?? lastWorldId));
+    return remembered && isWorldOpen(progress, this.worlds, remembered) ? remembered : currentWorld(progress, this.worlds);
   }
 
   create(data: { worldId?: string } = {}): void {
@@ -97,15 +105,14 @@ export class MissionsScene extends Phaser.Scene {
       return;
     }
     const m = (this.m = setupCamera(this));
-    drawMenuBackground(this);
-    music.play(this, 'hangar');
     this.profile = activeProfile();
+    const world = this.pickWorld(data.worldId);
+    drawMenuBackground(this, false, world.backdrop); // the ground of the world you're looking at
+    music.play(this, 'hangar');
     this.panelParts = [];
     this.rings = new Map();
 
     const progress = progressOf(this.profile);
-    const remembered = this.worlds.find((w) => w.id === (data.worldId ?? lastWorldId));
-    const world = remembered && isWorldOpen(progress, this.worlds, remembered) ? remembered : currentWorld(progress, this.worlds);
     this.world = world;
     lastWorldId = world.id;
     // The trail runs up the screen (stretched taller on a phone)
@@ -159,9 +166,9 @@ export class MissionsScene extends Phaser.Scene {
     const resume = progress.checkpoint?.level;
     this.select(resume && open.includes(resume) ? resume : open.find((id) => !progress.levelsDone.includes(id)) ?? open[open.length - 1]);
 
-    // Beaten a level? The droid explains Star levels (once), just above the star picker.
+    // Beaten a level? The droid explains Star levels (once), up at the top, clear of the level's panel.
     // Not in co-op: they're for flying alone
-    this.tips = new DroidTips(this, pinBottom(m, 846), 250);
+    this.tips = new DroidTips(this, pinTop(m, 150), 250);
     if (!together && progress.levelsDone.length > 0) this.tips.once(this.profile, 'starLevels');
   }
 

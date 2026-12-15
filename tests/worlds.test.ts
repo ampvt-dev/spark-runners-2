@@ -49,8 +49,9 @@ describe('all the worlds together', () => {
     // Add new ids to the END of these lists when you add levels or secrets.
     const knownLevels = [
       'rustfall-1', 'rustfall-2', 'rustfall-3', 'rustfall-4', 'rustfall-vault',
+      'glowshroom-1', 'glowshroom-2', 'glowshroom-3', 'glowshroom-4', 'glowshroom-disco',
     ];
-    const knownSecrets = ['rustfall-2-glints'];
+    const knownSecrets = ['rustfall-2-glints', 'glowshroom-3-keys'];
     expect(LEVELS.map((l) => l.id).slice(0, knownLevels.length)).toEqual(knownLevels);
     expect(CATALOG.levels.slice(0, knownLevels.length)).toEqual(knownLevels);
     expect(CATALOG.secrets.slice(0, knownSecrets.length)).toEqual(knownSecrets);

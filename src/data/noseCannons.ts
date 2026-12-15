@@ -15,6 +15,9 @@
  * everything, so each shot is weaker), the Bolt Driver and the Wishbone.
  * Ship Power (src/systems/power.ts) adds it all up.
  *
+ * Cannons from Glowshroom Bog on use climb() (src/systems/gunCurve.ts): you say
+ * what it SHOOTS, and it works out the damage and the energy for all 11 levels.
+ *
  * Want to invent a cannon? Copy one, change the id and name, and play
  * with the numbers. Then add its icon to src/data/assets.ts.
  *
@@ -22,6 +25,7 @@
  * Why each one is the way it is: design/notes/new-weapons.md.
  */
 import type { NoseCannon, PopStats, Shot } from './types';
+import { climb } from '../systems/gunCurve';
 import { vShots } from '../systems/shotPatterns';
 
 /** A quick way to write a shot: angle, sideways offset, speed. */
@@ -257,5 +261,43 @@ export const NOSE_CANNONS: NoseCannon[] = [
       /* 10 */ { fireRate: 6, energyPerShot: 5.67, damage: 4, shots: [s(-5, -16, 620), s(5, 16, 620)], popcorn: pops(3) },
       /* 11 */ { fireRate: 5.75, energyPerShot: 6.61, damage: 5, shots: [s(-5, -16, 620), s(5, 16, 620)], popcorn: pops(4) },
     ],
+  },
+  // --- Glowshroom Bog (tier 2) --------------------------------------------------------
+  {
+    // YO-YO: a boomerang on a string. It doesn't go as far, but it snaps straight
+    // back, so it's out and home again in a blink. Walk the dog!
+    id: 'nose.yoyo-cannon',
+    slot: 'nose',
+    name: 'Yo-Yo Cannon',
+    blurb: 'Out on a string, SNAP, back again. Bonks twice!',
+    icon: 'icon-nose-yoyo-cannon',
+    price: 1900,
+    powerPrice: 190,
+    shotSprite: 'shot-player-yoyo',
+    mount: 'mount-nose-yoyo-cannon',
+    unlock: { kind: 'level', level: 'glowshroom-1' },
+    levels: climb(2, 1, [
+      { from: 1, fireRate: 2.2, pierce: CUTS_ALL, string: true, shots: [s(0, 0, 1150)], boomerang: { outSecs: 0.42, size: 21 } },
+      { from: 4, fireRate: 2.2, pierce: CUTS_ALL, string: true, shots: [s(-7, -14, 1150), s(7, 14, 1150)], boomerang: { outSecs: 0.44, size: 21 } },
+      { from: 8, fireRate: 2.4, pierce: CUTS_ALL, string: true, shots: [s(-13, -20, 1150), s(0, 0, 1200), s(13, 20, 1150)], boomerang: { outSecs: 0.46, size: 23 } },
+    ]),
+  },
+  {
+    // PAPER PLANES: they're slow, but they curve toward robots all by themselves.
+    id: 'nose.paper-plane-pod',
+    slot: 'nose',
+    name: 'Paper Plane Pod',
+    blurb: 'Planes that curve toward robots. Made from homework.',
+    icon: 'icon-nose-paper-plane-pod',
+    price: 2200,
+    powerPrice: 200,
+    shotSprite: 'shot-player-plane',
+    mount: 'mount-nose-paper-plane-pod',
+    unlock: { kind: 'level', level: 'glowshroom-2' },
+    levels: climb(2, 0.92, [
+      { from: 1, fireRate: 4, seek: 1.8, shots: fan(680, -14, 14) },
+      { from: 4, fireRate: 4, seek: 2, shots: fan(680, -20, 0, 20) },
+      { from: 8, fireRate: 4.5, seek: 2.2, shots: fan(700, -30, -12, 0, 12, 30) },
+    ]),
   },
 ];

@@ -11,7 +11,7 @@ Every picture the game needs is listed here with its exact filename and size.
 | Priority | Designer files | Delivered |
 |---|---|---|
 | 1 | 99 | 66 |
-| 2 | 145 | 106 |
+| 2 | 194 | 106 |
 | 3 | 16 | 16 |
 | 4 | 9 | 1 |
 
@@ -530,6 +530,24 @@ Make the later images as edits of the first one.
 | ⬜ | `ships/mate-static-jr.png` | 256×256 | 44×44 | 12 px | top-down, faces UP | yes | Static Jr: a small round radio robot: a pink speaker for a tummy, one bendy antenna, two tiny wings, and big headphones. Small on screen, so keep it simple, round and friendly. |
 | ⬜ | `fx/fx-music-note.png` | 64×64 | 22×22 | 6 px | flat | yes | A single chunky music note, white with a dark outline (the game tints it). |
 
+### Gear sold in Glowshroom Bog
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `icons/icon-nose-yoyo-cannon.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Yo-Yo Cannon": a chunky coral yo-yo on a string, sitting in a short brass barrel. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-nose-paper-plane-pod.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Paper Plane Pod": a brass rack of folded paper planes, one about to launch. The paper is old homework (just lines, no writing). Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-tail-rear-lantern.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Tail Gun "Rear Lantern": a big brass ship's lantern with a glow-bug green light, hooked to point backwards. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-shield-toadstool.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Shield Core "Toadstool": a fat spotted coral toadstool with a shiny see-through bubble round it. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-power-bog-burner.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Power Core "Bog Burner": a squat brass stove with a round glass top full of bubbling green swamp gas. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `ui/icon-tailmode-wide.png` | 128×128 | 48×48 | 5 px | flat | yes | Tail Gun "wide glow" mode: three lines fanning out DOWN from one point, each ending in a dot. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ships/mount-nose-yoyo-cannon.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Yo-Yo Cannon, bolted onto the nose: a short coral barrel with a string reel on its side, pointing UP (the game draws the yo-yo). Sits over the nose tip. |
+| ⬜ | `ships/mount-nose-paper-plane-pod.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Paper Plane Pod, bolted onto the nose: three thin steel launch rails side by side, pointing UP. Sits over the nose tip. |
+| ⬜ | `ships/mount-tail-rear-lantern.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Rear Lantern, hung on the tail: a small brass lantern with a green light, pointing DOWN. |
+| ⬜ | `ships/wing-ribbit-bot.png` | 256×256 | 48×48 | 11 px | top-down, faces UP | yes | Wingbot "Ribbit Bot": a tiny round friendly robot frog seen from above, facing UP, two big cyan eyes on top, two little barrels poking out to the sides like a V. Also its own shop icon (about 104 units). |
+| ⬜ | `bullets/shot-player-yoyo.png` | 128×128 | 42×42 | 6 px | top-down, any angle | yes | Yo-yo: a round coral yo-yo seen from the side-on face, a cyan #43EDFF ring and a steel hub, thin dark outline. The code spins it, so center it. |
+| ⬜ | `bullets/shot-player-plane.png` | 128×128 | 26×30 | — | top-down, faces UP | yes | *Code draws it; art optional:* Paper plane, pointing UP: a crisp white folded paper dart with a cyan #43EDFF fold line and a thin dark outline. |
+| ⬜ | `bullets/shot-player-beam.png` | 128×128 | 12×44 | — | top-down, faces UP | yes | *Code draws it; art optional:* Rear Lantern shot, pointing UP: a long soft-ended bar of light, white-green in the middle with a cyan #43EDFF edge. |
+
 ### Rustfall ground targets (things on the ground to blow up)
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
@@ -538,6 +556,59 @@ Make the later images as edits of the first one.
 | ✅ | `ground/ground-rustfall-gun-post.png` | 512×512 | 96×96 | 11 px | top-down | yes | Gun Post body: a squat round metal post bolted onto a sandy slab, rust streaks and rivets, one ring eye on its front edge (the bottom). Body only: the gun is a separate picture on top, so leave the middle plain. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
 | ✅ | `ground/ground-rustfall-gun-post-gun.png` | 256×256 | 64×64 | 8 px | top-down, any angle | yes | Gun Post gun: a small round dome with one short, stubby barrel. The code spins it to aim, so make it round and evenly lit, barrel pointing DOWN. |
 | ✅ | `ground/ground-rustfall-scrap-fort.png` | 512×512 | 128×128 | 8 px | top-down | yes | Scrap Fort: a little square fort welded from mismatched scrap panels, a pole with a tattered orange flag, a gun slit at the front (the bottom) and one big ring eye on the roof. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+
+### Glowshroom Bog: the places
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `backgrounds/bg-glowshroom-lane-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | Glowshroom Bog at night, seen from straight above: dark teal-brown mud and moss, a winding plank path down the middle kept plain and dark, little puddles with a moon glint, clusters of tiny unlit mushrooms toward the edges. Calm and cosy, never creepy. No glows: the game adds the light. |
+| ⬜ | `backgrounds/bg-glowshroom-water-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The Bog's deep water at night, seen from straight above: still dark green-blue water with slow ripples, a few drowned leaves and duckweed patches near the edges, the middle plain. No glows. |
+| ⬜ | `backgrounds/bg-glowshroom-disco-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | A secret dance floor seen from straight above: a checkerboard of flat mushroom-cap tiles in deep plum, teal and moss, worn smooth by dancing, plain enough to see robots over. No glows, no writing. |
+| ⬜ | `backgrounds/bg-glowshroom-mid.png` | 1024×1536 | 768×1152 | 3 px | top-down | yes | Twisty swamp roots, reeds and big leaves leaning in from the left and right edges, dark blue-green with a thin moonlit rim. The middle 60% completely empty. |
+| ⬜ | `props/prop-glowshroom-toadstools.png` | 512×512 | 192×192 | 5 px | top-down | yes | A clump of three giant toadstools seen from above: spotted caps in coral, plum and cream, unlit. |
+| ⬜ | `props/prop-glowshroom-fern.png` | 512×512 | 192×192 | 5 px | top-down | yes | A big curly fern seen from above, deep green with one snail on a leaf. |
+| ⬜ | `props/prop-glowshroom-log.png` | 512×512 | 192×192 | 5 px | top-down | yes | A mossy fallen log with a row of tiny mushrooms on it, seen from above. |
+| ⬜ | `props/prop-glowshroom-snail.png` | 512×512 | 192×192 | 5 px | top-down | yes | A very large sleepy snail with a little lamp on its shell (switched off), seen from above. |
+| ⬜ | `props/prop-glowshroom-signpost.png` | 512×512 | 192×192 | 5 px | top-down | yes | A crooked wooden signpost with three blank arrows pointing different ways, seen from above and a bit in front. No writing. |
+| ⬜ | `props/prop-glowshroom-paper-lamp.png` | 512×512 | 192×192 | 5 px | top-down | yes | Two round paper lamps on a bent pole, switched off, with little moth shapes cut out of the paper. Seen from above. |
+| ⬜ | `props/prop-glowshroom-banner.png` | 512×512 | 192×192 | 5 px | top-down | yes | A parade banner strung between two sticks, with a simple moth picture on it, a bit tangled. Seen from above. No writing. |
+| ⬜ | `props/prop-glowshroom-reeds.png` | 512×512 | 192×192 | 5 px | top-down | yes | A clump of tall reeds and bulrushes growing out of dark water, seen from above. |
+| ⬜ | `props/prop-glowshroom-lily.png` | 512×512 | 192×192 | 5 px | top-down | yes | Four lily pads of different sizes on dark water, one with a closed flower, seen from above. |
+| ⬜ | `props/prop-glowshroom-boot.png` | 512×512 | 192×192 | 5 px | top-down | yes | One lost rubber boot floating in the bog, with a tiny frog looking out of it. Seen from above. |
+| ⬜ | `props/prop-glowshroom-throne.png` | 512×512 | 192×192 | 5 px | top-down | yes | A silly home-made throne on a lily pad: a kitchen chair with a gold paper crown and a cushion, seen from above. |
+| ⬜ | `props/prop-glowshroom-disco-ball.png` | 512×512 | 192×192 | 5 px | top-down | yes | A home-made disco ball: a round stone covered in bits of broken mirror, on a string, seen from above. No glow. |
+| ⬜ | `props/prop-glowshroom-speaker-shroom.png` | 512×512 | 192×192 | 5 px | top-down | yes | Two fat mushrooms with speaker cones in their caps, seen from above. |
+
+### Glowshroom Bog: the robots
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-glowshroom-lantern.png` | 512×512 | 96×96 | 11 px | top-down | yes | Glowshroom, SWITCHED OFF: one big round mushroom seen from above, growing out of the mud, its cap dark slate blue with paler spots and one tiny moonlit glint. A friendly thing to light up, not a robot: no ring eye. No pink. |
+| ⬜ | `ground/ground-glowshroom-lantern-lit.png` | 512×512 | 96×96 | 11 px | top-down | yes | Glowshroom, GLOWING: the same mushroom edited on the same canvas, so the two line up exactly. The cap is now bright glow-bug green #8FE36B with warm yellow spots. Keep the glow INSIDE the cap: the game adds the light around it. |
+| ⬜ | `enemies/enemy-glowshroom-midge.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Midge: a tiny round gunmetal flying robot with four whirring see-through wings, seen from above, facing DOWN. A little needle nose, one purple ring eye. Cute and annoying. |
+| ⬜ | `enemies/enemy-glowshroom-moth.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Moth Drone: a fuzzy robot moth seen from above, flying DOWN. Big soft patterned wings in dusty lilac and cream with eye spots, feathery antennae, a small gunmetal body, one big purple ring eye gazing lovingly. Sweet, not scary. |
+| ⬜ | `enemies/enemy-glowshroom-dragonfly.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Dragonfly: a long thin gunmetal robot dragonfly seen from above, flying DOWN. Four narrow teal glass wings, a jointed tail, twin barrels under its chin, one purple ring eye. |
+| ⬜ | `enemies/enemy-glowshroom-puffcap.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Puffcap: a round robot mushroom puffed up with air like a balloon, seen from above, facing DOWN. Cream and plum cap with bolted seams and little valves round the rim, cheeks full, one purple ring eye. It looks ready to pop. |
+| ⬜ | `enemies/enemy-glowshroom-bigcap.png` | 512×512 | 128×128 | 8 px | top-down, faces DOWN | yes | Big Cap: a huge heavy toadstool robot seen from above, facing DOWN. A wide spotted gunmetal-and-coral cap like an umbrella, three small round hatches round the rim, one big purple ring eye under the front edge. |
+| ⬜ | `enemies/enemy-glowshroom-skimmer.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Skimmer: a pond-skater robot seen from above, facing DOWN. A slim gunmetal body, six long thin bent legs with little floats on the ends, one purple ring eye. |
+| ⬜ | `enemies/enemy-glowshroom-croaker.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Croaker body: a squat robot frog sitting on a lily pad, seen from above, facing DOWN. Gunmetal-green plates, two round eye bumps and one purple ring eye. Its back is flat and plain in the middle: the gun is a separate picture on top. |
+| ⬜ | `enemies/enemy-glowshroom-croaker-turret.png` | 256×256 | 48×48 | 11 px | top-down, any angle | yes | Croaker's gun: a small round gunmetal dome with one fat stubby barrel pointing DOWN, like a tongue poking out. The code spins it to aim, so make it round and evenly lit. |
+| ⬜ | `bosses/miniboss-glowshroom-mothilda.png` | 512×512 | 224×224 | 7 px | top-down, faces DOWN | yes | Mothilda: a gigantic, gentle robot moth seen from above, facing DOWN. Enormous velvety wings in plum, gold and cream with two big sleepy eye patterns, a fluffy collar, curled antennae with little brass bells, one large purple ring eye. Grand and a bit shy. |
+| ⬜ | `bosses/boss-glowshroom-king-croak.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | King Croak: a giant robot frog seen from above and a bit in front, facing DOWN the screen. Big gunmetal-green plates, webbed feet spread wide, a wonky gold paper crown, two round eye bumps and one big purple ring eye between them, a wide shut mouth. His belly is a huge round GLASS JAR full of glowing green glow-bugs (and one sleepy star), with a brass lid rim. Leave two plain brass loops low on either side of the jar: the buckles are separate pictures. |
+| ⬜ | `bosses/boss-glowshroom-king-croak-attack.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | King Croak, mouth OPEN: the same picture edited on the same canvas. Mouth wide open, the jar's lid loose and tipping, glow-bugs crowding to the top, crown slipping. |
+| ⬜ | `bosses/boss-glowshroom-king-croak-damaged.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | King Croak, fed up: the same picture edited on the same canvas. The jar cracked with glow-bugs escaping, dents and a loose spring, the crown over one eye, dizzy. Funny, not sad. |
+| ⬜ | `bosses/bosspart-glowshroom-croak-buckle.png` | 512×512 | 88×88 | 17 px | top-down, faces DOWN | yes | King Croak's buckle: a chunky brass belt buckle on a short leather strap, holding his jar shut. Weak point, so it must look shootable: bright rim, a little red light. |
+| ⬜ | `bosses/bosspart-glowshroom-croak-tongue.png` | 512×512 | 104×104 | 15 px | top-down, faces DOWN | yes | The end of King Croak's tongue: a round, sticky coral-red rubber pad with a metal rim and a ring on top for the chain. Silly. Not pink. |
+| ⬜ | `bosses/bosspart-glowshroom-croak-tadpole.png` | 256×256 | 64×64 | 12 px | top-down, faces DOWN | yes | A tadpole pod: a round dark-green metal ball with a tiny wiggly tail, one cross little eye and a blinking light. Round and evenly lit (the code spins it). Not pink. |
+
+### Glowshroom Bog ground targets (things on the ground to blow up)
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-glowshroom-soggy-crate.png` | 512×512 | 96×96 | 11 px | top-down | yes | Soggy Crate: a half-sunk wooden crate of scrap with weeds on it, bright bits poking out that glint so it looks worth blasting. No eye: it is just junk. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+| ⬜ | `ground/ground-glowshroom-snapper.png` | 512×512 | 96×96 | 11 px | top-down | yes | Snapper Pod body: a round robot pitcher plant bolted to a mossy stone, metal leaves spread flat round it, one ring eye on its front edge (the bottom). Body only: the gun is a separate picture on top, so leave the middle plain. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+| ⬜ | `ground/ground-glowshroom-snapper-gun.png` | 256×256 | 64×64 | 8 px | top-down, any angle | yes | Snapper Pod gun: a small round green dome with one stubby barrel like a puckered mouth. The code spins it to aim, so make it round and evenly lit, barrel pointing DOWN. |
+| ⬜ | `ground/ground-glowshroom-stump-fort.png` | 512×512 | 128×128 | 8 px | top-down | yes | Stump Fort: a huge hollow tree stump turned into a robot fort, metal bands round it, a gun slit at the front (the bottom), a tiny tattered green flag and one big ring eye on top. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
 
 ## Priority 3: story + galaxy map (M5)
 
@@ -759,3 +830,12 @@ Make the later images as edits of the first one.
 |---|---|---|---|---|
 | ⬜ | `audio/sfx-close-call.mp3` | 0.1 | no | A robot bullet just missed: a tiny, bright "tink" whoosh. Plays a lot when weaving, so keep it very soft. |
 | ⬜ | `audio/sfx-unlock.mp3` | 0.8 | no | A new paint or sticker is earned: a happy little fanfare, three rising notes and a sparkle. |
+
+### Glowshroom Bog: songs
+
+| Done | File | Seconds | Loops | Description |
+|---|---|---|---|---|
+| ⬜ | `audio/music-bog.mp3` | 60–120, loops | yes | Glowshroom Bog's main song: bouncy, squelchy and warm, like hopping from mushroom to mushroom. |
+| ⬜ | `audio/music-soggy.mp3` | 60–120, loops | yes | Soggy Bottom and the Croak Pond: slow, rainy, a bit spooky in a friendly way. |
+| ⬜ | `audio/music-croak.mp3` | 60–120, loops | yes | King Croak's boss song: a stompy frog march with a croaky bass. |
+| ⬜ | `audio/music-disco.mp3` | 60–120, loops | yes | The Glow-Bug Disco: cheerful disco with a bouncing bass line. |

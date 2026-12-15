@@ -248,13 +248,13 @@ describe('save codes, version 4: the garage', () => {
     expect(back.loadout).toEqual(p.loadout);
   });
 
-  it('stay short enough to copy for a late-game pilot (measured Dec 6, 2026)', () => {
+  it('stay short enough to copy for a late-game pilot', () => {
     const p = latePilot();
-    const before = cleanCode(makeSaveCode(p, 3)).length; // 60 letters before the garage
+    const before = cleanCode(makeSaveCode(p, 3)).length;
     ownEverything(p);
-    const after = cleanCode(makeSaveCode(p)).length; // 74 letters with the garage
-    expect(after - before).toBeLessThanOrEqual(15);
-    expect(after).toBeLessThanOrEqual(80); // the restore screen takes up to 96 letters
+    const after = cleanCode(makeSaveCode(p)).length;
+    expect(after - before).toBeLessThanOrEqual(Math.ceil(ITEMS.length * 0.75)); // less than a letter for each part in the shop
+    expect(after).toBeLessThanOrEqual(140); // the restore screen takes up to 160 letters
   });
 
   it('bring back any garage (200 random pilots)', () => {

@@ -64,7 +64,7 @@ export const BURSTS: SparkBurst[] = [
     secs: 4,
     color: 0xff9f5a,
     sound: 'sfx-burst-storm',
-    unlock: { kind: 'level', level: 'rustfall-2' },
+    unlock: { kind: 'level', level: 'rustfall-3' },
   },
   {
     id: 'lantern-dome',
@@ -74,7 +74,7 @@ export const BURSTS: SparkBurst[] = [
     secs: 5,
     color: 0xffe9a8,
     sound: 'sfx-burst-dome',
-    unlock: { kind: 'level', level: 'rustfall-3' },
+    unlock: { kind: 'level', level: 'glowshroom-1' },
   },
 ];
 

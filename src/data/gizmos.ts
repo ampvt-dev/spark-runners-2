@@ -58,9 +58,9 @@ export const GIZMOS: Gizmo[] = [
     name: 'Nosy Chip',
     blurb: 'Shots curve toward robots. They are just curious.',
     icon: 'gizmo-seek',
-    price: 650,
+    price: 900,
     energy: 0.2,
-    unlock: { kind: 'level', level: 'rustfall-2' },
+    unlock: { kind: 'level', level: 'glowshroom-1' },
   },
   {
     id: 'big',
@@ -85,9 +85,9 @@ export const GIZMOS: Gizmo[] = [
     name: 'Static Sock',
     blurb: 'A little zap hops to one more robot. Fresh from the dryer!',
     icon: 'gizmo-zap',
-    price: 700,
+    price: 1000,
     energy: 0.2,
-    unlock: { kind: 'level', level: 'rustfall-3' },
+    unlock: { kind: 'level', level: 'glowshroom-3' },
   },
 ];
 

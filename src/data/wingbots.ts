@@ -38,4 +38,16 @@ export const WINGBOTS: Wingbot[] = [
     // 8 damage a second while it has rockets: tier 1's best Wingbot.
     behavior: { kind: 'launcher', ammo: 12, fireEvery: 1.0, damage: 8, shotSpeed: 560, turn: 4, reload: 3 },
   },
+  {
+    id: 'wing.ribbit-bot',
+    slot: 'wing',
+    name: 'Ribbit Bot',
+    blurb: 'Spits a V of shots. Says ribbit after each one.',
+    icon: 'wing-ribbit-bot',
+    sprite: 'wing-ribbit-bot',
+    price: 1300,
+    unlock: { kind: 'level', level: 'glowshroom-3' },
+    // 12 damage a second if both sides hit: tier 2's best Wingbot
+    behavior: { kind: 'vee', fireRate: 3, damage: 2, shotSpeed: 1000, angle: 9 },
+  },
 ];

@@ -40,6 +40,20 @@ export const SHIELD_CORES: ShieldCore[] = [
     energyPerPoint: 4,
     rechargeDelay: 1.2,
   },
+  {
+    // Glowshroom Bog (World 2)
+    id: 'shield.toadstool',
+    slot: 'shield',
+    name: 'Toadstool',
+    blurb: 'A springy shield. Bullets go boing. Do not lick.',
+    icon: 'icon-shield-toadstool',
+    price: 1000,
+    unlock: { kind: 'level', level: 'glowshroom-2' },
+    capacity: 17,
+    rechargePerSec: 4,
+    energyPerPoint: 4,
+    rechargeDelay: 1.2,
+  },
 ];
 
 export const POWER_CORES: PowerCore[] = [
@@ -79,5 +93,18 @@ export const POWER_CORES: PowerCore[] = [
     outputPerSec: 40,
     flame: 0xd8f4ff, // white-hot blue: full steam!
     capacity: 80,
+  },
+  {
+    // Glowshroom Bog (World 2): runs any Bog cannon at power 11
+    id: 'power.bog-burner',
+    slot: 'power',
+    name: 'Bog Burner',
+    blurb: 'Runs on swamp bubbles. Please do not ask which bubbles.',
+    icon: 'icon-power-bog-burner',
+    price: 2000,
+    unlock: { kind: 'level', level: 'glowshroom-1' },
+    outputPerSec: 56,
+    flame: 0x9be86b, // swampy green
+    capacity: 104,
   },
 ];

@@ -41,7 +41,7 @@ function looksPink(color: number): boolean {
 
 describe('the bosses we know', () => {
   it('finds one big boss at the end of every world, and the rest are mini-bosses', () => {
-    expect(WORLD_BOSS_IDS).toEqual(['rustfall-clawdius']); // more as Spark Runners 2's worlds arrive
+    expect(WORLD_BOSS_IDS).toEqual(['rustfall-clawdius', 'glowshroom-king-croak']); // more as Spark Runners 2's worlds arrive
     expect(miniBosses.length).toBeGreaterThan(0);
   });
 });

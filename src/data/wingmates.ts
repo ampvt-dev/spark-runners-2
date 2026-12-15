@@ -59,7 +59,7 @@ export const WINGMATES: Wingmate[] = [
     hello: 'Cloud Puff soaks up bullets. It says they taste like rain.',
     grew: 'Cloud Puff got fluffier! More fluff, more squish.',
     price: 700,
-    unlock: { kind: 'level', level: 'rustfall-2' },
+    unlock: { kind: 'level', level: 'rustfall-3' },
     color: 0xe8f4ff,
   },
   {
@@ -69,8 +69,8 @@ export const WINGMATES: Wingmate[] = [
     icon: 'mate-owlet',
     hello: 'Owlet sees every secret. Even the snack I hid.',
     grew: 'Owlet got wiser! It knows whooo did it.',
-    price: 800,
-    unlock: { kind: 'level', level: 'rustfall-3' },
+    price: 1100,
+    unlock: { kind: 'level', level: 'glowshroom-4' },
     color: 0xffc98a,
   },
   {

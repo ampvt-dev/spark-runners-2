@@ -27,9 +27,9 @@ import { ENDLESS_LEVEL_ID } from './endless';
 /**
  * The worlds Endless flies through, in this order (then round again).
  * Spark Runners 2: Endless is switched off for now (it opens after a true ending the
- * sequel doesn't have yet), and only Rustfall is in the game. Add worlds as they arrive.
+ * sequel doesn't have yet). Add worlds as they arrive.
  */
-export const ENDLESS_WORLDS = ['rustfall'];
+export const ENDLESS_WORLDS = ['rustfall', 'glowshroom'];
 
 /** Seconds of robots in each world before its guard (a boss) turns up. */
 export const STRETCH_SECS = 70;
@@ -47,6 +47,7 @@ export const SKIPPED_BOSSES: string[] = [];
  */
 export const EVEN_OUT: Record<string, number> = {
   rustfall: 2.5,
+  glowshroom: 2.2,
 };
 
 /** Waves this close together (in seconds) arrive as one bunch. */

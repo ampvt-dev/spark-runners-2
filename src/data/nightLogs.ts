@@ -48,6 +48,20 @@ export const NIGHT_LOGS: NightLog[] = [
     { who: 'droid', mood: 'worried', text: 'What if the sock is ALSO scared of things under beds?' },
     { who: 'mentor', mood: 'happy', text: 'Good lamp, that one. Scary things are mostly socks.' },
   ]),
+  log(3, 'glowshroom-3', 64, 90, 'The New Lamp', [
+    { who: 'dot', text: 'night log three. there is a new lamp on the shelf.' },
+    { who: 'dot', text: 'it has nine colors and plays a song. i have one color.' },
+    { who: 'dot', mood: 'happy', text: 'it is very bright. i said hello. it said beep.' },
+    { who: 'droid', text: 'I have one color too. It is called "mostly rust".' },
+    { who: 'pilot', text: 'One good color is plenty, Dot.' },
+  ]),
+  log(4, 'glowshroom-4', 60, 690, 'The Tidy-Up Robot', [
+    { who: 'dot', text: 'night log four. the tidy-up robot came today.' },
+    { who: 'dot', mood: 'worried', text: 'it said OLD THINGS GO IN THE BOX. but i am six.' },
+    { who: 'dot', text: 'the sock is in the box too. he calls it an adventure.' },
+    { who: 'droid', mood: 'worried', text: 'Where does the box go? {pilot}? WHERE DOES THE BOX GO?' },
+    { who: 'mentor', mood: 'worried', text: 'Let me find my hanky. For the dust. In my eye.' },
+  ]),
 ];
 
 /** The pages hidden in one level. */

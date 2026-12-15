@@ -8,6 +8,7 @@
  * level, and both modes do about the same. It needs 3.5 energy a second at
  * power 1, and 20 to 28 at power 11 (more for later worlds).
  */
+import { climbTail } from '../systems/gunCurve';
 import type { Shot, TailGun } from './types';
 
 /** Shots at these angles. 180 = straight back, 90 = right, -90 = left. */
@@ -60,6 +61,40 @@ export const TAIL_GUNS: TailGun[] = [
           /* 10 */ { fireRate: 5.5, energyPerShot: 3.05, damage: 1, shots: at(900, -45, -70, -100, -125, 45, 70, 100, 125) },
           /* 11 */ { fireRate: 7, energyPerShot: 2.85, damage: 1, shots: at(900, -45, -70, -100, -125, 45, 70, 100, 125) },
         ],
+      },
+    ],
+  },
+  {
+    // REAR LANTERN: a big lamp on your tail. One bright beam that goes through
+    // robots, or a wide glow that covers everything behind you.
+    id: 'tail.rear-lantern',
+    slot: 'tail',
+    name: 'Rear Lantern',
+    blurb: 'A lamp for your tail. Moths think it is lovely.',
+    icon: 'icon-tail-rear-lantern',
+    price: 900,
+    powerPrice: 140,
+    shotSprite: 'shot-player-beam',
+    mount: 'mount-tail-rear-lantern',
+    unlock: { kind: 'level', level: 'glowshroom-3' },
+    modes: [
+      {
+        label: 'Beam',
+        icon: 'icon-tailmode-back',
+        levels: climbTail(2, [
+          { from: 1, fireRate: 3, pierce: 3, shots: at(1200, 180) },
+          { from: 5, fireRate: 3, pierce: 4, shots: at(1200, 177, 183) },
+          { from: 9, fireRate: 3.5, pierce: 4, shots: at(1200, 174, 180, 186) },
+        ]),
+      },
+      {
+        label: 'Glow',
+        icon: 'icon-tailmode-wide',
+        levels: climbTail(2, [
+          { from: 1, fireRate: 2.5, shots: at(850, 150, 180, 210) },
+          { from: 4, fireRate: 2.5, shots: at(850, 130, 155, 180, 205, 230) },
+          { from: 8, fireRate: 3, shots: at(850, 110, 133, 157, 180, 203, 227, 250) },
+        ]),
       },
     ],
   },
