@@ -10,7 +10,7 @@ Every picture the game needs is listed here with its exact filename and size.
 
 | Priority | Designer files | Delivered |
 |---|---|---|
-| 1 | 40 | 40 |
+| 1 | 66 | 40 |
 | 2 | 106 | 106 |
 | 3 | 18 | 18 |
 | 4 | 9 | 1 |
@@ -162,6 +162,7 @@ Make the later images as edits of the first one.
 | ✅ | `ui/hud-energy.png` | 128×128 | 36×36 | 7 px | flat | yes | Energy: a lightning bolt. |
 | ✅ | `ui/hud-scrap.png` | 128×128 | 36×36 | 7 px | flat | yes | Scrap: a bolt and a nut. |
 | ✅ | `ui/hud-spark.png` | 128×128 | 36×36 | 7 px | flat | yes | Spark meter: a gold spark. |
+| ⬜ | `ui/hud-streak.png` | 128×128 | 36×36 | 7 px | flat | yes | Streak meter: a gold shooting star with a short tail. It fills while nothing hits you. |
 
 ### Touch buttons
 
@@ -171,6 +172,8 @@ Make the later images as edits of the first one.
 | ✅ | `ui/ui-round-button-pressed.png` | 256×256 | 96×96 | 5 px | flat | yes | The same button, pressed in (darker, rim lower). |
 | ✅ | `ui/icon-btn-pause.png` | 128×128 | 48×48 | 5 px | flat | yes | Pause symbol. White symbol with a dark outline; sits on a round button. |
 | ✅ | `ui/icon-btn-spark.png` | 128×128 | 48×48 | 5 px | flat | yes | Spark Burst symbol: a big spark. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ui/icon-move-zip-dash.png` | 128×128 | 48×48 | 5 px | flat | yes | Zip Dash (the Zipwing's move): a little ship, or an arrowhead, zooming sideways with two speed lines. White symbol with a dark outline; sits on a round button. |
+| ⬜ | `ui/icon-move-bubble-guard.png` | 128×128 | 48×48 | 5 px | flat | yes | Bubble Guard (the Shellback's move): a round soap bubble with a shiny streak and a tiny ship inside. White symbol with a dark outline; sits on a round button. |
 | ✅ | `ui/icon-tailmode-back.png` | 128×128 | 48×48 | 5 px | flat | yes | Tail Gun "shoot back" mode: an arrow pointing down. White symbol with a dark outline; sits on a round button. |
 | ✅ | `ui/icon-tailmode-sides.png` | 128×128 | 48×48 | 5 px | flat | yes | Tail Gun "shoot sides" mode: arrows pointing left and right. White symbol with a dark outline; sits on a round button. |
 
@@ -186,6 +189,45 @@ Make the later images as edits of the first one.
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
 |---|---|---|---|---|---|---|---|
 | ✅ | `pwa/pwa-icon.png` | 1024×1024 | full screen | — | flat | **solid** | Home-screen app icon: the hero ship on Rustfall clay. NOT transparent: iOS needs a solid square. Keep it simple and bold. |
+
+### Spark Runners 2 ships: Zipwing and Shellback
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ships/hull-zipwing-1.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Zipwing (free ship, light and quick; its move is the Zip Dash), LOOK 1 "Junk": a slim dart with long swept-back wings, like a paper plane made of scrap. Home-made and a bit wonky, with one red patch #E46A53. |
+| ⬜ | `ships/hull-zipwing-2.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Zipwing (free ship, light and quick; its move is the Zip Dash), LOOK 2 "Fixed up": clean armor plates over the patches, small wingtip cannons, a second engine. The outline gets a little wider. |
+| ⬜ | `ships/hull-zipwing-3.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Zipwing (free ship, light and quick; its move is the Zip Dash), LOOK 3 "High-tech": sleek new panels, glowing cyan energy lines, swept fins, bigger twin engines. The outline gets longer and sharper. |
+| ⬜ | `ships/hull-zipwing-4.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Zipwing (free ship, light and quick; its move is the Zip Dash), LOOK 4 "Hero": polished white-and-amber armor, glowing power cores, longer wings with tip lights, three engines. The coolest ship on the planet. |
+| ⬜ | `ships/hull-shellback-1.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Shellback (free ship, slow and tough; its move is the Bubble Guard), LOOK 1 "Junk": a nearly ROUND dome like a turtle shell made of pot lids, with a small nose poking out in front and two stubby engines behind. One red patch #E46A53. |
+| ⬜ | `ships/hull-shellback-2.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Shellback (free ship, slow and tough; its move is the Bubble Guard), LOOK 2 "Fixed up": clean armor plates over the patches, small wingtip cannons, a second engine. The outline gets a little wider. |
+| ⬜ | `ships/hull-shellback-3.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Shellback (free ship, slow and tough; its move is the Bubble Guard), LOOK 3 "High-tech": sleek new panels, glowing cyan energy lines, swept fins, bigger twin engines. The outline gets longer and sharper. |
+| ⬜ | `ships/hull-shellback-4.png` | 512×512 | 96×96 | 11 px | top-down, faces UP | yes | Shellback (free ship, slow and tough; its move is the Bubble Guard), LOOK 4 "Hero": polished white-and-amber armor, glowing power cores, longer wings with tip lights, three engines. The coolest ship on the planet. |
+
+### Spark Runners 2 weapons: Lightning Fork, Boomerang Blades, Popcorn Popper
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `icons/icon-nose-lightning-fork.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Lightning Fork": a giant dinner fork wired up with coils, a little zap jumping between its prongs. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-nose-boomerang-blades.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Boomerang Blades": a shiny bent boomerang blade sitting in a sling-arm launcher. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-nose-popcorn-popper.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Popcorn Popper": a popcorn machine squashed into a cannon: glass tank full of popcorn, stripy cream and coral sides, a fat funnel barrel. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `ships/mount-nose-lightning-fork.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Lightning Fork, bolted onto the nose: three fork prongs pointing UP with cyan tips, on a small coil block. Sits over the nose tip (center of canvas = 10 units behind the tip). |
+| ⬜ | `ships/mount-nose-boomerang-blades.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Boomerang Blades launcher, bolted onto the nose: a short steel sling arm with an open cradle at the top (the game draws the blades flying). Sits over the nose tip. |
+| ⬜ | `ships/mount-nose-popcorn-popper.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Popcorn Popper, bolted onto the nose: a small round glass tank of popcorn with a wide, short funnel barrel pointing UP. Sits over the nose tip. |
+| ⬜ | `bullets/shot-player-zap.png` | 128×128 | 16×34 | — | top-down, faces UP | yes | *Code draws it; art optional:* Lightning Fork shot, pointing UP: a short, chunky cyan #43EDFF lightning bolt with a white core and a thin dark edge. |
+| ⬜ | `bullets/shot-player-boomerang.png` | 128×128 | 40×40 | 6 px | top-down, any angle | yes | Boomerang blade: a chunky two-armed boomerang of shiny steel with cyan #43EDFF cutting edges and a thin dark outline. The code spins it fast, so center it on its own middle. |
+| ⬜ | `bullets/shot-player-kernel.png` | 128×128 | 18×18 | 14 px | top-down, any angle | yes | Popcorn Popper kernel: a round golden corn kernel with a cyan rim, so it reads as YOUR shot. |
+| ⬜ | `bullets/shot-player-popcorn.png` | 128×128 | 16×16 | 16 px | top-down, any angle | yes | A popped bit of popcorn: a puffy cream-white blob with a cyan rim and a tiny butter-yellow dot. |
+
+### Rustfall by Night: lanterns, the Magpie Bot and party props
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-rustfall-lantern.png` | 512×512 | 96×96 | 11 px | top-down | yes | Party Lantern, UNLIT: a big brass-framed glass lantern on a round wooden base, seen from above, its glass dark night blue with one tiny moonlit glint. Sits flat on the sand and scrolls past with it. No ring eye: it is a friendly thing to light up, not a robot. No pink. |
+| ⬜ | `ground/ground-rustfall-lantern-lit.png` | 512×512 | 96×96 | 11 px | top-down | yes | Party Lantern, LIT: the same lantern edited on the same canvas, so the two line up exactly. The glass now glows gold #FFD27A with an amber #F2A33A shadow side and a warm white middle. Keep the glow INSIDE the glass: the game adds the light around it. |
+| ⬜ | `enemies/enemy-rustfall-magpie.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Magpie Bot, one of Countess Candela's thieves: a cheeky robot bird seen from above, flying DOWN the screen. Wings spread wide, gunmetal and white like a magpie, a big brass beak at the bottom, one purple ring eye on its head. A BIG, very shiny silver stolen bolt on its back: it must read at 96 px. Leave its claws empty (the game draws the scrap it steals). |
+| ⬜ | `props/prop-rustfall-stall.png` | 512×512 | 192×192 | 5 px | top-down | yes | Party snack stall seen from above: a striped cloth roof (cream and coral), one corner flapping, a tray of bolts and buns sticking out. Night time: no lights on. |
+| ⬜ | `props/prop-rustfall-bunting.png` | 512×512 | 192×192 | 5 px | top-down | yes | Two short poles with a string of little triangle flags and dark, switched-off bulbs sagging between them. Seen from above, a bit tangled. |
+| ⬜ | `props/prop-rustfall-speaker.png` | 512×512 | 192×192 | 5 px | top-down | yes | A leaning stack of home-made party speakers: big round cones in scrap boxes, a tangle of cable. Seen from above. |
 
 ## Priority 2: Hangar + Rustfall complete (M3–M4)
 
@@ -341,7 +383,7 @@ Make the later images as edits of the first one.
 | ✅ | `fx/fx-spark-glow.png` | 256×256 | 96×96 | 5 px | top-down | yes | Faint Spark glow hinting at a secret: a very soft gold shimmer. |
 | ✅ | `pickups/pickup-spark-key.png` | 128×128 | 44×44 | 6 px | top-down | yes | Spark Key: one of 3 hidden keys. A gold key with a spark in its handle. |
 | ✅ | `enemies/enemy-secret-vacuum.png` | 512×512 | 224×224 | 7 px | top-down, any angle | yes | Sir Lintsalot: a GIANT round robot vacuum, the boss of the Junk Dimension. Dial on top, a dust hole at the front (bottom) and spinning side brushes at the lower left and right (his guns, and weak points the game bolts on: see the Junk Dimension boss parts). Redrawn at 512 in brief 11. |
-| ✅ | `backgrounds/bg-rustfall-night-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | Rustfall at night for the secret level (your Desert Signal look): indigo dunes, dark calm lane. Same tiling rules. |
+| ✅ | `backgrounds/bg-rustfall-night-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | Rustfall by Night ground (level 1 of Spark Runners 2; your Desert Signal look): indigo dunes, dark calm lane. Same tiling rules. |
 
 ### Droid sidekick (name to be decided)
 
@@ -480,6 +522,27 @@ Make the later images as edits of the first one.
 | Done | File | Seconds | Loops | Description |
 |---|---|---|---|---|
 | ⬜ | `audio/sfx-saw-bite.mp3` | 0.1 | no | Wrench Saw bites a robot: a short metal grind, "rrzt". Plays several times a second, so keep it soft. |
+
+### Spark Runners 2 weapons: Lightning Fork, Boomerang Blades, Popcorn Popper
+
+| Done | File | Seconds | Loops | Description |
+|---|---|---|---|---|
+| ⬜ | `audio/sfx-zap.mp3` | 0.1 | no | Lightning Fork fires: a tiny electric "bzt". Plays many times a second, so keep it soft. |
+| ⬜ | `audio/sfx-boomerang.mp3` | 0.2 | no | Boomerang Blades throw: a soft "whoop-whoop". |
+| ⬜ | `audio/sfx-kernel.mp3` | 0.1 | no | Popcorn Popper fires a kernel: a small "tup". |
+| ⬜ | `audio/sfx-popcorn.mp3` | 0.1 | no | A kernel pops: a light, dry "pop!". |
+
+### Spark Runners 2 sounds: ship moves, lanterns, streak, Magpie Bots
+
+| Done | File | Seconds | Loops | Description |
+|---|---|---|---|---|
+| ⬜ | `audio/sfx-move-zip.mp3` | 0.2 | no | Zip Dash: a quick "zzzip!" whoosh. |
+| ⬜ | `audio/sfx-move-bubble.mp3` | 0.3 | no | Bubble Guard opens: a rubbery "bloop". |
+| ⬜ | `audio/sfx-bubble-eat.mp3` | 0.1 | no | The bubble eats a bullet: a tiny "glup". |
+| ⬜ | `audio/sfx-lantern.mp3` | 0.4 | no | A lantern lights up: a warm chime with a soft "fwoomp". |
+| ⬜ | `audio/sfx-streak-full.mp3` | 0.5 | no | The Streak meter is full: a happy rising sparkle. |
+| ⬜ | `audio/sfx-streak-lost.mp3` | 0.3 | no | A full Streak is lost: a small falling "aww". |
+| ⬜ | `audio/sfx-magpie-snatch.mp3` | 0.1 | no | A Magpie Bot snatches scrap: a cheeky metal "clink-caw". |
 
 ### Missiles (for later weapons)
 

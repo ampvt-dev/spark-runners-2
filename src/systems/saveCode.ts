@@ -39,6 +39,7 @@ import { TAIL_GUNS } from '../data/tailGuns';
 import { WINGBOTS } from '../data/wingbots';
 import { WORLDS } from '../data/worlds';
 import { secretSaveOrder } from './secrets';
+import { getItem } from '../data/registry';
 import { FIRST_LEVEL, newProfile, type Loadout, type Profile, type Progress } from './save';
 import { MAX_STARS, starsCleared } from './stars';
 import { updateCampaignBeaten } from './unlocks';
@@ -372,7 +373,8 @@ function writeGarage(out: BitWriter, p: Profile): void {
 /** The bits for one parts list (see writeGarage), or null if there's nothing to say. */
 function garageBlock(p: Profile, g: GarageList): BitWriter | null {
   const list = CATALOG[g.list];
-  const parts = list.map((id, i) => garagePart(p, g, i, p.partsOwned.includes(id)));
+  // (Free parts are everybody's, so a code never spends a letter on them)
+  const parts = list.map((id, i) => garagePart(p, g, i, p.partsOwned.includes(id) && getItem(id).price > 0));
   const level = (i: number) => p.gunLevels[list[i]] ?? 1;
   const worthWriting = (i: number) => (parts[i].needsBit && parts[i].owned) || (parts[i].hasLevel && level(i) > 1);
   // How far down the list there's something to say (the rest are left off)

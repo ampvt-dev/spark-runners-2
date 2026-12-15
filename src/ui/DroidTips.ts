@@ -16,6 +16,7 @@ import { playSound } from '../game/audio';
 import { commit } from '../game/session';
 import type { Profile } from '../systems/save';
 import type { BoostKind } from '../data/types';
+import type { MoveId } from '../data/shipMoves';
 import { addText } from './widgets';
 
 export type Mood = 'neutral' | 'happy' | 'worried' | 'panic';
@@ -31,7 +32,7 @@ export const TIPS = {
   fly: 'Drag anywhere to fly. Your guns shoot by themselves!',
   spark: 'Spark meter full! Tap the glowing button. Kaboom!',
   powerUp: 'Power-up! A stronger cannon, no extra energy, all level long.',
-  tailGun: 'Tap the arrow button to point your Tail Gun!',
+  tailGun: 'Tap the weapon screen to point your Tail Gun!',
   hangar: 'Welcome to the Hangar! Tap a part to shop. You keep everything!',
   garage: 'Parts you own swap for free. Each gun keeps its power!',
   energyRed: 'Too hungry! Get a bigger Power Core, or guns stall.',
@@ -57,6 +58,15 @@ export const TIPS = {
   // Dodging (src/systems/closeCalls.ts): the first bullet that comes near, then the first close call
   heart: 'See the glowing dot? Only that spot can get hit!',
   closeCall: 'Close call! Near misses fill Spark and pay scrap!',
+  // Spark Runners 2: the night, ship moves, the Streak meter and Magpie Bots
+  lantern: 'Unlit lanterns! Shoot them to light the way. Light them all!',
+  streak: 'Full Streak! Scrap pays extra until something hits us!',
+  magpie: 'Magpie Bot! It steals scrap. Blast it to get it back!',
+  zipDash: 'Tap ZIP to dash sideways. Bullets go right through us!',
+  bubbleGuard: 'Tap BUBBLE to eat bullets in front. Tastes like pink!',
+  lightningFork: 'Lightning Fork zaps hop between robots. Aim for a crowd!',
+  boomerangBlades: 'Boomerang Blades come back! Move to steer them home.',
+  popcornPopper: 'Popcorn Popper! Kernels pop into little shots. I smell butter.',
 } as const;
 
 /** The droid's first-time tip for each rare power-up. */
@@ -75,6 +85,15 @@ export const PART_TIPS: Record<string, keyof typeof TIPS> = {
   'wing.saw-bot': 'sawBot',
   'wing.mini-boom': 'miniBoom',
   'wing.wishbone-jr': 'wishboneJr',
+  'nose.lightning-fork': 'lightningFork',
+  'nose.boomerang-blades': 'boomerangBlades',
+  'nose.popcorn-popper': 'popcornPopper',
+};
+
+/** The tip for each ship move, the first time you fly a ship that has it. */
+export const MOVE_TIPS: Record<MoveId, keyof typeof TIPS> = {
+  'zip-dash': 'zipDash',
+  'bubble-guard': 'bubbleGuard',
 };
 
 export class DroidTips {

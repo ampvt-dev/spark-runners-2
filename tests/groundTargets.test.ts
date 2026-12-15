@@ -51,6 +51,22 @@ describe('a ground target in the game', () => {
   });
 });
 
+describe('a lantern', () => {
+  const lantern = GROUND_TARGETS.find((t) => t.kind === 'lantern')!;
+
+  it('never shoots, and knows its lit picture', () => {
+    const robot = groundRobot(lantern);
+    expect(robot.attack.kind).toBe('none');
+    expect(robot.lantern).toBe(lantern.lit);
+  });
+
+  it('can be shot until it’s lit; after that, shots fly over it', () => {
+    const kind = groundRobot(lantern);
+    expect(canBeHit({ kind, y: 100 })).toBe(true);
+    expect(canBeHit({ kind, y: 100, lit: true })).toBe(false);
+  });
+});
+
 describe('a level’s ground plan', () => {
   const level = {
     ground: [
@@ -95,10 +111,11 @@ describe('every world’s ground targets', () => {
   it('has a heap, a turret and a base, named after its world, with pictures on the designer’s list', () => {
     for (const m of WORLD_MODULES) {
       const mine = m.groundTargets ?? [];
-      expect(mine.map((t) => t.kind).sort(), m.world.id).toEqual(['base', 'heap', 'turret']);
+      const robots = mine.filter((t) => t.kind !== 'lantern'); // (worlds with night levels have a lantern too)
+      expect(robots.map((t) => t.kind).sort(), m.world.id).toEqual(['base', 'heap', 'turret']);
       for (const t of mine) {
         expect(t.id.startsWith(`${m.world.id}-`), t.id).toBe(true);
-        for (const key of [t.sprite, t.gun].filter((k): k is string => !!k)) {
+        for (const key of [t.sprite, t.gun, t.lit].filter((k): k is string => !!k)) {
           expect(ASSETS.some((a) => a.key === key), key).toBe(true);
         }
       }
@@ -151,9 +168,9 @@ describe('every level', () => {
     expect(middle.length).toBeLessThanOrEqual(spots.length * 0.1);
   });
 
-  it('starts gently: Junk Run only has a few heaps, which never shoot', () => {
+  it('starts gently: in the first level nothing on the ground ever shoots', () => {
     const run = LEVELS.find((l) => l.id === 'rustfall-1')!;
-    for (const spot of run.ground ?? []) expect(getGroundTarget(spot.target).kind).toBe('heap');
+    for (const spot of run.ground ?? []) expect(groundRobot(getGroundTarget(spot.target)).attack.kind).toBe('none');
   });
 
   it("can't be blasted until it scrolls onto the screen (strong guns shoot past the top)", () => {

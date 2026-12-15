@@ -112,6 +112,22 @@ export const RUSTFALL_ENEMIES: Enemy[] = [
     attack: { kind: 'none' },
     drops: [{ kind: 'spark-shard', chance: 1 }],
   },
+  {
+    // One of Countess Candela's scrap thieves. It never shoots: it snatches the
+    // scrap you leave lying around, then flies off with it. Scrap it first and
+    // you get it all back, plus a bonus (src/systems/magpie.ts).
+    id: 'rustfall-magpie',
+    name: 'Magpie Bot',
+    sprite: 'enemy-rustfall-magpie',
+    armor: 7,
+    scrap: 12,
+    speed: 330,
+    hitRadius: 34,
+    wobble: 0,
+    attack: { kind: 'none' },
+    drops: [{ kind: 'spark-shard', chance: 0.25 }],
+    thief: { grabs: 5, secs: 9, bonus: 25 },
+  },
 ];
 
 /**
@@ -153,5 +169,17 @@ export const RUSTFALL_GROUND_TARGETS: GroundTarget[] = [
     scrap: 30,
     hitRadius: 50,
     attack: { kind: 'spread', every: [2.6, 3.4], bulletSpeed: 240, count: 3, angle: 16 },
+  },
+  {
+    // A party lantern that Candela's robots switched off. Shoot it and it lights
+    // up for good, and shows you what's hiding in the dark (src/systems/light.ts).
+    id: 'rustfall-lantern',
+    name: 'Party Lantern',
+    kind: 'lantern',
+    sprite: 'ground-rustfall-lantern',
+    lit: 'ground-rustfall-lantern-lit',
+    armor: 1,
+    scrap: 5,
+    hitRadius: 36,
   },
 ];

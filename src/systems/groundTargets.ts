@@ -12,6 +12,8 @@
  *  - A HEAP never shoots. Blast it and it bursts into scrap (sometimes a Spark shard too).
  *  - A TURRET turns its gun to aim at you, and shoots.
  *  - A BASE is tough, shoots, and always drops a power-up.
+ *  - A LANTERN doesn't burst: it LIGHTS UP, and stays lit as it scrolls by
+ *    (src/systems/light.ts). Once it's lit, shots fly right over it.
  *
  * Each world lists its own ground targets in its enemies.ts, and a level says
  * where they sit in its `ground` list (see GroundSpot in src/data/types.ts).
@@ -53,9 +55,10 @@ export function groundRobot(t: GroundTarget): Enemy {
     speed: 0, // the 'parked' path scrolls it along with the ground
     hitRadius: t.hitRadius,
     wobble: 0,
-    attack: t.kind === 'heap' ? NO_ATTACK : (t.attack ?? NO_ATTACK),
+    attack: t.kind === 'heap' || t.kind === 'lantern' ? NO_ATTACK : (t.attack ?? NO_ATTACK),
     ground: true,
   };
+  if (t.kind === 'lantern') robot.lantern = t.lit ?? t.sprite;
   if (t.gun) robot.turret = t.gun; // the gun on top turns to aim at you
   if (t.kind === 'heap') robot.drops = [{ kind: 'spark-shard', chance: HEAP_SPARK_CHANCE }];
   if (t.kind === 'base') robot.drops = [{ kind: 'power', chance: 1 }];
@@ -74,8 +77,10 @@ export function groundStartY(scroll: 1 | -1): number {
 /**
  * Can this robot be hit where it is? Flying robots always can. A ground
  * target only once its middle is on the screen, so you see what you blast.
+ * A lantern that's already lit can't: shots fly right over it.
  */
-export function canBeHit(robot: { y: number; kind: { ground?: boolean } }): boolean {
+export function canBeHit(robot: { y: number; lit?: boolean; kind: { ground?: boolean } }): boolean {
+  if (robot.lit) return false;
   return !robot.kind.ground || (robot.y > 0 && robot.y < GAME_H);
 }
 

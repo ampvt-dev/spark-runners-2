@@ -156,7 +156,7 @@ export function endlessWorld(mod: WorldModule): EndlessWorld {
     name: mod.world.name,
     chunks: chunksOf(trail),
     flyers,
-    ground: (mod.groundTargets ?? []).map((g) => g.id),
+    ground: (mod.groundTargets ?? []).filter((g) => g.kind !== 'lantern').map((g) => g.id), // (lanterns are for night levels)
     looks,
     bosses,
   };

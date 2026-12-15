@@ -4,7 +4,7 @@ The sequel to [Spark Runners](https://github.com/ampvt-dev/spark-runners), an or
 
 **Play it:** https://ampvt-dev.github.io/spark-runners-2/ (Spark Runners 1 stays at https://ampvt-dev.github.io/spark-runners/).
 
-**Version 2.0 preview 1** (December 13, 2026): milestone **S1, New home**. This is an empty-but-working Spark Runners 2: the new name and address, the opening scene, separate saves, and keepsakes for Spark Runners 1 pilots. The real sequel content starts in S2. The whole plan (story, ships, weapons, roadmap and the family's picks) is in [design/sequel/spark-runners-2.md](design/sequel/spark-runners-2.md); [PLAN.md](PLAN.md) tracks the milestones. The art list for the designer is in [ASSETS.md](ASSETS.md), the first art brief is [design/sequel/art-brief-01.md](design/sequel/art-brief-01.md), and the makeover brief (every screen redrawn for the night) is [design/sequel/art-brief-02-makeover.md](design/sequel/art-brief-02-makeover.md).
+**Version 2.0 preview 2** (December 15, 2026): milestone **S2, Feel test**. The first night level, two ships with special moves, three new cannons, the Streak meter and Magpie Bots. The new pieces use code-drawn pictures until the designer's art arrives. The whole plan (story, ships, weapons, roadmap and the family's picks) is in [design/sequel/spark-runners-2.md](design/sequel/spark-runners-2.md); [PLAN.md](PLAN.md) tracks the milestones. The art list for the designer is in [ASSETS.md](ASSETS.md), the first art brief is [design/sequel/art-brief-01.md](design/sequel/art-brief-01.md), and the makeover brief (every screen redrawn for the night) is [design/sequel/art-brief-02-makeover.md](design/sequel/art-brief-02-makeover.md).
 
 ## Run it
 
@@ -20,12 +20,20 @@ Open http://localhost:5173 on this computer.
 **Controls:**
 - Drag anywhere to fly. Firing is automatic.
 - When the ring around the **Spark** button (bottom right of the cockpit) is full, tap it for a **Spark Burst**.
-- Once you own a Tail Gun, tap its button in the cockpit to switch between shooting backwards and sideways.
-- On a computer you can also use the arrow keys or WASD, B for Spark Burst, T to switch the Tail Gun, and P to pause.
+- Once you own a Tail Gun, tap the weapon screen (the middle of the cockpit) to switch between shooting backwards and sideways.
+- If your ship has a special move (**ZIP** or **BUBBLE**), its button sits next to Spark. The ring shows when it's rested and ready.
+- On a computer you can also use the arrow keys or WASD, B for Spark Burst, V for the ship's move, T to switch the Tail Gun, and P to pause.
 
-**What's in it so far (preview 1):**
+**New in preview 2 (the feel test):**
+- **Party Crashers**, the first night level: robots switched off the Freedom Day party. Your ship has a **headlight**, and 9 **Party Lanterns** light up when you shoot them (light all 9 for 75 scrap). Robots' eyes, your shots, pickups and robot bullets always glow, so the dark never hides danger (`src/systems/light.ts`).
+- **Two new free ships, each with a move** (`src/data/shipMoves.ts`): the **Zipwing** (new pilots start in it) dashes sideways straight through bullets, and the **Shellback** opens a bubble that eats bullets in front for 2 seconds.
+- **Three new cannons:** **Lightning Fork** (zaps hop from robot to robot), **Boomerang Blades** (they fly back to you and hit twice) and **Popcorn Popper** (kernels pop into little shots).
+- **The Streak meter** (top left): it fills while nothing hits you. While it's full, scrap pays a quarter extra.
+- **Magpie Bots:** they steal the scrap you leave lying around. Scrap one before it flies off and you get everything back, plus a bonus.
+
+**From preview 1:**
 - **A new title:** the logo wears a gold **2** badge, and the app icon has one too, so the two games look different side by side on the iPad. The Home Screen name is **Spark 2**.
-- **The opening, *Freedom Day*:** the party, the first star switching off, and a warm-up. Then a **flashback** to Rustfall: Spark Runners 1's first world (4 levels, the Magnet Crane and Scrapjaw, the secret Vault and Memory Chips 1 to 3), kept as a playable starting point until **Rustfall by Night** replaces it in S2.
+- **The opening, *Freedom Day*:** the party, the first star switching off, and the party crashers. After the night level comes a **flashback** to Spark Runners 1's Rustfall (Crawler Canyon, Scrap Storm, Scrapjaw's Den, the secret Vault and Memory Chips 1 to 3), kept until the rest of **Rustfall by Night** replaces it in S4.
 - **Its own saves:** Spark Runners 2 saves under new names (`spark-runners-2.save`), so Spark Runners 1's pilots on the same iPad stay safe. Its save codes are different too: a Spark Runners 1 code can never load the wrong parts.
 - **Keepsakes for Spark Runners 1 pilots** (looks only, `src/systems/keepsakes.ts`): **Veteran Teal** paint for anyone who cleared a level in game 1, and shimmering **Null Buster** paint for beating Emperor Null. They arrive two ways:
   - on the same iPad and browser, the Hangar finds game 1's save by itself (it only reads it) and the droid announces the gift;

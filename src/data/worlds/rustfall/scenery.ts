@@ -18,7 +18,18 @@ import type { Scenery } from '../../types';
 const props = (area: string, names: string[]) => names.map((p) => `prop-${area}-${p}`);
 
 export const RUSTFALL_SCENERY: Record<string, Scenery> = {
-  /** Level 1, Junk Run: golden junkyard dunes on a bright day. */
+  /** Level 1, Party Crashers: the Freedom Day party, with the lights out. Your headlight shows the way. */
+  'rustfall-night': {
+    ground: 'bg-rustfall-night-far',
+    mid: 'bg-rustfall-mid',
+    tint: 0x8c93d6, // moonlight
+    props: props('rustfall', ['stall', 'bunting', 'speaker', 'tires', 'gear', 'wreck', 'rock']),
+    propTint: 0xb4b8ec,
+    clouds: 0.12,
+    weather: 'dust',
+    night: { dark: 0.5 }, // how dark it is (src/systems/light.ts): moonlit, never pitch black
+  },
+  /** Golden junkyard dunes on a bright day (Spark Runners 1's first level). */
   'rustfall-day': {
     ground: 'bg-rustfall-far',
     mid: 'bg-rustfall-mid',

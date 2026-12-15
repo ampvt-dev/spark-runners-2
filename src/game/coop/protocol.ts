@@ -16,11 +16,12 @@ import type { BoostKind } from '../../data/types';
  * Bump this if the messages change, so old and new versions don't mix.
  * (2: boss parts and signature moves. 3: up to four pilots. 4: the threat
  * pass: robots' armor changed, and both iPads must agree on it. 200: Spark
- * Runners 2, so a Spark Runners 1 iPad and a Spark Runners 2 iPad never mix.)
+ * Runners 2, so a Spark Runners 1 iPad and a Spark Runners 2 iPad never mix.
+ * 201: ship moves and lanterns.)
  * The relay turns away games older than its MIN_GAME_VERSION (relay/src/protocol.ts),
  * and a guest whose version isn't the host's.
  */
-export const PROTOCOL_VERSION = 200;
+export const PROTOCOL_VERSION = 201;
 
 /** What your co-pilots need to draw your ship and show your name. */
 export interface PilotCard {
@@ -84,7 +85,9 @@ export type CoopMsg =
   /** I left the mission (back to the lobby). The other pilot can keep flying. */
   | { type: 'quit' }
   /** I grabbed a rare power-up. It only changes my ship: this is so your iPad draws my ship right (its shimmer, its speed). */
-  | { type: 'boost'; kind: BoostKind };
+  | { type: 'boost'; kind: BoostKind }
+  /** I used my ship's special move: this is so your iPad shows it (and my Bubble Guard eats the bullets you see). */
+  | { type: 'move' };
 
 export type CoopMsgType = CoopMsg['type'];
 

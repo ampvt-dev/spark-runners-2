@@ -33,6 +33,7 @@ import {
   wrapY,
 } from '../../../game/drawKit';
 import { RUSTFALL_GROUND_LOOKS } from './groundTargetLooks';
+import { RUSTFALL_NIGHT_LOOKS } from './nightLooks';
 import { RUSTFALL_PART_LOOKS } from './partLooks';
 
 const STEEL = 0x8a8f96;
@@ -502,6 +503,7 @@ function propKeys(area: string, drawers: Record<string, Drawer>): Record<string,
 
 /** Every Rustfall level-look picture, by its asset key. */
 export const RUSTFALL_LOOKS: Record<string, Drawer> = {
+  ...RUSTFALL_NIGHT_LOOKS,
   ...RUSTFALL_GROUND_LOOKS, // ground targets: a heap, a turret and its gun, and a little base
   'bg-canyon-far': drawCanyonGround,
   'bg-storm-far': drawStormGround,

@@ -33,9 +33,9 @@ const SHAKE_ROOM = 40;
 /** What the dashboard needs to know to draw its sockets and button housings. */
 export interface DashParts {
   wings: [string | null, string | null];
-  hasTail: boolean;
+  hasMove: boolean; // does this ship have a special move?
   sparkPos: { x: number; y: number };
-  tailPos: { x: number; y: number };
+  movePos: { x: number; y: number };
 }
 
 /** The whole dashboard: the body from dashTop to the bottom of the screen, and its recesses. */
@@ -91,15 +91,15 @@ export function drawDashboard(scene: Phaser.Scene, layout: LevelLayout, parts: D
   });
 
   // Right side: round housings for the two buttons
-  const { sparkPos, tailPos } = parts;
+  const { sparkPos, movePos } = parts;
   g.fillStyle(C.recess, 1).fillCircle(sparkPos.x, sparkPos.y, 62);
   g.lineStyle(2, C.metalLight, 1).strokeCircle(sparkPos.x, sparkPos.y, 62);
-  if (parts.hasTail) {
-    g.fillStyle(C.recess, 1).fillCircle(tailPos.x, tailPos.y, 42);
-    g.lineStyle(2, C.metalLight, 1).strokeCircle(tailPos.x, tailPos.y, 42);
+  if (parts.hasMove) {
+    g.fillStyle(C.recess, 1).fillCircle(movePos.x, movePos.y, 48);
+    g.lineStyle(2, C.metalLight, 1).strokeCircle(movePos.x, movePos.y, 48);
   } else {
-    // No Tail Gun yet: a little air vent instead
-    for (let i = 0; i < 5; i++) g.fillStyle(C.recess, 1).fillRoundedRect(tailPos.x - 30, d + 54 + i * 12, 60, 6, 3);
+    // No special move on this ship: a little air vent instead
+    for (let i = 0; i < 5; i++) g.fillStyle(C.recess, 1).fillRoundedRect(movePos.x - 30, d + 54 + i * 12, 60, 6, 3);
   }
 }
 

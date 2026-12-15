@@ -5,6 +5,7 @@
  */
 import type { Asset } from './assetKit';
 import type { Song } from './musicKit';
+import type { MoveId } from './shipMoves';
 
 // --- Shop items -----------------------------------------------------------------
 
@@ -42,6 +43,8 @@ export interface Hull extends BaseItem {
   thruster: { x: number; y: number }; // the bottom of the engine, where the flame hangs from (from the ship's center)
   /** Where stickers go: one on each wing, `x` out from the middle and `y` down from the center. */
   decalSpot: { x: number; y: number };
+  /** Its special trick, on the round button next to Spark (src/data/shipMoves.ts). Spark Runners 1's ships don't have one. */
+  move?: MoveId;
 }
 
 // --- Weapons ------------------------------------------------------------------
@@ -72,6 +75,33 @@ export interface WeaponStats {
    * off at the shot's speed, and go boom. See src/systems/missiles.ts.
    */
   missile?: MissileStats;
+  /** The shots are LIGHTNING (the Lightning Fork): the zap hops on from robot to robot. See src/systems/zap.ts. */
+  zap?: ZapStats;
+  /** The shots are BOOMERANGS (the Boomerang Blades): they fly out, then come back. See src/systems/boomerang.ts. */
+  boomerang?: BoomerangStats;
+  /** The shots are POPCORN (the Popcorn Popper): each one pops into little shots. See src/systems/popcorn.ts. */
+  popcorn?: PopStats;
+}
+
+/** How far lightning hops. Every robot it zaps takes the same damage. */
+export interface ZapStats {
+  robots: number; // the most robots one bolt can zap, counting the first
+  reach: number; // it can hop this far to the next robot
+}
+
+/** How a boomerang flies. */
+export interface BoomerangStats {
+  outSecs: number; // seconds of flying out before it turns round
+  size: number; // how big it is to hit (its radius)
+}
+
+/** What a kernel pops into. */
+export interface PopStats {
+  after: number; // seconds until it pops by itself (it also pops when it hits a robot)
+  count: number; // how many little shots
+  spread: number; // they fan out this many degrees to each side
+  speed: number; // how fast they fly
+  damage: number; // what each little shot does
 }
 
 /** A saw blade at one power level. */
@@ -238,12 +268,23 @@ export interface Enemy {
   popRing?: { count: number; bulletSpeed: number };
   /** Sales pitches a shop-robot shouts as it flies in, like 'COLD SODA!' (Neon Bazaar). Keep them short. */
   pitches?: string[];
+  /** It's a THIEF (the Magpie Bot): it snatches loose scrap and flies off with it. Scrap it to get it all back! See src/systems/magpie.ts. */
+  thief?: ThiefStats;
+  /** It's an unlit LANTERN: shoot it and it lights up, with this picture (made from a ground target by src/systems/groundTargets.ts). */
+  lantern?: string;
   /**
    * SUPERNOVA: how this robot's gold ELITE version differs. Every robot gets an
    * elite version by the general rule in src/systems/elites.ts (gold glow, more
    * armor, a tougher attack); fill these in only to change that for one robot.
    */
   elite?: EliteOverride;
+}
+
+/** How greedy a thief is. */
+export interface ThiefStats {
+  grabs: number; // how many bits of scrap it can carry
+  secs: number; // it gives up and leaves after this many seconds
+  bonus: number; // extra scrap for catching it with loot in its claws
 }
 
 /** One robot's own elite numbers (base numbers, before difficulty). Anything left out follows the general rule. */
@@ -458,12 +499,13 @@ export type Carrier = { at: number; enemy: string; boost: BoostKind } | { tag: s
 // --- Ground targets -------------------------------------------------------------
 
 /**
- * The three kinds of ground target:
+ * The kinds of ground target:
  *   heap:   a heap of scrap. It can't shoot. Blast it and it bursts into scrap!
  *   turret: a gun on the ground. It turns to aim at you, and shoots.
  *   base:   a little base or bunker. Tough! It shoots, and always drops a power-up.
+ *   lantern: an unlit lantern. Shoot it and it lights up the night around it. Light them all for a bonus!
  */
-export type GroundTargetKind = 'heap' | 'turret' | 'base';
+export type GroundTargetKind = 'heap' | 'turret' | 'base' | 'lantern';
 
 /**
  * A GROUND TARGET: something sitting ON the ground, like a heap of scrap, a gun
@@ -481,6 +523,7 @@ export interface GroundTarget {
   scrap: number; // scrap it bursts into, before difficulty
   hitRadius: number; // how big it is to hit
   attack?: EnemyAttack; // turrets and bases: how it shoots (a heap never shoots)
+  lit?: string; // lanterns: the picture once it's lit
 }
 
 /**
@@ -592,6 +635,11 @@ export interface Scenery {
   neon?: number[];
   /** Clockwork: props with 'cog' in their name turn slowly, this many degrees a second (Null Citadel). */
   cogs?: number;
+  /**
+   * NIGHT: a see-through dark layer over the ground and the robots. Your headlight
+   * and lit lanterns shine through it. `dark` is 0 (day) to DARKEST (src/systems/light.ts).
+   */
+  night?: { dark: number; color?: number };
   /** Upside-down: the ground, props and clouds scroll UP the screen, so it feels like flying backwards (Junk Dimension). */
   reverse?: boolean;
 }

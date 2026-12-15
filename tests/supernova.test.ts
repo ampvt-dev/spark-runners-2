@@ -75,7 +75,7 @@ describe('unlocking Supernova', () => {
     p.loadout.paint = 'paint.sky-blue';
     unlockSupernova(p, false);
     expect(p.scrap).toBe(0);
-    expect(p.loadout.hull).toBe('hull.scrapper');
+    expect(p.loadout.hull).toBe('hull.zipwing');
     expect(p.loadout.paint).toBe('paint.sky-blue');
   });
 });

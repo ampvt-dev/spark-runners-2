@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CLEAR_BONUS, NO_HIT_BONUS, payout, powerLevelCost, scrapAfterFail, scrapPickups, shopPrice, starExtraScrap } from '../src/systems/economy';
+import { ALL_LANTERNS_BONUS } from '../src/systems/light';
 import { CLOSE_CALL_SCRAP, UNTOUCHABLE_BONUS } from '../src/systems/closeCalls';
 
 describe('scrap', () => {
@@ -18,10 +19,29 @@ describe('scrap', () => {
 
   it('pays bonuses only for a cleared level', () => {
     expect(payout({ collected: 200, cleared: true, armorLost: false })).toEqual({
-      collected: 200, clearBonus: CLEAR_BONUS, noHitBonus: NO_HIT_BONUS, untouchableBonus: 0, closeCallBonus: 0, starBonus: 0, total: 200 + CLEAR_BONUS + NO_HIT_BONUS,
+      collected: 200, clearBonus: CLEAR_BONUS, noHitBonus: NO_HIT_BONUS, untouchableBonus: 0, closeCallBonus: 0, streakBonus: 0, lanternBonus: 0, starBonus: 0, total: 200 + CLEAR_BONUS + NO_HIT_BONUS,
     });
     expect(payout({ collected: 200, cleared: true, armorLost: true }).total).toBe(200 + CLEAR_BONUS);
     expect(payout({ collected: 80, cleared: false, armorLost: false }).total).toBe(80);
+  });
+});
+
+describe('Spark Runners 2 bonuses', () => {
+  const run = { collected: 100, cleared: true, armorLost: true };
+
+  it('pays the Streak meter’s extra scrap, in whole scrap', () => {
+    expect(payout({ ...run, streak: 12.75 }).streakBonus).toBe(12);
+    expect(payout({ ...run, streak: 12.75 }).total).toBe(100 + CLEAR_BONUS + 12);
+  });
+
+  it('pays the lantern bonus only for lighting every one', () => {
+    expect(payout({ ...run, lanterns: { lit: 9, total: 9 } }).lanternBonus).toBe(ALL_LANTERNS_BONUS);
+    expect(payout({ ...run, lanterns: { lit: 8, total: 9 } }).lanternBonus).toBe(0);
+    expect(payout({ ...run, lanterns: { lit: 0, total: 0 } }).lanternBonus).toBe(0); // not a night level
+  });
+
+  it('pays neither if you didn’t clear the level', () => {
+    expect(payout({ ...run, cleared: false, streak: 50, lanterns: { lit: 9, total: 9 } }).total).toBe(100);
   });
 });
 

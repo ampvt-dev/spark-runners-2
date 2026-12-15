@@ -27,6 +27,7 @@ import { START_TIER, SUPERNOVA_TIER, worldTier } from '../data/tiers';
 import type { Hull, Item, NoseCannon, PowerCore, ShieldCore, TailGun, WeaponStats, WingBehavior, Wingbot } from '../data/types';
 import { gunDrain } from './energy';
 import { type Loadout, newProfile } from './save';
+import { kernelDamage } from './popcorn';
 import { robotArmorMult } from './toughness';
 
 // --- Which tier a part belongs to ----------------------------------------------------
@@ -45,20 +46,25 @@ export function tierOf(item: Item): number {
 export const BLAST_COUNTS = 0.5;
 /** A shot that goes through robots counts 10% more for each extra robot it can go through... */
 export const PIERCE_BONUS = 0.1;
-/** ...up to 3 extra robots. */
+/** ...up to 3 extra robots. (Lightning that hops between robots counts the same way.) */
 export const PIERCE_MOST = 3;
+/** A boomerang's trip back counts for half: the robots have moved on a bit by then. */
+export const BACK_COUNTS = 0.5;
 
 /**
  * Damage a second from a gun at one power level, if every shot lands.
  * A saw counts its bites. A missile adds half its blast. A shot that goes
- * through robots counts a bit more.
+ * through robots (or hops between them, like lightning) counts a bit more.
+ * A boomerang adds half for its trip back, and popcorn half its little shots.
  */
 export function gunDamage(w: WeaponStats): number {
   if (w.saw) return w.fireRate * w.damage;
   const blast = (w.missile?.blastDamage ?? 0) * BLAST_COUNTS;
-  const extraRobots = Math.min(PIERCE_MOST, (w.pierce ?? 1) - 1);
+  const back = w.boomerang ? w.damage * BACK_COUNTS : 0;
+  const hit = w.popcorn ? kernelDamage(w.damage, w.popcorn) : w.damage; // (a kernel's little shots fan out, so half of them count)
+  const extraRobots = Math.min(PIERCE_MOST, (w.zap?.robots ?? w.pierce ?? 1) - 1);
   const pierce = 1 + extraRobots * PIERCE_BONUS;
-  return w.fireRate * w.shots.length * (w.damage + blast) * pierce;
+  return w.fireRate * w.shots.length * (hit + blast + back) * pierce;
 }
 
 /** A Tail Gun's damage a second at one power level: its stronger mode. */

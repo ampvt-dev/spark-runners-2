@@ -21,6 +21,11 @@ export class Pickup extends Phaser.GameObjects.Image {
   private age = 0;
   private pulled = false;
 
+  /** It's on its way to a ship (so a Magpie Bot can't have it). */
+  get isPulled(): boolean {
+    return this.pulled;
+  }
+
   /** Moves the pickup. Returns false once it has fallen off the screen. */
   step(dt: number, ship: Point, magnet: number, collectAll: boolean): boolean {
     this.age += dt;

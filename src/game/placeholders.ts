@@ -15,6 +15,7 @@ import { type Drawer, type G, INK, darken, hazard, lighten, seeded, v } from './
 import { WORLD_LOOKS } from '../data/worlds/looks';
 import { drawDecal } from './placeholderDecals';
 import { BOOST_LOOKS } from './boostLooks';
+import { NIGHT_PARTS_LOOKS } from './nightPartsLooks';
 
 /** Picks a texture size: 2× the on-screen size for sprites, 1× for big backgrounds. */
 function textureSize(a: ImageAsset): [number, number] {
@@ -316,6 +317,7 @@ const SPECIAL: Record<string, Drawer> = {
     drawArrow(g, w * 0.55, h, ink, 0);
     g.translateCanvas(-w * 0.45, 0);
   },
+  ...NIGHT_PARTS_LOOKS, // Spark Runners 2's cannons, shots, move buttons and Streak icon (src/game/nightPartsLooks.ts)
   ...BOOST_LOOKS, // the rare power-up pickups (src/game/boostLooks.ts)
 };
 
@@ -644,6 +646,9 @@ const HULL_SHAPES: Record<string, { body: number; nose: number; tail: number; ro
   'tree-frog': { body: 0.13, nose: 0.15, tail: 0.82, root: 0.46, tip: 0.7, span: 0.38, engines: 2 }, // stubby jumper
   'reef-ray': { body: 0.09, nose: 0.1, tail: 0.92, root: 0.34, tip: 0.56, span: 0.44, engines: 1 }, // wide, flat ray wings
   'neon-moth': { body: 0.08, nose: 0.1, tail: 0.86, root: 0.32, tip: 0.72, span: 0.42, engines: 2 }, // big swept moth wings
+  // Spark Runners 2
+  zipwing: { body: 0.065, nose: 0.07, tail: 0.88, root: 0.36, tip: 0.8, span: 0.4, engines: 1 }, // a slim dart, wings swept right back
+  shellback: { body: 0.25, nose: 0.2, tail: 0.82, root: 0.44, tip: 0.56, span: 0.36, engines: 2 }, // almost a ball
   'brass-beetle': { body: 0.16, nose: 0.14, tail: 0.84, root: 0.42, tip: 0.6, span: 0.36, engines: 2 }, // a round shell
 };
 

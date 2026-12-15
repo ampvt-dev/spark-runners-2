@@ -62,7 +62,7 @@ export class ResultsScene extends Phaser.Scene {
     const stars = report.partner ? 0 : (report.stars ?? 0); // (Star levels are for flying alone)
     const newStar = clearStars(progress, level.id, stars); // the first time at this star? A one-time bonus
     const hits = report.hits ?? 1; // (an old checkpoint without a count can't be "Untouchable!")
-    const pay = payout({ collected: report.collected, cleared: true, armorLost: report.armorLost, hits, closeCalls: report.closeCalls ?? 0, stars, newStar });
+    const pay = payout({ collected: report.collected, cleared: true, armorLost: report.armorLost, hits, closeCalls: report.closeCalls ?? 0, streak: report.streak, lanterns: { lit: report.lanterns?.length ?? 0, total: report.lanternsInLevel ?? 0 }, stars, newStar });
 
     // Save first, so closing the app now can't lose the scrap
     const before = profile.scrap;
@@ -91,7 +91,8 @@ export class ResultsScene extends Phaser.Scene {
     if (title.width > 600) title.setScale(600 / title.width); // a long crew shrinks to fit the panel
 
     // The droid's line (with its portrait once the art exists)
-    if (hasRealArt('portrait-droid-happy')) {
+    const hasFace = hasRealArt('portrait-droid-happy');
+    if (hasFace) {
       const face = addArt(this, cx - 230, 268, 'portrait-droid-happy');
       face.setScale(face.scale * 0.4);
     }
@@ -102,7 +103,7 @@ export class ResultsScene extends Phaser.Scene {
       const secret = addText(this, cx, 268, lines.join('\n'), lines.length > 2 ? 24 : 28, '#FFD277').setWordWrapWidth(600);
       this.tweens.add({ targets: secret, scale: 1.08, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     } else {
-      addText(this, cx, 268, `"${level.clearLine}"`, 26).setWordWrapWidth(520);
+      addText(this, hasFace ? cx + 46 : cx, 268, `"${level.clearLine}"`, 26).setWordWrapWidth(hasFace ? 430 : 520); // clear of the droid's face
     }
 
     // No-hit: not hit at all is "Untouchable!" (more scrap); no armor lost is the usual no-hit bonus
@@ -118,11 +119,20 @@ export class ResultsScene extends Phaser.Scene {
       [`Close calls: ${closeCalls}`, `+${pay.closeCallBonus}`, closeCalls > 0],
       noHit,
     ];
-    const rowGap = stars > 0 ? 40 : 46; // a little closer, to make room for the star line
+    // Spark Runners 2: the Streak meter's extra scrap, and a night level's lanterns
+    if (pay.streakBonus > 0) rows.splice(4, 0, ['Streak bonus', `+${pay.streakBonus}`, true]);
+    const lanterns = report.lanternsInLevel ?? 0;
+    if (lanterns > 0) {
+      const lit = report.lanterns?.length ?? 0;
+      rows.splice(1, 0, [`Lanterns lit: ${lit} / ${lanterns}`, pay.lanternBonus > 0 ? `+${pay.lanternBonus}` : 'Not all yet', pay.lanternBonus > 0]);
+    }
+    const rowsEnd = stars > 0 ? 504 : 528; // the last row sits here at most, to leave room for the star line
+    const rowGap = Math.min(stars > 0 ? 40 : 46, (rowsEnd - 340) / (rows.length - 1));
+    const rowText = rowGap < 34 ? 24 : 28;
     rows.forEach(([label, value, good], i) => {
       const y = 340 + i * rowGap;
-      addText(this, 140, y, label, 28, label === 'Untouchable!' ? '#FFD277' : '#FFFFFF').setOrigin(0, 0.5);
-      addText(this, GAME_W - 140, y, value, 28, good ? '#FFFFFF' : '#9D90B0').setOrigin(1, 0.5);
+      addText(this, 140, y, label, rowText, label === 'Untouchable!' ? '#FFD277' : '#FFFFFF').setOrigin(0, 0.5);
+      addText(this, GAME_W - 140, y, value, rowText, good ? '#FFFFFF' : '#9D90B0').setOrigin(1, 0.5);
     });
 
     if (stars > 0) this.starLine(stars, starExtraScrap(pay, stars), newStar);

@@ -11,6 +11,11 @@
  *  - the Wrench Saw has no bullets: its blade bites robots (blades(), trySawBite()),
  *  - the Boom Tube fires missiles that start slow (fireMissiles()).
  *
+ * SHIP MOVES (src/systems/shipMoves.ts): Spark Runners 2's ships have a
+ * special trick on the button next to Spark (useMove()). During a Zip Dash
+ * the ship flies itself, and nothing can touch it. The Bubble Guard eats
+ * bullets in front (the level scene checks guardEats()).
+ *
  * Power-ups grabbed in a level make the guns stronger for free: they still use
  * energy like the power you bought in the Hangar (shotCost in src/systems/energy.ts).
  * Rare power-ups (src/systems/boosts.ts) run on timers: Full Blast puts every
@@ -25,9 +30,12 @@ import { absorbHit, chargePool, newEnergyState, rechargeShield, shotCost, trySpe
 import { BiteTimer, bladeCenter, type Blade } from '../../systems/saw';
 import { BoostTimers, MAX_POWER, powerLevelNow, topSpeed } from '../../systems/boosts';
 import { BOOST_END_SOUND } from '../../data/boosts';
+import { SHIP_MOVES } from '../../data/shipMoves';
+import { DASH_GRACE, MoveTimer, SteerMemory, dashDirection, dashEnd, dashX } from '../../systems/shipMoves';
 import type { BulletPool } from './Bullet';
 import { playSound } from '../audio';
 import { BoostAura } from '../BoostAura';
+import { MoveFx } from '../MoveFx';
 import { WingbotHelper } from './WingbotHelper';
 
 export interface ShipParts {
@@ -94,6 +102,13 @@ export class Player {
   private bounceWait = 0; // Shimmer Shell: a short wait between bounced hits, like the flash after a real hit
   destroyed = false;
   target: Point;
+  /** The ship's special move and its rest timer (null if this ship doesn't have one). */
+  readonly move: MoveTimer | null;
+  private moveFx: MoveFx | null = null;
+  private steering = new SteerMemory(); // which way you just steered, so a dash knows where to go
+  private lastTargetX: number;
+  private dash: { from: number; to: number } | null = null; // a Zip Dash that's happening now
+  private dashGrace = 0; // still untouchable for a blink after a dash
 
   constructor(
     private scene: Phaser.Scene,
@@ -120,6 +135,9 @@ export class Player {
     if (!opts.quiet) this.heart = heartMarker(scene, x, y, parts.hull.hitRadius, depth + 2);
     this.aura = new BoostAura(scene, depth);
     this.target = { x, y };
+    this.lastTargetX = x;
+    this.move = parts.hull.move ? new MoveTimer(SHIP_MOVES[parts.hull.move]) : null;
+    if (this.move) this.moveFx = new MoveFx(scene, this.model, this.move, depth);
     parts.wings.forEach((wing, i) => {
       if (wing) this.wings.push(new WingbotHelper(scene, wing, i === 0 ? -1 : 1, { x, y }));
     });
@@ -133,7 +151,15 @@ export class Player {
   }
   /** True for a moment after each hit, while the ship flashes and can't be hurt (and after the Shimmer Shell bounces one). */
   get isFlashing(): boolean {
-    return this.hurtTimer > 0 || this.bounceWait > 0;
+    return this.hurtTimer > 0 || this.bounceWait > 0 || this.isDashing;
+  }
+  /** Zip Dashing (or only just landed): everything flies right through us. */
+  get isDashing(): boolean {
+    return this.dash !== null || this.dashGrace > 0;
+  }
+  /** The Bubble Guard is up: it eats bullets in front (see guardEats in src/systems/shipMoves.ts). */
+  get isGuarding(): boolean {
+    return this.move?.move.id === 'bubble-guard' && this.move.active && !this.destroyed;
   }
   get weapon(): WeaponStats {
     return this.parts.nose.levels[this.noseLevel - 1];
@@ -176,8 +202,10 @@ export class Player {
     // Fly toward the target, no faster than the hull's top speed (twice that with Zoom Juice)
     const speed = topSpeed(this.hull.speed, this.boosts.has('zoom-juice'));
     const next = stepToward(this.model, this.target, speed, dt);
+    next.x = this.tickMove(dt) ?? next.x; // a Zip Dash flies the ship sideways by itself
     this.model.setPosition(next.x, next.y);
     this.model.update(dt);
+    this.moveFx?.update(dt);
     this.bubble.setPosition(next.x, next.y);
     this.heart?.setPosition(next.x, next.y);
 
@@ -202,7 +230,7 @@ export class Player {
       if (trySpend(this.energy, this.noseCost)) {
         this.fireCooldown += 1 / this.weapon.fireRate;
         this.fire(this.weapon, this.parts.nose.shotSprite, this.hull.muzzle.y, this.hull.muzzle.x);
-        if (!this.opts.quiet) playSound(this.scene, 'sfx-shot');
+        if (!this.opts.quiet) playSound(this.scene, shotSound(this.weapon));
       } else {
         this.fireCooldown = 0; // try again next frame, as soon as there's energy
       }
@@ -239,8 +267,55 @@ export class Player {
         damage: weapon.damage,
         texture,
         pierce: weapon.pierce,
+        zap: weapon.zap,
+        popcorn: weapon.popcorn,
+        boomerang: weapon.boomerang ? { stats: weapon.boomerang, home: this } : undefined,
       });
     }
+  }
+
+  // --- The ship's special move (src/systems/shipMoves.ts) -----------------------
+
+  /** Does the ship's move, if it has one and it's rested. `bounds` is how far it can fly. Returns false if it can't yet. */
+  useMove(bounds: { minX: number; maxX: number }): boolean {
+    if (!this.move || this.destroyed || !this.move.use()) return false;
+    if (this.move.move.id === 'zip-dash') {
+      const to = dashEnd(this.x, dashDirection(this.x, this.steering.recent, bounds), bounds);
+      this.dash = { from: this.x, to };
+      this.target = { x: to, y: this.target.y }; // land there, and carry on steering from there
+      this.lastTargetX = to;
+    }
+    playSound(this.scene, this.move.move.sound);
+    return true;
+  }
+
+  /** Co-op: the co-pilot used their ship's move. Show it (their iPad flies the dash itself). */
+  showMove(): void {
+    this.move?.reset();
+    this.move?.use();
+  }
+
+  /** The Bubble Guard just ate a bullet. */
+  guardAte(): void {
+    this.moveFx?.ate();
+  }
+
+  /** The move's timer, every frame. During a Zip Dash, returns where the ship is now (x). */
+  private tickMove(dt: number): number | null {
+    this.steering.tick(dt);
+    this.steering.steer(this.target.x - this.lastTargetX);
+    this.lastTargetX = this.target.x;
+    this.dashGrace = Math.max(0, this.dashGrace - dt);
+    if (!this.move) return null;
+    const over = this.move.tick(dt);
+    if (!this.dash) return null;
+    const { from, to } = this.dash;
+    if (over) {
+      this.dash = null;
+      this.dashGrace = DASH_GRACE;
+      return to;
+    }
+    return dashX(from, to, this.move.progress);
   }
 
   // --- The Boom Tube ---------------------------------------------------------
@@ -311,7 +386,7 @@ export class Player {
    * or if we're still flashing from the last hit).
    */
   hurt(damage: number): number {
-    if (this.hurtTimer > 0 || this.destroyed) return 0;
+    if (this.hurtTimer > 0 || this.destroyed || this.isDashing) return 0;
     if (this.boosts.has('shimmer-shell')) return this.bounceHit();
     this.hitsTaken++;
     const lost = Math.min(this.armor, absorbHit(this.energy, this.parts.shield, damage));
@@ -395,6 +470,9 @@ export class Player {
     this.bubble.setVisible(false);
     this.heart?.setVisible(false);
     this.aura.hide();
+    this.moveFx?.hide();
+    this.move?.reset();
+    this.dash = null;
     this.boosts.clear(); // rare power-ups are lost when the ship bursts (they don't come back with a co-op reboot)
     this.setLevelNow(this.earnedLevel);
     for (const wing of this.wings) wing.hide();
@@ -414,6 +492,7 @@ export class Player {
     this.bubble.setVisible(true).setPosition(x, y);
     this.heart?.setVisible(true).setPosition(x, y);
     this.target = { x, y };
+    this.lastTargetX = x;
     this.hurtTimer = safeSecs;
     for (const wing of this.wings) wing.show(this);
   }
@@ -424,8 +503,17 @@ export class Player {
     this.bubble.destroy();
     this.heart?.destroy();
     this.aura.destroy();
+    this.moveFx?.destroy();
     for (const wing of this.wings) wing.sprite.destroy();
   }
+}
+
+/** Each kind of Nose Cannon has its own sound. */
+function shotSound(weapon: WeaponStats): string {
+  if (weapon.zap) return 'sfx-zap';
+  if (weapon.boomerang) return 'sfx-boomerang';
+  if (weapon.popcorn) return 'sfx-kernel';
+  return 'sfx-shot';
 }
 
 /**

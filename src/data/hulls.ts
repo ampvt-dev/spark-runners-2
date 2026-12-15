@@ -7,6 +7,10 @@
  * Every world's shop has a hull (from Frostline on, added in the depth pass),
  * each a step up: 2 more armor and a bit more speed than the world before.
  * New hulls go at the END of the list (save codes number them by their place).
+ *
+ * SPARK RUNNERS 2's ships each have a special MOVE (src/data/shipMoves.ts):
+ * the round button next to Spark. The first three here came along from
+ * Spark Runners 1 and don't have one.
  */
 import type { Hull } from './types';
 
@@ -58,5 +62,42 @@ export const HULLS: Hull[] = [
     muzzle: { x: 0, y: -36 },
     thruster: { x: 0, y: 34 },
     decalSpot: { x: 24, y: 10 },
+  },
+
+  // --- Spark Runners 2: every ship has a move -----------------------------------
+
+  {
+    id: 'hull.zipwing',
+    slot: 'hull',
+    name: 'Zipwing',
+    blurb: 'Zip Dash: zips sideways so fast, bullets get confused.',
+    icon: 'hull-zipwing-1',
+    price: 0,
+    unlock: { kind: 'start' },
+    armor: 9,
+    speed: 1050,
+    hitRadius: 13,
+    sprites: ['hull-zipwing-1', 'hull-zipwing-2', 'hull-zipwing-3', 'hull-zipwing-4'],
+    muzzle: { x: 0, y: -40 },
+    thruster: { x: 0, y: 36 },
+    decalSpot: { x: 21, y: 14 },
+    move: 'zip-dash',
+  },
+  {
+    id: 'hull.shellback',
+    slot: 'hull',
+    name: 'Shellback',
+    blurb: 'Bubble Guard: a big bubble that eats bullets for lunch.',
+    icon: 'hull-shellback-1',
+    price: 0,
+    unlock: { kind: 'start' },
+    armor: 14,
+    speed: 780,
+    hitRadius: 16,
+    sprites: ['hull-shellback-1', 'hull-shellback-2', 'hull-shellback-3', 'hull-shellback-4'],
+    muzzle: { x: 0, y: -36 },
+    thruster: { x: 0, y: 34 },
+    decalSpot: { x: 25, y: 10 },
+    move: 'bubble-guard',
   },
 ];

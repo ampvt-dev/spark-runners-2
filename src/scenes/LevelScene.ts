@@ -41,6 +41,17 @@
  * this.worldDiff, so everything below just works.
  * Flying alone only: in co-op it's always 0 stars.
  *
+ * NIGHT LEVELS (src/systems/light.ts): the scenery has a `night`, so a dark
+ * layer lies over the ground and robots (src/game/NightLayer.ts). Lanterns on
+ * the ground light up when you shoot them (lightLantern).
+ *
+ * SHIP MOVES (src/systems/shipMoves.ts): the round button next to Spark
+ * (useMove). Robot bullets fly through a Zip Dash, and a Bubble Guard eats them.
+ *
+ * THE STREAK METER (src/systems/streak.ts) fills while nothing hits you. While
+ * it's full, scrap pays extra (gotScrap). MAGPIE BOTS steal loose scrap
+ * (src/game/Magpies.ts).
+ *
  * WORLD THREAT (src/systems/toughness.ts): each world's robots hit harder
  * (worldDiff.punch), shoot more often, and fly faster than the last world's.
  */
@@ -48,7 +59,7 @@ import Phaser from 'phaser';
 import { GAME_W, GAME_H, GRAPHICS, setupLevelCamera } from '../config/display';
 import * as T from '../config/tuning';
 import { type Difficulty, type DifficultyId } from '../data/difficulty';
-import { getBoss, getEnemy, getLevel, getNoseCannon, getScenery, getTailGun, getWingbot } from '../data/registry';
+import { getBoss, getEnemy, getHull, getLevel, getNoseCannon, getScenery, getTailGun, getWingbot } from '../data/registry';
 import type { BossAttack, Level, PickupKind, Wave } from '../data/types';
 import { displaySize, loadBigArt, tex } from '../game/art';
 import { playSound } from '../game/audio';
@@ -110,6 +121,16 @@ import { ENDLESS_LEVEL_ID } from '../systems/endless';
 import { starsToPlay, withStars } from '../systems/stars';
 import { SPARK_PER_CLOSE_CALL, cheerFor, closeCallStep } from '../systems/closeCalls';
 import { countRun } from '../systems/milestones';
+import { SHIP_MOVES } from '../data/shipMoves';
+import { GROUND_TARGETS } from '../data/worlds';
+import { Magpies } from '../game/Magpies';
+import { NightLayer } from '../game/NightLayer';
+import { NoseTricks } from '../game/NoseTricks';
+import { countLanterns } from '../systems/light';
+import { kernelDamage } from '../systems/popcorn';
+import { guardEats } from '../systems/shipMoves';
+import { StreakMeter } from '../systems/streak';
+import { MOVE_TIPS } from '../ui/DroidTips';
 
 /** The droid explains the ship's heart the first time a robot bullet comes this close. */
 const HEART_TIP_DIST = 170;
@@ -122,6 +143,8 @@ export interface RunCarry {
   armorLost: boolean;
   hits: number; // hits that landed (shield or armor): 0 at the end is "Untouchable!"
   closeCalls: number; // robot bullets that whooshed past without touching (src/systems/closeCalls.ts)
+  streak: number; // extra scrap grabbed with a full Streak meter (src/systems/streak.ts)
+  lanterns: string[]; // the names of the lanterns lit so far (a checkpoint retry can't count one twice)
   wiped: number; // formations wiped out
   tagged: string[]; // clues for secrets: tags of special robots scrapped, keys grabbed, walls flown through; checkpoint retries keep them
   found: string[]; // lines about secrets found on this go, for the results screen
@@ -142,9 +165,10 @@ export interface RunReport extends RunCarry {
   secs: number;
   partner?: string; // the co-pilots' names, in co-op ("Ann, Bo and Cy")
   stars?: number; // the Star level just cleared (0 = a normal go)
+  lanternsInLevel?: number; // how many lanterns the level has (0 = not a night level)
 }
 
-const freshRun = (): RunCarry => ({ collected: 0, scrapped: 0, seen: 0, armorLost: false, hits: 0, closeCalls: 0, wiped: 0, tagged: [], found: [] });
+const freshRun = (): RunCarry => ({ collected: 0, scrapped: 0, seen: 0, armorLost: false, hits: 0, closeCalls: 0, streak: 0, lanterns: [], wiped: 0, tagged: [], found: [] });
 
 /** The lag tip is only shown once each time the game is opened. */
 let lagTipShown = false;
@@ -180,6 +204,11 @@ export class LevelScene extends Phaser.Scene {
   private tips!: DroidTips;
   private speaker!: Loudspeaker; // the market loudspeaker and shop-robots' sales pitches (Neon Bazaar)
   private spots!: SecretSpots; // spark keys and cracked walls (secrets that aren't robots)
+  private night: NightLayer | null = null; // the dark, in a night level
+  private magpies!: Magpies; // scrap thieves
+  private tricks!: NoseTricks; // lightning that hops, and popcorn that pops
+  private streak = new StreakMeter();
+  private lanternsInLevel = 0;
   private clock: LevelClock | null = null; // the countdown, in a level with a time limit
   private boostBars!: BoostBars; // timers for rare power-ups, top left
   private lagMeter = new LagMeter(GRAPHICS.fps);
@@ -247,7 +276,7 @@ export class LevelScene extends Phaser.Scene {
     if (!this.endless) this.worldDiff = withThreat(this.worldDiff, threatFor(this.level.world, this.coopWorld ?? this.profile.difficulty, this.supernova));
     this.shieldHelp = null;
     const carry = data.carry ?? freshRun();
-    this.run = { ...carry, hits: carry.hits ?? 0, closeCalls: carry.closeCalls ?? 0, tagged: [...carry.tagged], found: [...carry.found] };
+    this.run = { ...carry, hits: carry.hits ?? 0, closeCalls: carry.closeCalls ?? 0, streak: carry.streak ?? 0, lanterns: [...(carry.lanterns ?? [])], tagged: [...carry.tagged], found: [...carry.found] };
     const startAt = data.startAt ?? 0;
     this.startedAt = startAt;
     this.timeline = this.endless?.timeline ?? new LevelTimeline(this.level, startAt, this.worldDiff.waveDensity);
@@ -272,7 +301,11 @@ export class LevelScene extends Phaser.Scene {
     this.rebootIn = 0;
     this.rebootText = null;
 
+    this.streak = new StreakMeter();
+    this.lanternsInLevel = countLanterns(this.level.ground, GROUND_TARGETS);
+
     const scenery = getScenery(this.level.scenery);
+    this.night = scenery.night && !this.endless ? new NightLayer(this, scenery.night) : null;
     this.scenery = this.endless?.makeScenery() ?? new SceneryLayers(this, scenery);
     setGroundTint(scenery.tint ?? 0xffffff);
     setGroundScroll(scenery.reverse ? -1 : 1);
@@ -285,6 +318,8 @@ export class LevelScene extends Phaser.Scene {
     this.robots = this.add.group({ classType: Robot, maxSize: 80 });
     this.pickups = new PickupPool(this);
     this.fx = new Effects(this);
+    this.tricks = new NoseTricks(this, this.fx);
+    this.magpies = new Magpies(this, this.pickups, () => this.tips.once(this.profile, 'magpie', { mood: 'worried' }));
     this.createHud(); // first, because it decides how low the ship can fly
     this.createPlayer();
     this.createInput();
@@ -351,6 +386,8 @@ export class LevelScene extends Phaser.Scene {
     const { loadout } = this.profile;
     const nose = getNoseCannon(loadout.nose);
     const tail = loadout.tail ? getTailGun(loadout.tail) : null;
+    const moveId = getHull(loadout.hull).move;
+    const move = moveId ? SHIP_MOVES[moveId] : null;
     this.hud = new Hud(this, {
       levelName: this.level.name,
       checkpoints: this.level.checkpoints.map((cp) => cp / this.level.lengthSecs),
@@ -363,12 +400,17 @@ export class LevelScene extends Phaser.Scene {
       onPause: () => this.pauseGame(),
       onSpark: () => this.sparkBurst(),
       onTail: () => this.switchTail(),
+      move: move ? { icon: move.icon, label: move.label, color: move.color } : null,
+      onMove: () => this.useMove(),
+      streak: !this.endless, // (Endless shows its score there instead)
     }, this.layout);
   }
 
   /** The first time a pilot flies with a new kind of weapon, the droid explains it. */
   private partTips(): void {
-    const { nose, wingL, wingR } = this.profile.loadout;
+    const { hull, nose, wingL, wingR } = this.profile.loadout;
+    const move = getHull(hull).move;
+    if (move) this.tips.once(this.profile, MOVE_TIPS[move], { pointAt: this.hud.movePos, secs: 4 });
     for (const id of [nose, wingL, wingR]) {
       const tip = id ? PART_TIPS[id] : undefined;
       if (tip) this.tips.once(this.profile, tip);
@@ -411,13 +453,14 @@ export class LevelScene extends Phaser.Scene {
     this.input.on('pointerup', release);
     this.input.on('pointerupoutside', release);
 
-    // Keyboard, for testing on a computer: arrows or WASD, P / Esc to pause, B for Spark Burst, T for Tail Gun
+    // Keyboard, for testing on a computer: arrows or WASD, P / Esc to pause, B for Spark Burst, V for the ship's move, T for Tail Gun
     const kb = this.input.keyboard;
     if (kb) {
       this.keys = kb.addKeys('up,down,left,right,w,a,s,d') as typeof this.keys;
       kb.on('keydown-P', () => this.pauseGame());
       kb.on('keydown-ESC', () => this.pauseGame());
       kb.on('keydown-B', () => this.sparkBurst());
+      kb.on('keydown-V', () => this.useMove());
       kb.on('keydown-T', () => this.switchTail());
     }
   }
@@ -463,6 +506,8 @@ export class LevelScene extends Phaser.Scene {
     this.remoteRockets.steer(targets, dt);
     this.remoteRockets.step(dt);
     this.enemyBullets.step(dt);
+    this.tricks.update(dt, [this.playerBullets, this.remoteShots]);
+    this.magpies.update(dt, this.worldDiff.robotSpeed);
     for (const robot of this.liveRobots()) {
       if (!robot.step(dt, this.aimFor(robot), this.enemyBullets, this.worldDiff.bulletSpeed, this.worldDiff.enemyFireRate, this.worldDiff.robotSpeed)) {
         if (robot.group) robot.group.escaped++;
@@ -473,6 +518,8 @@ export class LevelScene extends Phaser.Scene {
     this.updateSparkShield(dt);
     this.updatePickups(dt);
     if (!this.downed) this.checkHits();
+    this.updateStreak(dt);
+    this.night?.update(dt, [this.player, ...(this.crew?.living() ?? [])].filter((ship) => ship !== this.player || !this.player.destroyed), this.liveRobots());
     this.checkLevelEnd(dt);
     this.updateHud(dt);
     this.boostBars.update(this.player.boosts, dt);
@@ -509,6 +556,8 @@ export class LevelScene extends Phaser.Scene {
         scrap: this.endless?.shownScrap(this.run.collected) ?? this.run.collected, // (Endless: stops at the scrap bin's size)
         progress: this.timeline.progress,
         spark: this.spark,
+        streak: this.streak.fill,
+        move: p.move ? { charge: p.move.charge, active: p.move.active } : undefined,
         noseLevel: p.noseLevel,
         tailMode: p.tailMode,
         ammo,
@@ -543,6 +592,33 @@ export class LevelScene extends Phaser.Scene {
     this.player.switchTailMode();
     this.profile.loadout.tailMode = this.player.tailMode; // remembered for next time
     playSound(this, 'sfx-ui-tap');
+  }
+
+  /** The round button next to Spark: our ship's special move (src/systems/shipMoves.ts). */
+  private useMove(): void {
+    if (this.downed || this.player.destroyed || !this.player.move || !this.scene.isActive()) return;
+    if (this.player.useMove(this.bounds)) this.net?.send({ type: 'move' });
+    else playSound(this, 'sfx-ui-error'); // still resting
+  }
+
+  // --- The Streak meter (src/systems/streak.ts) ------------------------------------
+
+  /** Another moment without a hit: the meter fills a little. */
+  private updateStreak(dt: number): void {
+    if (this.endless || this.downed || this.ending || this.player.destroyed) return;
+    if (this.streak.tick(dt)) this.streakFull();
+  }
+
+  private streakFull(): void {
+    this.hud.floatText(this.player.x, this.player.y - 70, 'Full Streak!', '#FFD277');
+    playSound(this, 'sfx-streak-full');
+    this.tips.once(this.profile, 'streak');
+  }
+
+  /** We grabbed some scrap. With a full Streak it's worth extra, paid on the results screen. */
+  private gotScrap(scrap: number): void {
+    this.run.collected += scrap;
+    this.run.streak += this.streak.extra(scrap);
   }
 
   // --- Waves --------------------------------------------------------------------
@@ -608,7 +684,7 @@ export class LevelScene extends Phaser.Scene {
    */
   private spawnGround(arrival: GroundArrival): void {
     this.spawnRobot(arrival.target, arrival.x, arrival.y, 'parked', 1, null, arrival.id);
-    this.tips.once(this.profile, 'ground');
+    this.tips.once(this.profile, getEnemy(arrival.target).lantern ? 'lantern' : 'ground');
   }
 
   /** A loose robot that crosses the screen from one side. */
@@ -632,7 +708,8 @@ export class LevelScene extends Phaser.Scene {
     }
     robot.spawn({ kind, x, y, path, side, armorMult: this.worldDiff.enemyArmor * this.toughness(), group, tag: tag ?? null, id, elite });
     this.robotById.set(id, robot);
-    this.run.seen++;
+    if (!kind.lantern) this.run.seen++; // (a lantern isn't a robot: it has its own line on the results screen)
+    if (kind.thief) this.magpies.add(robot, kind.thief);
     // A special robot: Cadets get a hint from the droid (Aces have to notice on their own)
     if (tag) this.clueHint(tag);
     // Shop-robots shout a sales pitch now and then
@@ -649,6 +726,7 @@ export class LevelScene extends Phaser.Scene {
   /** Takes a robot off the screen (scrapped, or flew away). */
   private removeRobot(r: Robot): void {
     if (this.robotById.get(r.id) === r) this.robotById.delete(r.id);
+    this.magpies.remove(r); // (a Magpie Bot that got away keeps its loot)
     r.remove();
   }
 
@@ -770,27 +848,30 @@ export class LevelScene extends Phaser.Scene {
         for (const r of robots) {
           if (!r.active || !canBeHit(r) || b.hits.includes(r) || !circlesOverlap(b.x, b.y, b.radius, r.x, r.y, r.kind.hitRadius)) continue;
           this.fx.hitSpark(b.x, b.y - 6);
-          if (!this.hitRobot(r, b.damage)) playSound(this, 'sfx-hit');
+          if (!this.hitRobot(r, b.popcorn ? kernelDamage(b.damage, b.popcorn) : b.damage)) playSound(this, 'sfx-hit');
           b.hits.push(r);
+          for (const next of this.tricks.zap(b, r, robots)) this.hitRobot(next, b.damage); // lightning hops on
           if (--b.pierce <= 0) {
             if (b.missile) this.missileBoom(b, robots, true, false);
-            b.kill();
+            this.spent(b, pool);
             break;
           }
         }
+        const boss = this.boss;
+        if (!b.active || !boss || b.hits.includes(boss)) continue;
         // A boss's parts (armor plates, arm cannons) are hit before its core
-        if (b.active && this.bossFight?.shotPart(b, true)) {
+        if (this.bossFight?.shotPart(b, true)) {
           if (b.missile) this.missileBoom(b, robots, true, true);
-          b.kill();
+          this.spent(b, pool, boss);
           continue;
         }
-        const boss = this.boss;
-        if (b.active && boss?.solid && circlesOverlap(b.x, b.y, b.radius, boss.x, boss.y, boss.data.hitRadius)) {
+        if (boss.solid && circlesOverlap(b.x, b.y, b.radius, boss.x, boss.y, boss.data.hitRadius)) {
           if (b.missile) this.missileBoom(b, robots, true, true);
-          b.kill();
+          for (const next of this.tricks.zap(b, boss, robots)) this.hitRobot(next, b.damage);
+          this.spent(b, pool, boss);
           this.fx.hitSpark(b.x, b.y - 6);
           if (boss.vulnerable) {
-            this.hitBoss(b.damage);
+            this.hitBoss(b.popcorn ? kernelDamage(b.damage, b.popcorn) : b.damage);
             playSound(this, 'sfx-hit');
           } else if (boss.guarded) {
             this.bossFight?.clink(b.x, b.y); // a weak point is still on: it bounces off
@@ -805,9 +886,21 @@ export class LevelScene extends Phaser.Scene {
     // Robot bullets vs us (and, just for show, vs the co-pilots' ships)
     const them = this.crew?.living() ?? [];
     for (const b of this.enemyBullets.live()) {
+      const guard = [p, ...them.map((s) => s.ship)].find((ship) => ship.isGuarding && guardEats(ship, b, b.radius));
+      if (guard) {
+        guard.guardAte(); // a Bubble Guard ate it. Yum!
+        this.fx.hitSpark(b.x, b.y);
+        playSound(this, 'sfx-bubble-eat');
+        b.kill();
+        continue;
+      }
       if (!p.destroyed) {
         const touch = b.radius + p.hull.hitRadius;
         const dist = Math.hypot(b.x - p.x, b.y - p.y);
+        if (dist <= touch && p.isDashing) {
+          b.close = true; // we zipped right through it: that's a close call, once it's clear
+          continue;
+        }
         if (dist <= touch) {
           b.kill();
           this.damageShip(T.BULLET_DAMAGE * this.worldDiff.punch);
@@ -846,6 +939,17 @@ export class LevelScene extends Phaser.Scene {
     }
   }
 
+  /**
+   * A shot has done all its hitting: it's gone. A kernel pops instead, and a
+   * boomerang that hit a boss (`target`) bounces off it and heads home.
+   */
+  private spent(b: Bullet, pool: BulletPool, target?: object): void {
+    if (b.boomerang && target) return b.bounceOff(target);
+    if (target) b.hits.push(target); // (so the little shots don't all hit the boss again)
+    if (b.popcorn) this.tricks.pop(b, pool);
+    else b.kill();
+  }
+
   /** We hit a robot: it takes the damage here, and (in co-op) on the co-pilot's iPad too. Returns true if it burst. */
   private hitRobot(r: Robot, damage: number): boolean {
     if (!canBeHit(r)) return false; // a ground target still off the screen
@@ -871,20 +975,23 @@ export class LevelScene extends Phaser.Scene {
           if (!r.active || !canBeHit(r) || b.hits.includes(r) || !circlesOverlap(b.x, b.y, b.radius, r.x, r.y, r.kind.hitRadius)) continue;
           this.fx.hitSpark(b.x, b.y - 6);
           b.hits.push(r);
+          this.tricks.zap(b, r, robots);
           if (--b.pierce <= 0) {
             if (b.missile) this.missileBoom(b, robots, false, false);
-            b.kill();
+            this.spent(b, pool);
             break;
           }
         }
-        if (b.active && this.bossFight?.shotPart(b, false)) {
+        if (!b.active || !boss || b.hits.includes(boss)) continue;
+        if (this.bossFight?.shotPart(b, false)) {
           if (b.missile) this.missileBoom(b, robots, false, true);
-          b.kill();
+          this.spent(b, pool, boss);
           continue;
         }
-        if (b.active && boss?.solid && circlesOverlap(b.x, b.y, b.radius, boss.x, boss.y, boss.data.hitRadius)) {
+        if (boss.solid && circlesOverlap(b.x, b.y, b.radius, boss.x, boss.y, boss.data.hitRadius)) {
           if (b.missile) this.missileBoom(b, robots, false, true);
-          b.kill();
+          this.tricks.zap(b, boss, robots);
+          this.spent(b, pool, boss);
           this.fx.hitSpark(b.x, b.y - 6);
         }
       }
@@ -950,7 +1057,13 @@ export class LevelScene extends Phaser.Scene {
   private damageShip(damage: number): void {
     const before = this.player.hitsTaken;
     if (this.player.hurt(damage) > 0) this.run.armorLost = true;
-    if (this.player.hitsTaken > before) this.run.hits++;
+    if (this.player.hitsTaken > before) {
+      this.run.hits++;
+      if (this.streak.hit()) {
+        this.hud.floatText(this.player.x, this.player.y - 70, 'Streak lost!', '#FF9F8F');
+        playSound(this, 'sfx-streak-lost');
+      }
+    }
     if (!this.player.destroyed || this.downed || this.rebootIn > 0) return;
     if (this.net) this.coopDown();
     else this.shipDown();
@@ -960,6 +1073,7 @@ export class LevelScene extends Phaser.Scene {
   private closeCall(x: number, y: number): void {
     this.run.closeCalls++;
     this.addSpark(SPARK_PER_CLOSE_CALL);
+    if (!this.endless && this.streak.closeCall()) this.streakFull();
     this.fx.hitSpark(x, y);
     playSound(this, 'sfx-close-call');
     if (cheerFor(this.run.closeCalls)) this.hud.floatText(this.player.x, this.player.y - 70, `Close calls ×${this.run.closeCalls}!`, '#43EDFF');
@@ -969,7 +1083,9 @@ export class LevelScene extends Phaser.Scene {
   /** A robot is destroyed: pop, bolts everywhere, and it drops its scrap. */
   private scrapRobot(r: Robot): void {
     const { kind } = r;
+    if (kind.lantern) return this.lightLantern(r); // lanterns don't burst: they light up
     this.fx.burst(r.x, r.y, displaySize(kind.sprite)[0]);
+    this.night?.flash(r.x, r.y, displaySize(kind.sprite)[0]);
     playSound(this, 'sfx-explode');
     this.pop(r);
 
@@ -978,6 +1094,7 @@ export class LevelScene extends Phaser.Scene {
     const { big, small } = scrapPickups(kind.scrap * this.diff.scrapMult * bonus);
     for (let i = 0; i < big; i++) this.pickups.spawn('scrap-big', r.x, r.y, SCRAP_BIG);
     for (let i = 0; i < small; i++) this.pickups.spawn('scrap', r.x, r.y, SCRAP_SMALL);
+    this.dropLoot(r);
     for (const drop of kind.drops ?? []) if (Math.random() < drop.chance) this.pickups.spawn(drop.kind, r.x, r.y);
     const boost = boostDrop(r.carries, kind.armor, Math.random(), Math.random()); // a carrier always drops its power-up; tough robots, rarely
     if (boost) this.pickups.spawn(boost, r.x, r.y);
@@ -1005,6 +1122,34 @@ export class LevelScene extends Phaser.Scene {
     }
     this.removeRobot(r);
     if (kind.split) this.splitRobot(r.x, r.y, r.id, kind.split);
+  }
+
+  /** A Magpie Bot drops everything it stole, plus a bonus. */
+  private dropLoot(r: Robot): void {
+    const loot = this.magpies.remove(r);
+    if (loot <= 0) return;
+    const { big, small } = scrapPickups(loot);
+    for (let i = 0; i < big; i++) this.pickups.spawn('scrap-big', r.x, r.y, SCRAP_BIG);
+    for (let i = 0; i < small; i++) this.pickups.spawn('scrap', r.x, r.y, SCRAP_SMALL);
+    this.hud.floatText(r.x, r.y - 30, 'Got it back!', '#FFD277');
+  }
+
+  /**
+   * An unlit lantern was shot: it lights up, and stays lit as it scrolls by
+   * (src/systems/light.ts). It pays a little scrap, and lighting every one in
+   * the level pays a bonus on the results screen.
+   */
+  private lightLantern(r: Robot): void {
+    if (r.lit) return;
+    r.light();
+    this.night?.flash(r.x, r.y, 160);
+    this.fx.hitSpark(r.x, r.y);
+    playSound(this, 'sfx-lantern');
+    for (let i = 0; i < scrapPickups(r.kind.scrap * this.diff.scrapMult).small; i++) this.pickups.spawn('scrap', r.x, r.y, SCRAP_SMALL);
+    if (!this.run.lanterns.includes(r.id)) this.run.lanterns.push(r.id);
+    const lit = this.run.lanterns.length;
+    const all = lit >= this.lanternsInLevel;
+    this.hud.floatText(r.x, r.y - 40, all ? 'Every lantern lit!' : `Lantern ${lit} of ${this.lanternsInLevel}`, '#FFD27A');
   }
 
   /**
@@ -1080,11 +1225,11 @@ export class LevelScene extends Phaser.Scene {
     const p = this.player;
     switch (item.kind) {
       case 'scrap':
-        this.run.collected += item.value;
+        this.gotScrap(item.value);
         playSound(this, 'sfx-pickup-scrap');
         break;
       case 'scrap-big':
-        this.run.collected += item.value;
+        this.gotScrap(item.value);
         this.hud.floatText(p.x, p.y - 60, `+${item.value}`, '#FFD277');
         playSound(this, 'sfx-pickup-scrap');
         break;
@@ -1093,7 +1238,7 @@ export class LevelScene extends Phaser.Scene {
           this.hud.floatText(p.x, p.y - 60, 'Power up!', '#43EDFF');
           this.tips.once(this.profile, 'powerUp');
         } else {
-          this.run.collected += SCRAP_BIG; // already at full power: have some scrap instead
+          this.gotScrap(SCRAP_BIG); // already at full power: have some scrap instead
           this.hud.floatText(p.x, p.y - 60, `Max power! +${SCRAP_BIG}`, '#43EDFF');
         }
         playSound(this, 'sfx-pickup-power');
@@ -1162,6 +1307,7 @@ export class LevelScene extends Phaser.Scene {
       return;
     }
     this.spark = 0;
+    this.night?.sparkBurst(); // daylight for a moment
     playSound(this, 'sfx-spark-burst');
     this.cameras.main.flash(350, 255, 240, 190);
     this.cameras.main.shake(250, 0.008);
@@ -1212,7 +1358,7 @@ export class LevelScene extends Phaser.Scene {
     }
     this.endIn -= dt;
     if (this.endIn <= 0 && this.pickups.live().length === 0) {
-      const report: RunReport = { ...this.run, levelId: this.levelId, secs: this.timeline.time - this.startedAt, stars: this.stars };
+      const report: RunReport = { ...this.run, levelId: this.levelId, secs: this.timeline.time - this.startedAt, stars: this.stars, lanternsInLevel: this.lanternsInLevel };
       if (this.coopWorld && this.flewWith.length > 0) report.partner = crewLine(this.flewWith);
       this.scene.start('Results', report);
     }
@@ -1421,6 +1567,7 @@ export class LevelScene extends Phaser.Scene {
       case 'spark':
         // Their Spark Burst clears robot bullets on our screen too (the robot damage comes in their tick)
         this.cameras.main.flash(250, 255, 240, 190);
+        this.night?.sparkBurst();
         for (const b of this.enemyBullets.live()) b.kill();
         this.hud.banner(`${name}: Spark Burst!`, '#FFD277');
         if (this.boss?.breakShield()) this.shieldBroken(); // it breaks Static Prime's shield on our screen too
@@ -1457,6 +1604,9 @@ export class LevelScene extends Phaser.Scene {
         // The host leaving the mission ends it for everyone (the host keeps the clock); anyone else just goes
         if (from === HOST_SEAT) this.flyAlone('host-quit');
         else this.pilotGone(from);
+        break;
+      case 'move':
+        this.crew?.get(from)?.ship.showMove(); // their Zip Dash trail, or their Bubble Guard
         break;
       case 'boost':
         // Their rare power-up only changes their ship. Ours copies it, to draw it right (the shimmer, the speed).

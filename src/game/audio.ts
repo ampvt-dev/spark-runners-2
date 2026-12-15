@@ -51,6 +51,18 @@ const SYNTHS: Record<string, Synth> = {
   'sfx-boost-zoom-juice': { wave: 'square', from: 500, to: 2200, secs: 0.3, vol: 0.07 },
   'sfx-close-call': { wave: 'sine', from: 1500, to: 2300, secs: 0.05, vol: 0.05, minGap: 0.08 },
   'sfx-unlock': { wave: 'triangle', from: 520, to: 1560, secs: 0.5, vol: 0.14 },
+  // Spark Runners 2: new cannons, ship moves, lanterns, the Streak meter and Magpie Bots
+  'sfx-zap': { wave: 'sawtooth', from: 1700, to: 420, secs: 0.07, vol: 0.035, minGap: 0.07 },
+  'sfx-boomerang': { wave: 'triangle', from: 380, to: 820, secs: 0.16, vol: 0.07, minGap: 0.1 },
+  'sfx-kernel': { wave: 'square', from: 420, to: 620, secs: 0.05, vol: 0.03, minGap: 0.07 },
+  'sfx-popcorn': { wave: 'square', from: 1300, to: 600, secs: 0.05, vol: 0.04, minGap: 0.04 },
+  'sfx-move-zip': { wave: 'noise', from: 700, to: 5200, secs: 0.2, vol: 0.22 },
+  'sfx-move-bubble': { wave: 'sine', from: 260, to: 900, secs: 0.3, vol: 0.2 },
+  'sfx-bubble-eat': { wave: 'sine', from: 900, to: 420, secs: 0.07, vol: 0.1, minGap: 0.04 },
+  'sfx-lantern': { wave: 'triangle', from: 620, to: 1240, secs: 0.4, vol: 0.16 },
+  'sfx-streak-full': { wave: 'triangle', from: 780, to: 1960, secs: 0.45, vol: 0.13 },
+  'sfx-streak-lost': { wave: 'triangle', from: 520, to: 200, secs: 0.3, vol: 0.1 },
+  'sfx-magpie-snatch': { wave: 'square', from: 1700, to: 900, secs: 0.08, vol: 0.06, minGap: 0.05 },
   'sfx-boost-end': { wave: 'triangle', from: 700, to: 260, secs: 0.3, vol: 0.12, minGap: 0.2 },
 };
 

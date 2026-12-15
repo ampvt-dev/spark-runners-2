@@ -41,6 +41,17 @@ describe('save codes', () => {
     expect(back.loadout).toEqual(p.loadout);
   });
 
+  it('bring back each of Spark Runners 2’s ships and cannons', () => {
+    for (const hull of ['hull.zipwing', 'hull.shellback', 'hull.scrapper']) {
+      for (const nose of ['nose.lightning-fork', 'nose.boomerang-blades', 'nose.popcorn-popper']) {
+        const p = newProfile(1, 'Bolt', 'hero-3', 'ace');
+        p.loadout.hull = hull;
+        p.loadout.nose = nose;
+        expect(roundTrip(p).loadout).toEqual(p.loadout);
+      }
+    }
+  });
+
   it('bring back scrap, parts, power levels and cleared levels', () => {
     const p = veteran();
     const back = roundTrip(p);
@@ -58,7 +69,7 @@ describe('save codes', () => {
     buyItem(p, 'shield', getItem('shield.hubcap'), mult);
     equipItem(p, 'shield', getItem('shield.tin-dome'));
     const back = roundTrip(p);
-    expect([...back.partsOwned].sort()).toEqual([...p.partsOwned].sort());
+    expect(ownedParts(back)).toEqual(ownedParts(p));
     expect(back.gunLevels).toEqual({ 'nose.scatter-pipe': 2 });
     expect(back.loadout).toEqual(p.loadout);
     expect(gunLevel(back, 'nose', 'nose.bolt-driver')).toBe(5);
@@ -218,7 +229,7 @@ describe('save codes, version 4: the garage', () => {
   it('bring back a new pilot with just the starter ship in the garage', () => {
     const p = newProfile(1, 'Bolt', 'hero-3', 'cadet');
     const back = roundTrip(p);
-    expect([...back.partsOwned].sort()).toEqual([...p.partsOwned].sort());
+    expect(ownedParts(back)).toEqual(ownedParts(p));
     expect(back.gunLevels).toEqual({});
   });
 
@@ -232,7 +243,7 @@ describe('save codes, version 4: the garage', () => {
     const p = latePilot();
     ownEverything(p);
     const back = roundTrip(p);
-    expect([...back.partsOwned].sort()).toEqual([...p.partsOwned].sort());
+    expect(ownedParts(back)).toEqual(ownedParts(p));
     expect(back.gunLevels).toEqual(p.gunLevels);
     expect(back.loadout).toEqual(p.loadout);
   });

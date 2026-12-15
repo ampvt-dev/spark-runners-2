@@ -13,6 +13,9 @@
  *
  * CARRIERS: a robot that carries a rare power-up glows and wears a badge
  * (src/game/CarrierBadge.ts), and always drops its power-up (src/systems/boosts.ts).
+ *
+ * LANTERNS are ground targets that light up instead of bursting (light()).
+ * THIEVES (Magpie Bots) are flown by src/game/Magpies.ts, not by a path.
  */
 import Phaser from 'phaser';
 import type { BoostKind, Enemy, PathName } from '../../data/types';
@@ -78,6 +81,7 @@ export class Robot extends Phaser.GameObjects.Image {
   turret?: Phaser.GameObjects.Image;
   elite = false; // a gold Supernova elite
   private aura?: Phaser.GameObjects.Image; // an elite's gold outline, behind it
+  lit = false; // a lantern that's been lit
   carries: BoostKind | null = null; // a rare power-up it carries (it always drops it)
   private badge?: CarrierBadge; // a carrier's glow and badge
   private path: PathName = 'straight';
@@ -103,6 +107,7 @@ export class Robot extends Phaser.GameObjects.Image {
     this.entered = false;
     this.flash = 0;
     this.elite = s.elite === true;
+    this.lit = false;
     this.fireIn = kind.attack.kind === 'none' ? Infinity : Phaser.Math.FloatBetween(...kind.attack.every) * 0.6;
 
     const scene = this.scene;
@@ -134,6 +139,14 @@ export class Robot extends Phaser.GameObjects.Image {
     return this;
   }
 
+  /** A lantern lights up: it gets its glowing picture, and stays lit until it scrolls away. */
+  light(): void {
+    this.lit = true;
+    this.flash = 0;
+    const picture = this.kind.lantern ?? this.kind.sprite;
+    this.setTexture(tex(this.scene, picture)).setScale(artScale(this.scene, picture)).clearTint();
+  }
+
   /** Makes this robot a CARRIER of power-up `boost`: it glows, wears a badge, and drops it when scrapped. */
   carry(boost: BoostKind): void {
     this.carries = boost;
@@ -151,11 +164,13 @@ export class Robot extends Phaser.GameObjects.Image {
     this.t += dt;
     const before = { x: this.x, y: this.y };
     const speed = this.kind.ground || this.tag ? this.kind.speed : this.kind.speed * moveScale;
-    const off = pathOffset(this.path, this.t, { speed, wobble: this.kind.wobble, side: this.side, scroll: groundScroll });
-    this.setPosition(this.origin.x + off.x, this.origin.y + off.y);
+    if (!this.kind.thief) {
+      const off = pathOffset(this.path, this.t, { speed, wobble: this.kind.wobble, side: this.side, scroll: groundScroll });
+      this.setPosition(this.origin.x + off.x, this.origin.y + off.y);
+    }
 
     if (this.kind.spin) this.angle += this.kind.spin * dt;
-    else if (!this.kind.upright && FACES_MOTION.includes(this.path)) {
+    else if (!this.kind.upright && !this.kind.thief && FACES_MOTION.includes(this.path)) {
       // Point the nose (which faces down in the art) the way it's flying
       const vx = this.x - before.x;
       const vy = this.y - before.y;
@@ -221,6 +236,7 @@ export class Robot extends Phaser.GameObjects.Image {
 
   /** Takes damage. Returns true if this hit destroyed it. */
   hit(damage: number): boolean {
+    if (this.lit) return false; // already lit: nothing left to do to it
     this.armor -= damage;
     this.flash = 0.06;
     this.setTintFill(0xffffff);

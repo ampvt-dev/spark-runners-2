@@ -10,6 +10,10 @@
  *  - homing: steers toward the nearest robot (Rocket Pod rockets)
  *  - missile: creeps out slowly, then rockets off, and goes boom when it
  *    hits (Boom Tube). The level scene does the boom.
+ *  - boomerang: flies out, then back to the ship that threw it (Boomerang Blades)
+ *  - zap: when it hits, lightning hops on to more robots (Lightning Fork)
+ *  - popcorn: pops into little shots after a moment (Popcorn Popper)
+ *    (For both of those, the level scene does the hopping and popping.)
  *
  * DRAW ORDER: every bullet is drawn at its pool's depth. Player shots (15)
  * fly over all the scenery, the ground targets and the robots, and they wear
@@ -18,9 +22,10 @@
  */
 import Phaser from 'phaser';
 import { GAME_W, GAME_H } from '../../config/display';
-import type { MissileStats } from '../../data/types';
+import type { BoomerangStats, MissileStats, PopStats, ZapStats } from '../../data/types';
 import { artScale, tex } from '../art';
 import { glowShot, wantsGlow, type GlowShot } from '../shotGlow';
+import { BLADE_LIFE, bladeSpeed, caught, comingBack, homeward } from '../../systems/boomerang';
 import { missileSpeed } from '../../systems/missiles';
 import type { Point } from '../../systems/motion';
 
@@ -31,8 +36,15 @@ export interface ShotOptions {
   homing?: number; // how fast it turns toward robots, radians per second (0 = flies straight)
   /** A missile: it starts slow and speeds up to (vx, vy), see src/systems/missiles.ts. */
   missile?: MissileStats;
+  /** A boomerang: it comes back `home` (the ship that threw it, wherever it is by then). */
+  boomerang?: { stats: BoomerangStats; home: Point };
+  zap?: ZapStats;
+  popcorn?: PopStats;
   scale?: number; // drawn this much bigger or smaller than usual (1 = normal size)
 }
+
+/** A boomerang blade spins this many degrees a second. */
+const BLADE_SPIN = 1100;
 
 export class Bullet extends Phaser.GameObjects.Image {
   vx = 0;
@@ -45,13 +57,18 @@ export class Bullet extends Phaser.GameObjects.Image {
   hits: object[] = [];
   /** Missiles only: how it flies and how big its boom is (null for ordinary bullets). */
   missile: MissileStats | null = null;
-  topSpeed = 0; // a missile's full speed, once its rocket kicks in
+  /** Boomerangs only: how it flies, and the ship it comes back to. */
+  boomerang: { stats: BoomerangStats; home: Point } | null = null;
+  zap: ZapStats | null = null;
+  popcorn: PopStats | null = null;
+  topSpeed = 0; // a missile's or boomerang's full speed
   age = 0; // seconds since it was fired
   /** Robot bullets: it's passing close to the ship's heart (a close call, once it flies clear; src/systems/closeCalls.ts). */
   close = false;
 
   /** Moves the bullet. Switches it off once it leaves the screen. */
   step(dt: number): void {
+    if (this.boomerang) return this.boomerangStep(dt);
     this.age += dt;
     if (this.missile) this.missileThrust();
     this.x += this.vx * dt;
@@ -80,6 +97,48 @@ export class Bullet extends Phaser.GameObjects.Image {
     const now = Math.hypot(this.vx, this.vy) || 1;
     this.vx = (this.vx / now) * speed;
     this.vy = (this.vy / now) * speed;
+  }
+
+  // --- Boomerangs (src/systems/boomerang.ts) ------------------------------------------
+
+  /** True for a boomerang on its way home. */
+  get returning(): boolean {
+    return this.boomerang !== null && comingBack(this.age, this.boomerang.stats.outSecs);
+  }
+
+  /** Out, round, and home to the ship. (It can fly off the edge: it'll be back!) */
+  private boomerangStep(dt: number): void {
+    const { stats, home } = this.boomerang!;
+    const wasReturning = this.returning;
+    this.age += dt;
+    if (this.returning && !wasReturning) this.hits.length = 0; // it can hit everybody again on the way back
+    const speed = bladeSpeed(this.age, this.topSpeed, stats.outSecs);
+    if (this.returning) {
+      const back = homeward(this, home, speed);
+      this.vx = back.vx;
+      this.vy = back.vy;
+    } else {
+      const now = Math.hypot(this.vx, this.vy) || 1;
+      this.vx = (this.vx / now) * speed;
+      this.vy = (this.vy / now) * speed;
+    }
+    this.x += this.vx * dt;
+    this.y += this.vy * dt;
+    this.angle += BLADE_SPIN * dt;
+    if ((this.returning && caught(this, home)) || this.age > BLADE_LIFE) this.kill();
+  }
+
+  /**
+   * A boomerang hit something too big to cut through (a boss). On the way out
+   * it turns round there and then, and gets one more hit as it leaves.
+   */
+  bounceOff(target: object): void {
+    if (this.returning) {
+      this.hits.push(target);
+      return;
+    }
+    this.age = this.boomerang!.stats.outSecs;
+    this.hits.length = 0;
   }
 
   kill(): void {
@@ -129,6 +188,9 @@ export class BulletPool {
     b.age = 0;
     b.close = false;
     b.missile = opts.missile ?? null;
+    b.boomerang = opts.boomerang ?? null;
+    b.zap = opts.zap ?? null;
+    b.popcorn = opts.popcorn ?? null;
     b.topSpeed = Math.hypot(vx, vy);
     if (b.missile) {
       // A missile starts by creeping out of its tube
@@ -136,7 +198,7 @@ export class BulletPool {
       b.vx *= k;
       b.vy *= k;
     }
-    b.radius = this.radius;
+    b.radius = opts.boomerang?.stats.size ?? this.radius;
     // Point long bullets the way they're flying (0 rad = up the screen)
     b.setRotation(Math.atan2(vx, -vy));
     return b;

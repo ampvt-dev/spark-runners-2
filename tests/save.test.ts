@@ -79,7 +79,7 @@ describe('save manager', () => {
     expect(p.scrap).toBe(50); // whole scrap only
     expect(p.loadout.noseLevel).toBe(11); // capped at the top power level
     expect(p.loadout.tail).toBe('tail.back-blaster'); // kept
-    expect(p.loadout.hull).toBe('hull.scrapper'); // filled in
+    expect(p.loadout.hull).toBe('hull.zipwing'); // filled in
     expect(p.campaign.levelsOpen).toEqual(['rustfall-1']); // filled in
     expect(save.settings).toEqual(newSaveFile().settings);
   });

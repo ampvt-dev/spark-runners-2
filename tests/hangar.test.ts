@@ -26,7 +26,7 @@ const backBlaster = getTailGun('tail.back-blaster');
 describe('a new pilot', () => {
   it('owns the starter ship', () => {
     const p = ace();
-    expect(p.partsOwned).toEqual(['hull.scrapper', 'nose.rivet-blaster', 'shield.tin-dome', 'power.battery-can']);
+    expect(p.partsOwned).toEqual(['hull.zipwing', 'nose.rivet-blaster', 'shield.tin-dome', 'power.battery-can']);
     expect(p.gunLevels).toEqual({});
   });
 
@@ -34,6 +34,7 @@ describe('a new pilot', () => {
     const p = cadet();
     expect(ownsPart(p, getItem('power.dynamo'))).toBe(true); // a Cadet starts with it
     expect(ownsPart(p, getItem('power.battery-can'))).toBe(true); // free
+    for (const id of ['hull.scrapper', 'hull.shellback']) expect(ownsPart(p, getItem(id)), id).toBe(true); // free ships to swap to
     expect(ownsPart(ace(), getItem('power.dynamo'))).toBe(false); // an Ace buys it
     expect(ownsPart(p, getItem('nose.scatter-pipe'))).toBe(false);
   });

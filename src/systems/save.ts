@@ -114,7 +114,7 @@ function newProgress(): Progress {
 
 export function newProfile(slot: 1 | 2, name: string, avatar: string, difficulty: DifficultyId): Profile {
   const loadout: Loadout = {
-    hull: 'hull.scrapper',
+    hull: 'hull.zipwing', // (the Shellback and the Scrapper are free too, so every pilot can swap)
     nose: 'nose.rivet-blaster',
     noseLevel: 1,
     tail: null,

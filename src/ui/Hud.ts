@@ -3,9 +3,10 @@
  * strip along the top.
  *
  *  Dashboard, left:    armor, shield and energy gauges
- *  Dashboard, middle:  the weapon screen (Nose Cannon + power pips, Tail Gun, Wingbots)
- *  Dashboard, right:   Tail Gun switch and the big Spark Burst button
- *  Top:                level progress (or the boss's health bar), scrap, pause
+ *  Dashboard, middle:  the weapon screen (Nose Cannon + power pips, Tail Gun, Wingbots).
+ *                      Tap it to switch the Tail Gun's mode.
+ *  Dashboard, right:   the ship's special move, and the big Spark Burst button
+ *  Top:                the Streak meter, level progress (or the boss's health bar), scrap, pause
  *
  * The layout is drawn in design/hud-cockpit.svg. Where everything goes on
  * each screen shape (iPad or phone) comes from src/systems/hudLayout.ts, and
@@ -29,6 +30,9 @@ export interface HudSetup {
   onPause: () => void;
   onSpark: () => void;
   onTail: () => void;
+  move: { icon: string; label: string; color: number } | null; // the ship's special move (null = it doesn't have one)
+  onMove: () => void;
+  streak: boolean; // show the Streak meter?
 }
 
 export interface HudState {
@@ -42,6 +46,8 @@ export interface HudState {
   scrap: number;
   progress: number; // 0–1
   spark: number; // 0–1
+  streak: number; // 0–1
+  move?: { charge: number; active: boolean }; // charge: 0 = just used, 1 = ready
   noseLevel: number;
   tailMode: number;
   ammo: [number | null, number | null]; // rockets left in each Wingbot (null = no ammo needed)
@@ -62,6 +68,11 @@ const COLORS = {
 
 const BAR_W = 168;
 const BAR_H = 16;
+/** The move button is a bit smaller than Spark's. */
+const MOVE_SCALE = 0.78;
+const MOVE_RING = 43;
+/** The Streak meter, at the top left. */
+const STREAK_W = 112;
 const SHOW_FPS = import.meta.env.DEV || location.search.includes('fps');
 
 export class Hud {
@@ -71,7 +82,8 @@ export class Hud {
   /** Where the gauges, weapon screen and buttons start (lower than dashTop on a phone). */
   private readonly blockTop: number;
   readonly sparkPos: { x: number; y: number };
-  readonly tailPos: { x: number; y: number };
+  readonly movePos: { x: number; y: number }; // the ship's special move
+  readonly tailPos: { x: number; y: number }; // the Tail Gun's line on the weapon screen
 
   private gauges: Phaser.GameObjects.Graphics;
   private top: Phaser.GameObjects.Graphics;
@@ -82,7 +94,11 @@ export class Hud {
   private lowPower: Phaser.GameObjects.Text;
   private levelText: Phaser.GameObjects.Text;
   private tailText?: Phaser.GameObjects.Text;
-  private tailButton?: Phaser.GameObjects.Container;
+  private tailIcon?: Phaser.GameObjects.Image;
+  private moveButton?: Phaser.GameObjects.Container;
+  private moveWasReady = true;
+  private streakIcon?: Phaser.GameObjects.Image;
+  private streakX = 0;
   private ammoText: (Phaser.GameObjects.Text | null)[] = [null, null];
   private sparkLabel: Phaser.GameObjects.Text;
   private sparkButton: Phaser.GameObjects.Container;
@@ -103,9 +119,10 @@ export class Hud {
     this.stripY = layout.stripY;
     const d = this.blockTop;
     this.sparkPos = { x: GAME_W - 76 - layout.insetRight, y: d + 82 };
-    this.tailPos = { x: this.sparkPos.x - 116, y: d + 82 };
+    this.movePos = { x: this.sparkPos.x - 116, y: d + 82 };
+    this.tailPos = { x: GAME_W / 2, y: d + 88 };
 
-    drawDashboard(scene, layout, { wings: setup.wings, hasTail: !!setup.tail, sparkPos: this.sparkPos, tailPos: this.tailPos });
+    drawDashboard(scene, layout, { wings: setup.wings, hasMove: !!setup.move, sparkPos: this.sparkPos, movePos: this.movePos });
     drawTopBand(scene, layout);
 
     // --- Left: gauge icons (the bars are redrawn every frame)
@@ -118,7 +135,11 @@ export class Hud {
     // --- Middle: the weapon screen
     addText(scene, GAME_W / 2, d + 30, setup.noseName, 20, '#8FF3FF').setDepth(102);
     if (setup.tail) {
-      this.tailText = addText(scene, GAME_W / 2, d + 88, '', 18, '#8FF3FF').setDepth(102);
+      this.tailText = addText(scene, GAME_W / 2 + 12, d + 88, '', 18, '#8FF3FF').setDepth(102);
+      this.tailIcon = addArt(scene, 0, d + 88, setup.tail.icons[0]).setDepth(102);
+      // The whole weapon screen is the switch: a big target, easy to hit
+      const screen = scene.add.zone(GAME_W / 2, d + 79, 224, 146).setDepth(103).setInteractive();
+      screen.on('pointerup', setup.onTail);
     } else {
       addText(scene, GAME_W / 2, d + 88, 'No tail gun', 18, '#4F7F86').setDepth(102);
     }
@@ -128,12 +149,17 @@ export class Hud {
       if (name) this.ammoText[i] = addText(scene, x, d + 122, '', 16, '#FFD277').setDepth(102);
     });
 
-    // --- Right: Tail Gun switch and Spark Burst
-    if (setup.tail) {
-      this.tailButton = roundButton(scene, this.tailPos.x, this.tailPos.y, setup.tail.icons[0], setup.onTail).setScale(0.72);
-      this.tailButton.on('pointerup', () => this.tailButton?.setScale(0.72));
-      this.tailButton.on('pointerout', () => this.tailButton?.setScale(0.72));
-      addText(scene, this.tailPos.x, d + 146, 'TAIL', 16, '#E8DCCB').setDepth(102);
+    // --- Right: the ship's special move, and Spark Burst
+    if (setup.move) {
+      // It works the moment you touch it (not when you let go): a dodge can't wait
+      const button = roundButton(scene, this.movePos.x, this.movePos.y, setup.move.icon, () => {}).setScale(MOVE_SCALE).setDepth(102);
+      button.on('pointerdown', () => {
+        button.setScale(MOVE_SCALE * 0.93);
+        setup.onMove();
+      });
+      for (const up of ['pointerup', 'pointerout']) button.on(up, () => button.setScale(MOVE_SCALE));
+      this.moveButton = button;
+      addText(scene, this.movePos.x, d + 146, setup.move.label, 16, '#E8DCCB').setDepth(102);
     }
     this.ring = scene.add.graphics().setDepth(101);
     this.sparkButton = roundButton(scene, this.sparkPos.x, this.sparkPos.y, 'icon-btn-spark', setup.onSpark).setDepth(102);
@@ -142,12 +168,18 @@ export class Hud {
     // --- Top strip: progress, level name, scrap, pause
     this.top = scene.add.graphics().setDepth(100);
     this.levelText = addText(scene, GAME_W / 2, this.stripY + 32, setup.levelName, 20, '#E8DCCB').setDepth(101);
+    if (setup.streak) {
+      this.streakX = 44 + layout.insetLeft;
+      this.streakIcon = addArt(scene, this.streakX - 22, this.stripY + 5, 'hud-streak').setDepth(101);
+      this.streakIcon.setScale(this.streakIcon.scale * 0.85);
+      addText(scene, this.streakX + STREAK_W / 2, this.stripY + 27, 'STREAK', 13, '#E8DCCB').setDepth(101);
+    }
     const pauseX = GAME_W - 54 - layout.insetRight;
     const pauseY = this.stripY + 30;
     this.scrapText = addText(scene, pauseX - 56, pauseY, '0', 28).setOrigin(1, 0.5).setDepth(101);
     this.scrapIcon = addArt(scene, 0, pauseY, 'hud-scrap').setDepth(101);
     roundButton(scene, pauseX, pauseY, 'icon-btn-pause', setup.onPause).setScale(0.8);
-    this.fpsText = addText(scene, 14 + layout.insetLeft, this.stripY, '', 14, '#E8DCCB').setOrigin(0, 0.5).setAlpha(0.6).setDepth(101);
+    this.fpsText = addText(scene, 14 + layout.insetLeft, this.stripY + 48, '', 14, '#E8DCCB').setOrigin(0, 0.5).setAlpha(0.6).setDepth(101);
     // Flashes just above the dashboard while the Power Core is stalled
     this.lowPower = addText(scene, GAME_W / 2, this.dashTop - 34, 'LOW POWER!', 30, '#FF6B5B').setDepth(101).setVisible(false);
   }
@@ -179,9 +211,9 @@ export class Hud {
     if (this.setup.tail && s.tailMode !== this.lastTailMode) {
       this.lastTailMode = s.tailMode;
       this.tailText?.setText(`Tail: ${this.setup.tail.modes[s.tailMode]}`);
-      const glyph = this.tailButton?.list[1] as Phaser.GameObjects.Image | undefined;
       const key = this.setup.tail.icons[s.tailMode];
-      glyph?.setTexture(tex(this.scene, key)).setScale(artScale(this.scene, key));
+      this.tailIcon?.setTexture(tex(this.scene, key)).setScale(artScale(this.scene, key) * 0.5);
+      if (this.tailText) this.tailIcon?.setX(this.tailText.x - this.tailText.width / 2 - 16);
     }
     s.ammo.forEach((n, i) => this.ammoText[i]?.setText(n === null ? '' : String(n)));
 
@@ -196,6 +228,8 @@ export class Hud {
     }
 
     this.drawSparkRing(s.spark);
+    if (s.move) this.drawMoveRing(s.move);
+    if (this.streakIcon) this.drawStreak(t, s.streak);
     this.fpsText.setText(SHOW_FPS && s.fps ? `${s.fps} fps` : '');
   }
 
@@ -280,6 +314,35 @@ export class Hud {
     this.sparkButton.setAlpha(full ? 1 : 0.7);
     const blink = full && Math.floor(this.time * 3) % 2 === 0;
     this.sparkLabel.setText(full ? 'TAP ME!' : 'SPARK').setColor(blink ? '#FFD277' : '#E8DCCB');
+  }
+
+  /** The ring round the move button: it fills as the move rests, then the button gives a little hop. */
+  private drawMoveRing(m: { charge: number; active: boolean }): void {
+    if (!this.setup.move || !this.moveButton) return;
+    const r = this.ring; // (drawSparkRing just wiped it clean)
+    const { x, y } = this.movePos;
+    const ready = m.charge >= 1 && !m.active;
+    r.lineStyle(9, COLORS.ink, 0.9).strokeCircle(x, y, MOVE_RING);
+    const start = -Math.PI / 2;
+    r.lineStyle(6, m.active ? 0xffffff : this.setup.move.color, ready || m.active ? 1 : 0.75);
+    if (ready || m.active) r.strokeCircle(x, y, MOVE_RING);
+    else if (m.charge > 0.01) r.beginPath().arc(x, y, MOVE_RING, start, start + Math.PI * 2 * m.charge).strokePath();
+    this.moveButton.setAlpha(ready || m.active ? 1 : 0.55);
+    if (ready && !this.moveWasReady) this.scene.tweens.add({ targets: this.moveButton, scale: MOVE_SCALE * 1.15, duration: 110, yoyo: true });
+    this.moveWasReady = ready;
+  }
+
+  /** The Streak meter: fills while nothing hits you, and glows gold when it's full. */
+  private drawStreak(g: Phaser.GameObjects.Graphics, streak: number): void {
+    const x = this.streakX;
+    const y = this.stripY;
+    const full = streak >= 1;
+    g.fillStyle(COLORS.ink, 0.9).fillRoundedRect(x - 3, y - 3, STREAK_W + 6, 16, 8);
+    g.fillStyle(COLORS.empty, 1).fillRoundedRect(x, y, STREAK_W, 10, 5);
+    const pulse = full && Math.floor(this.time * 4) % 2 === 0;
+    if (streak > 0.05) g.fillStyle(full ? (pulse ? 0xfff3c4 : COLORS.energy) : COLORS.pip, 1).fillRoundedRect(x, y, STREAK_W * streak, 10, 5);
+    if (full) g.lineStyle(2, 0xffffff, 0.9).strokeRoundedRect(x - 2, y - 2, STREAK_W + 4, 14, 7);
+    this.streakIcon?.setAlpha(full ? 1 : 0.65);
   }
 
   /** Big message in the middle of the screen, like "Checkpoint!" */

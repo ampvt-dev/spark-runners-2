@@ -13,6 +13,8 @@
 import { POWER_CURVE } from '../config/tuning';
 import { clampStars, newStarBonus, starScrap } from './stars';
 import { UNTOUCHABLE_BONUS, closeCallScrap } from './closeCalls';
+import { lanternBonus } from './light';
+import { streakScrap } from './streak';
 
 export const SCRAP_SMALL = 5; // a small scrap pickup is worth this
 export const SCRAP_BIG = 25; // a big scrap crate is worth this
@@ -41,6 +43,8 @@ export interface RunResult {
   armorLost: boolean;
   hits?: number; // hits that landed, shield or armor (0 = "Untouchable!"; left out = not counted)
   closeCalls?: number; // robot bullets dodged by a whisker (src/systems/closeCalls.ts)
+  streak?: number; // extra scrap from a full Streak meter (src/systems/streak.ts)
+  lanterns?: { lit: number; total: number }; // a night level's lanterns (src/systems/light.ts)
   stars?: number; // a Star level: 1–3 (left out, or 0, for a normal go)
   newStar?: boolean; // the first time this pilot cleared this level at this many stars
 }
@@ -51,6 +55,8 @@ export interface RunPayout {
   noHitBonus: number;
   untouchableBonus: number; // not hit at all, not even the shield
   closeCallBonus: number; // scrap for close calls
+  streakBonus: number; // extra scrap grabbed while the Streak meter was full
+  lanternBonus: number; // for lighting every lantern
   starBonus: number; // the one-time bonus for a new star (0 the rest of the time)
   total: number;
 }
@@ -65,9 +71,11 @@ export function payout(run: RunResult): RunPayout {
   const noHitBonus = run.cleared && !run.armorLost ? NO_HIT_BONUS : 0;
   const untouchableBonus = run.cleared && run.hits === 0 ? UNTOUCHABLE_BONUS : 0;
   const closeCallBonus = run.cleared ? closeCallScrap(run.closeCalls ?? 0) : 0;
+  const streakBonus = run.cleared ? streakScrap(run.streak ?? 0) : 0;
+  const lanterns = run.cleared && run.lanterns ? lanternBonus(run.lanterns.lit, run.lanterns.total) : 0;
   const starBonus = run.cleared && run.newStar ? newStarBonus(stars) : 0;
-  const total = run.collected + clearBonus + noHitBonus + untouchableBonus + closeCallBonus + starBonus;
-  return { collected: run.collected, clearBonus, noHitBonus, untouchableBonus, closeCallBonus, starBonus, total };
+  const total = run.collected + clearBonus + noHitBonus + untouchableBonus + closeCallBonus + streakBonus + lanterns + starBonus;
+  return { collected: run.collected, clearBonus, noHitBonus, untouchableBonus, closeCallBonus, streakBonus, lanternBonus: lanterns, starBonus, total };
 }
 
 /**

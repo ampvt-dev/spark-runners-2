@@ -21,7 +21,7 @@
  * New cannons go at the END of the list (save codes number them by their place).
  * Why each one is the way it is: design/notes/new-weapons.md.
  */
-import type { NoseCannon, Shot } from './types';
+import type { NoseCannon, PopStats, Shot } from './types';
 import { vShots } from '../systems/shotPatterns';
 
 /** A quick way to write a shot: angle, sideways offset, speed. */
@@ -29,6 +29,12 @@ const s = (angle: number, offsetX: number, speed = 1100): Shot => ({ angle, spee
 
 /** A fan of shots at these angles (the offset follows the angle a little). */
 const fan = (speed: number, ...angles: number[]): Shot[] => angles.map((a) => s(a, a * 0.6, speed));
+
+/** A boomerang cuts through every robot in its way. */
+const CUTS_ALL = 99;
+
+/** What a Popcorn Popper kernel pops into: 4 little shots that each do `damage`. */
+const pops = (damage: number): PopStats => ({ after: 0.45, count: 4, spread: 33, speed: 900, damage });
 
 export const NOSE_CANNONS: NoseCannon[] = [
   {
@@ -163,6 +169,93 @@ export const NOSE_CANNONS: NoseCannon[] = [
       /*  9 */ { fireRate: 8, energyPerShot: 3.81, damage: 3, shots: vShots(1150, [13, 1], [26, 1]) },
       /* 10 */ { fireRate: 6.75, energyPerShot: 5.04, damage: 3, shots: vShots(1150, [13, 2], [26, 1]) },
       /* 11 */ { fireRate: 9.5, energyPerShot: 4, damage: 2, shots: vShots(1150, [14, 2], [28, 1], [42, 1]) },
+    ],
+  },
+
+  // --- Spark Runners 2 (design/sequel/spark-runners-2.md section 5) ------------
+
+  {
+    // LIGHTNING: the bolt hits one robot, then the zap hops to the nearest one,
+    // and on again (3 robots, up to 5 at the top power levels). Great in a
+    // crowd, so-so against one big robot. (src/systems/zap.ts)
+    id: 'nose.lightning-fork',
+    slot: 'nose',
+    name: 'Lightning Fork',
+    blurb: 'Zaps hop from robot to robot. Pass it on!',
+    icon: 'icon-nose-lightning-fork',
+    price: 900,
+    powerPrice: 150,
+    shotSprite: 'shot-player-zap',
+    mount: 'mount-nose-lightning-fork',
+    unlock: { kind: 'level', level: 'rustfall-1' },
+    levels: [
+      /*  1 */ { fireRate: 4.25, energyPerShot: 3, damage: 3, shots: [s(0, 0, 1500)], zap: { robots: 3, reach: 190 } },
+      /*  2 */ { fireRate: 5.25, energyPerShot: 2.7, damage: 3, shots: [s(0, 0, 1500)], zap: { robots: 3, reach: 195 } },
+      /*  3 */ { fireRate: 5, energyPerShot: 3.16, damage: 4, shots: [s(0, 0, 1500)], zap: { robots: 3, reach: 200 } },
+      /*  4 */ { fireRate: 5, energyPerShot: 3.54, damage: 5, shots: [s(0, 0, 1500)], zap: { robots: 3, reach: 205 } },
+      /*  5 */ { fireRate: 5.75, energyPerShot: 3.43, damage: 5, shots: [s(0, 0, 1500)], zap: { robots: 4, reach: 210 } },
+      /*  6 */ { fireRate: 6.25, energyPerShot: 3.52, damage: 6, shots: [s(0, 0, 1500)], zap: { robots: 4, reach: 215 } },
+      /*  7 */ { fireRate: 6.5, energyPerShot: 3.77, damage: 7, shots: [s(0, 0, 1500)], zap: { robots: 4, reach: 220 } },
+      /*  8 */ { fireRate: 6.5, energyPerShot: 4.22, damage: 9, shots: [s(0, 0, 1500)], zap: { robots: 4, reach: 225 } },
+      /*  9 */ { fireRate: 6.75, energyPerShot: 4.52, damage: 11, shots: [s(0, 0, 1500)], zap: { robots: 5, reach: 230 } },
+      /* 10 */ { fireRate: 7.25, energyPerShot: 4.69, damage: 13, shots: [s(0, 0, 1500)], zap: { robots: 5, reach: 235 } },
+      /* 11 */ { fireRate: 7.25, energyPerShot: 5.24, damage: 16, shots: [s(0, 0, 1500)], zap: { robots: 5, reach: 240 } },
+    ],
+  },
+  {
+    // BOOMERANGS: big slow blades that cut through every robot on the way out,
+    // turn round, and cut through them all again on the way back to your ship.
+    // Move while they're out and they follow you home! (src/systems/boomerang.ts)
+    id: 'nose.boomerang-blades',
+    slot: 'nose',
+    name: 'Boomerang Blades',
+    blurb: 'Spin out, spin back. Robots get hit twice!',
+    icon: 'icon-nose-boomerang-blades',
+    price: 650,
+    powerPrice: 140,
+    shotSprite: 'shot-player-boomerang',
+    mount: 'mount-nose-boomerang-blades',
+    unlock: { kind: 'start' },
+    levels: [
+      /*  1 */ { fireRate: 1.6, energyPerShot: 7.97, damage: 5, pierce: CUTS_ALL, shots: [s(0, 0, 900)], boomerang: { outSecs: 0.9, size: 20 } },
+      /*  2 */ { fireRate: 1.6, energyPerShot: 8.87, damage: 6, pierce: CUTS_ALL, shots: [s(0, 0, 900)], boomerang: { outSecs: 0.9, size: 20 } },
+      /*  3 */ { fireRate: 1.75, energyPerShot: 9.03, damage: 7, pierce: CUTS_ALL, shots: [s(0, 0, 900)], boomerang: { outSecs: 0.9, size: 21 } },
+      /*  4 */ { fireRate: 1.5, energyPerShot: 11.8, damage: 5, pierce: CUTS_ALL, shots: [s(-9, -14, 900), s(9, 14, 900)], boomerang: { outSecs: 0.9, size: 21 } },
+      /*  5 */ { fireRate: 1.6, energyPerShot: 12.31, damage: 6, pierce: CUTS_ALL, shots: [s(-9, -14, 900), s(9, 14, 900)], boomerang: { outSecs: 0.9, size: 22 } },
+      /*  6 */ { fireRate: 1.75, energyPerShot: 12.57, damage: 7, pierce: CUTS_ALL, shots: [s(-9, -14, 900), s(9, 14, 900)], boomerang: { outSecs: 0.9, size: 22 } },
+      /*  7 */ { fireRate: 1.75, energyPerShot: 14, damage: 9, pierce: CUTS_ALL, shots: [s(-9, -14, 900), s(9, 14, 900)], boomerang: { outSecs: 0.95, size: 23 } },
+      /*  8 */ { fireRate: 1.6, energyPerShot: 17.12, damage: 8, pierce: CUTS_ALL, shots: [s(-16, -20, 900), s(0, 0, 900), s(16, 20, 900)], boomerang: { outSecs: 0.95, size: 24 } },
+      /*  9 */ { fireRate: 1.65, energyPerShot: 18.48, damage: 10, pierce: CUTS_ALL, shots: [s(-16, -20, 900), s(0, 0, 900), s(16, 20, 900)], boomerang: { outSecs: 0.95, size: 24 } },
+      /* 10 */ { fireRate: 1.75, energyPerShot: 19.43, damage: 12, pierce: CUTS_ALL, shots: [s(-16, -20, 900), s(0, 0, 900), s(16, 20, 900)], boomerang: { outSecs: 1, size: 25 } },
+      /* 11 */ { fireRate: 1.85, energyPerShot: 20.54, damage: 14, pierce: CUTS_ALL, shots: [s(-16, -20, 900), s(0, 0, 900), s(16, 20, 900)], boomerang: { outSecs: 1, size: 26 } },
+    ],
+  },
+  {
+    // POPCORN: a kernel flies up, then POP! It turns into 4 little shots that
+    // fan out. Hit a robot with the kernel and it pops right there, showering
+    // the robots behind it. (src/systems/popcorn.ts)
+    id: 'nose.popcorn-popper',
+    slot: 'nose',
+    name: 'Popcorn Popper',
+    blurb: 'Kernels pop into little shots. Butter not included.',
+    icon: 'icon-nose-popcorn-popper',
+    price: 400,
+    powerPrice: 120,
+    shotSprite: 'shot-player-kernel',
+    mount: 'mount-nose-popcorn-popper',
+    unlock: { kind: 'start' },
+    levels: [
+      /*  1 */ { fireRate: 3.75, energyPerShot: 3.4, damage: 2, shots: [s(0, 0, 620)], popcorn: pops(1) },
+      /*  2 */ { fireRate: 4.75, energyPerShot: 2.99, damage: 2, shots: [s(0, 0, 620)], popcorn: pops(1) },
+      /*  3 */ { fireRate: 6, energyPerShot: 2.63, damage: 2, shots: [s(0, 0, 620)], popcorn: pops(1) },
+      /*  4 */ { fireRate: 5, energyPerShot: 3.54, damage: 2, shots: [s(0, 0, 620)], popcorn: pops(2) },
+      /*  5 */ { fireRate: 6.25, energyPerShot: 3.15, damage: 2, shots: [s(0, 0, 620)], popcorn: pops(2) },
+      /*  6 */ { fireRate: 6, energyPerShot: 3.67, damage: 4, shots: [s(0, 0, 620)], popcorn: pops(2) },
+      /*  7 */ { fireRate: 5, energyPerShot: 4.9, damage: 2, shots: [s(-5, -16, 620), s(5, 16, 620)], popcorn: pops(2) },
+      /*  8 */ { fireRate: 6.25, energyPerShot: 4.38, damage: 2, shots: [s(-5, -16, 620), s(5, 16, 620)], popcorn: pops(2) },
+      /*  9 */ { fireRate: 6, energyPerShot: 5.08, damage: 4, shots: [s(-5, -16, 620), s(5, 16, 620)], popcorn: pops(2) },
+      /* 10 */ { fireRate: 6, energyPerShot: 5.67, damage: 4, shots: [s(-5, -16, 620), s(5, 16, 620)], popcorn: pops(3) },
+      /* 11 */ { fireRate: 5.75, energyPerShot: 6.61, damage: 5, shots: [s(-5, -16, 620), s(5, 16, 620)], popcorn: pops(4) },
     ],
   },
 ];
