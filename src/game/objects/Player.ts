@@ -29,7 +29,7 @@ import type { MoveId } from '../../data/shipMoves';
 import type { BoostKind, Hull, NoseCannon, PowerCore, ShieldCore, TailGun, WeaponStats, Wingbot } from '../../data/types';
 import { ShipModel } from '../ShipModel';
 import type { ShipLook } from '../../systems/shipLook';
-import { stepToward, shotVelocity, type Bounds, type Point } from '../../systems/motion';
+import { stepToward, shotVelocity, swingAngle, type Bounds, type Point } from '../../systems/motion';
 import { absorbHit, chargePool, newEnergyState, rechargeShield, shotCost, trySpend, type EnergyState } from '../../systems/energy';
 import { BiteTimer, bladeCenter, type Blade } from '../../systems/saw';
 import { BoostTimers, MAX_POWER, powerLevelNow, topSpeed } from '../../systems/boosts';
@@ -91,6 +91,7 @@ export class Player {
   readonly model: ShipModel;
   private bubble: Phaser.GameObjects.Arc;
   private fireCooldown = 0;
+  private gunClock = 0; // seconds of shooting, for a gun that swings
   private tailCooldown = 0.2;
   private hurtTimer = 0;
   private heart?: Phaser.GameObjects.Container; // the glowing spot bullets can hit
@@ -276,6 +277,7 @@ export class Player {
     const { power, shield } = this.parts;
     chargePool(this.energy, power, dt);
     this.fireCooldown -= dt;
+    this.gunClock += dt;
     if (this.weapon.saw) {
       this.tickSaw(dt); // the Wrench Saw has no bullets: its blade bites instead
     } else if (this.fireCooldown <= 0) {
@@ -321,8 +323,9 @@ export class Player {
       return;
     }
     const { popcorn } = weapon;
+    const swing = swingAngle(weapon.swing, this.gunClock);
     for (const shot of weapon.shots) {
-      const v = shotVelocity(shot.angle, shot.speed);
+      const v = shotVelocity(shot.angle + swing, shot.speed);
       this.guns.shots.fire(ship.x + muzzleX + shot.offsetX, ship.y + muzzleY, v.x, v.y, {
         damage: weapon.damage * strength,
         texture,

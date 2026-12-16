@@ -81,6 +81,8 @@ export interface WeaponStats {
   boomerang?: BoomerangStats;
   /** The shots are POPCORN (the Popcorn Popper): each one pops into little shots. See src/systems/popcorn.ts. */
   popcorn?: PopStats;
+  /** The gun SWINGS from side to side like a lighthouse: `angle` degrees each way, there and back in `secs` (the Lighthouse Beam). */
+  swing?: { angle: number; secs: number };
   /** The shots are MINES: they roll to a stop and wait this many seconds for a robot (the Mine Layer). See src/systems/mines.ts. */
   mine?: number;
   // What GIZMOS add (src/data/gizmos.ts and src/systems/gizmos.ts). A few guns have one built in.
@@ -287,6 +289,8 @@ export interface Enemy {
   moth?: MothStats;
   /** It's a BUMPER CAR: it doesn't crash into you, it goes BOING and bowls over other robots. See src/systems/bumpers.ts. */
   bumper?: boolean;
+  /** It RUNS AWAY (Postmaster Pelican): it can't be scrapped, only worn out. Then it drops a parcel and flees. See src/systems/chase.ts. */
+  runaway?: boolean;
   /**
    * It's a CATCHER, carrying a glass jar. Scrap it and what's inside gets out:
    *   'glow-bugs': they light up the night for a few seconds.
@@ -396,6 +400,8 @@ export interface BossPhase {
   attacks: BossAttack[];
   /** A magnet: drags your ship sideways toward the boss, units per second. Negative pushes you away (a giant fan). */
   pull?: number;
+  /** It makes its own WIND: a gust every `every` seconds, to the right, then to the left... See src/systems/wind.ts. */
+  gusts?: { every: number; secs: number; push: number };
   line: string; // what the droid says when this phase starts (12 words or fewer)
   /** What the boss shouts over the loudspeaker when this phase starts, in CAPITALS (Emperor Null). */
   shout?: string;
@@ -533,6 +539,17 @@ export interface Level {
   vents?: VentSpot[];
   /** ESCORT: Twinkle the star floats along, and robots shoot at her light (the Star Parade). See src/systems/escort.ts. */
   escort?: boolean;
+  /** GUSTS of wind: streaks warn you, then every ship and every shot is pushed sideways (Cloudtop Isles). See src/systems/wind.ts. */
+  gusts?: Gust[];
+  /** A CHASE: `robot` (it's the boss, running away) flies past at these times. Every hit makes the last fight shorter. See src/systems/chase.ts. */
+  chase?: { robot: string; visits: number[] };
+}
+
+/** A gust: it starts to blow at `at`, for `secs` seconds. `push`: units a second, minus is left. Write them with gust(20, 3, 150). */
+export interface Gust {
+  at: number;
+  secs: number;
+  push: number;
 }
 
 /** A lava vent: at `at` seconds it scrolls in at the top, `x` across. Write them with v(20, 300) (a world's levels/helpers.ts). */

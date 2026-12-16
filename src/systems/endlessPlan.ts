@@ -29,7 +29,7 @@ import { ENDLESS_LEVEL_ID } from './endless';
  * Spark Runners 2: Endless is switched off for now (it opens after a true ending the
  * sequel doesn't have yet). Add worlds as they arrive.
  */
-export const ENDLESS_WORLDS = ['rustfall', 'glowshroom', 'emberforge', 'carnival'];
+export const ENDLESS_WORLDS = ['rustfall', 'glowshroom', 'emberforge', 'carnival', 'cloudtop'];
 
 /** Seconds of robots in each world before its guard (a boss) turns up. */
 export const STRETCH_SECS = 70;
@@ -50,6 +50,7 @@ export const EVEN_OUT: Record<string, number> = {
   glowshroom: 2.2,
   emberforge: 1.9,
   carnival: 1.7,
+  cloudtop: 1.5,
 };
 
 /** Waves this close together (in seconds) arrive as one bunch. */

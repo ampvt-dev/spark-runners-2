@@ -62,4 +62,16 @@ export const WINGBOTS: Wingbot[] = [
     // 18 damage a second while it has bread: tier 3's best Wingbot. DING!
     behavior: { kind: 'launcher', ammo: 14, fireEvery: 0.9, damage: 16, shotSpeed: 600, turn: 4.5, reload: 2.4, shot: 'shot-player-toast' },
   },
+  {
+    id: 'wing.kite-bot',
+    slot: 'wing',
+    name: 'Kite Bot',
+    blurb: 'Spits a wide V. Loves windy days. Hates trees.',
+    icon: 'wing-kite-bot',
+    sprite: 'wing-kite-bot',
+    price: 4200,
+    unlock: { kind: 'level', level: 'cloudtop-2' },
+    // 40 damage a second if both sides hit: tier 5's best Wingbot
+    behavior: { kind: 'vee', fireRate: 4, damage: 5, shotSpeed: 1050, angle: 13 },
+  },
 ];

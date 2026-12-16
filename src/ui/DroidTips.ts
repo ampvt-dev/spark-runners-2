@@ -67,6 +67,8 @@ export const TIPS = {
   moth: 'Moths love light! Light a lantern and they leave us alone.',
   vent: 'That crack is glowing. Hop off before it spurts!',
   bumper: 'Bumper cars go BOING! Bump one into the other robots!',
+  gust: "Streaks mean wind! Steer against it, and hold on to your hat.",
+  chase: "That's the Postmaster! Hit him now, and he'll be tired later.",
   twinkleNap: "Twinkle is having a nap. She's fine! Stars are sleepy.",
   weak: 'See that little icon? That robot hates that kind of shot!',
   zipDash: 'Tap ZIP to dash sideways. Bullets go right through us!',

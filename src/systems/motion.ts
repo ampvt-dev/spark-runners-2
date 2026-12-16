@@ -61,3 +61,8 @@ export function aimAt(from: Point, to: Point, speed: number): Point {
   const dist = Math.hypot(dx, dy) || 1;
   return { x: (dx / dist) * speed, y: (dy / dist) * speed };
 }
+
+/** A gun that swings like a lighthouse (the Lighthouse Beam): how many degrees it's turned, `secs` seconds in. */
+export function swingAngle(swing: { angle: number; secs: number } | undefined, secs: number): number {
+  return swing ? Math.sin((secs / swing.secs) * Math.PI * 2) * swing.angle : 0;
+}

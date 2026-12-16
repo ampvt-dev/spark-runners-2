@@ -558,6 +558,17 @@ const newWeapons = [
     img('shot-player-disco', 'bullets', 128, [22, 22], 'top-down-round', 'Disco ball: a round mirror ball of small white and cyan #43EDFF squares with a thin dark outline. The code makes it bigger. Not pink.', { shape: 'circle', color: PALETTE.playerShot }),
     img('shot-player-mine', 'bullets', 128, [17, 17], 'top-down-round', 'Mine: a small round steel ball with eight stubby cyan #43EDFF bumps round the edge and a white light in the middle, thin dark outline. The code makes it bigger and turns it slowly.', { shape: 'circle', color: PALETTE.playerShot }),
   ]),
+  ...section(3, 'Gear sold on Cloudtop Isles', [
+    icon('icon-nose-lighthouse-beam', 'Nose Cannon "Lighthouse Beam": a tiny red-and-white lighthouse lying on its side like a cannon, a bright round lamp at the front.'),
+    icon('icon-nose-thunder-whistle', 'Nose Cannon "Thunder Whistle": a fat brass referee whistle with a small storm cloud and one lightning bolt coming out.'),
+    icon('icon-shield-thundercloud', 'Shield Core "Thundercloud": a round, pleased little storm cloud inside a shiny see-through bubble.'),
+    icon('icon-power-windmill', 'Power Core "Windmill": a small wooden windmill with four cloth sails, a plug dangling from it.'),
+    mount('nose-lighthouse-beam', 40, 'Lighthouse Beam, bolted onto the nose: a short striped red-and-white barrel with a round glass lamp at the top, pointing UP. Sits over the nose tip.'),
+    mount('nose-thunder-whistle', 40, 'Thunder Whistle, bolted onto the nose: a small brass whistle pointing UP. Sits over the nose tip.'),
+    wingbot('kite-bot', 'Wingbot "Kite Bot": a tiny friendly orange diamond-shaped kite robot seen from above, point UP, two cyan eyes, a short tail with two bows.'),
+    pointedShot('player-lamplight', [14, 46], 'Lighthouse Beam shot, pointing UP: a long soft-ended bar of warm white light with a cyan #43EDFF edge.'),
+    pointedShot('player-toot', [24, 34], 'Thunder Whistle shot, pointing UP: a chunky cyan #43EDFF lightning bolt coming out of a small white puff of cloud.'),
+  ]),
   ...section(2, 'Spark Runners 2 sounds: ship moves, lanterns, streak, Magpie Bots', [
     sfx('move-zip', '0.2', 'Zip Dash: a quick "zzzip!" whoosh.'),
     sfx('move-bubble', '0.3', 'Bubble Guard opens: a rubbery "bloop".'),
@@ -584,6 +595,7 @@ const PLANETS: [string, string][] = [
   ['glowshroom', 'Glowshroom Bog: a round, dark-teal swamp planet with fat glowing mushrooms growing out of its edge and lily-pad continents. Same size and drawing style as planet-rustfall.'],
   ['emberforge', 'Ember Forge: a dark volcanic planet with warm orange lava cracks and one chimney puffing a smoke ring. Same size and drawing style as planet-rustfall.'],
   ['carnival', 'Carnival Comet: a small icy comet with a striped big-top tent and a Ferris wheel on it, strings of light bulbs all round (half of them missing), and a long soft tail of confetti. Same size and drawing style as planet-rustfall.'],
+  ['cloudtop', 'Cloudtop Isles: a round blue planet that is nearly all cloud, with little green islands floating above it and one tall red-and-white lighthouse (dark) on the biggest. Same size and drawing style as planet-rustfall.'],
 ];
 
 const priority3 = [

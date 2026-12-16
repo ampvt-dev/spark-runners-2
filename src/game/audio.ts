@@ -53,6 +53,7 @@ const SYNTHS: Record<string, Synth> = {
   'sfx-unlock': { wave: 'triangle', from: 520, to: 1560, secs: 0.5, vol: 0.14 },
   'sfx-star-free': { wave: 'sine', from: 620, to: 2480, secs: 0.9, vol: 0.2 },
   'sfx-boing': { wave: 'triangle', from: 150, to: 620, secs: 0.28, vol: 0.2, minGap: 0.15 },
+  'sfx-gust': { wave: 'noise', from: 300, to: 1100, secs: 1.1, vol: 0.12, minGap: 0.6 },
   'sfx-twinkle-hit': { wave: 'sine', from: 1500, to: 700, secs: 0.16, vol: 0.12, minGap: 0.1 },
   'sfx-lava-spurt': { wave: 'noise', from: 260, to: 1900, secs: 0.5, vol: 0.16, minGap: 0.2 },
   // Spark Runners 2: new cannons, ship moves, lanterns, the Streak meter and Magpie Bots

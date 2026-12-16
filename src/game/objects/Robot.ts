@@ -16,6 +16,7 @@
  *
  * LANTERNS are ground targets that light up instead of bursting (light()).
  * MOTH DRONES are flown by src/game/Moths.ts.
+ * A RUNAWAY (the Pelican) can't be scrapped: worn out, it flees (src/systems/chase.ts).
  * BUMPER CARS roll away when they bump you (roll(), src/game/Bumpers.ts).
  * A robot that's WEAK to fire, frost or zap wears a little icon (src/systems/elements.ts).
  * THIEVES (Magpie Bots) are flown by src/game/Magpies.ts, not by a path.
@@ -108,6 +109,8 @@ export class Robot extends Phaser.GameObjects.Image {
   private dizzyFor = 0; // seconds of seeing stars (a Lantern Moth's Flare)
   private rollFor = 0; // seconds left of rolling away after a bump (a bumper car)
   private rollTo: Point = { x: 0, y: 0 }; // which way it rolls, units a second
+  private fullArmor = 1;
+  private fleeFor = -1; // seconds since it turned and fled (a runaway; -1 = it hasn't)
   private fire: Burning | null = null; // it's burning (a fire gun's shots)
   private weakIcon?: Phaser.GameObjects.Image; // what it's weak to, for everyone to see
 
@@ -116,6 +119,8 @@ export class Robot extends Phaser.GameObjects.Image {
     const { kind } = s;
     this.kind = kind;
     this.armor = Math.max(1, Math.round(kind.armor * s.armorMult));
+    this.fullArmor = this.armor;
+    this.fleeFor = -1;
     this.group = s.group;
     this.tag = s.tag;
     this.id = s.id;
@@ -204,6 +209,11 @@ export class Robot extends Phaser.GameObjects.Image {
       this.setPosition(this.origin.x + off.x, this.origin.y + off.y);
     }
 
+    if (this.fled) {
+      this.fleeFor += dt;
+      this.y -= this.fleeFor * this.fleeFor * 420; // off it goes, faster and faster
+    }
+
     if (this.kind.spin) this.angle += this.kind.spin * dt;
     else if (!this.kind.upright && !this.kind.thief && !this.kind.moth && FACES_MOTION.includes(this.path)) {
       // Point the nose (which faces down in the art) the way it's flying
@@ -234,7 +244,7 @@ export class Robot extends Phaser.GameObjects.Image {
       this.chillFor -= dt;
       if (this.chillFor <= 0) this.restoreTint();
     }
-    if (!dizzy && !rolling) this.fireIn -= dt * fireRate * (chilly ? CHILL_SPEED : 1);
+    if (!dizzy && !rolling && !this.fled) this.fireIn -= dt * fireRate * (chilly ? CHILL_SPEED : 1);
     if (this.fireIn <= 0 && this.kind.attack.kind !== 'none') {
       this.fireIn = Phaser.Math.FloatBetween(...this.kind.attack.every);
       this.shoot(player, bullets, bulletSpeedScale);
@@ -286,6 +296,16 @@ export class Robot extends Phaser.GameObjects.Image {
     const edge = this.kind.hitRadius;
     if ((this.x < edge && this.rollTo.x < 0) || (this.x > GAME_W - edge && this.rollTo.x > 0)) this.rollTo.x *= -1;
     if (this.y < edge && this.rollTo.y < 0) this.rollTo.y *= -1;
+  }
+
+  /** A runaway who's had enough, and is leaving. */
+  get fled(): boolean {
+    return this.fleeFor >= 0;
+  }
+
+  /** How worn out it is: 0 is fresh, 1 is all out of puff. */
+  get tired(): number {
+    return this.fled ? 1 : 1 - this.armor / this.fullArmor;
   }
 
   /** How fast it's flying right now: 1 is normal, less when it's chilly or dizzy. */
@@ -351,7 +371,12 @@ export class Robot extends Phaser.GameObjects.Image {
   /** Takes damage. Returns true if this hit destroyed it. */
   hit(damage: number, flash = true): boolean {
     if (this.lit) return false; // already lit: nothing left to do to it
+    if (this.fled) return false; // it's leaving already
     this.armor -= damage;
+    if (this.kind.runaway && this.armor <= 0) {
+      this.armor = 1; // it can't be scrapped...
+      this.fleeFor = 0; // ...but it's had enough
+    }
     if (!flash) return this.armor <= 0; // (burning: no white blink)
     this.flash = 0.06;
     this.setTintFill(0xffffff);

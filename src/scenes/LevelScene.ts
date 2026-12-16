@@ -134,8 +134,11 @@ import { LavaVents } from '../game/LavaVents';
 import { Moths } from '../game/Moths';
 import { Bumpers } from '../game/Bumpers';
 import { Twinkle } from '../game/Twinkle';
+import { Wind } from '../game/Wind';
 import { BUMP } from '../systems/bumpers';
+import { Chase, runawayId, visitsFrom } from '../systems/chase';
 import { VENT_HURTS } from '../systems/vents';
+import { CALM, WIND, windAt, type WindNow } from '../systems/wind';
 import { type MothLight } from '../systems/moths';
 import { burnStep, elementMult, ignite, type Burning } from '../systems/elements';
 import { STAR_CATCHER, starCatcherId, starCatcherVisits, starHolder, starsHome } from '../systems/lostStars';
@@ -162,6 +165,7 @@ export interface RunCarry {
   streak: number; // extra scrap grabbed with a full Streak meter (src/systems/streak.ts)
   lanterns: string[]; // the names of the lanterns lit so far (a checkpoint retry can't count one twice)
   wiped: number; // formations wiped out
+  chased?: Record<string, number>; // how worn out the runaway got on each visit (a chase level)
   tagged: string[]; // clues for secrets: tags of special robots scrapped, keys grabbed, walls flown through; checkpoint retries keep them
   found: string[]; // lines about secrets found on this go, for the results screen
   starFree?: boolean; // this level's Lost Star is out of its jar (src/systems/lostStars.ts)
@@ -226,6 +230,9 @@ export class LevelScene extends Phaser.Scene {
   private magpies!: Magpies; // scrap thieves
   private moths = new Moths(); // robots that fly at lights
   private bugs!: GlowBugs; // glow-bugs you've let out of jars
+  private wind: Wind | null = null; // gusts that push everything sideways (Cloudtop)
+  private chase: Chase | null = null; // how worn out the runaway is (Special Delivery)
+  private chaseVisits: number[] = []; // when it still has to fly past
   private vents!: LavaVents; // cracks in the ground that spurt lava
   private bumpers!: Bumpers; // bumper cars that are rolling away
   private twinkle: Twinkle | null = null; // the little star to look after, in an escort level
@@ -372,6 +379,10 @@ export class LevelScene extends Phaser.Scene {
     });
     this.bugs = new GlowBugs(this);
     this.vents = new LavaVents(this, this.level.vents, startAt);
+    const windyBoss = this.level.boss !== undefined && getBoss(this.level.boss).phases.some((p) => p.gusts);
+    this.wind = this.level.gusts || windyBoss ? new Wind(this, () => this.tips.once(this.profile, 'gust', { mood: 'worried' })) : null;
+    this.chase = this.level.chase ? new Chase(this.level.chase.visits.length, this.run.chased) : null;
+    this.chaseVisits = visitsFrom(this.level, startAt);
     this.bumpers = new Bumpers((car, other) => this.bowlOver(car, other));
     this.twinkle = this.level.escort ? this.makeTwinkle() : null;
     this.magpies = new Magpies(this, this.pickups, () => this.tips.once(this.profile, 'magpie', { mood: 'worried' }));
@@ -551,6 +562,7 @@ export class LevelScene extends Phaser.Scene {
 
     const targets = this.targets();
     this.pullTowardBoss(worldDt);
+    this.blow(worldDt);
     this.player.update(dt, targets);
     this.crew?.update(dt, targets);
     this.updateReboot(realDt);
@@ -592,6 +604,7 @@ export class LevelScene extends Phaser.Scene {
     this.updatePickups(dt);
     this.updateFires(dt);
     this.updateVents(still);
+    this.updateChase();
     if (!this.downed) this.checkHits();
     this.updateStreak(dt);
     this.night?.update(dt, this.shipsWithLights(), this.liveRobots(), [...this.buddies.lamps(), ...this.bugs.lamps(), ...this.vents.lamps(), ...(this.twinkle?.lamps() ?? [])]);
@@ -845,6 +858,7 @@ export class LevelScene extends Phaser.Scene {
     if (events.checkpoint !== null) this.reachCheckpoint(events.checkpoint);
     if (events.boss) this.spawnBoss();
     this.sendStarCatcher();
+    this.sendRunaway();
     this.dropLogs();
     this.speaker.update(this.timeline.time);
     if (this.endless) this.worldDiff = this.endless.tick(this.run); // Endless: warps, the score, and robots shooting harder with heat
@@ -859,6 +873,43 @@ export class LevelScene extends Phaser.Scene {
     this.spawnRobot(STAR_CATCHER, this.level.starCatcher!.x, T.WAVE_START_Y, 'loiter', visit % 2 ? 1 : -1, null, starCatcherId(visit));
     if (visit > 1) this.tips.say("It's back! That's our last chance for the star!", { mood: 'worried' });
     else this.tips.once(this.profile, 'starCatcher', { mood: 'worried', secs: 5 });
+  }
+
+  /** A chase level: the runaway flies past (src/systems/chase.ts). */
+  private sendRunaway(): void {
+    const { chase } = this.level;
+    if (!chase || this.chaseVisits.length === 0 || this.timeline.time < this.chaseVisits[0]) return;
+    this.chaseVisits.shift();
+    const visit = chase.visits.length - this.chaseVisits.length;
+    this.spawnRobot(chase.robot, GAME_W / 2, T.WAVE_START_Y, 'loiter', visit % 2 ? 1 : -1, null, runawayId(visit));
+    if (visit > 1) this.tips.say(visit < chase.visits.length ? "He's back! After that beak!" : 'There he goes again! Last chance to tire him out!', { mood: 'worried' });
+    this.tips.once(this.profile, 'chase', { mood: 'worried', secs: 5 });
+  }
+
+  /** Keeps count of how tired the runaway is. The moment he's had enough, he drops a parcel. */
+  private updateChase(): void {
+    if (!this.chase) return;
+    for (const r of this.liveRobots()) {
+      if (!r.kind.runaway) continue;
+      if (r.fled && (this.chase.tired.get(r.id) ?? 0) < 1) {
+        this.hud.banner('He dropped a parcel!', '#FFD277');
+        playSound(this, 'sfx-pickup-power');
+        for (const kind of ['power', 'repair', 'spark-shard'] as const) this.pickups.spawn(kind, r.x, r.y + 40, 1);
+      }
+      this.chase.note(r.id, r.tired);
+    }
+    this.run.chased = this.chase.carry;
+  }
+
+  /** The wind: streaks first, then it pushes ships and shots sideways (src/systems/wind.ts). */
+  private blow(dt: number): void {
+    if (!this.wind) return;
+    const now: WindNow = this.downed || this.ending ? CALM : this.boss ? this.boss.wind : windAt(this.level.gusts, this.timeline.time);
+    this.wind.update(dt, now);
+    if (now.push === 0) return;
+    if (!this.player.destroyed) this.player.target = dragTarget(this.player.target, now.push * dt, 0, 1, this.bounds);
+    for (const b of this.enemyBullets.live()) b.x += now.push * WIND.bullets * dt;
+    for (const pool of [this.playerBullets, this.remoteShots]) for (const b of pool.live()) b.x += now.push * WIND.shots * dt;
   }
 
   /** A Lost Star is out of its jar! It's really home once the level is cleared (the results screen saves it). */
@@ -995,6 +1046,7 @@ export class LevelScene extends Phaser.Scene {
     this.hud.banner('WARNING!', '#FF428D');
     playSound(this, 'sfx-boss-warning');
     this.tips.say(data.intro, { mood: 'panic' });
+    if ((this.chase?.headStart ?? 0) > 0.1) this.tips.say('Look! He is worn out already! Good chasing!', { mood: 'happy' });
     this.hud.showBoss(data.name, data.phases.length);
     music.play(this, data.music ?? 'boss'); // some bosses have their own song
     this.boss = new BossRobot(this, data, this.worldDiff.enemyArmor * this.toughness(true), {
@@ -1009,7 +1061,7 @@ export class LevelScene extends Phaser.Scene {
         if (phase.shout) this.speaker.announce(phase.shout); // the boss shouts over the loudspeaker (Emperor Null)
       },
       defeated: (x, y) => this.bossDefeated(x, y),
-    });
+    }, this.chase?.headStart);
     this.bossFight = new BossFight(this, this.boss, { fx: this.fx, tips: this.tips, hud: this.hud, net: () => this.net, floor: this.bounds.maxY });
   }
 

@@ -82,6 +82,20 @@ export const SHIELD_CORES: ShieldCore[] = [
     energyPerPoint: 4,
     rechargeDelay: 1.2,
   },
+  {
+    // Cloudtop Isles (World 5)
+    id: 'shield.thundercloud',
+    slot: 'shield',
+    name: 'Thundercloud',
+    blurb: 'A grumpy cloud that hugs your ship. Slightly damp.',
+    icon: 'icon-shield-thundercloud',
+    price: 4600,
+    unlock: { kind: 'level', level: 'cloudtop-2' },
+    capacity: 41,
+    rechargePerSec: 8.5,
+    energyPerPoint: 4,
+    rechargeDelay: 1.2,
+  },
 ];
 
 export const POWER_CORES: PowerCore[] = [
@@ -160,5 +174,18 @@ export const POWER_CORES: PowerCore[] = [
     outputPerSec: 94,
     flame: 0xffd84d, // light-bulb gold
     capacity: 162,
+  },
+  {
+    // Cloudtop Isles (World 5): runs any Cloudtop cannon at power 11
+    id: 'power.windmill',
+    slot: 'power',
+    name: 'Windmill',
+    blurb: 'In space there is no wind. It has not noticed.',
+    icon: 'icon-power-windmill',
+    price: 7400,
+    unlock: { kind: 'level', level: 'cloudtop-1' },
+    outputPerSec: 116,
+    flame: 0x7fb2ff, // sky blue
+    capacity: 200,
   },
 ];

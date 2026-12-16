@@ -18,6 +18,7 @@
  * In co-op the host's boss picks the moves; the guest's boss follows them.
  */
 import Phaser from 'phaser';
+import { CALM, bossWind, type WindNow } from '../../systems/wind';
 import { GAME_W } from '../../config/display';
 import { BOSS_ENTER_SECS, BOSS_PHASE_SECS } from '../../config/tuning';
 import type { Boss, BossAttack, BossPhase, GunSpot, SignatureMove } from '../../data/types';
@@ -93,6 +94,7 @@ export class BossRobot {
     readonly data: Boss,
     private armorMult: number,
     private events: BossEvents,
+    headStart = 0, // how much of the first phase is gone already, 0 to 1 (a chase: src/systems/chase.ts)
   ) {
     const first = data.phases[0];
     const size = displaySize(first.sprite)[1];
@@ -102,6 +104,7 @@ export class BossRobot {
     this.parts = new BossParts(scene, 12.5);
     this.moves = new BossMoves(scene, 12);
     this.armor = this.parts.bolt(first, 0, this.phaseArmor); // the parts take their share, the core gets the rest
+    this.armor = Math.max(1, this.armor - this.phaseArmor * headStart);
     this.makeSpinner();
     this.resetAttacks();
     this.restoreTint();
@@ -158,6 +161,11 @@ export class BossRobot {
   /** Sideways pull toward the boss (Magnet Crane), units per second. */
   get pull(): number {
     return this.state === 'fighting' ? (this.phase.pull ?? 0) : 0;
+  }
+
+  /** The wind it's making (Baron Weathervane). See src/systems/wind.ts. */
+  get wind(): WindNow {
+    return this.state === 'fighting' ? bossWind(this.phase.gusts, this.timer) : CALM;
   }
 
   /** `fireRate` comes from the difficulty: 1.3 means its attacks come 30% more often. */

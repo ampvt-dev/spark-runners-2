@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { getNoseCannon, getTailGun } from '../src/data/registry';
 import { BOUNCES, withGizmos } from '../src/systems/gizmos';
+import { swingAngle } from '../src/systems/motion';
 import { MINE_ROLL_SECS, mineBlinks, mineSpeed } from '../src/systems/mines';
 
 describe('mines', () => {
@@ -33,5 +34,16 @@ describe('the Pinball Launcher and the Disco Blaster', () => {
   it('keep the bigger split when a Wishbone Chip is plugged in', () => {
     const top = getNoseCannon('nose.disco-blaster').levels[10];
     expect(withGizmos(top, ['split']).splits).toBeGreaterThanOrEqual(top.splits ?? 0);
+  });
+});
+
+describe('the Lighthouse Beam', () => {
+  it('swings one way, then the other, and never further than it says', () => {
+    const swing = { angle: 20, secs: 2 };
+    expect(swingAngle(swing, 0.5)).toBeCloseTo(20);
+    expect(swingAngle(swing, 1.5)).toBeCloseTo(-20);
+    expect(swingAngle(swing, 2)).toBeCloseTo(0);
+    expect(swingAngle(undefined, 0.5)).toBe(0);
+    for (const level of getNoseCannon('nose.lighthouse-beam').levels) expect(level.swing!.angle).toBeLessThanOrEqual(25);
   });
 });

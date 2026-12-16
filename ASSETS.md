@@ -12,7 +12,7 @@ Every picture the game needs is listed here with its exact filename and size.
 |---|---|---|
 | 1 | 99 | 99 |
 | 2 | 200 | 198 |
-| 3 | 140 | 82 |
+| 3 | 192 | 82 |
 | 4 | 9 | 1 |
 
 ## Rules for every picture
@@ -672,6 +672,20 @@ Make the later images as edits of the first one.
 | ⬜ | `bullets/shot-player-disco.png` | 128×128 | 22×22 | 12 px | top-down, any angle | yes | Disco ball: a round mirror ball of small white and cyan #43EDFF squares with a thin dark outline. The code makes it bigger. Not pink. |
 | ⬜ | `bullets/shot-player-mine.png` | 128×128 | 17×17 | 15 px | top-down, any angle | yes | Mine: a small round steel ball with eight stubby cyan #43EDFF bumps round the edge and a white light in the middle, thin dark outline. The code makes it bigger and turns it slowly. |
 
+### Gear sold on Cloudtop Isles
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `icons/icon-nose-lighthouse-beam.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Lighthouse Beam": a tiny red-and-white lighthouse lying on its side like a cannon, a bright round lamp at the front. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-nose-thunder-whistle.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Thunder Whistle": a fat brass referee whistle with a small storm cloud and one lightning bolt coming out. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-shield-thundercloud.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Shield Core "Thundercloud": a round, pleased little storm cloud inside a shiny see-through bubble. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-power-windmill.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Power Core "Windmill": a small wooden windmill with four cloth sails, a plug dangling from it. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `ships/mount-nose-lighthouse-beam.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Lighthouse Beam, bolted onto the nose: a short striped red-and-white barrel with a round glass lamp at the top, pointing UP. Sits over the nose tip. |
+| ⬜ | `ships/mount-nose-thunder-whistle.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Thunder Whistle, bolted onto the nose: a small brass whistle pointing UP. Sits over the nose tip. |
+| ⬜ | `ships/wing-kite-bot.png` | 256×256 | 48×48 | 11 px | top-down, faces UP | yes | Wingbot "Kite Bot": a tiny friendly orange diamond-shaped kite robot seen from above, point UP, two cyan eyes, a short tail with two bows. Also its own shop icon (about 104 units). |
+| ⬜ | `bullets/shot-player-lamplight.png` | 128×128 | 14×46 | — | top-down, faces UP | yes | *Code draws it; art optional:* Lighthouse Beam shot, pointing UP: a long soft-ended bar of warm white light with a cyan #43EDFF edge. |
+| ⬜ | `bullets/shot-player-toot.png` | 128×128 | 24×34 | — | top-down, faces UP | yes | *Code draws it; art optional:* Thunder Whistle shot, pointing UP: a chunky cyan #43EDFF lightning bolt coming out of a small white puff of cloud. |
+
 ### Galaxy map
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
@@ -681,6 +695,7 @@ Make the later images as edits of the first one.
 | ✅ | `map/planet-glowshroom.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Glowshroom Bog: a round, dark-teal swamp planet with fat glowing mushrooms growing out of its edge and lily-pad continents. Same size and drawing style as planet-rustfall. |
 | ✅ | `map/planet-emberforge.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Ember Forge: a dark volcanic planet with warm orange lava cracks and one chimney puffing a smoke ring. Same size and drawing style as planet-rustfall. |
 | ⬜ | `map/planet-carnival.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Carnival Comet: a small icy comet with a striped big-top tent and a Ferris wheel on it, strings of light bulbs all round (half of them missing), and a long soft tail of confetti. Same size and drawing style as planet-rustfall. |
+| ⬜ | `map/planet-cloudtop.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Cloudtop Isles: a round blue planet that is nearly all cloud, with little green islands floating above it and one tall red-and-white lighthouse (dark) on the biggest. Same size and drawing style as planet-rustfall. |
 | ✅ | `map/map-node-level.png` | 256×256 | 112×112 | 5 px | flat | yes | Level stop on a world map. The game writes the number or LOCK on it. |
 | ✅ | `map/map-node-level-lit.png` | 256×256 | 112×112 | 5 px | flat | yes | The same level stop, LIT: a level you have cleared. Edited on the same canvas, so it swaps in place. |
 | ✅ | `map/map-node-secret.png` | 256×256 | 96×96 | 5 px | flat | yes | Secret level stop: the game writes "???" on it until found. |
@@ -845,6 +860,65 @@ Make the later images as edits of the first one.
 | ⬜ | `ground/ground-carnival-popgun.png` | 512×512 | 96×96 | 11 px | top-down | yes | Popgun Stall body: a round striped stall counter with four fat bolts, one ring eye on its front edge (the bottom). Body only: the gun is a separate picture on top, so leave the middle plain. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
 | ⬜ | `ground/ground-carnival-popgun-gun.png` | 256×256 | 64×64 | 8 px | top-down, any angle | yes | Popgun Stall gun: a small round wooden dome with one short fat barrel and a cork in the end of it. The code spins it to aim, so make it round and evenly lit, barrel pointing DOWN. |
 | ⬜ | `ground/ground-carnival-ticket-fort.png` | 512×512 | 128×128 | 8 px | top-down | yes | Ticket Fort: a ticket booth turned into a little fort, striped roof, a ticket slot at the front (the bottom) that spits shots, a tiny tattered gold flag, and one big ring eye on the roof. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+
+### Cloudtop Isles: the places
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `backgrounds/bg-cloudtop-isles-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | A moonlit sea of soft blue-gray clouds seen from straight above, with a few small round grassy islands floating on it, kept near the left and right edges. A rope bridge or two. The middle is plain, calm cloud. |
+| ⬜ | `backgrounds/bg-cloudtop-post-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The roof of a huge sorting office in the clouds, seen from straight above: long slate-blue tiles in neat rows, mail chutes and pigeonholes along the left and right edges, a few loose envelopes. The middle 60% plain and even. |
+| ⬜ | `backgrounds/bg-cloudtop-row-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | Dark, deep-blue sky with heavy rain clouds seen from straight above, and the black water of a sky-lake between them. Small wooden jetties poke in from the edges. Very calm and dark in the middle. |
+| ⬜ | `backgrounds/bg-cloudtop-tower-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | Looking straight down past a very tall stone tower: pale stone blocks with moss running down both outer edges, and between them, far below, tiny clouds and tiny stars in deep blue. The middle plain. |
+| ⬜ | `backgrounds/bg-cloudtop-nine-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The softest cloud in the world seen from straight above: big puffy quilt squares of pale lavender-blue cloud, stitched together like a duvet, with faint little moons printed on it. Cosy, pale but not white (white shots must show). |
+| ⬜ | `backgrounds/bg-cloudtop-mid.png` | 1024×1536 | 768×1152 | 3 px | top-down | yes | Puffy cloud banks with flat comic shading leaning in from the left and right, a few with a tuft of grass or a bit of rope fence on top. Dusky blue and lavender. The middle 60% completely empty. |
+| ⬜ | `props/prop-cloudtop-island.png` | 512×512 | 192×192 | 5 px | top-down | yes | A tiny round floating island with one tree and a deck chair, seen from above. |
+| ⬜ | `props/prop-cloudtop-windmill.png` | 512×512 | 192×192 | 5 px | top-down | yes | A little wooden windmill with cloth sails, seen from above and a bit in front. |
+| ⬜ | `props/prop-cloudtop-mailbox.png` | 512×512 | 192×192 | 5 px | top-down | yes | A round-topped red mailbox on a post, stuffed with letters, seen from above and a bit in front. No writing. |
+| ⬜ | `props/prop-cloudtop-washing-line.png` | 512×512 | 192×192 | 5 px | top-down | yes | A washing line between two poles with a very long stripy sock, a shirt and robot underpants on it, seen from above. |
+| ⬜ | `props/prop-cloudtop-cloud-bank.png` | 512×512 | 192×192 | 5 px | top-down | yes | A small puffy cloud with flat comic shading, seen from above. |
+| ⬜ | `props/prop-cloudtop-parcels.png` | 512×512 | 192×192 | 5 px | top-down | yes | A wobbly pile of brown paper parcels tied with string, seen from above. No writing. |
+| ⬜ | `props/prop-cloudtop-rowboat.png` | 512×512 | 192×192 | 5 px | top-down | yes | A small wooden rowboat floating on a cloud, two oars and a lunch box in it, seen from above. |
+| ⬜ | `props/prop-cloudtop-bell.png` | 512×512 | 192×192 | 5 px | top-down | yes | A big brass harbor bell on a wooden frame, seen from above and a bit in front. |
+| ⬜ | `props/prop-cloudtop-flag.png` | 512×512 | 192×192 | 5 px | top-down | yes | A tall flagpole with a long ragged pennant blowing sideways, seen from above. |
+| ⬜ | `props/prop-cloudtop-pillow.png` | 512×512 | 192×192 | 5 px | top-down | yes | A giant plump pillow with a tassel on each corner, seen from above. |
+| ⬜ | `props/prop-cloudtop-fence.png` | 512×512 | 192×192 | 5 px | top-down | yes | A short white wooden fence for sheep to jump over, seen from above. |
+| ⬜ | `props/prop-cloudtop-alarm-clock.png` | 512×512 | 192×192 | 5 px | top-down | yes | A fat round alarm clock with two bells on top, fast asleep (closed eyes drawn on its face, no numbers), seen from above. |
+
+### Cloudtop Isles: the robots
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-cloudtop-lantern.png` | 512×512 | 96×96 | 11 px | top-down | yes | Little Lighthouse, UNLIT: a small red-and-white striped lighthouse on a round rock, seen from above and a bit in front, its round glass lamp room dark with one tiny glint. A friendly thing to light up, not a robot: no ring eye. |
+| ⬜ | `ground/ground-cloudtop-lantern-lit.png` | 512×512 | 96×96 | 11 px | top-down | yes | Little Lighthouse, LIT: the same lighthouse edited on the same canvas, so the two line up exactly. The lamp room now glows warm gold #FFD27A. Keep the glow INSIDE the glass: the game adds the light around it. |
+| ⬜ | `enemies/enemy-cloudtop-kite.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Stunt Kite: a diamond-shaped kite robot seen from above, pointed end DOWN, teal and cream cloth over a gunmetal frame, one purple ring eye in the middle, a short bow-tied tail trailing UP behind it. |
+| ⬜ | `enemies/enemy-cloudtop-gull.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Chip Gull: a robot seagull diving straight DOWN, seen from above, wings swept back, gray and white metal feathers, a big yellow beak, one purple ring eye, very greedy look. |
+| ⬜ | `enemies/enemy-cloudtop-brolly.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Brolly Bot: a small polite gunmetal robot in a bowler hat hanging under a big open plum umbrella, seen from the front and a bit above, one purple ring eye. |
+| ⬜ | `enemies/enemy-cloudtop-grump.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Grump Cloud: a round, puffy dark-gray cloud with a brass rim and rivets, frowning eyebrows, one purple ring eye and a few metal raindrops hanging under it. Grumpy, not angry. |
+| ⬜ | `enemies/enemy-cloudtop-whirligig.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Whirligig: a round robot with six paddle blades like a toy windmill seen from straight above, coral and cream blades, one purple ring eye in the hub. The code spins it, so light it evenly. |
+| ⬜ | `enemies/enemy-cloudtop-blimp.png` | 512×512 | 128×128 | 8 px | top-down, faces DOWN | yes | Captain Puff: a fat, proud airship robot seen from above, nose DOWN, patched lavender balloon, brass nose cap, four little fins, a tiny captain's hat, one big purple ring eye. A patch on the side is about to come off. |
+| ⬜ | `enemies/enemy-cloudtop-cart.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Mail Cart body: a wheeled mail cart seen from above, facing DOWN, red with brass corners, letters poking out of the sides, one purple ring eye on the front edge. The middle is flat and plain: the gun is a separate picture on top. |
+| ⬜ | `enemies/enemy-cloudtop-cart-turret.png` | 256×256 | 48×48 | 11 px | top-down, any angle | yes | Mail Cart gun: a round rubber-stamp machine seen from above with one short barrel pointing DOWN. The code spins it to aim, so make it round and evenly lit. |
+| ⬜ | `enemies/enemy-cloudtop-sheep.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Counting Sheep: a round, fluffy robot sheep seen from the front and a bit above, cream wool made of cotton-wool puffs, gunmetal face and four stubby legs, one sleepy half-closed purple ring eye, a little nightcap. |
+| ⬜ | `bosses/miniboss-cloudtop-pelican.png` | 512×512 | 224×224 | 7 px | top-down, faces DOWN | yes | Postmaster Pelican: a big fat robot pelican flying toward you, seen from above and a bit in front, facing DOWN. Cream and gray metal, a postman's cap, a huge orange beak pouch bulging with letters, stubby wings with an empty round socket on each (the propellers are separate pictures), one big purple ring eye, very busy and important. |
+| ⬜ | `bosses/boss-cloudtop-baron-weathervane.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Baron Weathervane: a giant golden rooster weathervane robot seen from the front and a bit above, chest puffed out, polished gold plates with a plum waistcoat, a tall red comb like a crown, a curled tail of metal feathers, one big haughty purple ring eye, standing on a round brass swivel. Leave empty brackets on both sides at chest height: the fans are separate pictures. No letters anywhere. |
+| ⬜ | `bosses/boss-cloudtop-baron-weathervane-attack.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Baron Weathervane, crowing: the same picture edited on the same canvas. Beak wide open, wings spread, tail feathers fanned out, eye blazing. Grand and silly. |
+| ⬜ | `bosses/boss-cloudtop-baron-weathervane-damaged.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Baron Weathervane, dizzy: the crowing picture edited on the same canvas. Comb bent, waistcoat popped open, feathers sticking out all over, eye a dizzy swirl. Funny, not sad. |
+| ⬜ | `bosses/boss-cloudtop-baron-weathervane-vane.png` | 1024×1024 | 580×580 | 5 px | top-down, any angle | yes | The Baron's WEATHERVANE: four long golden arrow arms in a cross seen straight on, each tip a different simple shape (a moon, a star, a sun, a cloud: NO letters), see-through everywhere else. The middle 420 units are covered by the Baron, so keep the shapes right out at the ends. The code turns it, so make it perfectly round and evenly lit. |
+| ⬜ | `bosses/bosspart-cloudtop-pelican-propeller.png` | 512×512 | 92×92 | 17 px | top-down, faces DOWN | yes | The Pelican's propeller: a round brass engine with three gray blades and a red light in the hub, seen from the front. Weak point, so it must look shootable. |
+| ⬜ | `bosses/bosspart-cloudtop-pelican-beak.png` | 512×512 | 112×112 | 14 px | top-down, faces DOWN | yes | The Pelican's beak, snapping: a big orange pelican beak seen from above, pointing DOWN, slightly open, one letter stuck in it. The spring that shoots it out hooks onto the top. |
+| ⬜ | `bosses/bosspart-cloudtop-parcel.png` | 256×256 | 64×64 | 12 px | top-down, faces DOWN | yes | A parcel: a square-ish brown paper parcel with string and a blinking red light, corners rounded. Evenly lit (the code spins it). No writing. |
+| ⬜ | `bosses/bosspart-cloudtop-baron-fan.png` | 512×512 | 108×108 | 14 px | top-down, faces DOWN | yes | The Baron's fan: a big round brass fan in a wire cage with a red light in the middle, seen from the front. Weak point, so it must look shootable. |
+| ⬜ | `bosses/bosspart-cloudtop-baron-arrow.png` | 512×512 | 104×104 | 15 px | top-down, faces DOWN | yes | The Baron's arrow: a fat golden weathervane arrowhead pointing DOWN, a ring on top where the chain hooks on. |
+| ⬜ | `bosses/bosspart-cloudtop-golden-egg.png` | 256×256 | 64×64 | 12 px | top-down, faces DOWN | yes | A golden egg: a fat shiny golden egg with a little fuse and a blinking light. Evenly lit (the code spins it). |
+
+### Cloudtop Isles ground targets (things on the ground to blow up)
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-cloudtop-lost-mail.png` | 512×512 | 96×96 | 11 px | top-down | yes | Lost Mail: a burst mail sack with letters, parcels and a tuba spilling out of it. No eye: it is just lost. No writing. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+| ⬜ | `ground/ground-cloudtop-foghorn.png` | 512×512 | 96×96 | 11 px | top-down | yes | Foghorn body: a round stone platform with four fat bolts and a bit of moss, one ring eye on its front edge (the bottom). Body only: the gun is a separate picture on top, so leave the middle plain. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+| ⬜ | `ground/ground-cloudtop-foghorn-gun.png` | 256×256 | 64×64 | 8 px | top-down, any angle | yes | Foghorn gun: a small round brass dome with one short fat horn for a barrel. The code spins it to aim, so make it round and evenly lit, barrel pointing DOWN. |
+| ⬜ | `ground/ground-cloudtop-bell-tower.png` | 512×512 | 128×128 | 8 px | top-down | yes | Bell Tower: a square little stone fort with a brass bell on its roof, shutters that open at the front (the bottom), a tiny tattered blue flag, and one big ring eye on the bell. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
 
 ## Priority 4: worlds 2–6 (M6)
 
@@ -1045,3 +1119,13 @@ Make the later images as edits of the first one.
 | ⬜ | `audio/music-parade.mp3` | 60–120, loops | yes | The Star Parade: a proud, happy marching band. |
 | ⬜ | `audio/music-razzle.mp3` | 60–120, loops | yes | Razzle Dazzle's boss song: a wind-up toy tune that keeps going faster, with a big POP in it. |
 | ⬜ | `audio/music-mirrors.mp3` | 60–120, loops | yes | The Hall of Mirrors: a dreamy tune that sounds the same forwards and backwards. |
+
+### Cloudtop Isles: songs
+
+| Done | File | Seconds | Loops | Description |
+|---|---|---|---|---|
+| ⬜ | `audio/music-cloudtop.mp3` | 60–120, loops | yes | Cloudtop Isles' main song: big, breezy and a bit wobbly. |
+| ⬜ | `audio/music-special-delivery.mp3` | 60–120, loops | yes | The pelican chase: a postman's knock that never stops running. |
+| ⬜ | `audio/music-lighthouse.mp3` | 60–120, loops | yes | Lighthouse Row: slow and lonely, going round and round like a lighthouse beam. |
+| ⬜ | `audio/music-baron.mp3` | 60–120, loops | yes | Baron Weathervane's boss song: very grand and golden, with a cock-a-doodle in it. |
+| ⬜ | `audio/music-lullaby.mp3` | 60–120, loops | yes | Cloud Nine: a lullaby for sheep. |

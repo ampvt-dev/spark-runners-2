@@ -93,6 +93,22 @@ export const NIGHT_LOGS: NightLog[] = [
     { who: 'mentor', mood: 'worried', text: 'Uh oh. I think I can see where this is going.' },
     { who: 'droid', text: 'I would also do anything for a biscuit.' },
   ]),
+  log(9, 'cloudtop-1', 81, 700, 'The Ship', [
+    { who: 'dot', text: 'night log nine. the magpies built me a ship!' },
+    { who: 'dot', mood: 'happy', text: 'it is made of lanterns and prams and one piano.' },
+    { who: 'dot', text: 'now i can go and find more lights. the big ones.' },
+    { who: 'dot', mood: 'worried', text: 'it is ever so big for just me.' },
+    { who: 'pilot', text: 'A ship made of lanterns... I think I have seen that ship.' },
+    { who: 'droid', mood: 'worried', text: 'I was hoping you would not say that.' },
+  ]),
+  log(10, 'cloudtop-4', 46, 80, 'The Grand Dress', [
+    { who: 'dot', text: 'night log ten. i had a very good idea.' },
+    { who: 'dot', mood: 'happy', text: 'i made a dress out of chandeliers. i am SO TALL.' },
+    { who: 'dot', text: 'now the dark will be scared of ME.' },
+    { who: 'dot', mood: 'worried', text: 'i practiced a big voice too. ha ha. HA HA. like that.' },
+    { who: 'mentor', mood: 'worried', text: 'Oh, {pilot}. Oh dear.' },
+    { who: 'droid', text: 'I know somebody who laughs like that.' },
+  ]),
 ];
 
 /** The pages hidden in one level. */

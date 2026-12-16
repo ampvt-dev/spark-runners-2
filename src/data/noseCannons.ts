@@ -378,4 +378,42 @@ export const NOSE_CANNONS: NoseCannon[] = [
       { from: 8, fireRate: 3.2, big: 1.8, splits: 0.55, shots: [s(-8, -28, 760), s(0, 0, 790), s(8, 28, 760)] },
     ]),
   },
+  // --- Cloudtop Isles (tier 5) -------------------------------------------------------
+  {
+    // LIGHTHOUSE: a fast stream of light that swings from side to side all by itself.
+    // It covers the whole sky, but not all at once. Watch where it's pointing!
+    id: 'nose.lighthouse-beam',
+    slot: 'nose',
+    name: 'Lighthouse Beam',
+    blurb: 'Swings left, swings right. Ships love it. Robots do not.',
+    icon: 'icon-nose-lighthouse-beam',
+    price: 6200,
+    powerPrice: 500,
+    shotSprite: 'shot-player-lamplight',
+    mount: 'mount-nose-lighthouse-beam',
+    unlock: { kind: 'level', level: 'cloudtop-1' },
+    levels: climb(5, 1, [
+      { from: 1, fireRate: 11, pierce: 2, swing: { angle: 15, secs: 2 }, shots: [s(0, 0, 1250)] },
+      { from: 4, fireRate: 11, pierce: 2, swing: { angle: 18, secs: 1.8 }, shots: [s(0, -9, 1250), s(0, 9, 1250)] },
+      { from: 8, fireRate: 12, pierce: 3, swing: { angle: 21, secs: 1.6 }, shots: [s(-2, -14, 1250), s(0, 0, 1280), s(2, 14, 1250)] },
+    ]),
+  },
+  {
+    // THUNDER WHISTLE: PHWEEEET! Lightning hops a long, long way from robot to robot.
+    id: 'nose.thunder-whistle',
+    slot: 'nose',
+    name: 'Thunder Whistle',
+    blurb: 'PHWEET! Lightning hops along the whole queue.',
+    icon: 'icon-nose-thunder-whistle',
+    price: 6800,
+    powerPrice: 530,
+    shotSprite: 'shot-player-toot',
+    mount: 'mount-nose-thunder-whistle',
+    unlock: { kind: 'level', level: 'cloudtop-3' },
+    levels: climb(5, 1, [
+      { from: 1, fireRate: 3.4, zap: { robots: 3, reach: 220, share: 0.6 }, shots: [s(0, 0, 980)] },
+      { from: 4, fireRate: 3.4, zap: { robots: 4, reach: 240, share: 0.6 }, shots: [s(0, -16, 980), s(0, 16, 980)] },
+      { from: 8, fireRate: 3.6, zap: { robots: 5, reach: 260, share: 0.65 }, shots: fan(980, -9, 0, 9) },
+    ]),
+  },
 ];
