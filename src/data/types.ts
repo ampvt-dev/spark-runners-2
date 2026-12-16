@@ -232,7 +232,7 @@ export interface Paint {
 }
 
 /** Something a pilot counts up over all their play (src/systems/milestones.ts). */
-export type MilestoneStat = 'robots' | 'scrap' | 'secrets' | 'chips' | 'closeCalls' | 'flawless' | 'bosses' | 'stars';
+export type MilestoneStat = 'robots' | 'scrap' | 'secrets' | 'chips' | 'closeCalls' | 'flawless' | 'bosses' | 'stars' | 'cups';
 
 /** An earned paint or sticker's goal: reach `count` of `stat`. */
 export interface Milestone {

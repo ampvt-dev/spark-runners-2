@@ -31,6 +31,7 @@ import { repairEvolution } from './evolution';
 import { repairGizmos } from './gizmos';
 import { repairFlights } from './wingmates';
 import { repairPieces } from './workshop';
+import { newRaceRecord, repairRaces, type RaceRecord } from './race';
 
 export const SAVE_VERSION = 1;
 // Spark Runners 2 keeps its own saves. Spark Runners 1's (under 'spark-runners.save')
@@ -109,6 +110,7 @@ export interface Profile {
   robotsBy: Record<string, number>; // robots scrapped with each Nose Cannon and each ship, by id (src/systems/evolution.ts)
   stats: PlayStats; // counts over all play: robots, scrap, close calls... (src/systems/milestones.ts)
   playTime: PlayTime; // today's play and the daily limit (on this iPad only, never in save codes; see playTime.ts)
+  races: RaceRecord; // Spark Runs: best ghosts and cups (only the cups go in save codes; see race.ts)
   endless: EndlessRecord; // Endless mode: best score and leaderboard callsign (on this iPad only, never in save codes; see endless.ts)
 }
 
@@ -177,6 +179,7 @@ export function newProfile(slot: 1 | 2, name: string, avatar: string, difficulty
     robotsBy: {},
     stats: newPlayStats(),
     playTime: newPlayTime(),
+    races: newRaceRecord(),
     endless: newEndlessRecord(),
   };
 }
@@ -251,6 +254,7 @@ function repairProfile(raw: unknown, slot: 1 | 2): Profile | null {
   repairLostStars(profile.supernova, starLevels(WORLDS, LEVELS));
   repairPlating(profile);
   repairEvolution(profile);
+  repairRaces(profile.races);
   // Only pages that are really in Dot's diary (an early version kept game 1's Memory Chips here)
   for (const p of [profile.campaign, profile.supernova]) p.memoryChips = p.memoryChips.filter((id) => NIGHT_LOGS.some((l) => l.id === id));
   repairMilestones(profile); // and hands out paints and stickers already earned

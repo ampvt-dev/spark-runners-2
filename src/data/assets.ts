@@ -719,6 +719,8 @@ const priority3 = [
     decal('not-a-scratch', 'Not a Scratch: a shiny blue shield with a big green check mark.'),
     decal('boss-buster', "Boss Buster: a boss's gold crown, knocked crooked, with a crack."),
     decal('star-collector', 'Star Collector: three gold stars in a row, the middle one bigger.'),
+    decal('vroom', 'Vroom!: a mint-green racing helmet with a white stripe and two speed lines behind it.'),
+    decal('gold-cup', 'Champion: a big shiny gold cup with two handles and a star on it.'),
   ]),
   ...section(3, 'Paint guides (optional: paint colors are made by code, which finds the amber enamel by itself)', [
     ...['scrapper', 'dune-hopper', 'tin-turtle'].flatMap((id) => ([1, 2, 3, 4] as const).map((look) => paintGuide(id, look))),

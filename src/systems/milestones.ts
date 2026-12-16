@@ -10,6 +10,7 @@
  *   flawless    levels cleared without losing any armor
  *   bosses      bosses beaten
  *   stars       Star level stars earned (src/systems/stars.ts)
+ *   cups        gold cups won in Spark Runs (src/systems/race.ts)
  *
  * Some paints and stickers (the ones with `earn` in src/data/cosmetics.ts)
  * are never sold. Reach the goal, like "Scrap 500 robots", and it's yours.
@@ -25,6 +26,7 @@
 import { COSMETICS } from '../data/cosmetics';
 import type { Cosmetic, Milestone, MilestoneStat } from '../data/types';
 import { countRobots } from './evolution';
+import { goldCups } from './race';
 import type { Profile } from './save';
 
 /** Everything a pilot counts up that isn't worked out from progress (kept in profile.stats). */
@@ -67,6 +69,8 @@ export function statValue(p: Profile, stat: MilestoneStat): number {
       return together(p.campaign.memoryChips, p.supernova.memoryChips);
     case 'stars':
       return starsIn(p.campaign.stars) + starsIn(p.supernova.stars);
+    case 'cups':
+      return goldCups(p.races);
     default:
       return 0;
   }
@@ -106,6 +110,8 @@ export function goalText(goal: Milestone): string {
       return `Beat ${n} bosses`;
     case 'stars':
       return `Earn ${n} Star level stars`;
+    case 'cups':
+      return goal.count === 1 ? 'Win a gold cup in Spark Runs' : `Win ${n} gold cups in Spark Runs`;
   }
 }
 

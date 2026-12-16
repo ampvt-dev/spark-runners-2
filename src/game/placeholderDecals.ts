@@ -160,6 +160,16 @@ export function drawDecal(g: G, w: number, _h: number, _ink: number, _color: num
       outlined(starPoints(5, 0.16, 0.07, 0.5, 0.48), PALETTE.supernovaGold, 1.15);
       outlined(starPoints(5, 0.12, 0.05, 0.73, 0.54), PALETTE.supernovaGold, 1.18);
       break;
+    case 'vroom':
+      // A mint racing helmet with a white stripe, and speed lines
+      outlined([[0.4, 0.62], [0.36, 0.44], [0.46, 0.3], [0.62, 0.28], [0.74, 0.4], [0.76, 0.62]], 0x7cf2c9, 1.1);
+      g.lineStyle(line * 1.6, 0xffffff, 1).lineBetween(0.5 * w, 0.32 * w, 0.48 * w, 0.58 * w);
+      for (const y of [0.4, 0.52, 0.64]) g.lineStyle(line, 0xffffff, 1).lineBetween(0.16 * w, y * w, 0.3 * w, y * w);
+      break;
+    case 'gold-cup':
+      outlined([[0.32, 0.26], [0.68, 0.26], [0.64, 0.5], [0.54, 0.6], [0.54, 0.68], [0.64, 0.76], [0.36, 0.76], [0.46, 0.68], [0.46, 0.6], [0.36, 0.5]], PALETTE.supernovaGold, 1.1);
+      for (const s of [-1, 1]) g.lineStyle(line, PALETTE.supernovaGold, 1).strokeCircle((0.5 + s * 0.22) * w, 0.36 * w, 0.07 * w);
+      break;
   }
 }
 
@@ -181,6 +191,8 @@ const BADGE: Record<string, number> = {
   'not-a-scratch': 0x3b5bdb,
   'boss-buster': 0x9a6cf0,
   'star-collector': 0x2d3a8c,
+  vroom: 0xe8443a,
+  'gold-cup': 0x7048e8,
 };
 
 /** The corners of a star with `points` points, centered on (x, y). */

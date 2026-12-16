@@ -84,7 +84,7 @@ export function withCrewToughness(diff: Difficulty, pilots: number): Difficulty 
  * Messages only the host may send: they decide what happens in everyone's
  * level (or lobby), so a guest's copy would only muddle things.
  */
-export const HOST_ONLY: ReadonlySet<CoopMsgType> = new Set<CoopMsgType>(['picking', 'start', 'flyer', 'summon', 'bossMove', 'retry', 'clear']);
+export const HOST_ONLY: ReadonlySet<CoopMsgType> = new Set<CoopMsgType>(['picking', 'start', 'flyer', 'summon', 'bossMove', 'retry', 'clear', 'race', 'raceGo']);
 
 /** Should we listen to this message from this seat? (Everything, except host-only messages from a guest.) */
 export function trusted(type: CoopMsgType, from: number): boolean {

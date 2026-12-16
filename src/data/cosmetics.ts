@@ -67,6 +67,8 @@ export const DECALS: Decal[] = [
   { kind: 'decal', id: 'decal.not-a-scratch', name: 'Not a Scratch', blurb: 'A shiny shield with a check. Spotless!', price: 0, art: 'decal-not-a-scratch', earn: { stat: 'flawless', count: 5 } },
   { kind: 'decal', id: 'decal.boss-buster', name: 'Boss Buster', blurb: 'A bent boss crown. Who is boss now?', price: 0, art: 'decal-boss-buster', earn: { stat: 'bosses', count: 10 } },
   { kind: 'decal', id: 'decal.star-collector', name: 'Star Collector', blurb: 'Three gold stars, all in a row.', price: 0, art: 'decal-star-collector', earn: { stat: 'stars', count: 10 } },
+  { kind: 'decal', id: 'decal.vroom', name: 'Vroom!', blurb: 'You beat Vega. She says her shoelace was undone.', price: 0, art: 'decal-vroom', earn: { stat: 'cups', count: 1 } },
+  { kind: 'decal', id: 'decal.gold-cup', name: 'Champion', blurb: 'Every gold cup there is. Vega wants a rematch!', price: 0, art: 'decal-gold-cup', earn: { stat: 'cups', count: 7 } },
 ];
 
 export const COSMETICS: Cosmetic[] = [...PAINTS, ...DECALS];

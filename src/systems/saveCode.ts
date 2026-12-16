@@ -50,6 +50,8 @@ import { repairLostStars, starLevels } from './lostStars';
 import { repairPlating } from './plating';
 import { MASTER_ROBOTS, masteredHulls, repairEvolution } from './evolution';
 import { getItem } from '../data/registry';
+import { RACE_COURSES } from '../data/races';
+import { BitReader, BitWriter, bitsOf, checksum, fromLetters, groups, toLetters } from './codeBits';
 import { FIRST_LEVEL, newProfile, type Loadout, type Profile, type Progress } from './save';
 import { MAX_STARS, starsCleared } from './stars';
 import { updateCampaignBeaten } from './unlocks';
@@ -77,12 +79,11 @@ import { supernovaOpenExtras } from './supernova';
  *     wings and engine, gizmos, buddies, and how many levels each ship and
  *     buddy has flown. See writeWorkshop below. A pilot who hasn't cleared
  *     a level or changed anything there only adds 1 bit.
- *     Then plating, Lost Stars, evolved cannons and mastered ships (see
- *     writeHome below). Version 5 hadn't shipped yet when they were added, so
+ *     Then plating, Lost Stars, evolved cannons, mastered ships and race
+ *     cups (see writeHome below). Version 5 hadn't shipped yet when they were added, so
  *     they're part of it. 1 bit if there are none.
  */
 export const CODE_VERSION = 5;
-const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const MAX_SCRAP = 2 ** 20 - 1; // about a million: more than anyone will hold
 
 /** The lists items, levels and secrets are numbered by. Only ever add to the end! */
@@ -590,18 +591,20 @@ function readWorkshop(r: BitReader, p: Profile): void {
  *            and then, only if it's unlocked, the same for Midnight
  *   flags    the Nose Cannons that have evolved (5-bit count)
  *   flags    the ships that are mastered (5-bit count)
+ *   cups     the Spark Runs cups: a 4-bit count, then 2 bits for each course
  * How many robots you've scrapped with the others isn't kept: they start again.
  */
 function writeHome(out: BitWriter, p: Profile): void {
   const lists = starLists(p).map((progress) => progress.lostStars ?? []);
   const mastered = masteredHulls(p);
-  const anything = p.loadout.plating > 0 || [...lists, p.loadout.evolved, mastered].some((list) => list.length > 0);
+  const anything = p.loadout.plating > 0 || [...lists, p.loadout.evolved, mastered, Object.keys(p.races.cups)].some((list) => list.length > 0);
   out.write(anything ? 1 : 0, 1);
   if (!anything) return;
   out.write(range(p.loadout.plating, 0, 15), 4);
   for (const list of lists) writeFlags(out, CATALOG.levels, list, 7);
   writeFlags(out, CATALOG.noses, p.loadout.evolved, 5);
   writeFlags(out, CATALOG.hulls, mastered, 5);
+  writeCups(out, p);
 }
 
 function readHome(r: BitReader, p: Profile): void {
@@ -610,6 +613,25 @@ function readHome(r: BitReader, p: Profile): void {
   for (const progress of starLists(p)) progress.lostStars = readFlags(r, CATALOG.levels, 7);
   p.loadout.evolved = readFlags(r, CATALOG.noses, 5);
   for (const id of readFlags(r, CATALOG.hulls, 5)) p.robotsBy[id] = MASTER_ROBOTS;
+  readCups(r, p);
+}
+
+/**
+ * Race cups (src/systems/race.ts). The ghosts stay on the iPad: they have their own codes.
+ */
+function writeCups(out: BitWriter, p: Profile): void {
+  const cups = RACE_COURSES.map((c) => range(p.races.cups[c.id] ?? 0, 0, 3));
+  while (cups.length > 0 && cups[cups.length - 1] === 0) cups.pop();
+  out.write(cups.length, 4);
+  for (const cup of cups) out.write(cup, 2);
+}
+
+function readCups(r: BitReader, p: Profile): void {
+  const count = r.read(4);
+  for (let i = 0; i < count; i++) {
+    const cup = r.read(2);
+    if (cup > 0 && RACE_COURSES[i]) p.races.cups[RACE_COURSES[i].id] = cup;
+  }
 }
 
 // --- Little helpers ------------------------------------------------------------------
@@ -640,40 +662,6 @@ function readFlags(r: BitReader, list: string[], countBits: number): string[] {
   return out;
 }
 
-/** A number's bits, biggest first (like BitWriter writes them). */
-function bitsOf(value: number, width: number): number[] {
-  return Array.from({ length: width }, (_, i) => (value >> (width - 1 - i)) & 1);
-}
-
-/** A 10-bit checksum (CRC-10). Catches any single typo, and two letters swapped. `seed` says which game made it. */
-function checksum(bits: number[], seed: number): number {
-  let crc = seed;
-  for (const bit of bits) {
-    const top = (crc >> 9) & 1;
-    crc = (crc << 1) & 0x3ff;
-    if (top ^ bit) crc ^= 0x233;
-  }
-  return crc;
-}
-
-function toLetters(bits: number[]): string {
-  let out = '';
-  for (let i = 0; i < bits.length; i += 5) {
-    const n = bits.slice(i, i + 5).reduce((v, b) => v * 2 + b, 0);
-    out += ALPHABET[n];
-  }
-  return out;
-}
-function fromLetters(text: string): number[] | null {
-  const bits: number[] = [];
-  for (const ch of text) {
-    const n = ALPHABET.indexOf(ch);
-    if (n < 0) return null;
-    for (let b = 4; b >= 0; b--) bits.push((n >> b) & 1);
-  }
-  return bits;
-}
-
 /** The most groups of 4 letters that fit on one line of the grown-ups screen. */
 const GROUPS_PER_LINE = 8;
 
@@ -691,25 +679,4 @@ export function codeLines(code: string): string {
   const out: string[] = [];
   for (let i = 0; i < groups.length; i += perLine) out.push(groups.slice(i, i + perLine).join('-'));
   return out.join('\n');
-}
-
-/** "ABCDEFGHJ" → "ABCD-EFGH-J", easier to read out and copy. */
-const groups = (text: string) => text.match(/.{1,4}/g)!.join('-');
-
-class BitWriter {
-  bits: number[] = [];
-  write(value: number, width: number): void {
-    if (value < 0 || value >= 2 ** width) throw new Error(`${value} doesn't fit in ${width} bits`);
-    for (let b = width - 1; b >= 0; b--) this.bits.push(Math.floor(value / 2 ** b) % 2);
-  }
-}
-
-class BitReader {
-  private at = 0;
-  constructor(private bits: number[]) {}
-  read(width: number): number {
-    let value = 0;
-    for (let i = 0; i < width; i++) value = value * 2 + (this.bits[this.at++] ?? 0);
-    return value;
-  }
 }
