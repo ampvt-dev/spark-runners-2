@@ -579,7 +579,7 @@ const newWeapons = [
     pointedShot('player-drill', [26, 36], 'Mole Drill shot, pointing UP: a short steel drill bit with a cyan #43EDFF spiral.'),
   ]),
   ...section(3, 'Midnight mode: three ships', [
-    ...hullLooks('midnight-raven', 'Midnight Raven (its move is Tiptoe: it goes see-through)', 'a sleek, quiet raven: long swept wings with feather-shaped edges, a short pointed beak for a nose, matte midnight blue panels, two sleepy cyan cockpit windows like half-shut eyes. Elegant and a bit cheeky, never scary.', 0x4a5690),
+    ...hullLooks('midnight-raven', 'Midnight Raven (its move is Tiptoe: it goes see-through)', 'a sleek, quiet raven: long swept wings with feather-shaped edges, a short pointed beak for a nose, amber enamel panels (so paint jobs work) with deep midnight blue feather tips and trim, two sleepy cyan cockpit windows like half-shut eyes. Elegant and a bit cheeky, never scary.', 0x4a5690),
     ...hullLooks('dawnbreaker', 'Dawnbreaker, THE LEGENDARY SHIP (its move is Sunup: robot bullets turn into scrap)', 'the grandest ship of all, like a rooster made of sunrise: proud wings that sweep FORWARD like opening arms, a rounded red comb-shaped fin on top, a tail of five fanned-out feathers, a round warm glowing window in the middle like a little sun.', 0xf0a050),
     ...hullLooks('rift-runner', 'Rift Runner Classic, a keepsake from Spark Runners 1. Same pictures as that game', 'the sleek star fighter from Spark Runners 1.', 0x8a90d8),
     glyph('icon-move-tiptoe', 'Tiptoe (the Midnight Raven\'s move): one little boot standing on its toes, with two small quiet curved lines by it.'),
