@@ -9,7 +9,9 @@ import { POWER_CORES } from '../src/data/cores';
 import { DIFFICULTY } from '../src/data/difficulty';
 import { WINGBOTS } from '../src/data/wingbots';
 import { gunDrain } from '../src/systems/energy';
+import { tierOf } from '../src/systems/power';
 import { difficultyFor } from '../src/systems/supernova';
+import { BOSSES, LEVELS } from '../src/data/worlds';
 
 const best = Math.max(...POWER_CORES.map((c) => c.outputPerSec));
 
@@ -44,6 +46,26 @@ describe('balance', () => {
     expect(cadet.enemyArmor / DIFFICULTY.ace.enemyArmor).toBeGreaterThan(0.9);
     expect(cadet.enemyArmor / DIFFICULTY.ace.enemyArmor).toBeLessThan(1.1);
     expect(cadet.bulletSpeed).toBeLessThan(DIFFICULTY.ace.bulletSpeed);
+  });
+  // --- The 2.0 balance pass: a pretend pilot flew the whole story, buying as it went ----
+
+  it('each world boss is a longer fight than the last, and tougher than its own mini-boss', () => {
+    const armor = (bossId: string) => BOSSES.find((b) => b.id === bossId)!.phases.reduce((sum, ph) => sum + ph.armor, 0);
+    const story = ['rustfall', 'glowshroom', 'emberforge', 'carnival', 'cloudtop', 'geode', 'ark'];
+    let last = 0;
+    for (const id of story) {
+      const fights = LEVELS.filter((l) => l.world === id && /-\d$/.test(l.id)).flatMap((l) => (l.boss ? [armor(l.boss)] : []));
+      const finale = fights[fights.length - 1];
+      for (const mini of fights.slice(0, -1)) expect(mini, id).toBeLessThan(finale);
+      expect(finale, id).toBeGreaterThan(last);
+      last = finale;
+    }
+  });
+
+  it("no jump in price is bigger than the new gear is worth (a world's cannon stays in reach)", () => {
+    // The first cannon on sale in each tier costs at most 1.7 times the tier before
+    const cheapest = (tier: number) => Math.min(...NOSE_CANNONS.filter((n) => n.price > 0 && tierOf(n) === tier).map((n) => n.price));
+    for (let tier = 3; tier <= 8; tier++) expect(cheapest(tier) / cheapest(tier - 1), `tier ${tier}`).toBeLessThanOrEqual(1.7);
   });
 
 });

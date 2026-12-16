@@ -34,7 +34,7 @@ import {
 } from '../src/systems/power';
 import { newProfile } from '../src/systems/save';
 import { difficultyFor } from '../src/systems/supernova';
-import { SUPERNOVA_TOUGHNESS, TOUGHNESS, robotArmorMult, toughnessFor, toughnessOf } from '../src/systems/toughness';
+import { MIDNIGHT_CLIMB, SUPERNOVA_TOUGHNESS, TOUGHNESS, robotArmorMult, toughnessFor, toughnessOf } from '../src/systems/toughness';
 
 /** The campaign worlds in the order you fly them, then World 7. */
 const CAMPAIGN = ['rustfall', 'glowshroom', 'emberforge', 'carnival', 'cloudtop', 'geode', 'ark'];
@@ -138,8 +138,15 @@ describe('toughness', () => {
 
   it('in Supernova, every world is at least as tough as the Lantern Ark', () => {
     expect(SUPERNOVA_TOUGHNESS).toBe(toughnessOf('ark'));
-    for (const w of CAMPAIGN) expect(toughnessFor(w, true), w).toBe(SUPERNOVA_TOUGHNESS);
+    for (const w of CAMPAIGN) expect(toughnessFor(w, true), w).toBeGreaterThanOrEqual(SUPERNOVA_TOUGHNESS);
     for (const w of CAMPAIGN) expect(toughnessFor(w, false), w).toBe(toughnessOf(w));
+  });
+
+  it('in Supernova, robots get tougher world by world, and Lord Snooze is the toughest', () => {
+    expect(toughnessFor('rustfall', true)).toBe(SUPERNOVA_TOUGHNESS); // Midnight starts as tough as the story ended
+    const order = [...CAMPAIGN, 'dawn'];
+    for (let i = 1; i < order.length; i++) expect(toughnessFor(order[i], true), order[i]).toBeGreaterThan(toughnessFor(order[i - 1], true));
+    expect(Object.keys(MIDNIGHT_CLIMB).sort()).toEqual(Object.keys(TOUGHNESS).sort()); // every world has its step
   });
 
   it("matches what the level uses: Cadet or Ace (and Supernova's own multiplier) times the world's toughness", () => {

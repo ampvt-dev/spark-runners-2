@@ -69,7 +69,7 @@ export const WINGBOTS: Wingbot[] = [
     blurb: 'Spits a wide V. Loves windy days. Hates trees.',
     icon: 'wing-kite-bot',
     sprite: 'wing-kite-bot',
-    price: 4200,
+    price: 3000,
     unlock: { kind: 'level', level: 'cloudtop-2' },
     // 40 damage a second if both sides hit: tier 5's best Wingbot
     behavior: { kind: 'vee', fireRate: 4, damage: 5, shotSpeed: 1050, angle: 13 },
@@ -81,7 +81,7 @@ export const WINGBOTS: Wingbot[] = [
     blurb: 'Lets glow-bugs out. They chase robots. They LOVE it.',
     icon: 'wing-jar-bot',
     sprite: 'wing-jar-bot',
-    price: 8800,
+    price: 5000,
     unlock: { kind: 'level', level: 'ark-2' },
     // 90 damage a second while it has glow-bugs: tier 7's best Wingbot
     behavior: { kind: 'launcher', ammo: 18, fireEvery: 0.6, damage: 54, shotSpeed: 620, turn: 5, reload: 1.6, shot: 'shot-player-glowbug' },

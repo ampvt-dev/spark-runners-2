@@ -78,7 +78,7 @@ export const CARNIVAL_BOSSES: Boss[] = [
     music: 'razzle',
     phases: [
       {
-        armor: 225,
+        armor: 280,
         sprite: 'boss-carnival-razzle-dazzle',
         move: { y: 250, range: 140, rate: 0.5 },
         line: 'Two latches on the box! Shoot those off first!',
@@ -91,7 +91,7 @@ export const CARNIVAL_BOSSES: Boss[] = [
         ],
       },
       {
-        armor: 250,
+        armor: 310,
         sprite: 'boss-carnival-razzle-dazzle-attack',
         move: { y: 266, range: 180, rate: 0.7 },
         line: "POP! He's out! And now he's juggling?!",
@@ -103,7 +103,7 @@ export const CARNIVAL_BOSSES: Boss[] = [
         ],
       },
       {
-        armor: 285,
+        armor: 350,
         sprite: 'boss-carnival-razzle-dazzle-damaged',
         move: { y: 266, range: 220, rate: 0.9 },
         line: 'His spring has gone all wobbly! Finish the show!',

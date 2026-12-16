@@ -74,7 +74,7 @@ export const GEODE_BOSSES: Boss[] = [
     music: 'big-digger',
     phases: [
       {
-        armor: 290,
+        armor: 300,
         sprite: 'boss-geode-big-digger',
         move: { y: 262, range: 120, rate: 0.5 },
         line: 'Those drill paws are tough! Crack them both first!',
@@ -86,7 +86,7 @@ export const GEODE_BOSSES: Boss[] = [
         ],
       },
       {
-        armor: 330,
+        armor: 340,
         sprite: 'boss-geode-big-digger-attack',
         move: { y: 262, range: 160, rate: 0.7 },
         digs: { every: 5.5, xs: [210, 570, 384] },
@@ -98,7 +98,7 @@ export const GEODE_BOSSES: Boss[] = [
         ],
       },
       {
-        armor: 370,
+        armor: 390,
         sprite: 'boss-geode-big-digger-damaged',
         move: { y: 262, range: 190, rate: 0.95 },
         digs: { every: 5, xs: [570, 210, 480, 300] },

@@ -67,7 +67,7 @@ export const EMBERFORGE_BOSSES: Boss[] = [
     music: 'smelty',
     phases: [
       {
-        armor: 215,
+        armor: 265,
         sprite: 'boss-emberforge-old-smelty',
         move: { y: 226, range: 140, rate: 0.45 },
         line: 'Two taps feed his tank! Shoot those off first!',
@@ -80,7 +80,7 @@ export const EMBERFORGE_BOSSES: Boss[] = [
         ],
       },
       {
-        armor: 240,
+        armor: 295,
         sprite: 'boss-emberforge-old-smelty-attack',
         move: { y: 236, range: 190, rate: 0.65 },
         line: 'His oven door is open! Aim for the fire!',
@@ -91,7 +91,7 @@ export const EMBERFORGE_BOSSES: Boss[] = [
         ],
       },
       {
-        armor: 270,
+        armor: 330,
         sprite: 'boss-emberforge-old-smelty-damaged',
         move: { y: 226, range: 220, rate: 0.85 },
         line: "He's running out of puff! One more push!",

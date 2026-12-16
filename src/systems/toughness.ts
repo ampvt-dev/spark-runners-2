@@ -70,6 +70,23 @@ const TOP_WORLD = 'ark';
  */
 export const SUPERNOVA_TOUGHNESS = TOUGHNESS[TOP_WORLD];
 
+/**
+ * Midnight's own climb: × robot armor, world by world, on top of the Lantern
+ * Ark's. Midnight gear (tiers 7 and 8) keeps getting stronger as you fly, so
+ * without this the last Midnight bosses fell faster than the first ones.
+ */
+export const MIDNIGHT_CLIMB: Record<string, number> = {
+  rustfall: 1,
+  glowshroom: 1.05,
+  emberforge: 1.1,
+  carnival: 1.3,
+  cloudtop: 1.7,
+  geode: 2.1,
+  darkdrawer: 2.1, // the same tier as the Geode Mines
+  ark: 2.4,
+  dawn: 2.5, // Lord Snooze: the last word
+};
+
 /** A world's toughness (armor multiplier). A world that isn't in the table counts as 1. */
 export function toughnessOf(worldId: string): number {
   return TOUGHNESS[worldId] ?? 1;
@@ -77,12 +94,13 @@ export function toughnessOf(worldId: string): number {
 
 /**
  * How much tougher a world's robots are right now: the world's own number,
- * raised to the Lantern Ark's at Midnight. This is what the level uses
- * when robots and bosses arrive.
+ * raised to the Lantern Ark's at Midnight, where it also climbs world by
+ * world (MIDNIGHT_CLIMB). This is what the level uses when robots and
+ * bosses arrive.
  */
 export function toughnessFor(worldId: string, supernova: boolean): number {
   const own = toughnessOf(worldId);
-  return supernova ? Math.max(own, SUPERNOVA_TOUGHNESS) : own;
+  return supernova ? Math.max(own, SUPERNOVA_TOUGHNESS) * (MIDNIGHT_CLIMB[worldId] ?? 1) : own;
 }
 
 /**

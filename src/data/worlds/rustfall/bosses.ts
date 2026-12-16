@@ -82,7 +82,7 @@ export const RUSTFALL_BOSSES: Boss[] = [
     intro: "A giant claw machine! And WE'RE the teddy!",
     phases: [
       {
-        armor: 150,
+        armor: 190,
         sprite: 'boss-rustfall-clawdius',
         move: { y: 190, range: 150, rate: 0.5 },
         line: 'Two padlocks guard his prize box! Shoot those first!',
@@ -95,7 +95,7 @@ export const RUSTFALL_BOSSES: Boss[] = [
         ],
       },
       {
-        armor: 170,
+        armor: 215,
         sprite: 'boss-rustfall-clawdius-attack',
         move: { y: 210, range: 190, rate: 0.7 },
         line: 'His prize door is open! Aim for the middle!',
@@ -107,7 +107,7 @@ export const RUSTFALL_BOSSES: Boss[] = [
         ],
       },
       {
-        armor: 190,
+        armor: 240,
         sprite: 'boss-rustfall-clawdius-damaged',
         move: { y: 190, range: 220, rate: 0.9 },
         line: "He's stuck on FREE PLAY! One more big push!",

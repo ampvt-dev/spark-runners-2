@@ -65,7 +65,7 @@ export const GLOWSHROOM_BOSSES: Boss[] = [
     music: 'croak',
     phases: [
       {
-        armor: 190,
+        armor: 250,
         sprite: 'boss-glowshroom-king-croak',
         move: { y: 190, range: 140, rate: 0.45 },
         line: 'Two buckles hold his jar shut! Shoot those first!',
@@ -78,7 +78,7 @@ export const GLOWSHROOM_BOSSES: Boss[] = [
         ],
       },
       {
-        armor: 210,
+        armor: 280,
         sprite: 'boss-glowshroom-king-croak-attack',
         move: { y: 210, range: 190, rate: 0.65 },
         line: 'The lid is loose! Aim for his big glowing tummy!',
@@ -89,7 +89,7 @@ export const GLOWSHROOM_BOSSES: Boss[] = [
         ],
       },
       {
-        armor: 235,
+        armor: 315,
         sprite: 'boss-glowshroom-king-croak-damaged',
         move: { y: 190, range: 220, rate: 0.85 },
         line: 'The glow-bugs are getting out! Keep going!',

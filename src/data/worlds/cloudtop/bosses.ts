@@ -75,7 +75,7 @@ export const CLOUDTOP_BOSSES: Boss[] = [
     music: 'baron',
     phases: [
       {
-        armor: 250,
+        armor: 290,
         sprite: 'boss-cloudtop-baron-weathervane',
         move: { y: 262, range: 120, rate: 0.5 },
         spinner: { sprite: 'boss-cloudtop-baron-weathervane-vane', speed: 24 },
@@ -89,7 +89,7 @@ export const CLOUDTOP_BOSSES: Boss[] = [
         ],
       },
       {
-        armor: 285,
+        armor: 330,
         sprite: 'boss-cloudtop-baron-weathervane-attack',
         move: { y: 266, range: 150, rate: 0.7 },
         spinner: { sprite: 'boss-cloudtop-baron-weathervane-vane', speed: 70 },
@@ -102,7 +102,7 @@ export const CLOUDTOP_BOSSES: Boss[] = [
         ],
       },
       {
-        armor: 320,
+        armor: 370,
         sprite: 'boss-cloudtop-baron-weathervane-damaged',
         move: { y: 262, range: 180, rate: 0.9 },
         spinner: { sprite: 'boss-cloudtop-baron-weathervane-vane', speed: -150 },
