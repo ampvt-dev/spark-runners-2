@@ -45,6 +45,8 @@ export interface ImageAsset {
   /** For stretchable UI: how many pixels of border stay un-stretched. */
   nineSlice?: number;
   placeholder: { shape: PlaceholderShape; color: number };
+  /** Until the real art arrives, show this picture with its metal turned to gold (src/systems/goldPlate.ts). */
+  goldFrom?: string;
 }
 
 export interface SoundAsset {

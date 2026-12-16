@@ -16,7 +16,7 @@
 import type Phaser from 'phaser';
 import { PALETTE } from '../data/palette';
 import { canBeHit } from '../systems/groundTargets';
-import { popShots, readyToPop } from '../systems/popcorn';
+import { popShots, readyToPop, secondPop } from '../systems/popcorn';
 import type { Point } from '../systems/motion';
 import { vortexPull } from '../systems/vortex';
 import { zapChain } from '../systems/zap';
@@ -102,7 +102,7 @@ export class NoseTricks {
     this.fx.hitSpark(x, y);
     playSound(this.scene, 'sfx-popcorn');
     for (const shot of popShots(popcorn)) {
-      const little = pool.fire(x, y, shot.vx, shot.vy, { damage: popcorn.damage, texture: popcorn.look ?? POPPED });
+      const little = pool.fire(x, y, shot.vx, shot.vy, { damage: popcorn.damage, texture: popcorn.look ?? POPPED, popcorn: secondPop(popcorn) });
       little?.hits.push(...alreadyHit);
     }
   }

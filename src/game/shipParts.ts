@@ -3,9 +3,10 @@
  * parts a ship flies with. Used for your own ship, and in co-op for your
  * co-pilot's ship.
  */
-import { getNoseCannon, getPowerCore, getShieldCore, getTailGun, getWingbot } from '../data/registry';
+import { getPowerCore, getShieldCore, getTailGun, getWingbot } from '../data/registry';
 import type { Loadout } from '../systems/save';
 import type { ShipLook } from '../systems/shipLook';
+import { noseOf } from '../systems/evolution';
 import { noseWithGizmos, tailWithGizmos } from '../systems/gizmos';
 import { pieceFrom, shipOf } from '../systems/workshop';
 import type { ShipParts } from './objects/Player';
@@ -16,7 +17,7 @@ export function shipPartsFor(loadout: Loadout, look: ShipLook, shieldBonus: numb
     wingsFrom: pieceFrom(loadout, 'wings'),
     engineFrom: pieceFrom(loadout, 'engine'),
     look,
-    nose: noseWithGizmos(getNoseCannon(loadout.nose), loadout.noseGizmos),
+    nose: noseWithGizmos(noseOf(loadout), loadout.noseGizmos),
     noseLevel: loadout.noseLevel,
     tail: loadout.tail ? tailWithGizmos(getTailGun(loadout.tail), loadout.tailGizmos) : null,
     tailLevel: loadout.tailLevel,

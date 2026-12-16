@@ -9,7 +9,8 @@
  */
 import { DIFFICULTY, type DifficultyId } from '../data/difficulty';
 import { shipCost } from '../systems/hangar';
-import { shipLook, shipValue, type ShipLook } from '../systems/shipLook';
+import { isMastered } from '../systems/evolution';
+import { MASTERED_LOOK, shipLook, shipValue, type ShipLook } from '../systems/shipLook';
 import { GAME1_SAVE_KEY } from '../systems/keepsakes';
 import { loadSave, newProfile, writeSave, type KeyValueStore, type LoadStatus, type Profile, type SaveFile } from '../systems/save';
 
@@ -92,7 +93,8 @@ export function shipValueOf(profile: Profile): number {
   return shipValue(shipCost(profile.loadout, profile.difficulty), DIFFICULTY[profile.difficulty].priceMult);
 }
 
-/** This pilot's ship look, 1 (junky) to 4 (high-tech). */
+/** This pilot's ship look, 1 (junky) to 4 (high-tech), or 5 if they've mastered this ship. */
 export function shipLookOf(profile: Profile): ShipLook {
+  if (isMastered(profile, profile.loadout.hull)) return MASTERED_LOOK;
   return shipLook(shipValueOf(profile));
 }

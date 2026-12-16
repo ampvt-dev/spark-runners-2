@@ -16,7 +16,8 @@ import { GAME_W, GAME_H, setupCamera } from '../config/display';
 import { PAINTS } from '../data/cosmetics';
 import { DROID_NAME } from '../data/names';
 import { PALETTE } from '../data/palette';
-import { getHull, getNoseCannon, getPowerCore } from '../data/registry';
+import { getHull, getPowerCore } from '../data/registry';
+import { noseOf } from '../systems/evolution';
 import { playSound } from '../game/audio';
 import { music } from '../game/music';
 import { activeProfile, commit } from '../game/session';
@@ -126,7 +127,7 @@ export class SupernovaScene extends Phaser.Scene {
       {
         hull: getHull(LEGEND_HULL),
         look: 3,
-        nose: getNoseCannon(profile.loadout.nose),
+        nose: noseOf(profile.loadout),
         tail: null,
         power: getPowerCore(profile.loadout.power),
         paint: PAINTS.find((p) => p.id === GOLD_PAINT),

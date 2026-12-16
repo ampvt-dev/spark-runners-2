@@ -22,10 +22,11 @@
  * No Phaser here, so tests/power.test.ts can check every rule.
  */
 import { DIFFICULTY, type DifficultyId } from '../data/difficulty';
-import { getLevel, getNoseCannon, getPowerCore, getShieldCore, getTailGun, getWingbot } from '../data/registry';
+import { getLevel, getPowerCore, getShieldCore, getTailGun, getWingbot } from '../data/registry';
 import { START_TIER, SUPERNOVA_TIER, worldTier } from '../data/tiers';
 import type { Hull, Item, NoseCannon, PowerCore, ShieldCore, TailGun, WingBehavior, Wingbot } from '../data/types';
 import { gunDrain, readMeter, type MeterReading } from './energy';
+import { noseOf } from './evolution';
 import { noseWithGizmos, tailWithGizmos } from './gizmos';
 import { shipOf } from './workshop';
 import { type Loadout, newProfile } from './save';
@@ -123,7 +124,7 @@ export function partsOf(l: Loadout): PowerParts {
   if (l.wingR) wings.push(getWingbot(l.wingR));
   return {
     hull: shipOf(l),
-    nose: noseWithGizmos(getNoseCannon(l.nose), l.noseGizmos),
+    nose: noseWithGizmos(noseOf(l), l.noseGizmos),
     noseLevel: l.noseLevel,
     tail: l.tail ? tailWithGizmos(getTailGun(l.tail), l.tailGizmos) : null,
     tailLevel: l.tailLevel,

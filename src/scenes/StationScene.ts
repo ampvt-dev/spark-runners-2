@@ -15,7 +15,6 @@ import Phaser from 'phaser';
 import { GAME_W, setupCamera } from '../config/display';
 import { SONGS } from '../data/music';
 import { avatarPortrait } from '../data/names';
-import { NIGHT_LOGS } from '../data/nightLogs';
 import { PALETTE } from '../data/palette';
 import { SNACK_JOKES, STATION_ROOMS, type RoomJob, type StationRoom } from '../data/station';
 import { LEVELS, STORY, WORLDS } from '../data/worlds';
@@ -25,7 +24,7 @@ import { music } from '../game/music';
 import { activeProfile } from '../game/session';
 import { pinBottom, pinTop, spread, type MenuLayout } from '../systems/screenLayout';
 import type { Profile } from '../systems/save';
-import { doorLine, helloId, isLit, moviesFor, newRooms, nextRoom, radioSongs, starCount, trophies } from '../systems/station';
+import { doorLine, helloId, isLit, moviesFor, newRooms, nextRoom, radioSongs, starCount } from '../systems/station';
 import { DroidTips } from '../ui/DroidTips';
 import { fullScreenPicture } from '../ui/screenFill';
 import { addText, box, Button, coverScreen, fitImage, touchArea } from '../ui/widgets';
@@ -55,7 +54,7 @@ export class StationScene extends Phaser.Scene {
   private m!: MenuLayout;
   private tips!: DroidTips;
   private songAt = 0;
-  private panel: Phaser.GameObjects.GameObject[] = []; // the Movie Room's or Trophy Room's window, when it's open
+  private panel: Phaser.GameObjects.GameObject[] = []; // the Movie Room's window, when it's open
 
   constructor() {
     super('Station');
@@ -216,7 +215,7 @@ export class StationScene extends Phaser.Scene {
         this.movies();
         return;
       case 'trophies':
-        this.trophyShelf();
+        this.scene.start('StickerBook');
         return;
       case 'bedroom':
         this.tips.say('Shh. The shelf is waiting for somebody small.', { mood: 'neutral' });
@@ -275,22 +274,6 @@ export class StationScene extends Phaser.Scene {
     const keep = this.window('Movie Room');
     reels.forEach((reel, i) => {
       keep(new Button(this, GAME_W / 2, spread(this.m, 190 + i * 88), reel.chapter, () => replayStory(this, reel.scenes, 'Station'), { width: 560, height: 74, size: 26 }).container);
-    });
-  }
-
-  /** The Trophy Room: how much of everything you've found. */
-  private trophyShelf(): void {
-    const keep = this.window('Trophy Room');
-    const secrets = LEVELS.flatMap((l) => (l.secrets ?? []).map((s) => s.id));
-    trophies(this.profile, WORLDS, LEVELS, NIGHT_LOGS.map((l) => l.id), secrets).forEach((t, i) => {
-      const y = spread(this.m, 230 + i * 120);
-      const all = t.got >= t.of;
-      keep(box(this, GAME_W / 2, y, 560, 100, all ? PALETTE.supernovaGold : 0x56608c));
-      keep(addText(this, GAME_W / 2 - 250, y - 16, t.name, 28).setOrigin(0, 0.5));
-      keep(addText(this, GAME_W / 2 + 250, y - 16, all ? 'ALL of them!' : `${t.got} of ${t.of}`, 26, all ? '#FFD277' : '#F4ECD8').setOrigin(1, 0.5));
-      const bar = keep(this.add.graphics());
-      bar.fillStyle(PALETTE.outline, 1).fillRoundedRect(GAME_W / 2 - 252, y + 14, 504, 20, 10);
-      if (t.got > 0) bar.fillStyle(PALETTE.supernovaGold, 1).fillRoundedRect(GAME_W / 2 - 248, y + 18, Math.max(14, 496 * (t.got / t.of)), 12, 6);
     });
   }
 }

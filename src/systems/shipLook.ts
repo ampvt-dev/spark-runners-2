@@ -4,10 +4,14 @@
  * We add up the scrap value of everything bolted onto the ship (parts and
  * power levels). Cadet prices are lower, so we count at Ace prices to be fair.
  * Then the value picks one of 4 looks, from junky (1) to high-tech (4).
+ *
+ * The fifth look can't be bought: scrap 500 robots with a ship to master it.
  */
 import { SHIP_LOOK_STEPS } from '../config/tuning';
 
-export type ShipLook = 1 | 2 | 3 | 4;
+export type ShipLook = 1 | 2 | 3 | 4 | 5;
+/** Look 5 isn't about parts: it's for a ship you've mastered (src/systems/evolution.ts). */
+export const MASTERED_LOOK = 5;
 
 /** The scrap value of the ship's parts, at Ace prices. `paid` is what they cost (shipCost in src/systems/hangar.ts). */
 export function shipValue(paid: Record<string, number>, priceMult: number): number {
@@ -35,5 +39,8 @@ export function nextLookAt(value: number): number | null {
  * so a new look always shows, even before its art arrives.
  */
 export function lookSprite(sprites: string[], look: ShipLook): string {
-  return sprites[look - 1];
+  return look === MASTERED_LOOK ? masteredSprite(sprites) : sprites[look - 1];
 }
+
+/** A mastered ship's own picture: 'hull-zipwing-4' → 'hull-zipwing-5'. */
+export const masteredSprite = (sprites: string[]): string => sprites[3].replace(/4$/, String(MASTERED_LOOK));

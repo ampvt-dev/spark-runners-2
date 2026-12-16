@@ -49,7 +49,7 @@ import { WingbotHelper } from './WingbotHelper';
 
 export interface ShipParts {
   hull: Hull;
-  look: ShipLook; // 1–4: how cool the ship looks (src/systems/shipLook.ts)
+  look: ShipLook; // 1–5: how cool the ship looks (src/systems/shipLook.ts)
   nose: NoseCannon;
   noseLevel: number; // 1–11
   tail: TailGun | null;

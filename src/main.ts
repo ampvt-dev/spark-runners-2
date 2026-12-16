@@ -24,6 +24,7 @@ import { PlayTimeScene } from './scenes/PlayTimeScene';
 import { SaveCodeScene } from './scenes/SaveCodeScene';
 import { CoopScene } from './scenes/CoopScene';
 import { NightLogsScene } from './scenes/NightLogsScene';
+import { StickerBookScene } from './scenes/StickerBookScene';
 import { StationScene } from './scenes/StationScene';
 import { GalaxyScene } from './scenes/GalaxyScene';
 import { CreditsScene } from './scenes/CreditsScene';
@@ -69,6 +70,7 @@ const game = new Phaser.Game({
     SaveCodeScene,
     CoopScene,
     NightLogsScene,
+    StickerBookScene,
     StationScene,
     GalaxyScene,
     LevelScene,

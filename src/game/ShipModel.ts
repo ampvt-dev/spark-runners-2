@@ -56,7 +56,7 @@ export interface ShipModelParts {
 }
 
 /** How big the engine flame is for each look. */
-const FLAME_SIZE = [1, 1.12, 1.3, 1.5];
+const FLAME_SIZE = [1, 1.12, 1.3, 1.5, 1.6];
 /** Where the gun pictures sit, from the ship's center. */
 const NOSE_MOUNT_BACK = 10; // this far behind the muzzle
 const TAIL_MOUNT_Y = 22;
@@ -120,9 +120,9 @@ export class ShipModel {
 
     // Looks 3 and 4: a soft glow of energy around the ship
     if (parts.look >= 3) {
-      const color = parts.look === 4 ? 0xffe08a : 0x43edff;
+      const color = parts.look >= 4 ? 0xffe08a : 0x43edff;
       this.glow = scene.add.image(x, y, 'px-glow').setDepth(d - 1).setBlendMode(Phaser.BlendModes.ADD).setTint(color);
-      this.glow.setScale((parts.look === 4 ? 1.6 : 1.3) * size).setAlpha(0.35);
+      this.glow.setScale((parts.look >= 4 ? 1.6 : 1.3) * size).setAlpha(0.35);
     }
 
     // The engine flame hangs from the bottom of the engine, in the Power Core's color
@@ -185,8 +185,8 @@ export class ShipModel {
         speedX: { min: -20, max: 20 },
         scale: { start: (trailTint(engine.id) ? 0.5 : 0.18) * size, end: 0 },
         alpha: { start: 0.8, end: 0 },
-        lifespan: parts.look === 4 ? 500 : 350,
-        frequency: (parts.look === 4 ? 25 : 45) * (trailTint(engine.id) ? 1.8 : 1),
+        lifespan: parts.look >= 4 ? 500 : 350,
+        frequency: (parts.look >= 4 ? 25 : 45) * (trailTint(engine.id) ? 1.8 : 1),
         rotate: { min: -25, max: 25 },
         tint: trailTint(engine.id) ?? [parts.power.flame, 0xffffff],
         blendMode: trailTint(engine.id) ? 'NORMAL' : 'ADD',

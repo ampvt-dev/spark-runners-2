@@ -48,6 +48,7 @@ import { KIT, repairPieces } from './workshop';
 import { secretSaveOrder } from './secrets';
 import { repairLostStars, starLevels } from './lostStars';
 import { repairPlating } from './plating';
+import { MASTER_ROBOTS, masteredHulls, repairEvolution } from './evolution';
 import { getItem } from '../data/registry';
 import { FIRST_LEVEL, newProfile, type Loadout, type Profile, type Progress } from './save';
 import { MAX_STARS, starsCleared } from './stars';
@@ -76,8 +77,9 @@ import { supernovaOpenExtras } from './supernova';
  *     wings and engine, gizmos, buddies, and how many levels each ship and
  *     buddy has flown. See writeWorkshop below. A pilot who hasn't cleared
  *     a level or changed anything there only adds 1 bit.
- *     Then plating and Lost Stars (see writeHome below). Version 5 hadn't
- *     shipped yet when they were added, so they're part of it. 1 bit if there are none.
+ *     Then plating, Lost Stars, evolved cannons and mastered ships (see
+ *     writeHome below). Version 5 hadn't shipped yet when they were added, so
+ *     they're part of it. 1 bit if there are none.
  */
 export const CODE_VERSION = 5;
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -321,6 +323,7 @@ function fillInTheRest(p: Profile): void {
   repairGizmos(p);
   repairFlights(p);
   repairPlating(p);
+  repairEvolution(p);
   for (const progress of [p.campaign, sn]) repairLostStars(progress, starLevels(WORLDS, LEVELS));
 }
 
@@ -578,27 +581,35 @@ function readWorkshop(r: BitReader, p: Profile): void {
   }
 }
 
-// --- Version 5: plating and Lost Stars ---------------------------------------------------------
+// --- Version 5: plating, Lost Stars, evolved cannons and mastered ships ---------------------------------------------------------
 
 /**
  *   1 bit    anything to say?   ...and only if there is:
  *   4 bits   how many platings are bought (src/data/platings.ts)
  *   flags    the levels whose Lost Star is home (7-bit count), in the campaign
  *            and then, only if it's unlocked, the same for Supernova
+ *   flags    the Nose Cannons that have evolved (5-bit count)
+ *   flags    the ships that are mastered (5-bit count)
+ * How many robots you've scrapped with the others isn't kept: they start again.
  */
 function writeHome(out: BitWriter, p: Profile): void {
   const lists = starLists(p).map((progress) => progress.lostStars ?? []);
-  const anything = p.loadout.plating > 0 || lists.some((list) => list.length > 0);
+  const mastered = masteredHulls(p);
+  const anything = p.loadout.plating > 0 || [...lists, p.loadout.evolved, mastered].some((list) => list.length > 0);
   out.write(anything ? 1 : 0, 1);
   if (!anything) return;
   out.write(range(p.loadout.plating, 0, 15), 4);
   for (const list of lists) writeFlags(out, CATALOG.levels, list, 7);
+  writeFlags(out, CATALOG.noses, p.loadout.evolved, 5);
+  writeFlags(out, CATALOG.hulls, mastered, 5);
 }
 
 function readHome(r: BitReader, p: Profile): void {
   if (r.read(1) === 0) return;
   p.loadout.plating = r.read(4);
   for (const progress of starLists(p)) progress.lostStars = readFlags(r, CATALOG.levels, 7);
+  p.loadout.evolved = readFlags(r, CATALOG.noses, 5);
+  for (const id of readFlags(r, CATALOG.hulls, 5)) p.robotsBy[id] = MASTER_ROBOTS;
 }
 
 // --- Little helpers ------------------------------------------------------------------

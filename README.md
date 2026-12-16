@@ -45,6 +45,9 @@ Open http://localhost:5173 on this computer.
 - **The Spark Station** (`src/data/station.ts`): a dollhouse in space with ten dark rooms. Every few stars light up another one, and each room does something (tap them!).
 - **Weak spots:** a little icon shows which robots hate fire, frost or zaps. The **Snowball Cannon** and **Ember Spitter** are made for it.
 - **Plating** (the Workshop's Ship tab): tougher armor for every ship you own, so your favorite never gets left behind.
+- **Weapon evolution** (`src/data/evolutions.ts`): get a Nose Cannon to power 11 *and* scrap 300 robots with it, and a gold EVOLVE! button shows in the Hangar. It gets a new name, a new look, 25% more damage and one more trick. All 18 have one: the Popcorn Popper becomes the Kettle Corn Cannon, and every pop pops again.
+- **Mastered ships:** scrap 500 robots with one ship and it goes golden for good (a fifth ship look).
+- **The Sticker Book** (the Spark Station's Trophy Room): worlds, bosses, paints, evolved cannons, mastered ships and buddies, all on pages. Ones you don't have yet are dark shapes with how close you are.
 - **Dot's Night-Light Logs** 1 to 6, hidden in the levels.
 
 **New in preview 3 (the Workshop):** tap **Workshop** in the Hangar, left of the Hull.
@@ -95,7 +98,7 @@ The code changes as the pilot plays, so copy a fresh one now and then. It gets a
 
 **Spark Runners 2 codes** use the same layout as game 1's version 4 codes, but their checksum starts from a different number, so a code always says which game made it. A game 1 code typed into Restore brings the pilot over with their keepsakes (above) instead of loading game 1's parts.
 
-Codes keep the pilot's name and picture, Cadet or Ace, scrap, the ship and garage with each gun's power level, cleared levels, secrets, Lost Stars, Night-Light Logs, plating, paint and stickers (bought, earned and keepsakes), Star levels, and the Workshop (Spark Burst, wings, engine, gizmos, buddies and how much they've grown). A pilot with nothing special in the garage and no Star levels only adds a bit or two. The counts behind earned paints and stickers (robots, scrap, close calls...) aren't in codes, so a restored pilot's counts start from what their earned paints and stickers prove, and nothing earned is lost. The restore screen takes up to 160 letters.
+Codes keep the pilot's name and picture, Cadet or Ace, scrap, the ship and garage with each gun's power level, cleared levels, secrets, Lost Stars, Night-Light Logs, plating, paint and stickers (bought, earned and keepsakes), Star levels, and the Workshop (Spark Burst, wings, engine, gizmos, buddies and how much they've grown), evolved Nose Cannons and mastered ships. A pilot with nothing special in the garage and no Star levels only adds a bit or two. The counts behind earned paints and stickers (robots, scrap, close calls...) aren't in codes, so a restored pilot's counts start from what their earned paints and stickers prove, and nothing earned is lost. The restore screen takes up to 160 letters.
 
 ## For grown-ups: play time
 
@@ -194,7 +197,7 @@ Files already at the right size can go straight into `public/assets/` instead. A
 | `relay/` | The co-op relay server (a Cloudflare Worker). Its own README says how to deploy and test it |
 | `src/systems/` | Pure game rules with no Phaser, covered by the tests: saving, **save codes** (`saveCode.ts`), **secrets** (`secrets.ts`), energy, scrap, the shop, unlocks, ship looks, paint and stickers (`cosmetics.ts`, `paintMask.ts`), graphics settings, **play time** (`playTime.ts`: break reminders, daily limits, the grown-up question), story rules, music notes, formations, paths, the level timeline |
 | `src/game/` | Things that live in the game world: the ship (`ShipModel.ts`), robots, bosses, bullets, effects, scenery layers and lights, the music player, and the code-drawn placeholder art |
-| `src/scenes/` | One file per screen: title, pilots, hangar, missions, story, level, pause, settings, the galaxy map (`GalaxyScene.ts`), the co-op lobby (`CoopScene.ts`), Dot's logs (`NightLogsScene.ts`), the Spark Station (`StationScene.ts`), the Workshop (`Workshop.ts`), the Paint Shop (`PaintShop.ts`), the grown-ups area (`ParentsScene.ts`), its code keyboard (`SaveCodeScene.ts`) and play time (`PlayTimeScene.ts`)... |
+| `src/scenes/` | One file per screen: title, pilots, hangar, missions, story, level, pause, settings, the galaxy map (`GalaxyScene.ts`), the co-op lobby (`CoopScene.ts`), Dot's logs (`NightLogsScene.ts`), the Spark Station (`StationScene.ts`), the Sticker Book (`StickerBookScene.ts`), the Workshop (`Workshop.ts`), the Paint Shop (`PaintShop.ts`), the grown-ups area (`ParentsScene.ts`), its code keyboard (`SaveCodeScene.ts`) and play time (`PlayTimeScene.ts`)... |
 | `src/ui/` | The cockpit dashboard, droid tips, buttons and text |
 | `public/assets/` | The designer's art and sounds |
 | `design/` | Design reviews and feedback for the designer, plus notes on each world (`design/notes/`) |

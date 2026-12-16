@@ -27,6 +27,7 @@ import { repairStars } from './stars';
 import { repairLostStars, starLevels } from './lostStars';
 import { repairPlating } from './plating';
 import { newPlayStats, repairMilestones, type PlayStats } from './milestones';
+import { repairEvolution } from './evolution';
 import { repairGizmos } from './gizmos';
 import { repairFlights } from './wingmates';
 import { repairPieces } from './workshop';
@@ -64,6 +65,7 @@ export interface Loadout {
   tailGizmos: string[]; // and the Tail Gun's
   mate: string | null; // the buddy flying with us
   plating: number; // how many platings we've bought: tougher armor for every ship (src/systems/plating.ts)
+  evolved: string[]; // the Nose Cannons that have evolved (src/systems/evolution.ts)
 }
 
 export interface Checkpoint {
@@ -104,6 +106,7 @@ export interface Profile {
   shopSeen: string[]; // parts this pilot has already seen in the shop (the rest get a NEW badge)
   storySeen: string[]; // story scenes this pilot has watched (each plays once; Missions can replay them)
   flights: Record<string, number>; // levels cleared with each ship and each buddy, by id (src/systems/wingmates.ts)
+  robotsBy: Record<string, number>; // robots scrapped with each Nose Cannon and each ship, by id (src/systems/evolution.ts)
   stats: PlayStats; // counts over all play: robots, scrap, close calls... (src/systems/milestones.ts)
   playTime: PlayTime; // today's play and the daily limit (on this iPad only, never in save codes; see playTime.ts)
   endless: EndlessRecord; // Endless mode: best score and leaderboard callsign (on this iPad only, never in save codes; see endless.ts)
@@ -152,6 +155,7 @@ export function newProfile(slot: 1 | 2, name: string, avatar: string, difficulty
     tailGizmos: [],
     mate: null,
     plating: 0,
+    evolved: [],
   };
   return {
     slot,
@@ -170,6 +174,7 @@ export function newProfile(slot: 1 | 2, name: string, avatar: string, difficulty
     shopSeen: [],
     storySeen: [],
     flights: {},
+    robotsBy: {},
     stats: newPlayStats(),
     playTime: newPlayTime(),
     endless: newEndlessRecord(),
@@ -245,6 +250,7 @@ function repairProfile(raw: unknown, slot: 1 | 2): Profile | null {
   repairLostStars(profile.campaign, starLevels(WORLDS, LEVELS));
   repairLostStars(profile.supernova, starLevels(WORLDS, LEVELS));
   repairPlating(profile);
+  repairEvolution(profile);
   // Only pages that are really in Dot's diary (an early version kept game 1's Memory Chips here)
   for (const p of [profile.campaign, profile.supernova]) p.memoryChips = p.memoryChips.filter((id) => NIGHT_LOGS.some((l) => l.id === id));
   repairMilestones(profile); // and hands out paints and stickers already earned

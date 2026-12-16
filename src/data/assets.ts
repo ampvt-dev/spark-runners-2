@@ -18,6 +18,11 @@
  *   1 = M1–M2 (first playable)       2 = M3–M4 (Hangar + Rustfall complete)
  *   3 = M5 (story + galaxy map)      4 = M6 (worlds 2–6)       5 = M7 (Supernova)
  */
+import { evolvedArt } from '../systems/evolution';
+import { masteredSprite } from '../systems/shipLook';
+import { EVOLUTIONS } from './evolutions';
+import { HULLS } from './hulls';
+import { NOSE_CANNONS } from './noseCannons';
 import { PALETTE, WORLD_ACCENT } from './palette';
 import {
   type Asset,
@@ -744,7 +749,37 @@ const sounds = [
 
 // Rustfall's art came first, so it lives above with the shared art. Newer worlds
 // keep their own list in their folder (e.g. src/data/worlds/rustfall/assets.ts).
-export const ASSETS: Asset[] = [...priority1, ...priority2, ...newWeapons, ...priority3, ...sounds, ...WORLD_ASSETS];
+const bought: Asset[] = [...priority1, ...priority2, ...newWeapons, ...priority3, ...sounds, ...WORLD_ASSETS];
+
+/**
+ * The same picture, gone gold: an evolved cannon's, or a mastered ship's. It has
+ * the old picture's size and place on screen, and until the real art arrives the
+ * game gold-plates the old picture (src/systems/goldPlate.ts).
+ */
+function goldVersion(from: string, key: string, group: string, desc: string, maker: Maker = 'designer'): ImageAsset {
+  const old = bought.find((a): a is ImageAsset => a.kind === 'image' && a.key === from);
+  if (!old) throw new Error(`No picture called "${from}" to make "${key}" from`);
+  return { ...old, key, file: old.file.replace(`${from}.png`, `${key}.png`), group, priority: 4, maker, desc, goldFrom: from };
+}
+
+/** Each evolved Nose Cannon: its shop icon, the gun on the ship's nose, and its shot (src/data/evolutions.ts). */
+const evolvedCannons: ImageAsset[] = EVOLUTIONS.flatMap((e) => {
+  const cannon = NOSE_CANNONS.find((n) => n.id === e.cannon)!;
+  const group = 'Evolved Nose Cannons (an edit of the old picture, grown up and golden)';
+  const gold = (from: string, desc: string, maker?: Maker) => goldVersion(from, evolvedArt(from), group, desc, maker);
+  return [
+    gold(cannon.icon, `"${e.name}", what the ${cannon.name} evolves into: ${e.look}. Start from ${cannon.icon}, keep its colors, and add warm gold #F0B63A trim. Bigger and prouder, but clearly the same gun. ${ICON_USE}`),
+    ...(cannon.mount ? [gold(cannon.mount, `"${e.name}", bolted onto the nose: a tiny, simple version of its icon (${e.look}), pointing UP. Same canvas, size and center as ${cannon.mount}.`)] : []),
+    ...(e.plain ? [] : [gold(cannon.shotSprite, `"${e.name}" shot: ${cannon.shotSprite} with a gold middle. Keep its cyan rim.`, 'code')]),
+  ];
+});
+
+/** Each ship's fifth look, for scrapping 500 robots with it. */
+const masteredShips: ImageAsset[] = HULLS.map((h) =>
+  goldVersion(h.sprites[3], masteredSprite(h.sprites), 'Mastered ships (look 5)',
+    `${h.name}, LOOK 5 "Mastered": an edit of ${h.sprites[3]} on the same canvas and center. All its bare metal is gold #F0B63A now, with little wing medals and a proud crest on the nose. Keep the amber enamel #F6A436 exactly where it was: that's the part kids paint.`));
+
+export const ASSETS: Asset[] = [...bought, ...evolvedCannons, ...masteredShips];
 
 /** Finds an asset by key. Throws if the key is misspelled, so typos are caught early. */
 export function getAsset(key: string): Asset {

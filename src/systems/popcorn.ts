@@ -16,6 +16,13 @@ export function popAngles(count: number, spread: number): number[] {
   return Array.from({ length: count }, (_, i) => -spread + i * step);
 }
 
+/**
+ * A Kettle Corn Cannon's kernels pop TWICE: each little shot pops again, into two
+ * littler ones that do half as much. Returns nothing for an ordinary pop.
+ */
+export const secondPop = (pop: PopStats): PopStats | undefined =>
+  pop.twice ? { after: 0.2, count: 2, spread: 24, speed: pop.speed, damage: pop.damage / 2, look: pop.look } : undefined;
+
 /** Is it time for this kernel to pop by itself? */
 export const readyToPop = (age: number, pop: PopStats) => age >= pop.after;
 

@@ -62,7 +62,7 @@ import Phaser from 'phaser';
 import { GAME_W, GAME_H, GRAPHICS, setupLevelCamera } from '../config/display';
 import * as T from '../config/tuning';
 import { type Difficulty, type DifficultyId } from '../data/difficulty';
-import { getBoss, getEnemy, getHull, getLevel, getNoseCannon, getScenery, getTailGun, getWingbot } from '../data/registry';
+import { getBoss, getEnemy, getHull, getLevel, getScenery, getTailGun, getWingbot } from '../data/registry';
 import type { BossAttack, Level, PickupKind, Wave } from '../data/types';
 import { addArt, displaySize, loadBigArt, tex } from '../game/art';
 import { playSound } from '../game/audio';
@@ -129,6 +129,7 @@ import { SparkBursts } from '../game/SparkBursts';
 import { Buddies } from '../game/WingmateBuddy';
 import { findWingmate } from '../data/wingmates';
 import { activeMateLevel } from '../systems/wingmates';
+import { noseOf } from '../systems/evolution';
 import { countRun } from '../systems/milestones';
 import { SHIP_MOVES } from '../data/shipMoves';
 import { GROUND_TARGETS } from '../data/worlds';
@@ -461,7 +462,7 @@ export class LevelScene extends Phaser.Scene {
 
   private createHud(): void {
     const { loadout } = this.profile;
-    const nose = getNoseCannon(loadout.nose);
+    const nose = noseOf(loadout);
     const tail = loadout.tail ? getTailGun(loadout.tail) : null;
     const moveId = getHull(loadout.hull).move;
     const move = moveId ? SHIP_MOVES[moveId] : null;

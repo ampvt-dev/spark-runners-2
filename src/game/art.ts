@@ -21,6 +21,7 @@ import { ASSETS, type ImageAsset } from '../data/assets';
 import { GAME_W, GAME_H } from '../config/display';
 import { drawPlaceholder } from './placeholders';
 import { BigArtKeeper } from '../systems/bigArt';
+import { goldPlate } from '../systems/goldPlate';
 
 const present = new Set(presentFiles);
 const images = new Map<string, ImageAsset>();
@@ -110,9 +111,24 @@ export function tex(scene: Phaser.Scene, key: string): string {
       console.warn(`Big picture "${key}" wasn't loaded. Add it to loadBigArt() in the ${scene.sys.settings.key} screen's preload().`);
       standIns.add(key);
     }
-    drawPlaceholder(scene, asset);
+    if (!asset.goldFrom || !drawGoldPlated(scene, asset.goldFrom, key)) drawPlaceholder(scene, asset);
   }
   return key;
+}
+
+/** Draws picture `from` again as `key`, with its bare metal turned to gold. Returns false if it can't. */
+function drawGoldPlated(scene: Phaser.Scene, from: string, key: string): boolean {
+  const source = scene.textures.get(tex(scene, from)).getSourceImage();
+  if (!(source instanceof HTMLImageElement || source instanceof HTMLCanvasElement)) return false;
+  const canvas = scene.textures.createCanvas(key, source.width, source.height);
+  if (!canvas) return false;
+  const ctx = canvas.getContext();
+  ctx.drawImage(source, 0, 0);
+  const dots = ctx.getImageData(0, 0, source.width, source.height);
+  goldPlate(dots.data);
+  ctx.putImageData(dots, 0, 0);
+  canvas.refresh();
+  return true;
 }
 
 /** How big `key` should look on screen, in game units. */

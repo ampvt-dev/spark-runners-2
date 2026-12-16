@@ -30,7 +30,7 @@ import { DIFFICULTY } from '../data/difficulty';
 import { itemsFor } from '../data/items';
 import { avatarPortrait } from '../data/names';
 import { PALETTE } from '../data/palette';
-import { getItem, getLevel, getNoseCannon, getTailGun, getWingbot } from '../data/registry';
+import { getItem, getLevel, getTailGun, getWingbot } from '../data/registry';
 import type { Item, PoweredWeapon, WeaponStats } from '../data/types';
 import { findWingmate } from '../data/wingmates';
 import { shipPartsFor } from '../game/shipParts';
@@ -46,6 +46,7 @@ import { music } from '../game/music';
 import { activeProfile, commit, game1SaveText, shipLookOf, shipValueOf } from '../game/session';
 import { giveKeepsakes, keepsakeLine, keepsakesFor, readGame1Save } from '../systems/keepsakes';
 import { ShipModel } from '../game/ShipModel';
+import { EVOLVE_POWER, EVOLVE_ROBOTS, MASTER_ROBOTS, asFlown, evolve, isEvolved, isMastered, noseOf, readyToEvolve, robotsWith } from '../systems/evolution';
 import { nextLookAt, shipLook } from '../systems/shipLook';
 import { shopPrice } from '../systems/economy';
 import type { MeterColor, MeterReading } from '../systems/energy';
@@ -74,6 +75,7 @@ import { pinBottom, pinTop, spread, type MenuLayout } from '../systems/screenLay
 import { DroidTips, TIPS } from '../ui/DroidTips';
 import { addText, box, Button, coverScreen, fitImage } from '../ui/widgets';
 import { drawMenuBackground, menuBackgroundArt } from './menuBackground';
+import { showEvolution } from '../ui/EvolveShow';
 import { PaintShop, paintBlob } from './PaintShop';
 import { Workshop } from './Workshop';
 
@@ -119,6 +121,7 @@ const LOOK_QUIPS = [
   'New look! Fewer patches, more pew pew.',
   'Whoa, glowing lines! We look high-tech now!',
   'Top look! Robots will ask for autographs.',
+  'A ship you have MASTERED. Look at all that gold!',
 ];
 const QUIPS = [
   'Shiny! Well... rusty-shiny.',
@@ -343,10 +346,10 @@ export class HangarScene extends Phaser.Scene {
   }
 
   /** A gold NEW badge that pulses, on a tile. */
-  private newBadge(tile: Phaser.GameObjects.Container, x: number, y: number): void {
+  private newBadge(tile: Phaser.GameObjects.Container, x: number, y: number, says = 'NEW'): void {
     const bg = this.add.graphics().fillStyle(PALETTE.outline, 1).fillRoundedRect(-33, -15, 66, 30, 10);
     bg.fillStyle(PALETTE.supernovaGold, 1).fillRoundedRect(-30, -12, 60, 24, 8);
-    const word = addText(this, 0, 0, 'NEW', 18);
+    const word = addText(this, 0, 0, says, 18);
     if (word.width > 50) word.setScale(50 / word.width); // (a phone's letters are bigger)
     const badge = this.add.container(x, y, [bg, word]);
     tile.add(badge);
@@ -394,33 +397,36 @@ export class HangarScene extends Phaser.Scene {
     const hasPower = (slot === 'nose' || slot === 'tail') && !!id;
     const powerBelow = hasPower && isSmallScreen();
     const nameY = powerBelow ? top + 34 : top + 32 + (h - 86) / 2;
-    tile.add(addText(this, -w / 2 + 84, nameY, id ? getItem(id).name : 'Empty', 26, id ? '#FFFFFF' : '#7F88AE').setOrigin(0, 0.5));
+    tile.add(addText(this, -w / 2 + 84, nameY, id ? asFlown(p.loadout, getItem(id)).name : 'Empty', 26, id ? '#FFFFFF' : '#7F88AE').setOrigin(0, 0.5));
     if (hasPower) {
       const power = `Power ${p.loadout[slot === 'nose' ? 'noseLevel' : 'tailLevel']}`;
       if (powerBelow) tile.add(addText(this, -w / 2 + 84, nameY + 34, power, 18, '#8FF3FF').setOrigin(0, 0.5));
       else tile.add(addText(this, w / 2 - 18, top, power, 18, '#8FF3FF').setOrigin(1, 0.5));
     }
-    if (this.hasNew(slot)) this.newBadge(tile, w / 2 - 44, h / 2 - 23);
+    if (slot === 'nose' && readyToEvolve(p)) this.newBadge(tile, w / 2 - 44, h / 2 - 23, 'EVOLVE');
+    else if (this.hasNew(slot)) this.newBadge(tile, w / 2 - 44, h / 2 - 23);
     this.tapTile(tile, w, h, () => this.openShop(slot));
   }
 
-  /** "Ship look ★★☆☆": how cool the ship looks, and how much more it needs for the next look. */
+  /** "Ship look ★★☆☆☆": how cool the ship looks, and what it needs for the next look. The fifth star is for mastering it. */
   private lookMeter(keep: <T extends Phaser.GameObjects.GameObject>(o: T) => T): void {
     const p = this.profile;
     const value = shipValueOf(p);
     const look = shipLook(value);
     const next = nextLookAt(value);
+    const mastered = isMastered(p, p.loadout.hull);
     const y = pinTop(this.m, 112);
     const label = keep(addText(this, 40, y, 'Ship look', 20, '#F4ECD8').setOrigin(0, 0.5));
     // On a phone the words are bigger, so the stars start just after the label and the hint wraps
     const phone = isSmallScreen();
     const starsX = phone ? 40 + label.width + 26 : 150;
-    for (let i = 0; i < 4; i++) {
-      keep(this.add.star(starsX + i * 30, y, 5, 6, 13, i < look ? PALETTE.supernovaGold : 0x2c365c).setStrokeStyle(3, PALETTE.outline));
+    for (let i = 0; i < 5; i++) {
+      keep(this.add.star(starsX + i * 30, y, 5, 6, 13, mastered || i < look ? PALETTE.supernovaGold : 0x2c365c).setStrokeStyle(3, PALETTE.outline));
     }
-    const words = next === null ? 'Top look! Maximum cool.' : `${Math.ceil(((next - value) * this.priceMult) / 5) * 5} more scrap of parts for a cooler look`;
-    const wordsX = starsX + 120;
-    const hint = keep(addText(this, wordsX, y, words, 18, next === null ? '#FFD277' : '#B4BCDD').setOrigin(0, 0.5));
+    const robots = `${robotsWith(p, p.loadout.hull)} / ${MASTER_ROBOTS} robots to master this ship`;
+    const words = mastered ? 'Mastered! Maximum gold.' : next === null ? robots : `${Math.ceil(((next - value) * this.priceMult) / 5) * 5} more scrap of parts for a cooler look`;
+    const wordsX = starsX + 150;
+    const hint = keep(addText(this, wordsX, y, words, 18, mastered ? '#FFD277' : '#B4BCDD').setOrigin(0, 0.5));
     if (phone) hint.setWordWrapWidth(GAME_W - wordsX - 16);
   }
 
@@ -548,7 +554,7 @@ export class HangarScene extends Phaser.Scene {
 
     // Power levels, for the Nose Cannon and Tail Gun
     if ((slot === 'nose' || slot === 'tail') && p.loadout[slot]) {
-      const weapon = slot === 'nose' ? getNoseCannon(p.loadout.nose) : getTailGun(p.loadout.tail!);
+      const weapon = slot === 'nose' ? noseOf(p.loadout) : getTailGun(p.loadout.tail!);
       this.powerSection(slot, weapon, pinTop(this.m, 205), depth, keep);
     }
 
@@ -609,8 +615,12 @@ export class HangarScene extends Phaser.Scene {
     }
     // Power levels belong to the gun, so say so: swapping guns never loses them
     // (short, so it fits on two lines even with the bigger phone letters)
-    const note = addText(this, cx - 330, y + 36, 'Each gun keeps its own power.', 19, '#B4BCDD');
+    const note = addText(this, cx - 330, y + 36, slot === 'nose' ? this.evolveNote(level) : 'Each gun keeps its own power.', 19, '#B4BCDD');
     keep(note.setOrigin(0, 0.5).setAlign('left').setWordWrapWidth(310).setDepth(depth));
+    if (slot === 'nose' && cost === null) {
+      this.evolveButton(cx + 170, y + 36, depth, keep);
+      return y + 70;
+    }
     const buyBtn = new Button(this, cx + 170, y + 36, cost === null ? 'Max power!' : `Power up ${cost}`, () => this.act(buyPowerLevel(p, slot, weapon, this.priceMult)), {
       width: 320,
       height: 58,
@@ -623,8 +633,41 @@ export class HangarScene extends Phaser.Scene {
     return y + 70;
   }
 
-  private itemCard(slot: HangarSlot, item: Item, y: number, depth: number, keep: <T extends Phaser.GameObjects.GameObject>(o: T) => T): void {
+  /** What the Nose Cannon's panel says about evolving (src/systems/evolution.ts). */
+  private evolveNote(level: number): string {
     const p = this.profile;
+    if (isEvolved(p.loadout, p.loadout.nose)) return 'Evolved! It hits harder, and it has a new trick.';
+    if (readyToEvolve(p)) return 'It is wobbling! It wants to EVOLVE!';
+    if (level < EVOLVE_POWER) return `Power ${EVOLVE_POWER} and ${EVOLVE_ROBOTS} robots: then it EVOLVES!`;
+    return `Scrap ${EVOLVE_ROBOTS} robots with it, and it EVOLVES!`;
+  }
+
+  /** At full power: how many robots to go, or the big gold EVOLVE! button. */
+  private evolveButton(x: number, y: number, depth: number, keep: <T extends Phaser.GameObjects.GameObject>(o: T) => T): void {
+    const p = this.profile;
+    const ready = readyToEvolve(p);
+    const label = ready ? 'EVOLVE!' : isEvolved(p.loadout, p.loadout.nose) ? 'Fully evolved!' : `${robotsWith(p, p.loadout.nose)} / ${EVOLVE_ROBOTS} robots`;
+    const button = new Button(this, x, y, label, () => this.evolveNow(), { width: 320, height: 58, size: ready ? 28 : 22, style: 'gold', depth });
+    button.setEnabled(ready !== null);
+    keep(button.container);
+    if (ready) this.tweens.add({ targets: button.container, scale: 1.06, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }
+
+  private evolveNow(): void {
+    const p = this.profile;
+    const cannon = noseOf(p.loadout);
+    const evolution = readyToEvolve(p);
+    if (!evolution || !evolve(p)) return;
+    commit(); // saved first, so closing the game now can't lose it
+    showEvolution(this, cannon, evolution, () => {
+      this.drawShop();
+      this.tips.say('It grew up! I am not crying. I have a leak.', { mood: 'happy' });
+    });
+  }
+
+  private itemCard(slot: HangarSlot, part: Item, y: number, depth: number, keep: <T extends Phaser.GameObjects.GameObject>(o: T) => T): void {
+    const p = this.profile;
+    const item = asFlown(p.loadout, part); // (an evolved cannon shows its new name and picture)
     const cx = GAME_W / 2;
     const w = 700;
     const look = this.card;

@@ -30,7 +30,7 @@ import { ITEMS } from '../data/items';
 import type { Wingmate } from '../data/wingmates';
 import { countFlight, flightsWith, mateLevel } from '../systems/wingmates';
 import { kitUnlockedBy } from '../systems/workshop';
-import { getLevel } from '../data/registry';
+import { getHull, getLevel, getNoseCannon } from '../data/registry';
 import { WORLDS } from '../data/worlds';
 import { addArt, hasRealArt } from '../game/art';
 import { playSound } from '../game/audio';
@@ -40,7 +40,9 @@ import { payout, starExtraScrap } from '../systems/economy';
 import { clearStars, starLine } from '../systems/stars';
 import { bringStarHome, starsHome } from '../systems/lostStars';
 import { roomJustLit, starCount } from '../systems/station';
+import { isMastered, readyToEvolve } from '../systems/evolution';
 import { countRun } from '../systems/milestones';
+import { masteredSprite } from '../systems/shipLook';
 import { earnedNews } from '../ui/earnedNews';
 import { PALETTE } from '../data/palette';
 import { forksAfter, isLevelOpen, isWorldFinale, nextLevel, unlockedBy, updateCampaignBeaten, worldOf } from '../systems/unlocks';
@@ -92,6 +94,9 @@ export class ResultsScene extends Phaser.Scene {
     delete progress.checkpoint;
     const news = isPlaying(profile) ? supernovaClear(profile, level.id) : null; // the Far Rift, or the true ending!
     // Lifetime counts, and any paint or sticker they've just earned (src/systems/milestones.ts)
+    const { nose, hull } = profile.loadout;
+    const masteredBefore = isMastered(profile, hull);
+    const readyBefore = readyToEvolve(profile) !== null;
     const earned = countRun(profile, {
       robots: report.scrapped,
       scrap: pay.total,
@@ -207,6 +212,8 @@ export class ResultsScene extends Phaser.Scene {
     const finale = isWorldFinale(level.id, WORLDS) ? `You cleared all of ${worldOf(level.id, WORLDS)?.name}!` : null;
     const lines: ((y: number) => void)[] = [];
     if (starHome) lines.push((at) => this.starHomeLine(at, starsBefore, starCount(profile)));
+    if (!readyBefore && readyToEvolve(profile)) lines.push((at) => this.bigNews(at, getNoseCannon(nose).icon, `Your ${getNoseCannon(nose).name} can EVOLVE! Go to the Hangar!`));
+    if (!masteredBefore && isMastered(profile, hull)) lines.push((at) => this.bigNews(at, masteredSprite(getHull(hull).sprites), `You MASTERED the ${getHull(hull).name}! It's golden now!`));
     if (earned.length > 0) lines.push((at) => earnedNews(this, cx, at, earned));
     if (grew) lines.push((at) => grewNews(this, cx, at, grew, mateLevel(flightsWith(profile, grew.id))));
     if (finale) lines.push((at) => addText(this, cx, at, finale, 26, '#FFD277'));
@@ -242,6 +249,15 @@ export class ResultsScene extends Phaser.Scene {
       if (timeIsUpNow()) this.allDone(toHangar);
       else if (breakIsDue()) this.stretch();
     });
+  }
+
+  /** One line of big news, with a picture that bobs beside it. */
+  private bigNews(y: number, art: string, words: string): void {
+    const line = addText(this, GAME_W / 2 + 28, y, words, 26, '#FFD277');
+    if (line.width > 530) line.setScale(530 / line.width); // stays inside the panel, picture and all
+    const picture = fitImage(addArt(this, line.x - line.displayWidth / 2 - 28, y, art), 46);
+    this.tweens.add({ targets: picture, angle: { from: -8, to: 8 }, duration: 260, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    playSound(this, 'sfx-unlock');
   }
 
   /** "Lost Star is home!", with the star bobbing beside it. */

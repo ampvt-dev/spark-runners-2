@@ -28,7 +28,8 @@ import { GIZMOS, SOCKETS, findGizmo, type Gizmo } from '../data/gizmos';
 import { HULLS } from '../data/hulls';
 import { PALETTE } from '../data/palette';
 import { PLATINGS } from '../data/platings';
-import { getLevel, getNoseCannon, getTailGun } from '../data/registry';
+import { getLevel, getTailGun } from '../data/registry';
+import { noseOf } from '../systems/evolution';
 import type { Hull, UnlockRule } from '../data/types';
 import { WINGMATES, type Wingmate } from '../data/wingmates';
 import { addArt } from '../game/art';
@@ -277,7 +278,7 @@ export class Workshop {
     const g = this.gizmo;
     const sockets = pluggedIn(p, this.gun);
     const gunName = this.gun === 'nose' ? 'Nose Cannon' : 'Tail Gun';
-    const weapon = this.gun === 'nose' ? getNoseCannon(p.loadout.nose).levels[0] : p.loadout.tail ? getTailGun(p.loadout.tail).modes[0].levels[0] : null;
+    const weapon = this.gun === 'nose' ? noseOf(p.loadout).levels[0] : p.loadout.tail ? getTailGun(p.loadout.tail).modes[0].levels[0] : null;
     const plugged = sockets.includes(g.id);
     const open = this.isOpen(g.unlock);
     const info: Info = { title: g.name, words: g.blurb, on: plugged };

@@ -120,6 +120,7 @@ export interface PopStats {
   speed: number; // how fast they fly
   damage: number; // what each little shot does
   look?: string; // the picture for the little shots, if it isn't popcorn (the Crystal Chucker's shards)
+  twice?: boolean; // the little shots pop once more (the Kettle Corn Cannon)
 }
 
 /** A saw blade at one power level. */

@@ -57,5 +57,6 @@ export function paintMask(scene: Phaser.Scene, hullKey: string): string | null {
 export function enamelColor(hullKey: string): number {
   if (hasRealArt(hullKey)) return PALETTE.heroEnamel;
   const asset = getAsset(hullKey);
-  return asset.kind === 'image' ? asset.placeholder.color : PALETTE.heroEnamel;
+  if (asset.kind !== 'image') return PALETTE.heroEnamel;
+  return asset.goldFrom ? enamelColor(asset.goldFrom) : asset.placeholder.color; // (a gold-plated ship keeps its enamel)
 }

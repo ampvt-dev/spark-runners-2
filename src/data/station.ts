@@ -41,7 +41,7 @@ export const STATION_ROOMS: StationRoom[] = [
   { id: 'radio', name: 'Radio Booth', stars: 6, hello: "Static's radio booth! He only has every song ever.", does: 'radio', button: 'Next song' },
   { id: 'movies', name: 'Movie Room', stars: 15, hello: 'A movie room! Starring US! I do my own stunts.', does: 'movies', button: 'Watch' },
   { id: 'nest', name: 'Wingmate Nest', stars: 8, hello: 'The buddies have a nest! Mind your toes. They nibble.', does: 'nest', button: 'Say hi' },
-  { id: 'trophies', name: 'Trophy Room', stars: 20, hello: 'A trophy room! I polished everything. Also the cat.', does: 'trophies', button: 'Show off' },
+  { id: 'trophies', name: 'Trophy Room', stars: 20, hello: 'A trophy room! I polished everything. Also the cat.', does: 'trophies', button: 'Stickers' },
   { id: 'nook', name: 'Reading Nook', stars: 4, hello: "A cozy nook, just right for Dot's logs.", does: 'logs', button: 'Read' },
   { id: 'paint', name: 'Paint Shop', stars: 11, hello: 'The Paint Shop moved in! I sat on a wet chair.', does: 'paint', button: 'Paint' },
   { id: 'snacks', name: "Scrapjaw's Snack Bar", stars: 2, hello: 'Scrapjaw runs a snack bar now! Count the spoons.', does: 'snacks', button: 'Order' },

@@ -24,6 +24,7 @@
  */
 import { COSMETICS } from '../data/cosmetics';
 import type { Cosmetic, Milestone, MilestoneStat } from '../data/types';
+import { countRobots } from './evolution';
 import type { Profile } from './save';
 
 /** Everything a pilot counts up that isn't worked out from progress (kept in profile.stats). */
@@ -143,6 +144,7 @@ const count = (n: number | undefined) => (Number.isFinite(n) ? Math.max(0, Math.
  */
 export function countRun(p: Profile, run: RunStats): Cosmetic[] {
   p.stats.robotsScrapped += count(run.robots);
+  countRobots(p, count(run.robots)); // (and for the cannon and the ship they were scrapped with)
   p.stats.scrapEarned += count(run.scrap);
   p.stats.closeCalls += count(run.closeCalls);
   if (run.flawless) p.stats.flawless++;
