@@ -1,11 +1,11 @@
 {
-  "name": "spark-runners-leaderboard",
+  "name": "spark-runners-2-leaderboard",
   "private": true,
   "version": "0.1.0",
   "description": "The tiny Cloudflare server that keeps Spark Runners' world Endless leaderboard (made-up callsigns and scores only).",
   "type": "module",
   "scripts": {
-    "dev": "wrangler d1 migrations apply spark-runners-leaderboard --local && wrangler dev --var ALLOW_LOCAL:true",
+    "dev": "wrangler d1 migrations apply spark-runners-2-leaderboard --local && wrangler dev --var ALLOW_LOCAL:true",
     "deploy": "wrangler deploy",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

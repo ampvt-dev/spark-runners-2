@@ -5,9 +5,9 @@
  * leaderboard/README.md). It's separate from the co-op relay.
  *
  * - For the published game, the build sets VITE_LEADERBOARD_URL to the deployed
- *   server, like https://spark-runners-leaderboard.<your-subdomain>.workers.dev
+ *   server, like https://spark-runners-2-leaderboard.<your-subdomain>.workers.dev
  * - When nothing is set, the game uses one running on this computer
- *   (`npx wrangler dev` in leaderboard/), which listens on port 8788.
+ *   (`npx wrangler dev` in leaderboard/), which listens on port 8789.
  *
  * TWO THINGS MUST BE TRUE BEFORE ANY KID SEES IT:
  * 1. A grown-up has read every adjective + noun pair (design/callsign-pairs.md).
@@ -27,7 +27,7 @@ export const APPROVED_PAIRS_FINGERPRINT = '4534bca4';
 /** True while the word lists are exactly the ones that were approved. */
 export const CALLSIGN_PAIRS_APPROVED = listFingerprint() === APPROVED_PAIRS_FINGERPRINT;
 
-export const LEADERBOARD_URL: string = import.meta.env.VITE_LEADERBOARD_URL ?? 'http://localhost:8788';
+export const LEADERBOARD_URL: string = import.meta.env.VITE_LEADERBOARD_URL ?? 'http://localhost:8789';
 
 /** True when there's a server to talk to: a deployed one, or (while developing) the one on this computer. */
 export const SERVER_READY = Boolean(import.meta.env.VITE_LEADERBOARD_URL) || import.meta.env.DEV;

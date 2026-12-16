@@ -1,27 +1,33 @@
 # Spark Runners world leaderboard
 
-The tiny server that keeps the world's top **Endless** scores. It runs on
+The tiny server that keeps the world's top **Endless** scores and the quickest
+**Spark Runs** (one board for each race). It runs on
 Cloudflare's **free plan** (a Worker plus a D1 database) and is separate from
 the co-op relay (`relay/`).
 
-**It is not deployed yet, and the game keeps it switched off** until a grown-up
-has read every callsign pair in [`design/callsign-pairs.md`](../design/callsign-pairs.md)
-and their OK is saved as the word lists' fingerprint (`APPROVED_PAIRS_FINGERPRINT` in `src/config/leaderboard.ts`).
+**It is not deployed yet, so the published game keeps it hidden.** (The callsign
+pairs in [`design/callsign-pairs.md`](../design/callsign-pairs.md) are approved. If a
+word ever changes, the game hides the board again until a grown-up has re-read them:
+`APPROVED_PAIRS_FINGERPRINT` in `src/config/leaderboard.ts`.)
+
+Game 1 has a live server of its own, `spark-runners-leaderboard`. This one has a
+different name and database on purpose: never point it at game 1's.
 
 ## Kid safety: what it keeps
 
 - **Names are made-up callsigns** like "Turbo Otter": one word from a fixed
   list of 24 adjectives and one from 24 nouns (`src/data/callsigns.ts`). Kids
   pick each word or re-roll. There is no typing anywhere.
-- **Only three numbers come in:** which adjective, which noun, and the score.
+- **Only four numbers come in:** which board (0 is Endless, 1 to 7 are the
+  races), which adjective, which noun, and the score.
   Anything else (a name, an extra field, a number off the end of a list, a
   score above 999,999, a big message) is turned away (`src/rules.ts`).
 - **Names are built here, from the server's own copy of the lists** (the very
   same file the game uses), so a rude name can't be stored or shown. The game
   checks every name it gets back too.
-- **The table has four columns:** `adj`, `noun`, `score`, `day` (a UTC date).
+- **The table has five columns:** `board`, `adj`, `noun`, `score`, `day` (a UTC date).
   No names, no internet addresses, no times, no pilot info. One row per
-  callsign (its best score), so it never grows past 576 rows.
+  callsign on each board (its best score), so it never grows past 4,608 rows.
 - **Rate limits** (5 scores and 30 reads a minute per internet address) are
   counted by Cloudflare's rate-limit feature, which forgets them within a
   minute. The address is never written down.
@@ -50,7 +56,7 @@ npm run dev
 ```
 
 `npm run dev` makes the local database (`.wrangler/`, ignored by git) and starts
-the server at http://localhost:8788 with `ALLOW_LOCAL` on, so the game running
+the server at http://localhost:8789 with `ALLOW_LOCAL` on, so the game running
 on this computer may use it. The game looks there when `VITE_LEADERBOARD_URL`
 isn't set.
 
@@ -59,7 +65,7 @@ game with `npm run dev` and type this in the browser console (development
 builds only; published builds ignore it):
 
 ```js
-localStorage.setItem('spark-runners.leaderboard-dev', 'on')
+localStorage.setItem('spark-runners-2.leaderboard-dev', 'on')
 ```
 
 ## Test it
@@ -87,30 +93,30 @@ Do this only after a grown-up has approved `design/callsign-pairs.md`.
    account as the relay is fine).
 3. Make the database:
    ```bash
-   npx wrangler d1 create spark-runners-leaderboard
+   npx wrangler d1 create spark-runners-2-leaderboard
    ```
    It prints a `database_id`. Paste it into `wrangler.toml` in place of
    `PASTE-THE-DATABASE-ID-HERE`, and commit that change.
 4. Make the table in the real database:
    ```bash
-   npx wrangler d1 migrations apply spark-runners-leaderboard --remote
+   npx wrangler d1 migrations apply spark-runners-2-leaderboard --remote
    ```
 5. Deploy the Worker:
    ```bash
    npx wrangler deploy
    ```
-   Its address is `https://spark-runners-leaderboard.<subdomain>.workers.dev`
+   Its address is `https://spark-runners-2-leaderboard.<subdomain>.workers.dev`
    (the same subdomain as the relay, e.g. `hunter-a20`).
-6. Check it: `node scripts/smoke.mjs https://spark-runners-leaderboard.<subdomain>.workers.dev`
+6. Check it: `node scripts/smoke.mjs https://spark-runners-2-leaderboard.<subdomain>.workers.dev`
    (this sends one real score: "Turbo Otter", score 1. Delete it as below if you like.)
 7. Tell the game where it is: in `.github/workflows/deploy.yml`, next to
    `VITE_RELAY_URL`, add
-   `VITE_LEADERBOARD_URL: https://spark-runners-leaderboard.<subdomain>.workers.dev`
+   `VITE_LEADERBOARD_URL: https://spark-runners-2-leaderboard.<subdomain>.workers.dev`
 8. Commit and push. The word pairs are already approved (Dec 6, 2026), so
    the leaderboard shows up as soon as the game knows the server's address.
    Each iPad can still switch it off in the grown-ups area (**Online scores**).
 
-The rate-limit `namespace_id`s in `wrangler.toml` (2701, 2702) can be any
+The rate-limit `namespace_id`s in `wrangler.toml` (2703, 2704) can be any
 numbers not already used for rate limits in the Cloudflare account.
 
 ## Looking after it
@@ -118,20 +124,25 @@ numbers not already used for rate limits in the Cloudflare account.
 See the scores:
 
 ```bash
-npx wrangler d1 execute spark-runners-leaderboard --remote --command "SELECT * FROM scores ORDER BY score DESC LIMIT 20"
+npx wrangler d1 execute spark-runners-2-leaderboard --remote --command "SELECT * FROM scores WHERE board = 0 ORDER BY score DESC LIMIT 20"
 ```
 
 Delete one callsign's score (adj and noun are the word numbers, counting from 0):
 
 ```bash
-npx wrangler d1 execute spark-runners-leaderboard --remote --command "DELETE FROM scores WHERE adj = 0 AND noun = 0"
+npx wrangler d1 execute spark-runners-2-leaderboard --remote --command "DELETE FROM scores WHERE adj = 0 AND noun = 0"
 ```
 
 Start a fresh leaderboard (deletes every score, can't be undone):
 
 ```bash
-npx wrangler d1 execute spark-runners-leaderboard --remote --command "DELETE FROM scores"
+npx wrangler d1 execute spark-runners-2-leaderboard --remote --command "DELETE FROM scores"
 ```
+
+## If a race is added
+
+New courses go at the END of `RACE_COURSES` (`src/data/races.ts`). Then raise `BOARDS`
+in `src/rules.ts`, and add a migration that widens the `board < 8` check.
 
 ## If the word lists change
 
@@ -146,7 +157,7 @@ apply the migration and deploy.
 | File | What it does |
 |---|---|
 | `src/index.ts` | Connects Cloudflare's database and rate limits to the handler |
-| `src/handler.ts` | Answers `GET /scores?top=20`, `POST /scores` and `GET /` |
+| `src/handler.ts` | Answers `GET /scores?board=0&top=20`, `POST /scores` and `GET /` |
 | `src/rules.ts` | Exactly what a score message may be |
 | `src/words.ts` | The word lists (read from the game's `src/data/callsigns.ts`) and names |
 | `src/origins.ts` | Which websites may use it |

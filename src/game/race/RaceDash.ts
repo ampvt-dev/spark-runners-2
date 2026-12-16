@@ -45,7 +45,7 @@ export class RaceDash {
     addText(scene, GAME_W / 2, y - 32, 'LAMPS = SPEED', 16, '#B4BCDD').setDepth(102);
     this.lampY = y + 14;
     this.speed = addText(scene, GAME_W - 130, y + 12, '0', 40, '#8FF3FF').setDepth(102);
-    addText(scene, GAME_W - 130, y - 32, 'ZOOMS AN HOUR', 16, '#B4BCDD').setDepth(102);
+    addText(scene, GAME_W - 130, y - 32, 'ZOOMINESS', 16, '#B4BCDD').setDepth(102);
     addText(scene, GAME_W / 2, layout.stripY + 32, name, 20, '#F4ECD8').setDepth(102);
     this.mapY = layout.stripY;
     if (onPause) roundButton(scene, GAME_W - 54 - layout.insetRight, layout.stripY + 30, 'icon-btn-pause', onPause).setScale(0.8);

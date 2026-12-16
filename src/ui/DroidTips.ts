@@ -94,6 +94,11 @@ export const TIPS = {
   boomerangBlades: 'Boomerang Blades come back! Move to steer them home.',
   workshop: 'The Workshop! Turtle wings on a fox? Yes please!',
   wakeUp: 'Fly over that bubble to wake your friend up!',
+  // Spark Runs (src/scenes/RaceScene.ts)
+  race: 'Drag to steer, and fly through the lantern gates!',
+  raceLamps: 'That lit a lamp! More lamps, more speed. Wheee!',
+  raceGold: 'Gold gates light TWO lamps. Shame they are so tiny!',
+  raceCone: 'A Conebot! Zoom round it. It never moves. Probably.',
   popcornPopper: 'Popcorn Popper! Kernels pop into little shots. I smell butter.',
 } as const;
 
@@ -152,6 +157,12 @@ export class DroidTips {
   sayNow(text: string, opts: TipOptions = {}): void {
     this.queue = [];
     this.say(text, opts);
+    this.hurry?.();
+  }
+
+  /** Quiet now: nothing waiting, and the bubble on screen goes away. */
+  clear(): void {
+    this.queue = [];
     this.hurry?.();
   }
 

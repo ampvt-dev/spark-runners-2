@@ -6,6 +6,8 @@
  *  - GHOST CODES: your best race as about 20 letters. Read them out, and
  *    somebody else can race your ghost on their iPad. The code has a made-up
  *    callsign in it ("Turbo Otter"), never a real name.
+ *  - WORLD TIMES: the 20 quickest in the world here (only when the world
+ *    leaderboard is switched on: src/config/leaderboard.ts).
  *  - RACING TOGETHER: the host of a co-op game picks a course here, and
  *    everybody in the lobby races it at once.
  */
@@ -17,6 +19,7 @@ import { WORLDS } from '../data/worlds';
 import { getLevel } from '../data/registry';
 import { addArt, loadBigArt } from '../game/art';
 import { coop } from '../game/coop/coopSession';
+import { leaderboardEnabled } from '../game/leaderboardClient';
 import { music } from '../game/music';
 import { timeIsUpNow } from '../game/playClock';
 import { activeProfile, commit } from '../game/session';
@@ -89,7 +92,7 @@ export class RacesScene extends Phaser.Scene {
   private drawBoard(m: MenuLayout): void {
     const cx = GAME_W / 2;
     const p = activeProfile();
-    addText(this, cx, pinTop(m, 60), coop.active ? 'Race together!' : 'Spark Runs', 56, '#FFD277');
+    addText(this, cx, pinTop(m, 60), coop.active ? 'Race together!' : 'Spark Runs', coop.active ? 46 : 56, '#FFD277');
     addText(this, cx, pinTop(m, 112), 'No shooting. Just zooming. Every ship is as fast as the next!', 22, '#F4ECD8').setWordWrapWidth(700);
     new Button(this, 100, pinTop(m, 60), coop.active ? '< Lobby' : '< Galaxy', () => this.scene.start(coop.active ? 'Coop' : 'Galaxy'), { width: 170, height: 60, size: 22, style: 'quiet' });
 
@@ -116,6 +119,7 @@ export class RacesScene extends Phaser.Scene {
       this.draw();
     }, { width: 260, height: 74, size: 22 }).setEnabled(open && rivals.length > 1);
     new Button(this, 605, y + 34, 'Race!', () => this.race(), { width: 260, height: 84, size: 38, style: 'go' }).setEnabled(open);
+    if (leaderboardEnabled()) new Button(this, 440, y - 30, 'World times', () => this.scene.start('Leaderboard', { back: 'Races', course: this.picked.id }), { width: 190, height: 50, size: 20, style: 'quiet' }).setEnabled(open);
     new Button(this, 640, y - 30, 'Ghost codes', () => this.go('share'), { width: 190, height: 50, size: 20, style: 'quiet' });
   }
 

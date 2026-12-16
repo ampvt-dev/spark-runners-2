@@ -1,5 +1,6 @@
 /**
- * WORLD LEADERBOARD: the top 20 Endless scores from everyone.
+ * WORLD LEADERBOARD: the top 20 Endless scores from everyone, or the 20
+ * quickest times on one of the races.
  *
  * Every name is a made-up callsign like "Turbo Otter", built from fixed word
  * lists. The game checks each row: if a name isn't exactly what our own
@@ -10,21 +11,25 @@
  */
 import Phaser from 'phaser';
 import { GAME_W, currentMenuLayout, setupCamera } from '../config/display';
+import { getCourse } from '../data/races';
 import { loadBigArt } from '../game/art';
 import { topScores } from '../game/leaderboardClient';
 import { activeProfile } from '../game/session';
 import { callsignName, isCallsign } from '../systems/callsigns';
-import { OFFLINE_TEXT, TOP_COUNT, dayText, type LeaderRow } from '../systems/leaderboard';
+import { ENDLESS_BOARD, OFFLINE_TEXT, TOP_COUNT, boardOfCourse, dayText, timeOfScore, type LeaderRow } from '../systems/leaderboard';
+import { timeText } from '../systems/race';
 import { pinBottom, pinTop, spread } from '../systems/screenLayout';
 import { addText, box, Button, coverScreen } from '../ui/widgets';
 import { drawMenuBackground, menuBackgroundArt } from './menuBackground';
 
 export interface LeaderboardData {
   back?: string; // the screen to go back to (the Endless screen)
+  course?: string; // a race's times, not Endless
 }
 
 export class LeaderboardScene extends Phaser.Scene {
   private back = 'Endless';
+  private course: string | undefined;
   private visit = 0; // counts each time the screen opens, so a slow answer never draws on a later visit
 
   constructor() {
@@ -39,6 +44,7 @@ export class LeaderboardScene extends Phaser.Scene {
   create(data: LeaderboardData = {}): void {
     setupCamera(this);
     this.back = data.back ?? 'Endless';
+    this.course = data.course;
     void this.fetchScores();
   }
 
@@ -46,7 +52,7 @@ export class LeaderboardScene extends Phaser.Scene {
   private async fetchScores(): Promise<void> {
     const visit = ++this.visit;
     this.frame('Calling the leaderboard...');
-    const rows = await topScores();
+    const rows = await topScores(this.course ? boardOfCourse(this.course) : ENDLESS_BOARD);
     if (visit !== this.visit || !this.scene.isActive()) return;
     if (rows === 'offline') this.offline();
     else this.table(rows);
@@ -60,9 +66,9 @@ export class LeaderboardScene extends Phaser.Scene {
     drawMenuBackground(this, false);
     coverScreen(this, 0x0c0912, 0.6);
     addText(this, cx, pinTop(m, 64), 'World Leaderboard', 50, '#FFD277');
-    addText(this, cx, pinTop(m, 120), `Top ${TOP_COUNT} Endless scores. Every name is made up.`, 20, '#B4BCDD').setWordWrapWidth(680);
+    addText(this, cx, pinTop(m, 120), this.course ? `Quickest on ${getCourse(this.course).name}. Every name is made up.` : `Top ${TOP_COUNT} Endless scores. Every name is made up.`, 20, '#B4BCDD').setWordWrapWidth(680);
     if (message) addText(this, cx, spread(m, 480), message, 26, '#F4ECD8').setWordWrapWidth(640);
-    new Button(this, cx, pinBottom(m, 950), '< Back', () => this.scene.start(this.back), { width: 260, height: 76, size: 28, style: 'quiet' });
+    new Button(this, cx, pinBottom(m, 950), '< Back', () => this.scene.start(this.back, { course: this.course }), { width: 260, height: 76, size: 28, style: 'quiet' });
   }
 
   private offline(): void {
@@ -81,7 +87,7 @@ export class LeaderboardScene extends Phaser.Scene {
   /** The top scores, one row each: place, callsign, score, day. */
   private table(rows: LeaderRow[]): void {
     const m = currentMenuLayout();
-    this.frame(rows.length === 0 ? 'No scores yet. Be the first!' : '');
+    this.frame(rows.length === 0 ? this.course ? 'No times yet. Be the first!' : 'No scores yet. Be the first!' : '');
     if (rows.length === 0) return;
     const rec = activeProfile().endless;
     const mine = isCallsign({ adj: rec.adj, noun: rec.noun }) ? callsignName({ adj: rec.adj, noun: rec.noun }) : null;
@@ -92,7 +98,7 @@ export class LeaderboardScene extends Phaser.Scene {
       const color = row.name === mine ? '#FFD277' : i < 3 ? '#FFFFFF' : '#F4ECD8';
       addText(this, 112, y, `${i + 1}.`, 24, color).setOrigin(1, 0.5);
       addText(this, 132, y, row.name, 24, color).setOrigin(0, 0.5);
-      addText(this, 580, y, row.score.toLocaleString('en-US'), 24, color).setOrigin(1, 0.5);
+      addText(this, 580, y, this.course ? timeText(timeOfScore(row.score)) : row.score.toLocaleString('en-US'), 24, color).setOrigin(1, 0.5);
       addText(this, 700, y, dayText(row.day), 18, '#98A1C8').setOrigin(1, 0.5);
     });
   }

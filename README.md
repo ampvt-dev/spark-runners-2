@@ -24,7 +24,11 @@ Open http://localhost:5173 on this computer.
 - If your ship has a special move (**ZIP**, **BUBBLE**, **BONK**...), its button sits next to Spark. The ring shows when it's rested and ready.
 - On a computer you can also use the arrow keys or WASD, B for Spark Burst, V for the ship's move, T to switch the Tail Gun, and P to pause.
 
-**New since preview 4 (Chapters 4 to 7, the hidden one, and the very last one):**
+**New since preview 4 (racing, better co-op, Chapters 4 to 7, the hidden one, and the very last one):**
+- **Spark Runs, a race mode:** no shooting, just zooming (the **Races** button on the galaxy map). 7 courses, one for each world once you've cleared its first level. Every lantern gate lights a lamp, and more lamps mean more speed. Gold gates are tiny and count double. Mind the Conebots! Every ship is exactly as fast as the next.
+- **Ghosts:** race Vega Vroom's ghost, your own best race, or a friend's. A **ghost code** is your whole race in about 20 letters: read it out, and somebody can race you on their iPad, any time. Beat Vega for the gold cup.
+- **Race together:** up to four friends, live, from the co-op lobby (**Race!**).
+- **Co-op 2.0:** press Spark at the same moment as a friend for a **Mega Burst**, wake up a friend who was knocked out by flying to their bubble, and send **stickers** (Nice! Help! HONK!) with the smiley button.
 - **Midnight mode:** after the credits, the sun doesn't come up. Flip the switch on the galaxy map and fly every world again, with grumpy gold robots and 2.5 times the scrap (`src/systems/supernova.ts`: its old name).
 - **The Snooze, the very last chapter:** beat the Lantern Ark at Midnight to find the sun, fast asleep. 3 levels in the biggest bed in the galaxy, where the wind is yawns. Boss: Lord Snooze, the alarm clock who won't get up. Then comes the true ending.
 - **Three more ships:** the **Midnight Raven** (Tiptoe: nothing can touch her), the **Dawnbreaker** (Sunup: robot bullets turn into scrap; a present for waking up the sun), and the **Rift Runner Classic**, a keepsake for pilots who beat Emperor Null in game 1.
@@ -87,7 +91,7 @@ Open http://localhost:5173 on this computer.
   - on the same iPad and browser, the Hangar finds game 1's save by itself (it only reads it) and the droid announces the gift;
   - or type a **Spark Runners 1 save code** into **Restore** (Grown-ups area): the pilot comes over with the same name, picture and Cadet/Ace, a fresh ship and scrap, and their keepsakes. This is the way for games added to the Home Screen, which can't see each other's saves.
 - **Everything else from Spark Runners 1's engine:** the Hangar and garage, Paint Shop, earned paints and stickers (goals sized to Rustfall for now), Star levels, power-ups, boss moves and weak points, two pilots, play time, online co-op (Spark Runners 2 iPads only: a game 1 iPad can't join a game 2 room), Fast and Steady graphics.
-- **Asleep until later milestones:** the world leaderboard (race mode in S7; the published game keeps it off). Its rules and tests are kept so nothing rots.
+- **Not switched on yet:** the world leaderboard, with a board for Endless and one for each race. It works on this computer, but its server (`leaderboard/`, see its README) isn't deployed, so the published game hides it.
 
 ## Supported devices
 
@@ -138,7 +142,9 @@ Up to four pilots, each on their own iPad, one mission. Every iPad needs the int
 2. One taps **Host a game** and reads out the 4-letter code. The others (up to three) tap **Join a game** and type it. The lobby shows each pilot's picture, name, ship, and whether they're ready.
 3. The host picks any level they have open and taps **Launch together!** Everyone waiting in the lobby goes; anyone still in the Hangar catches the next mission.
 
-You fight the same robots; each pilot keeps their own scrap. Each ship has a name tag in its pilot's color, and small bars in the top-left corner show how your co-pilots are doing. With more pilots the robots get tougher: armor ×1.4 for two pilots, ×1.8 for three, ×2.2 for four (on top of the world's toughness and Cadet or Ace). If anyone is a Cadet, the robots go easy (Cadet). A ship that goes down reboots in 5 seconds; only when every ship is down at once does everyone go back to the last checkpoint. Anyone can pause, and that pauses everyone; the game goes on once nobody is pausing. If a guest leaves, everyone else keeps flying. If the host leaves, everyone keeps their scrap and finishes the level alone.
+You fight the same robots; each pilot keeps their own scrap. Each ship has a name tag in its pilot's color, and small bars in the top-left corner show how your co-pilots are doing. With more pilots the robots get tougher: armor ×1.4 for two pilots, ×1.8 for three, ×2.2 for four (on top of the world's toughness and Cadet or Ace). If anyone is a Cadet, the robots go easy (Cadet). A ship that goes down falls asleep in a bubble: a friend who flies to it wakes it up straight away, and if nobody can, it reboots by itself in 8 seconds. Only when every ship is down at once does everyone go back to the last checkpoint. Press Spark within 2 seconds of a friend and both bursts join up into a **Mega Burst**. The smiley button sends a sticker (there's no typing anywhere). Anyone can pause, and that pauses everyone; the game goes on once nobody is pausing. If a guest leaves, everyone else keeps flying. If the host leaves, everyone keeps their scrap and finishes the level alone.
+
+**Racing together:** the host taps **Race!** in the lobby instead of *Pick a mission*, and picks a course. Everybody races at once, and nobody can bump anybody. At the end each iPad sends its whole race to the others, so they all work out exactly the same times.
 
 Only someone with your code can join, and a room holds four players (a fifth is told the game is full). Both games must be the same version: an older one is asked to tap **Update game** first. The games meet through a small relay server (`relay/`, on Cloudflare's free plan); it passes messages along and keeps nothing.
 
@@ -207,11 +213,13 @@ Files already at the right size can go straight into `public/assets/` instead. A
 | `src/data/worlds/` | **One folder per world** (`rustfall/` so far; each new world copies it): its levels, robots, bosses, story chapter, scenery, songs, art list and code-drawn looks. `worlds/index.ts` puts them together in play order |
 | `src/config/` | Tuning numbers (speeds, spawn rates), screen settings, and the relay's address (`net.ts`) |
 | `src/net/` | How two iPads talk: through the relay (`relayLink.ts`), between two browser tabs for testing (`localLink.ts`, add `?link=local` to the address), or a fake one for tests |
+| `src/game/race/` | Inside a race: the track, the other racers and ghosts, and the race dashboard. The rules are in `src/systems/race.ts`, ghost codes in `src/systems/raceCode.ts`, and the courses are drawn with letters in `src/data/races.ts` |
 | `src/game/coop/` | Co-op inside a level: the partner's ship, sharing robots and hits, and the messages the two games send |
+| `leaderboard/` | The world leaderboard server (another Cloudflare Worker), not deployed yet. Game 1 has its own |
 | `relay/` | The co-op relay server (a Cloudflare Worker). Its own README says how to deploy and test it |
 | `src/systems/` | Pure game rules with no Phaser, covered by the tests: saving, **save codes** (`saveCode.ts`), **secrets** (`secrets.ts`), energy, scrap, the shop, unlocks, ship looks, paint and stickers (`cosmetics.ts`, `paintMask.ts`), graphics settings, **play time** (`playTime.ts`: break reminders, daily limits, the grown-up question), story rules, music notes, formations, paths, the level timeline |
 | `src/game/` | Things that live in the game world: the ship (`ShipModel.ts`), robots, bosses, bullets, effects, scenery layers and lights, the music player, and the code-drawn placeholder art |
-| `src/scenes/` | One file per screen: title, pilots, hangar, missions, story, level, pause, settings, the galaxy map (`GalaxyScene.ts`), the co-op lobby (`CoopScene.ts`), Dot's logs (`NightLogsScene.ts`), the Spark Station (`StationScene.ts`), the Sticker Book (`StickerBookScene.ts`), the Workshop (`Workshop.ts`), the Paint Shop (`PaintShop.ts`), the grown-ups area (`ParentsScene.ts`), its code keyboard (`SaveCodeScene.ts`) and play time (`PlayTimeScene.ts`)... |
+| `src/scenes/` | One file per screen: title, pilots, hangar, missions, story, level, pause, settings, the galaxy map (`GalaxyScene.ts`), the co-op lobby (`CoopScene.ts`), the race board and a race (`RacesScene.ts`, `RaceScene.ts`), Dot's logs (`NightLogsScene.ts`), the Spark Station (`StationScene.ts`), the Sticker Book (`StickerBookScene.ts`), the Workshop (`Workshop.ts`), the Paint Shop (`PaintShop.ts`), the grown-ups area (`ParentsScene.ts`), its code keyboard (`SaveCodeScene.ts`) and play time (`PlayTimeScene.ts`)... |
 | `src/ui/` | The cockpit dashboard, droid tips, buttons and text |
 | `public/assets/` | The designer's art and sounds |
 | `design/` | Design reviews and feedback for the designer, plus notes on each world (`design/notes/`) |

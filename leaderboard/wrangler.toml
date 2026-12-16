@@ -1,16 +1,18 @@
 # Cloudflare settings for the world leaderboard. See README.md in this folder.
-name = "spark-runners-leaderboard"
+# (Game 1 has a live server of its own, called spark-runners-leaderboard. This one
+# must never share its name or its database, or game 1's scores would break.)
+name = "spark-runners-2-leaderboard"
 main = "src/index.ts"
 # The Workers runtime version to behave like (matches wrangler 4.86, the last
 # one that runs on Node 20, like the relay).
 compatibility_date = "2026-04-20"
 
-# The scores database (D1). `npx wrangler d1 create spark-runners-leaderboard`
+# The scores database (D1). `npx wrangler d1 create spark-runners-2-leaderboard`
 # prints a database_id: paste it here before the first deploy.
 [[d1_databases]]
 binding = "DB"
-database_name = "spark-runners-leaderboard"
-database_id = "1b8b1941-3561-4111-b5f3-6ebda2239724"
+database_name = "spark-runners-2-leaderboard"
+database_id = "PASTE-THE-DATABASE-ID-HERE"
 migrations_dir = "migrations"
 
 # Rate limits, counted by Cloudflare per internet address. We never store the
@@ -18,12 +20,12 @@ migrations_dir = "migrations"
 # namespace_id is any number you choose, unique in your Cloudflare account.
 [[ratelimits]]
 name = "SEND_LIMIT"   # sending scores: 5 a minute is plenty (a run takes minutes)
-namespace_id = "2701"
+namespace_id = "2703"
 simple = { limit = 5, period = 60 }
 
 [[ratelimits]]
 name = "READ_LIMIT"   # reading the top 20
-namespace_id = "2702"
+namespace_id = "2704"
 simple = { limit = 30, period = 60 }
 
 [vars]
@@ -34,4 +36,4 @@ ALLOW_LOCAL = "false"
 
 # `wrangler dev` listens here (the game looks here when VITE_LEADERBOARD_URL isn't set).
 [dev]
-port = 8788
+port = 8789

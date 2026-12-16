@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import * as GameLists from '../../src/data/callsigns';
 import { allCallsignNames, callsignName } from '../../src/systems/callsigns';
 import { MAX_SCORE as GAME_MAX_SCORE } from '../../src/systems/endless';
-import { MAX_SCORE, MAX_TOP } from '../src/rules';
+import { BOARDS, MAX_SCORE, MAX_TOP } from '../src/rules';
 import { TOP_COUNT } from '../../src/systems/leaderboard';
 import { ADJECTIVES, NOUNS, isWordPair, nameOf } from '../src/words';
 import migration from '../migrations/0001_scores.sql?raw';
@@ -59,16 +59,17 @@ describe('limits shared with the game and the database', () => {
   it('the database checks match the lists and the highest score', () => {
     expect(migration).toContain(`adj < ${ADJECTIVES.length}`);
     expect(migration).toContain(`noun < ${NOUNS.length}`);
+    expect(migration).toContain(`board < ${BOARDS}`);
     expect(migration).toContain(`score <= ${MAX_SCORE}`);
   });
 
-  it('the database keeps only adj, noun, score and day', () => {
+  it('the database keeps only the board, adj, noun, score and day', () => {
     const table = migration.match(/CREATE TABLE scores \(([\s\S]*?)\n\);/);
     expect(table).not.toBeNull();
     const columns = (table?.[1] ?? '')
       .split('\n')
       .map((line) => line.trim().split(/\s+/)[0])
       .filter((word) => word && word !== 'PRIMARY');
-    expect(columns).toEqual(['adj', 'noun', 'score', 'day']);
+    expect(columns).toEqual(['board', 'adj', 'noun', 'score', 'day']);
   });
 });

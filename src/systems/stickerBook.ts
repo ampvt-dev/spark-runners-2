@@ -12,6 +12,7 @@
 import { EVOLUTIONS } from '../data/evolutions';
 import { HULLS } from '../data/hulls';
 import { NIGHT_LOGS } from '../data/nightLogs';
+import { RACE_COURSES } from '../data/races';
 import { NOSE_CANNONS } from '../data/noseCannons';
 import { WINGMATES } from '../data/wingmates';
 import { BOSSES, LEVELS, WORLDS } from '../data/worlds';
@@ -19,6 +20,7 @@ import { EVOLVE_ROBOTS, MASTER_ROBOTS, evolvedCannon, isEvolved, robotsWith } fr
 import { starLevels } from './lostStars';
 import { EARNABLE, goalText, progressToward } from './milestones';
 import type { Profile } from './save';
+import { courseOpen } from './race';
 import { masteredSprite } from './shipLook';
 import { trophies } from './station';
 import { shownInShop } from './supernova';
@@ -73,6 +75,10 @@ export function bookPages(p: Profile): BookPage[] {
         const beaten = done(l.id);
         return { name: beaten ? boss.name : '???', how: beaten ? 'Beaten!' : `Somebody in ${l.name}`, art: boss.phases[0].sprite, have: beaten ? 1 : 0, need: 1 };
       }),
+    },
+    {
+      title: 'Race cups',
+      stickers: RACE_COURSES.map((course) => ({ name: courseOpen(p, course) ? course.name : '???', how: 'Beat Vega for the gold cup', art: 'race-cup-gold', have: p.races.cups[course.id] ?? 0, need: 3 })),
     },
     {
       title: 'Paints and ship stickers',

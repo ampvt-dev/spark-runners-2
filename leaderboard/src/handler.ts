@@ -1,9 +1,12 @@
 /**
  * HANDLER: answers each request to the leaderboard.
  *
- *   GET  /scores?top=20   → { "scores": [ { "name": "Turbo Otter", "adj": 0, "noun": 0, "score": 12345, "day": "2026-12-06" }, ... ] }
- *   POST /scores          → send { "adj": 0, "noun": 0, "score": 12345 }, get { "ok": true, "rank": 4 }
+ *   GET  /scores?board=0&top=20
+ *                         → { "scores": [ { "name": "Turbo Otter", "adj": 0, "noun": 0, "score": 12345, "day": "2026-12-06" }, ... ] }
+ *   POST /scores          → send { "board": 0, "adj": 0, "noun": 0, "score": 12345 }, get { "ok": true, "rank": 4 }
  *   GET  /                → "running", handy for checking a deploy
+ *
+ * Board 0 is Endless, and 1 to 7 are the race courses.
  *
  * Every name is built here from our own word lists (words.ts), never sent in.
  *
@@ -17,7 +20,7 @@
  * The store and rate limits are passed in, so the tests can use pretend ones.
  */
 import { corsHeaders, isAllowedOrigin } from './origins';
-import { dayOf, readSubmission, topCount } from './rules';
+import { boardOf, dayOf, readSubmission, topCount } from './rules';
 import type { ScoreStore } from './store';
 import { nameOf } from './words';
 
@@ -50,7 +53,9 @@ export async function handle(request: Request, deps: Deps): Promise<Response> {
     const who = request.headers.get('CF-Connecting-IP') ?? 'unknown';
     if (request.method === 'GET') {
       if (!(await deps.readLimit(who))) return json({ error: 'slow-down' }, 429, cors);
-      const rows = await deps.store.top(topCount(url.searchParams.get('top')));
+      const board = boardOf(url.searchParams.get('board'));
+      if (board === null) return json({ error: 'bad-board' }, 400, cors);
+      const rows = await deps.store.top(board, topCount(url.searchParams.get('top')));
       const scores = rows.map((r) => ({ name: nameOf(r.adj, r.noun), adj: r.adj, noun: r.noun, score: r.score, day: r.day }));
       return json({ scores }, 200, cors);
     }

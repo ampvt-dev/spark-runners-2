@@ -5,21 +5,21 @@ import type { Submission } from '../src/rules';
 import type { ScoreRow, ScoreStore } from '../src/store';
 
 const GAME = 'https://ampvt-dev.github.io';
-const BASE = 'https://spark-runners-leaderboard.example.workers.dev';
+const BASE = 'https://spark-runners-2-leaderboard.example.workers.dev';
 
 /** A pretend database that keeps one best score per callsign, like the real one. */
 class FakeStore implements ScoreStore {
-  rows: ScoreRow[] = [];
+  rows: (ScoreRow & { board: number })[] = [];
 
   async add(s: Submission, day: string): Promise<number> {
-    const mine = this.rows.find((r) => r.adj === s.adj && r.noun === s.noun);
+    const mine = this.rows.find((r) => r.board === s.board && r.adj === s.adj && r.noun === s.noun);
     if (!mine) this.rows.push({ ...s, day });
     else if (s.score > mine.score) Object.assign(mine, { score: s.score, day });
-    return this.rows.filter((r) => r.score > s.score).length + 1;
+    return this.rows.filter((r) => r.board === s.board && r.score > s.score).length + 1;
   }
 
-  async top(count: number): Promise<ScoreRow[]> {
-    return [...this.rows].sort((a, b) => b.score - a.score).slice(0, count);
+  async top(board: number, count: number): Promise<ScoreRow[]> {
+    return this.rows.filter((r) => r.board === board).sort((a, b) => b.score - a.score).slice(0, count);
   }
 }
 
@@ -58,33 +58,33 @@ function top(query = '?top=20', origin: string | null = GAME): Promise<Response>
 
 describe('sending a score', () => {
   it('keeps it and answers its place in the world', async () => {
-    const res = await send('{"adj":0,"noun":0,"score":500}');
+    const res = await send('{"board":0,"adj":0,"noun":0,"score":500}');
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true, rank: 1 });
-    expect(store.rows).toEqual([{ adj: 0, noun: 0, score: 500, day: '2026-12-06' }]);
-    const second = await send('{"adj":1,"noun":2,"score":300}', { ip: '198.51.100.1' });
+    expect(store.rows).toEqual([{ board: 0, adj: 0, noun: 0, score: 500, day: '2026-12-06' }]);
+    const second = await send('{"board":0,"adj":1,"noun":2,"score":300}', { ip: '198.51.100.1' });
     expect(await second.json()).toEqual({ ok: true, rank: 2 });
   });
 
-  it('keeps only adj, noun, score and the day', async () => {
-    await send('{"adj":5,"noun":6,"score":77}');
-    expect(Object.keys(store.rows[0]).sort()).toEqual(['adj', 'day', 'noun', 'score']);
+  it('keeps only the board, adj, noun, score and the day', async () => {
+    await send('{"board":0,"adj":5,"noun":6,"score":77}');
+    expect(Object.keys(store.rows[0]).sort()).toEqual(['adj', 'board', 'day', 'noun', 'score']);
   });
 
   it('keeps one best score per callsign', async () => {
-    await send('{"adj":2,"noun":3,"score":900}');
-    await send('{"adj":2,"noun":3,"score":100}');
-    await send('{"adj":2,"noun":3,"score":950}');
-    expect(store.rows).toEqual([{ adj: 2, noun: 3, score: 950, day: '2026-12-06' }]);
+    await send('{"board":0,"adj":2,"noun":3,"score":900}');
+    await send('{"board":0,"adj":2,"noun":3,"score":100}');
+    await send('{"board":0,"adj":2,"noun":3,"score":950}');
+    expect(store.rows).toEqual([{ board: 0, adj: 2, noun: 3, score: 950, day: '2026-12-06' }]);
   });
 
   it('turns away a name, an extra field, or numbers out of range', async () => {
     for (const body of [
-      '{"adj":0,"noun":0,"score":5,"name":"Sam"}',
+      '{"board":0,"adj":0,"noun":0,"score":5,"name":"Sam"}',
       '{"name":"Turbo Otter","score":5}',
-      '{"adj":24,"noun":0,"score":5}',
-      '{"adj":0,"noun":0,"score":1000000}',
-      '{"adj":0,"noun":0,"score":0}',
+      '{"board":0,"adj":24,"noun":0,"score":5}',
+      '{"board":0,"adj":0,"noun":0,"score":1000000}',
+      '{"board":0,"adj":0,"noun":0,"score":0}',
       'not json',
     ]) {
       const res = await send(body, { ip: `10.0.0.${body.length}` });
@@ -94,36 +94,36 @@ describe('sending a score', () => {
   });
 
   it('only takes JSON', async () => {
-    const res = await send('{"adj":0,"noun":0,"score":5}', { type: 'text/plain' });
+    const res = await send('{"board":0,"adj":0,"noun":0,"score":5}', { type: 'text/plain' });
     expect(res.status).toBe(415);
     expect(store.rows).toEqual([]);
   });
 
   it('turns away other websites and requests from no website', async () => {
-    const evil = await send('{"adj":0,"noun":0,"score":5}', { origin: 'https://evil.example' });
+    const evil = await send('{"board":0,"adj":0,"noun":0,"score":5}', { origin: 'https://evil.example' });
     expect(evil.status).toBe(403);
     expect(evil.headers.get('Access-Control-Allow-Origin')).toBeNull();
-    const none = await send('{"adj":0,"noun":0,"score":5}', { origin: null });
+    const none = await send('{"board":0,"adj":0,"noun":0,"score":5}', { origin: null });
     expect(none.status).toBe(403);
-    const local = await send('{"adj":0,"noun":0,"score":5}', { origin: 'http://localhost:5173' });
+    const local = await send('{"board":0,"adj":0,"noun":0,"score":5}', { origin: 'http://localhost:5173' });
     expect(local.status).toBe(403);
     expect(store.rows).toEqual([]);
   });
 
   it('lets in this computer only when ALLOW_LOCAL is on', async () => {
     deps.allowLocal = true;
-    const res = await send('{"adj":0,"noun":0,"score":5}', { origin: 'http://127.0.0.1:5195' });
+    const res = await send('{"board":0,"adj":0,"noun":0,"score":5}', { origin: 'http://127.0.0.1:5195' });
     expect(res.status).toBe(200);
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe('http://127.0.0.1:5195');
   });
 
   it('rate-limits each internet address, and never keeps the address', async () => {
-    for (let i = 0; i < 5; i++) expect((await send(`{"adj":0,"noun":0,"score":${i + 1}}`)).status).toBe(200);
-    const sixth = await send('{"adj":0,"noun":0,"score":99}');
+    for (let i = 0; i < 5; i++) expect((await send(`{"board":0,"adj":0,"noun":0,"score":${i + 1}}`)).status).toBe(200);
+    const sixth = await send('{"board":0,"adj":0,"noun":0,"score":99}');
     expect(sixth.status).toBe(429);
     expect(store.rows[0]?.score).toBe(5);
     // Someone else is fine
-    expect((await send('{"adj":1,"noun":1,"score":7}', { ip: '198.51.100.9' })).status).toBe(200);
+    expect((await send('{"board":0,"adj":1,"noun":1,"score":7}', { ip: '198.51.100.9' })).status).toBe(200);
     // The address was only used as the rate-limit key, never stored
     expect(JSON.stringify(store.rows)).not.toContain('203.0.113.7');
     expect((deps.sendLimit as ReturnType<typeof fakeLimit>).seen).toContain('203.0.113.7');
@@ -132,9 +132,9 @@ describe('sending a score', () => {
 
 describe('reading the top scores', () => {
   it('sends names built from our own lists, best first', async () => {
-    await send('{"adj":0,"noun":0,"score":100}', { ip: '1.1.1.1' });
-    await send('{"adj":1,"noun":2,"score":300}', { ip: '1.1.1.2' });
-    await send('{"adj":23,"noun":23,"score":200}', { ip: '1.1.1.3' });
+    await send('{"board":0,"adj":0,"noun":0,"score":100}', { ip: '1.1.1.1' });
+    await send('{"board":0,"adj":1,"noun":2,"score":300}', { ip: '1.1.1.2' });
+    await send('{"board":0,"adj":23,"noun":23,"score":200}', { ip: '1.1.1.3' });
     const res = await top();
     expect(res.status).toBe(200);
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe(GAME);
@@ -149,11 +149,22 @@ describe('reading the top scores', () => {
   });
 
   it('sends at most 20', async () => {
-    for (let i = 0; i < 25; i++) await store.add({ adj: i % 24, noun: Math.floor(i / 24), score: i + 1 }, '2026-12-06');
+    for (let i = 0; i < 25; i++) await store.add({ board: 0, adj: i % 24, noun: Math.floor(i / 24), score: i + 1 }, '2026-12-06');
     const body = (await (await top('?top=500')).json()) as { scores: unknown[] };
     expect(body.scores).toHaveLength(20);
     const five = (await (await top('?top=5')).json()) as { scores: unknown[] };
     expect(five.scores).toHaveLength(5);
+  });
+
+  it('keeps every race on a board of its own', async () => {
+    await send('{"board":0,"adj":0,"noun":0,"score":100}');
+    const race = await send('{"board":2,"adj":0,"noun":0,"score":996581}');
+    expect(await race.json()).toEqual({ ok: true, rank: 1 });
+    const names = async (query: string) => ((await (await top(query)).json()) as { scores: { score: number }[] }).scores.map((s) => s.score);
+    expect(await names('?top=20')).toEqual([100]);
+    expect(await names('?board=2&top=20')).toEqual([996581]);
+    expect(await names('?board=3')).toEqual([]);
+    expect((await top('?board=9')).status).toBe(400);
   });
 
   it('gives no CORS answer to other websites', async () => {

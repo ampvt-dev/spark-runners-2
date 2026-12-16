@@ -24,6 +24,7 @@ import { addArt, loadBigArt, tex } from '../game/art';
 import { playSound } from '../game/audio';
 import { coop } from '../game/coop/coopSession';
 import { Effects } from '../game/fx';
+import { leaderboardEnabled, sendScore } from '../game/leaderboardClient';
 import { music } from '../game/music';
 import { NightLayer } from '../game/NightLayer';
 import { timeIsUpNow } from '../game/playClock';
@@ -37,11 +38,14 @@ import { shipPartsFor } from '../game/shipParts';
 import { Wind } from '../game/Wind';
 import { callsignName } from '../systems/callsigns';
 import { HOST_SEAT, seatColor } from '../systems/coop';
+import { callsignOf } from '../systems/endless';
+import { boardOfCourse, raceScore, rankText } from '../systems/leaderboard';
 import { earnCosmetics } from '../systems/milestones';
 import { dragTarget, stepToward } from '../systems/motion';
 import { CUP_NAMES, GhostRun, RACE, RaceRun, fromBits, raceTime, recordRace, timeText, toBits, touches, trackOf, vegaRun, vegaTime, windAtSpot, type RaceResult, type Track } from '../systems/race';
 import { readGhostCode } from '../systems/raceCode';
 import type { Profile } from '../systems/save';
+import { DroidTips } from '../ui/DroidTips';
 import { SIDEWAYS } from '../ui/screenWatch';
 import { showAllDoneCard } from '../ui/playTimeCards';
 import { addText, box, Button } from '../ui/widgets';
@@ -92,6 +96,7 @@ export class RaceScene extends Phaser.Scene {
   private wind: Wind | null = null;
   private dash!: RaceDash;
   private fx!: Effects;
+  private tips!: DroidTips;
   private ghost: GhostRun | null = null;
   private ghostShip: Racer | null = null;
   private live = new Map<number, Live>();
@@ -103,6 +108,7 @@ export class RaceScene extends Phaser.Scene {
   private lastX = 0;
   private stopped = false; // paused
   private card: { destroy(): void }[] = [];
+  private lastBanner: Phaser.GameObjects.Text | null = null;
   private won: (RaceResult & { earned: string[] }) | null = null;
   private keys?: Record<'left' | 'right' | 'a' | 'd', Phaser.Input.Keyboard.Key>;
 
@@ -129,7 +135,9 @@ export class RaceScene extends Phaser.Scene {
     this.live = new Map();
     this.onLine = new Set();
     this.card = [];
+    this.lastBanner = null;
     this.won = null;
+    this.sent = '';
     this.stopped = false;
     this.dragPointerId = null;
     this.ghost = null;
@@ -143,6 +151,8 @@ export class RaceScene extends Phaser.Scene {
     this.fx = new Effects(this);
     this.ship = new ShipModel(this, this.shipX, RACE_LINE, shipPartsFor(this.profile.loadout, shipLookOf(this.profile), 0), { depth: 30 });
     this.dash = new RaceDash(this, layout, this.course.name, this.crew ? null : () => this.pause());
+    this.tips = new DroidTips(this, layout.tipsY);
+    this.tips.once(this.profile, 'race');
     for (const key of ['race-cup-bronze', 'race-cup-silver', 'race-cup-gold']) tex(this, key);
     this.steering();
     if (this.crew) this.joinTheLine(this.crew);
@@ -361,8 +371,12 @@ export class RaceScene extends Phaser.Scene {
         this.fx.hitSpark(this.shipX, RACE_LINE - 30);
         if (item.kind === 'gold') this.floatText('GOLD! +2', '#FFE38A');
         this.ship.flash();
+        this.tips.once(this.profile, 'raceLamps');
       } else if (this.run.lamps < RACE.lamps) playSound(this, 'sfx-race-miss');
     });
+    // Something new coming up? The droid explains (once)
+    const ahead = this.track.items.find((item) => item.at > this.run.d + 300 && item.kind !== 'gate');
+    if (ahead && ahead.at < this.run.d + 900) this.tips.once(this.profile, ahead.kind === 'cone' ? 'raceCone' : 'raceGold');
     this.tellIn -= dt;
     if (this.crew && this.tellIn <= 0) {
       this.tellIn = TELL_EVERY;
@@ -385,6 +399,7 @@ export class RaceScene extends Phaser.Scene {
   private finish(): void {
     this.phase = 'done';
     this.dragPointerId = null;
+    this.tips.clear(); // (make room for the card)
     playSound(this, 'sfx-race-finish');
     this.cameras.main.flash(250, 255, 246, 224);
     this.banner('FINISH!', '#FFE38A');
@@ -423,22 +438,45 @@ export class RaceScene extends Phaser.Scene {
       const cup = (['', 'race-cup-bronze', 'race-cup-silver', 'race-cup-gold'] as const)[won.cup];
       if (cup) {
         const art = keep(addArt(this, cx, 400, cup));
-        this.tweens.add({ targets: art, scale: { from: 0, to: art.scale }, duration: 420, ease: 'Back.easeOut' });
+        if (!this.sent) this.tweens.add({ targets: art, scale: { from: 0, to: art.scale }, duration: 420, ease: 'Back.easeOut' });
       }
       const gap = won.time - vegaTime(this.course);
       const vega = gap < 0 ? `You beat Vega by ${timeText(-gap)}! VROOM!` : gap === 0 ? 'A tie with Vega! Spooky.' : `${timeText(gap)} behind Vega. Catch her!`;
       keep(addText(this, cx, 486, CUP_NAMES[won.cup], 28, '#FFD277'));
       keep(addText(this, cx, 530, vega, 24, gap < 0 ? '#7CF2C9' : '#F4ECD8').setWordWrapWidth(580));
     }
-    const extra = [won.scrap > 0 ? `+${won.scrap} scrap!` : '', ...won.earned.map((name) => `New sticker: ${name}!`)].filter(Boolean).join('  ');
+    const extra = [won.scrap > 0 ? `+${won.scrap} scrap!` : '', won.earned.length > 0 ? `You earned: ${won.earned.join(', ')}` : ''].filter(Boolean).join('  ');
     if (extra) keep(addText(this, cx, 585, extra, 26, '#FFE38A').setWordWrapWidth(600));
 
+    if (leaderboardEnabled() && won.newBest) this.offerToSend(keep, button);
     if (this.crew && !coop.isHost) {
       keep(addText(this, cx, 670, 'Waiting for the host...', 26, '#9BE7FF'));
       return;
     }
     button(cx - 155, 670, this.crew ? 'Lobby' : 'All races', () => this.leave(), 'quiet');
     button(cx + 155, 670, 'Again!', () => this.again(), 'go');
+  }
+
+  private sent = ''; // what came of sending our time to the world board
+  /** A new best time: "Send it to the world times as Turbo Otter?" (Only two made-up words and the time go.) */
+  private offerToSend(keep: (t: Phaser.GameObjects.Text) => unknown, button: (x: number, y: number, label: string, press: () => void, style: 'gold', width: number) => unknown): void {
+    if (this.sent) {
+      keep(addText(this, GAME_W / 2, 780, this.sent, 26, '#9BE7FF').setWordWrapWidth(680));
+      return;
+    }
+    const callsign = callsignOf(this.profile.endless);
+    commit();
+    button(GAME_W / 2, 780, `Send to the world times as ${callsignName(callsign)}`, () => void this.sendTime(), 'gold', 680);
+  }
+
+  private async sendTime(): Promise<void> {
+    const { course, run } = this;
+    this.sent = 'Sending...';
+    this.showResults();
+    const answer = await sendScore(callsignOf(this.profile.endless), raceScore(run.time!), boardOfCourse(course.id));
+    if (this.run !== run || this.phase !== 'done' || !this.scene.isActive()) return; // they've gone back, or they're racing again
+    this.sent = answer === 'offline' ? "Can't reach the world times right now." : rankText(answer);
+    this.showResults();
   }
 
   /** Racing together: who came first, second, third... */
@@ -502,7 +540,8 @@ export class RaceScene extends Phaser.Scene {
   // --- Words on the screen -----------------------------------------------------------------------------
 
   private banner(text: string, color: string): void {
-    const t = addText(this, GAME_W / 2, 360, text, 110, color).setDepth(150).setScale(0.3);
+    this.lastBanner?.destroy(); // a new one takes over
+    const t = (this.lastBanner = addText(this, GAME_W / 2, 360, text, 110, color).setDepth(150).setScale(0.3));
     if (t.width > 700) t.setFontSize(70);
     this.tweens.chain({ targets: t, tweens: [{ scale: 1, duration: 180, ease: 'Back.easeOut' }, { alpha: 0, scale: 1.3, delay: 420, duration: 260, onComplete: () => t.destroy() }] });
   }

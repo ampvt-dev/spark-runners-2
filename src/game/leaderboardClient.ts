@@ -1,8 +1,10 @@
 /**
  * LEADERBOARD CLIENT: talks to the world leaderboard server over the internet.
  *
- *   sendScore(callsign, score) → the place in the world, or 'offline'
- *   topScores()                → the top 20, or 'offline'
+ *   sendScore(callsign, score, board) → the place in the world, or 'offline'
+ *   topScores(board)                  → the top 20, or 'offline'
+ *
+ * (Boards: Endless is 0, and each race has its own. See src/systems/leaderboard.ts.)
  *
  * Every check (what's sent, what's shown) is in src/systems/leaderboard.ts.
  * If the server is slow or the iPad is offline, it gives up after a few
@@ -10,7 +12,7 @@
  */
 import { LEADERBOARD_URL, leaderboardReady } from '../config/leaderboard';
 import type { Callsign } from '../systems/callsigns';
-import { leaderboardOn, readRank, readTopScores, scoreSubmission, TOP_COUNT, type LeaderRow } from '../systems/leaderboard';
+import { ENDLESS_BOARD, leaderboardOn, readRank, readTopScores, scoreSubmission, TOP_COUNT, type LeaderRow } from '../systems/leaderboard';
 import { getSave } from './session';
 
 /** Give up after this long. */
@@ -37,17 +39,17 @@ async function call(path: string, init: RequestInit = {}): Promise<unknown | 'of
 }
 
 /** Sends one solo score. Answers its place in the world (null if the server didn't say), or 'offline'. */
-export async function sendScore(c: Callsign, score: number): Promise<number | null | 'offline'> {
+export async function sendScore(c: Callsign, score: number, board = ENDLESS_BOARD): Promise<number | null | 'offline'> {
   if (!leaderboardEnabled()) return 'offline';
-  const body = scoreSubmission(c, score);
+  const body = scoreSubmission(c, score, board);
   if (!body) return 'offline';
   const reply = await call('/scores', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   return reply === 'offline' ? 'offline' : readRank(reply);
 }
 
 /** The world's top scores, checked word by word. */
-export async function topScores(): Promise<LeaderRow[] | 'offline'> {
+export async function topScores(board = ENDLESS_BOARD): Promise<LeaderRow[] | 'offline'> {
   if (!leaderboardEnabled()) return 'offline';
-  const reply = await call(`/scores?top=${TOP_COUNT}`);
+  const reply = await call(`/scores?board=${board}&top=${TOP_COUNT}`);
   return reply === 'offline' ? 'offline' : readTopScores(reply);
 }

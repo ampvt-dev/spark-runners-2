@@ -91,7 +91,7 @@ export class GalaxyScene extends Phaser.Scene {
     const p = activeProfile();
     const worlds = mapOrder(worldsFor(p, WORLDS)); // the Snooze only shows at Midnight
     if (p.supernova.unlocked) this.supernovaSwitch(pinTop(m, 116));
-    else addText(this, cx, pinTop(m, 116), 'Somebody is switching off\nthe stars. Pick a world!', 22, '#F4ECD8');
+    else addText(this, cx, pinTop(m, 124), 'Somebody is switching off\nthe stars. Pick a world!', 22, '#F4ECD8');
     new Button(this, 100, pinTop(m, 60), '< Hangar', () => this.scene.start('Hangar'), { width: 170, height: 60, size: 22, style: 'quiet' });
     new Button(this, GAME_W - 100, pinTop(m, 60), 'Station', () => this.scene.start('Station'), { width: 170, height: 60, size: 22 });
     if (RACE_COURSES.some((course) => courseOpen(p, course))) new Button(this, GAME_W - 100, pinTop(m, 130), 'Races', () => this.scene.start('Races'), { width: 170, height: 60, size: 22, style: 'gold' });

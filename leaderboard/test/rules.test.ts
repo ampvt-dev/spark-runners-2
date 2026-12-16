@@ -1,25 +1,26 @@
 // Every rule for what a score message may be.
 import { describe, expect, it } from 'vitest';
-import { MAX_SCORE, dayOf, isScore, readSubmission, topCount } from '../src/rules';
+import { RACE_COURSES } from '../../src/data/races';
+import { BOARDS, MAX_SCORE, boardOf, dayOf, isScore, readSubmission, topCount } from '../src/rules';
 
 describe('readSubmission', () => {
-  it('takes exactly three whole numbers', () => {
-    expect(readSubmission('{"adj":3,"noun":17,"score":12345}')).toEqual({ adj: 3, noun: 17, score: 12345 });
-    expect(readSubmission('{"score":1,"noun":0,"adj":0}')).toEqual({ adj: 0, noun: 0, score: 1 });
-    expect(readSubmission(`{"adj":23,"noun":23,"score":${MAX_SCORE}}`)).toEqual({ adj: 23, noun: 23, score: MAX_SCORE });
+  it('takes exactly four whole numbers', () => {
+    expect(readSubmission('{"board":0,"adj":3,"noun":17,"score":12345}')).toEqual({ board: 0, adj: 3, noun: 17, score: 12345 });
+    expect(readSubmission('{"score":1,"noun":0,"adj":0,"board":0}')).toEqual({ board: 0, adj: 0, noun: 0, score: 1 });
+    expect(readSubmission(`{"board":0,"adj":23,"noun":23,"score":${MAX_SCORE}}`)).toEqual({ board: 0, adj: 23, noun: 23, score: MAX_SCORE });
   });
 
   it('turns away anything that isn’t JSON', () => {
     expect(readSubmission('')).toBe('not-json');
     expect(readSubmission('adj=1&noun=2&score=3')).toBe('not-json');
-    expect(readSubmission('{"adj":1,')).toBe('not-json');
+    expect(readSubmission('{"board":0,"adj":1,')).toBe('not-json');
   });
 
   it('turns away any extra or missing field (no names, no notes, nothing)', () => {
-    expect(readSubmission('{"adj":1,"noun":2,"score":3,"name":"Sam"}')).toBe('wrong-fields');
-    expect(readSubmission('{"adj":1,"noun":2,"score":3,"day":"2026-01-01"}')).toBe('wrong-fields');
-    expect(readSubmission('{"adj":1,"noun":2}')).toBe('wrong-fields');
-    expect(readSubmission('{"adj":1,"score":3}')).toBe('wrong-fields');
+    expect(readSubmission('{"board":0,"adj":1,"noun":2,"score":3,"name":"Sam"}')).toBe('wrong-fields');
+    expect(readSubmission('{"board":0,"adj":1,"noun":2,"score":3,"day":"2026-01-01"}')).toBe('wrong-fields');
+    expect(readSubmission('{"board":0,"adj":1,"noun":2}')).toBe('wrong-fields');
+    expect(readSubmission('{"board":0,"adj":1,"score":3}')).toBe('wrong-fields');
     expect(readSubmission('{}')).toBe('wrong-fields');
     expect(readSubmission('[1,2,3]')).toBe('wrong-fields');
     expect(readSubmission('"Turbo Otter"')).toBe('wrong-fields');
@@ -28,26 +29,32 @@ describe('readSubmission', () => {
   });
 
   it('turns away word numbers outside the lists', () => {
-    expect(readSubmission('{"adj":24,"noun":0,"score":5}')).toBe('bad-words');
-    expect(readSubmission('{"adj":0,"noun":24,"score":5}')).toBe('bad-words');
-    expect(readSubmission('{"adj":-1,"noun":0,"score":5}')).toBe('bad-words');
-    expect(readSubmission('{"adj":1.5,"noun":0,"score":5}')).toBe('bad-words');
-    expect(readSubmission('{"adj":"1","noun":0,"score":5}')).toBe('bad-words');
-    expect(readSubmission('{"adj":null,"noun":0,"score":5}')).toBe('bad-words');
-    expect(readSubmission('{"adj":1e3,"noun":0,"score":5}')).toBe('bad-words');
+    expect(readSubmission('{"board":0,"adj":24,"noun":0,"score":5}')).toBe('bad-words');
+    expect(readSubmission('{"board":0,"adj":0,"noun":24,"score":5}')).toBe('bad-words');
+    expect(readSubmission('{"board":0,"adj":-1,"noun":0,"score":5}')).toBe('bad-words');
+    expect(readSubmission('{"board":0,"adj":1.5,"noun":0,"score":5}')).toBe('bad-words');
+    expect(readSubmission('{"board":0,"adj":"1","noun":0,"score":5}')).toBe('bad-words');
+    expect(readSubmission('{"board":0,"adj":null,"noun":0,"score":5}')).toBe('bad-words');
+    expect(readSubmission('{"board":0,"adj":1e3,"noun":0,"score":5}')).toBe('bad-words');
+  });
+
+  it('turns away a board there isn’t', () => {
+    expect(readSubmission('{"board":7,"adj":0,"noun":0,"score":5}')).toEqual({ board: 7, adj: 0, noun: 0, score: 5 });
+    for (const board of [BOARDS, -1, 1.5, '"1"', 'null']) expect(readSubmission(`{"board":${board},"adj":0,"noun":0,"score":5}`)).toBe('bad-board');
+    expect(readSubmission('{"adj":0,"noun":0,"score":5}')).toBe('wrong-fields');
   });
 
   it('turns away impossible scores', () => {
-    expect(readSubmission('{"adj":0,"noun":0,"score":0}')).toBe('bad-score');
-    expect(readSubmission('{"adj":0,"noun":0,"score":-5}')).toBe('bad-score');
-    expect(readSubmission(`{"adj":0,"noun":0,"score":${MAX_SCORE + 1}}`)).toBe('bad-score');
-    expect(readSubmission('{"adj":0,"noun":0,"score":12.5}')).toBe('bad-score');
-    expect(readSubmission('{"adj":0,"noun":0,"score":"100"}')).toBe('bad-score');
-    expect(readSubmission('{"adj":0,"noun":0,"score":1e300}')).toBe('bad-score');
+    expect(readSubmission('{"board":0,"adj":0,"noun":0,"score":0}')).toBe('bad-score');
+    expect(readSubmission('{"board":0,"adj":0,"noun":0,"score":-5}')).toBe('bad-score');
+    expect(readSubmission(`{"board":0,"adj":0,"noun":0,"score":${MAX_SCORE + 1}}`)).toBe('bad-score');
+    expect(readSubmission('{"board":0,"adj":0,"noun":0,"score":12.5}')).toBe('bad-score');
+    expect(readSubmission('{"board":0,"adj":0,"noun":0,"score":"100"}')).toBe('bad-score');
+    expect(readSubmission('{"board":0,"adj":0,"noun":0,"score":1e300}')).toBe('bad-score');
   });
 
   it('turns away big messages before reading them', () => {
-    const padded = `{"adj":1,"noun":2,"score":3${' '.repeat(300)}}`;
+    const padded = `{"board":0,"adj":1,"noun":2,"score":3${' '.repeat(300)}}`;
     expect(readSubmission(padded)).toBe('too-big');
   });
 });
@@ -74,6 +81,18 @@ describe('topCount', () => {
     expect(topCount('ten')).toBe(20);
     expect(topCount('1e2')).toBe(20);
     expect(topCount('99999999')).toBe(20);
+  });
+});
+
+describe('boardOf', () => {
+  it('is Endless when missing, and never a board there isn’t', () => {
+    expect(boardOf(null)).toBe(0);
+    expect(boardOf('3')).toBe(3);
+    for (const odd of ['8', '-1', '', 'two', '1.0', '01']) expect(boardOf(odd)).toBeNull();
+  });
+
+  it('has a board for every race in the game', () => {
+    expect(RACE_COURSES.length + 1).toBe(BOARDS);
   });
 });
 

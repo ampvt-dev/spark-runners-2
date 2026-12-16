@@ -6,18 +6,22 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { APPROVED_PAIRS_FINGERPRINT, CALLSIGN_PAIRS_APPROVED } from '../src/config/leaderboard';
+import { RACE_COURSES } from '../src/data/races';
 import { listFingerprint } from '../src/systems/callsigns';
 import { MAX_SCORE } from '../src/systems/endless';
 import {
   TOP_COUNT,
+  boardOfCourse,
   dayText,
   isSendableScore,
   leaderboardOn,
+  raceScore,
   rankText,
   readRank,
   readRow,
   readTopScores,
   scoreSubmission,
+  timeOfScore,
 } from '../src/systems/leaderboard';
 
 const row = (adj: number, noun: number, score: number, name: string, day = '2026-12-06') => ({ adj, noun, score, name, day });
@@ -38,10 +42,18 @@ describe('switching the leaderboard on', () => {
 });
 
 describe('sending a score', () => {
-  it('sends exactly three whole numbers, nothing else', () => {
+  it('sends exactly four whole numbers, nothing else', () => {
     const body = scoreSubmission({ adj: 0, noun: 3 }, 1234);
-    expect(body).toEqual({ adj: 0, noun: 3, score: 1234 });
-    expect(Object.keys(body!).sort()).toEqual(['adj', 'noun', 'score']);
+    expect(body).toEqual({ board: 0, adj: 0, noun: 3, score: 1234 });
+    expect(Object.keys(body!).sort()).toEqual(['adj', 'board', 'noun', 'score']);
+  });
+
+  it('gives every race its own board, and a quicker time more points', () => {
+    expect(RACE_COURSES.map((c) => boardOfCourse(c.id))).toEqual(RACE_COURSES.map((_, i) => i + 1));
+    expect(scoreSubmission({ adj: 1, noun: 2 }, raceScore(3419), boardOfCourse('race-rustfall'))).toEqual({ board: 1, adj: 1, noun: 2, score: 996581 });
+    expect(raceScore(3419)).toBeGreaterThan(raceScore(3420));
+    expect(timeOfScore(raceScore(3419))).toBe(3419);
+    expect(isSendableScore(raceScore(9999))).toBe(true);
   });
 
   it("sends nothing for a callsign that isn't on the lists, or a strange score", () => {

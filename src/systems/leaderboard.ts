@@ -2,12 +2,15 @@
  * WORLD LEADERBOARD (the game's side): what we send, and how we read the answer.
  *
  * KID SAFETY FIRST:
- *  - We only ever send three numbers: which adjective, which noun (the
- *    callsign, src/systems/callsigns.ts) and the score. No names, no
+ *  - We only ever send four numbers: which board, which adjective, which noun
+ *    (the callsign, src/systems/callsigns.ts) and the score. No names, no
  *    pilot info, nothing typed.
  *  - What comes back is checked word by word: a row is only shown if its
  *    name is exactly what our own word lists make from its two numbers.
  *  - Only solo runs can be sent (a co-op run has two pilots).
+ *  - There's a board for Endless and one for each Spark Runs course. Boards are
+ *    always "most points first", so a race sends a bigger number for a
+ *    quicker time (raceScore).
  *  - It's all off until a grown-up has approved the word pairs
  *    (CALLSIGN_PAIRS_APPROVED in src/config/leaderboard.ts), and a grown-up
  *    can switch online scores off for this iPad in the Grown-ups area.
@@ -15,14 +18,26 @@
  * No Phaser and no internet here, so tests/leaderboard.test.ts can check it.
  * src/game/leaderboardClient.ts does the actual talking to the server.
  */
+import { RACE_COURSES } from '../data/races';
 import { callsignName, isCallsign, type Callsign } from './callsigns';
 import { MAX_SCORE } from './endless';
 
 /** How many scores the leaderboard screen shows. */
 export const TOP_COUNT = 20;
 
-/** Exactly what's sent to the server for one score: three whole numbers, nothing else. */
+/** The Endless board. The races are boards 1, 2, 3... in the order of RACE_COURSES (so only ever add to its END). */
+export const ENDLESS_BOARD = 0;
+export const boardOfCourse = (courseId: string): number => RACE_COURSES.findIndex((c) => c.id === courseId) + 1;
+
+const RACE_TOP = 1_000_000;
+/** A race's time (in hundredths of a second) as points: quicker is more. */
+export const raceScore = (time: number): number => RACE_TOP - time;
+/** ...and back again. */
+export const timeOfScore = (score: number): number => RACE_TOP - score;
+
+/** Exactly what's sent to the server for one score: four whole numbers, nothing else. */
 export interface ScoreSubmission {
+  board: number;
   adj: number;
   noun: number;
   score: number;
@@ -48,9 +63,9 @@ export function isSendableScore(score: number): boolean {
 }
 
 /** The message for the server, or null if the callsign or score isn't valid (then nothing is sent). */
-export function scoreSubmission(c: Callsign, score: number): ScoreSubmission | null {
-  if (!isCallsign(c) || !isSendableScore(score)) return null;
-  return { adj: c.adj, noun: c.noun, score };
+export function scoreSubmission(c: Callsign, score: number, board = ENDLESS_BOARD): ScoreSubmission | null {
+  if (!isCallsign(c) || !isSendableScore(score) || board < 0) return null;
+  return { board, adj: c.adj, noun: c.noun, score };
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);

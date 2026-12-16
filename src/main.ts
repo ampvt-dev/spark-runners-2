@@ -31,6 +31,7 @@ import { CreditsScene } from './scenes/CreditsScene';
 import { SupernovaScene } from './scenes/SupernovaScene';
 import { EndlessScene } from './scenes/EndlessScene';
 import { EndlessResultsScene } from './scenes/EndlessResultsScene';
+import { fixFrames } from './game/frameFix';
 import { LeaderboardScene } from './scenes/LeaderboardScene';
 import { RacesScene } from './scenes/RacesScene';
 import { RaceScene } from './scenes/RaceScene';
@@ -44,6 +45,7 @@ import { watchScreen } from './ui/screenWatch';
 initSession();
 music.setVolume(getSave().settings.music);
 
+fixFrames(); // (before anything is drawn)
 const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',

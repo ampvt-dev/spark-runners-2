@@ -31,6 +31,6 @@ export function drawOnlineScoresSwitch(scene: Phaser.Scene, y: number, redraw: (
     },
     { width: 340, height: 60, size: 24, style: on ? 'go' : 'quiet' },
   );
-  const note = on ? 'Only made-up callsigns and Endless scores go online.' : 'Nothing goes online. Best scores stay on this iPad.';
+  const note = on ? 'Only made-up callsigns, Endless scores and race times go online.' : 'Nothing goes online. Best scores stay on this iPad.';
   addText(scene, cx, y + 50, note, 18, '#B4BCDD').setWordWrapWidth(660);
 }
