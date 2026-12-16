@@ -498,6 +498,7 @@ const newWeapons = [
     mate('mini-magpie', 'Mini Magpie: a tiny, round, friendly version of the Magpie Bot: black and white wings, a blue shine, one big cyan eye, a small beak, and a tiny red courier bag.'),
     mate('cloud-puff', 'Cloud Puff: a small fluffy white cloud with a brave little face (two dark dot eyes, a smile) and two tiny brass propellers under it.'),
     mate('owlet', 'Owlet: a round baby owl robot: big round amber goggle eyes, tiny warm brown metal wings, and two little ear tufts.'),
+    mate('bear', 'Bear: a small old brown teddy bear, one shiny black button eye and one brand-new brown coat button for the other, a teal patch on his tummy, arms open wide for a hug. He has been very well loved.'),
     mate('static-jr', 'Static Jr: a small round radio robot: a pink speaker for a tummy, one bendy antenna, two tiny wings, and big headphones.'),
     fx('music-note', 64, 22, 'A single chunky music note, white with a dark outline (the game tints it).', 'flat'),
     sfx('mate-squish', '0.2', 'Cloud Puff soaks up a bullet: a soft, wet "squish!".'),
@@ -644,6 +645,7 @@ const PLANETS: [string, string][] = [
   ['carnival', 'Carnival Comet: a small icy comet with a striped big-top tent and a Ferris wheel on it, strings of light bulbs all round (half of them missing), and a long soft tail of confetti. Same size and drawing style as planet-rustfall.'],
   ['cloudtop', 'Cloudtop Isles: a round blue planet that is nearly all cloud, with little green islands floating above it and one tall red-and-white lighthouse (dark) on the biggest. Same size and drawing style as planet-rustfall.'],
   ['ark', 'The Lantern Ark: not a planet but a great big round flying house-ship, patched together out of lanterns, prams, chimneys and one piano, with warm light in its little windows and a striped flag. Same size and drawing style as planet-rustfall.'],
+  ['darkdrawer', 'The Dark Drawer: an old wooden chest of drawers floating in space, one drawer pulled open a little way with warm light, buttons, string and a tuft of fluff spilling out. Same size and drawing style as planet-rustfall.'],
   ['geode', 'Geode Mines: a dark, lumpy rock planet cracked open on one side like a geode, violet and teal crystals sparkling inside, a tiny wooden mine lift on the edge. Same size and drawing style as planet-rustfall.'],
 ];
 

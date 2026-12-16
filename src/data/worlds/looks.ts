@@ -13,6 +13,7 @@ import type { Drawer } from '../../game/drawKit';
 import { ARK_LOOKS } from './ark/looks';
 import { CARNIVAL_LOOKS } from './carnival/looks';
 import { CLOUDTOP_LOOKS } from './cloudtop/looks';
+import { DARKDRAWER_LOOKS } from './darkdrawer/looks';
 import { EMBERFORGE_LOOKS } from './emberforge/looks';
 import { GEODE_LOOKS } from './geode/looks';
 import { GLOWSHROOM_LOOKS } from './glowshroom/looks';
@@ -26,4 +27,5 @@ export const WORLD_LOOKS: Record<string, Drawer> = {
   ...CLOUDTOP_LOOKS,
   ...GEODE_LOOKS,
   ...ARK_LOOKS,
+  ...DARKDRAWER_LOOKS,
 };

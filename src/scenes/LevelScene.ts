@@ -398,7 +398,7 @@ export class LevelScene extends Phaser.Scene {
     this.pillars = new CrystalPillars(this, this.level.pillars, startAt, groundHurry(this.level));
     this.cart = this.level.cart ? new MineCart(this) : null;
     const windyBoss = this.level.boss !== undefined && getBoss(this.level.boss).phases.some((p) => p.gusts);
-    this.wind = this.level.gusts || windyBoss ? new Wind(this, () => this.tips.once(this.profile, 'gust', { mood: 'worried' })) : null;
+    this.wind = this.level.gusts || windyBoss ? new Wind(this, () => this.tips.once(this.profile, this.level.windIs ?? 'gust', { mood: 'worried' })) : null;
     this.chase = this.level.chase ? new Chase(this.level.chase.visits.length, this.run.chased) : null;
     this.chaseVisits = visitsFrom(this.level, startAt);
     this.bumpers = new Bumpers((car, other) => this.bowlOver(car, other));
@@ -986,6 +986,7 @@ export class LevelScene extends Phaser.Scene {
     if (!this.wind) return;
     const now: WindNow = this.downed || this.ending ? CALM : this.boss ? this.boss.wind : windAt(this.level.gusts, this.timeline.time);
     this.wind.update(dt, now);
+    if (this.night && this.level.windIs === 'drawer') this.night.daylight = now.push === 0 ? now.show * 0.3 : now.show; // light pours in
     if (now.push === 0) return;
     if (!this.player.destroyed) this.player.target = dragTarget(this.player.target, now.push * dt, 0, 1, this.bounds);
     for (const b of this.enemyBullets.live()) b.x += now.push * WIND.bullets * dt;

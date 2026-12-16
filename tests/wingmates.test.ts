@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { WINGMATES, findWingmate } from '../src/data/wingmates';
 import { getLevel } from '../src/data/registry';
 import { newProfile } from '../src/systems/save';
-import { activeMateLevel, adoptWingmate, bringWingmate, cloudPuff, countFlight, flightsToGrow, flightsWith, glowBug, LEVEL_AT, mateLevel, miniMagpie, owlet, ownsWingmate, repairFlights, staticJr, TOP_LEVEL } from '../src/systems/wingmates';
+import { activeMateLevel, adoptWingmate, bear, bringWingmate, cloudPuff, countFlight, flightsToGrow, flightsWith, glowBug, LEVEL_AT, mateLevel, miniMagpie, owlet, ownsWingmate, repairFlights, staticJr, TOP_LEVEL } from '../src/systems/wingmates';
 
 const pilot = (scrap = 9999) => Object.assign(newProfile(1, 'Bolt', 'hero-3', 'ace'), { scrap });
 const [bug, magpie] = WINGMATES;
@@ -54,8 +54,10 @@ describe('growing up', () => {
       expect(cloudPuff(level + 1).rest).toBeLessThan(cloudPuff(level).rest);
       expect(owlet(level + 1).share).toBeGreaterThan(owlet(level).share);
       expect(staticJr(level + 1).every).toBeLessThan(staticJr(level).every);
+      expect(bear(level + 1).share / bear(level + 1).every).toBeGreaterThan(bear(level).share / bear(level).every);
     }
     expect(cloudPuff(TOP_LEVEL).rest).toBeGreaterThan(1); // helpful, not a wall
+    expect(bear(TOP_LEVEL).share).toBeLessThanOrEqual(0.3); // a hug, not a whole new shield
   });
 
   it('keeps buddies helpers: none does more than a quarter of your Nose Cannon', () => {

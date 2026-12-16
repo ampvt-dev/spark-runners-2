@@ -34,6 +34,9 @@ const EDGE = 48;
 const LAMP = 0xffe6b0; // the headlight's warm white
 const FLAME = 0xffb050; // lantern light
 
+/** An open drawer takes away this share of the dark. */
+const DRAWER_LIGHT = 0.75;
+
 /** What the night needs to know about a robot (or a lantern). */
 export interface NightRobot extends Point {
   kind: { hitRadius: number; lantern?: string };
@@ -57,6 +60,8 @@ export class NightLayer {
   private time = 0;
   /** 0 = the level's own night, 1 = somebody switched the lights off (src/systems/blackout.ts). */
   gloom = 0;
+  /** 1 = somebody opened the drawer, and light is pouring in (the Dark Drawer). */
+  daylight = 0;
   /** How far the headlights shine, next to the usual 1 (the Night Run: src/systems/nightRun.ts). */
   reach = 1;
 
@@ -82,7 +87,7 @@ export class NightLayer {
     this.sinceBurst += dt;
     for (const f of this.flashes) f.age += dt;
     this.flashes = this.flashes.filter((f) => f.age < FLASH_SECS);
-    this.dark.setAlpha(darknessNow(gloomy(this.night.dark, this.gloom), this.sinceBurst));
+    this.dark.setAlpha(darknessNow(gloomy(this.night.dark, this.gloom) * (1 - DRAWER_LIGHT * this.daylight), this.sinceBurst));
     if (this.dark instanceof Phaser.GameObjects.RenderTexture) this.cutLights(this.dark, ships, robots, lamps);
     this.colorLights(ships, robots);
   }

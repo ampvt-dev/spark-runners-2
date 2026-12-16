@@ -55,10 +55,9 @@ export function bringStarHome(progress: Pick<Progress, 'lostStars'>, levelId: st
   return true;
 }
 
-/** Every level that has a star, world after world. */
+/** Every level that has a star, world after world (the hidden worlds' too). */
 export function starLevels(worlds: World[], levels: Level[]): string[] {
-  const onTrail = worlds.filter((w) => !w.hidden).flatMap((w) => w.levels);
-  return onTrail.filter((id) => {
+  return worlds.flatMap((w) => w.levels).filter((id) => {
     const level = levels.find((l) => l.id === id);
     return level !== undefined && starHolder(level) !== 'nobody';
   });

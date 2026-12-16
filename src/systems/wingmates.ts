@@ -48,6 +48,9 @@ export const owlet = (level: number) => ({ perSec: 1.2, share: 0.07 + 0.025 * le
 /** STATIC JR: seconds between songs, how long a song lasts, and how many power levels it's worth. */
 export const staticJr = (level: number) => ({ every: 15 - 1.2 * level, secs: 3.5 + 0.5 * level, power: level >= 4 ? 2 : 1 });
 
+/** BEAR: seconds between hugs, and the share of your whole shield each hug gives back. */
+export const bear = (level: number) => ({ every: 13 - level, share: 0.08 + 0.04 * level });
+
 // --- Having them ----------------------------------------------------------------------------
 
 export function ownsWingmate(p: Profile, mate: Wingmate): boolean {

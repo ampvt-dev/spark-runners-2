@@ -117,3 +117,32 @@ export function hazard(g: G, x: number, y: number, w: number, h: number): void {
     g.fillPoints([v(x, clampY(y0)), v(x + w, clampY(y0 - slant)), v(x + w, clampY(y0 - slant + step / 2)), v(x, clampY(y0 + step / 2))], true);
   }
 }
+
+// --- Toy shapes: handy for worlds full of little things ------------------------------------
+
+/** A list of [x, y] shares (0 to 1) turned into points on a w × h picture. */
+export const pts = (w: number, h: number, list: readonly (readonly [number, number])[]): Point[] => list.map(([x, y]) => v(x * w, y * h));
+
+/** A rounded box with an ink line round it. */
+export function box(g: G, x: number, y: number, w: number, h: number, round: number, color: number, ink: number): void {
+  g.fillStyle(color).fillRoundedRect(x, y, w, h, round);
+  if (ink > 0) g.lineStyle(ink, INK).strokeRoundedRect(x, y, w, h, round);
+}
+
+/** An oval with an ink line round it. (x, y) is its middle. */
+export function oval(g: G, x: number, y: number, w: number, h: number, color: number, ink: number): void {
+  g.fillStyle(color).fillEllipse(x, y, w, h);
+  if (ink > 0) g.lineStyle(ink, INK).strokeEllipse(x, y, w, h);
+}
+
+/** A round soft lump: a ring of overlapping balls (fluff, wool, clouds). */
+export function fluffy(g: G, x: number, y: number, rx: number, ry: number, color: number, ink: number, tufts = 12): void {
+  const size = (Math.PI * (rx + ry)) / tufts / 1.5;
+  const each = (draw: (tx: number, ty: number) => void) => {
+    for (let i = 0; i < tufts; i++) draw(x + Math.cos((i / tufts) * Math.PI * 2) * (rx - size * 0.6), y + Math.sin((i / tufts) * Math.PI * 2) * (ry - size * 0.6));
+  };
+  if (ink > 0) each((tx, ty) => g.fillStyle(INK).fillCircle(tx, ty, size + ink));
+  each((tx, ty) => g.fillStyle(color).fillCircle(tx, ty, size));
+  g.fillStyle(color).fillEllipse(x, y, (rx - size * 0.4) * 2, (ry - size * 0.4) * 2);
+  g.fillStyle(lighten(color, 8)).fillEllipse(x - rx * 0.2, y - ry * 0.3, rx * 0.9, ry * 0.6);
+}

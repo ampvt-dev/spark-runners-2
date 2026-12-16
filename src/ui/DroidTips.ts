@@ -71,6 +71,8 @@ export const TIPS = {
   vent: 'That crack is glowing. Hop off before it spurts!',
   bumper: 'Bumper cars go BOING! Bump one into the other robots!',
   gust: "Streaks mean wind! Steer against it, and hold on to your hat.",
+  drawer: 'Somebody opened the drawer! Light! And now we are SLIDING!',
+  yawn: 'Streaks mean a giant YAWN is coming! Hold on! Do not join in!',
   chase: "That's the Postmaster! Hit him now, and he'll be tired later.",
   pillar: 'Nothing can shoot through a crystal! Hide behind it. Do not hug it.',
   cart: 'A mine cart! Steer for the gaps! I have NO brakes!',

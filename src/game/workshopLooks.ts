@@ -211,6 +211,22 @@ export const WORKSHOP_LOOKS: Record<string, Drawer> = {
     for (const x of [0.2, 0.8]) disc(g, w * x, h * 0.46, w * 0.09, lighten(CORAL, 6), ink);
     g.lineStyle(ink * 1.6, INK).beginPath().arc(w / 2, h * 0.48, w * 0.32, Math.PI * 1.12, Math.PI * 1.88).strokePath();
   },
+  'mate-bear': (g, w, h, ink) => {
+    const fur = 0xc98a5a;
+    for (const side of [-1, 1]) {
+      disc(g, w * (0.5 + side * 0.2), h * 0.15, w * 0.1, fur, ink); // ears
+      disc(g, w * (0.5 + side * 0.36), h * 0.5, w * 0.11, fur, ink); // arms, open wide
+      disc(g, w * (0.5 + side * 0.17), h * 0.88, w * 0.1, fur, ink); // feet
+    }
+    disc(g, w / 2, h * 0.66, w * 0.27, fur, ink);
+    poly(g, w, h, [[0.4, 0.6], [0.6, 0.58], [0.62, 0.76], [0.42, 0.78]], 0x4a9a98, ink * 0.7);
+    disc(g, w / 2, h * 0.32, w * 0.25, fur, ink);
+    g.fillStyle(0xf0c898).fillEllipse(w / 2, h * 0.4, w * 0.22, h * 0.15);
+    disc(g, w * 0.5, h * 0.36, w * 0.035, INK, 0);
+    disc(g, w * 0.4, h * 0.27, w * 0.035, INK, 0);
+    disc(g, w * 0.61, h * 0.27, w * 0.055, 0x8a5a3c, ink * 0.6); // the button we found
+    g.lineStyle(ink * 0.8, INK).beginPath().arc(w / 2, h * 0.4, w * 0.05, 0.3, Math.PI - 0.3).strokePath();
+  },
   'fx-music-note': (g, w, h, ink) => {
     line(g, w, h, [[0.6, 0.72], [0.6, 0.14], [0.84, 0.3]], w * 0.1, 0xffffff, ink);
     g.fillStyle(0xffffff).fillEllipse(w * 0.44, h * 0.76, w * 0.4, h * 0.3);

@@ -562,6 +562,8 @@ export interface Level {
   escort?: boolean;
   /** GUSTS of wind: streaks warn you, then every ship and every shot is pushed sideways (Cloudtop Isles). See src/systems/wind.ts. */
   gusts?: Gust[];
+  /** What this level's wind REALLY is: somebody opening the drawer (light pours in too), or somebody with a very big yawn. */
+  windIs?: 'drawer' | 'yawn';
   /** A CHASE: `robot` (it's the boss, running away) flies past at these times. Every hit makes the last fight shorter. See src/systems/chase.ts. */
   chase?: { robot: string; visits: number[] };
   /** CRYSTAL PILLARS: nothing shoots through one, and bumping one hurts (Geode Mines). See src/systems/pillars.ts. */

@@ -8,6 +8,7 @@
  *  - Cloud Puff floats in front and gets in the way of bullets.
  *  - Owlet throws feathers that find robots, and makes secrets shine.
  *  - Static Jr plays a song now and then that powers up your Nose Cannon.
+ *  - Bear gives you a hug when your shield is low, and tops it up.
  *
  * In co-op your friends' buddies fly here too, but only for show: fetching,
  * soaking up bullets and damage all happen on their own iPad.
@@ -16,7 +17,7 @@ import Phaser from 'phaser';
 import { GAME_W } from '../config/display';
 import type { Wingmate } from '../data/wingmates';
 import type { Point } from '../systems/motion';
-import { cloudPuff, glowBug, miniMagpie, owlet, staticJr } from '../systems/wingmates';
+import { bear, cloudPuff, glowBug, miniMagpie, owlet, staticJr } from '../systems/wingmates';
 import { addArt } from './art';
 import { playSound } from './audio';
 import type { Bullet, BulletPool } from './objects/Bullet';
@@ -43,6 +44,7 @@ const HOME: Record<string, Point> = {
   'mate.cloud-puff': { x: 0, y: -84 },
   'mate.owlet': { x: -50, y: 50 },
   'mate.static-jr': { x: 48, y: 52 },
+  'mate.bear': { x: 46, y: 56 },
 };
 /** A Mini Magpie grabs what it touches this close, and pecks this often. */
 const GRAB = 26;
@@ -57,6 +59,7 @@ export class WingmateBuddy {
   private wait = 0.6; // until its next shot, peck, squish or song
   private singing = 0; // seconds left of Static Jr's song
   private noteIn = 0;
+  private hugging = 0; // seconds left of Bear's hug
 
   constructor(
     private scene: Phaser.Scene,
@@ -113,6 +116,9 @@ export class WingmateBuddy {
       case 'mate.static-jr':
         this.flyHome(dt);
         this.sing(dt);
+        break;
+      case 'mate.bear':
+        this.hug(dt);
         break;
     }
   }
@@ -226,6 +232,28 @@ export class WingmateBuddy {
     best.kill();
     this.wait = c.rest;
     this.world.sparkle(best.x, best.y);
+    playSound(this.scene, 'sfx-mate-squish');
+  }
+
+  // --- Bear: a hug ------------------------------------------------------------------------------
+
+  /** When the shield is under half, he flies right in for a squeeze. */
+  private hug(dt: number): void {
+    const b = bear(this.level);
+    if (this.hugging > 0) {
+      this.hugging -= dt;
+      this.glide({ x: this.ship.x, y: this.ship.y + 14 }, dt * 12);
+      this.sprite.setScale(this.size * (1 + Math.sin(this.hugging * 14) * 0.1)); // squeeze!
+      if (this.hugging <= 0) this.sprite.setScale(this.size);
+      return;
+    }
+    this.flyHome(dt);
+    if (this.wait > 0 || this.ship.shieldShare > 0.5) return;
+    this.hugging = 0.8;
+    this.wait = b.every;
+    if (!this.mine) return; // (a friend's shield is looked after on their iPad)
+    this.ship.hugShield(b.share);
+    this.world.sparkle(this.ship.x, this.ship.y);
     playSound(this.scene, 'sfx-mate-squish');
   }
 

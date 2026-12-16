@@ -627,6 +627,16 @@ export class Player {
     this.armor = Math.min(this.hull.armor, this.armor + points);
   }
 
+  /** How full the shield is, 0 to 1. */
+  get shieldShare(): number {
+    return this.energy.shield / this.shieldCapacity;
+  }
+
+  /** A hug from Bear: gives back this share of the whole shield (src/systems/wingmates.ts). */
+  hugShield(share: number): void {
+    this.energy.shield = Math.min(this.shieldCapacity, this.energy.shield + this.shieldCapacity * share);
+  }
+
   refillShield(): void {
     this.energy.shield = this.shieldCapacity;
     this.energy.shieldWait = 0;

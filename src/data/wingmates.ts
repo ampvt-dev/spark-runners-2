@@ -14,7 +14,7 @@
  */
 import type { UnlockRule } from './types';
 
-export type WingmateId = 'mate.glow-bug' | 'mate.mini-magpie' | 'mate.cloud-puff' | 'mate.owlet' | 'mate.static-jr';
+export type WingmateId = 'mate.glow-bug' | 'mate.mini-magpie' | 'mate.cloud-puff' | 'mate.owlet' | 'mate.static-jr' | 'mate.bear';
 
 export interface Wingmate {
   id: WingmateId;
@@ -83,6 +83,18 @@ export const WINGMATES: Wingmate[] = [
     price: 1500,
     unlock: { kind: 'level', level: 'emberforge-2' },
     color: 0xff9fd8,
+  },
+  {
+    // He was in the Dark Drawer for nine years. The Dust Bunny kept him warm.
+    id: 'mate.bear',
+    name: 'Bear',
+    blurb: 'One eye, one patch, big hugs. A hug fixes your shield.',
+    icon: 'mate-bear',
+    hello: 'Bear is here for hugs. He does not do anything else. Good.',
+    grew: 'Bear got huggier! I did not know that was possible.',
+    price: 300, // (for a new button)
+    unlock: { kind: 'level', level: 'darkdrawer-3' },
+    color: 0xc98a5a,
   },
 ];
 

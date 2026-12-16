@@ -142,6 +142,14 @@ export const NIGHT_LOGS: NightLog[] = [
     { who: 'dot', text: 'somebody is at the door. i will do the big voice.' },
     { who: 'droid', mood: 'worried', text: 'That somebody is US. It is us at the door!' },
   ]),
+  log(15, 'darkdrawer-2', 80, 80, 'Somebody Else Is in Here', [
+    { who: 'dot', text: 'night log fifteen. i found this page behind the buttons.' },
+    { who: 'dot', mood: 'happy', text: 'today i met a big soft person with enormous feet.' },
+    { who: 'dot', text: 'he does not talk. he only sneezes.' },
+    { who: 'dot', text: 'i told him about bear. he said he would look for him.' },
+    { who: 'dot', mood: 'happy', text: 'well. he sneezed. i think it meant yes.' },
+    { who: 'droid', text: 'It DID mean yes! I speak a little Sneeze.' },
+  ]),
 ];
 
 /** The pages hidden in one level. */
