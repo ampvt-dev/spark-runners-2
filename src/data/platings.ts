@@ -25,6 +25,7 @@ export const PLATINGS: Plating[] = [
   { name: 'Bumper Plating', blurb: 'Goes boing. +80% armor.', price: 4200, unlock: after('carnival-4') },
   { name: 'Silver Lining Plating', blurb: 'Every cloud has one. +100% armor.', price: 6400, unlock: after('cloudtop-4') },
   { name: 'Diamond Plating', blurb: 'Very hard. Very shiny. Very smug. +120% armor.', price: 9600, unlock: after('geode-4') },
+  { name: 'Grand Piano Plating', blurb: 'Plays a tune when you get hit. +140% armor.', price: 13500, unlock: after('ark-4') },
 ];
 
 /** Every plating adds this share of a ship's own armor. */

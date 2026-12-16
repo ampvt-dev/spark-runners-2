@@ -10,6 +10,8 @@
  * No Phaser here, so tests/streak.test.ts can check every rule.
  */
 
+import type { WeaponStats } from '../data/types';
+
 /** Seconds without a hit to fill the meter from empty. */
 export const FILL_SECS = 24;
 /** How much one close call adds (1 = the whole meter). */
@@ -53,6 +55,11 @@ export class StreakMeter {
     if (this.fill > 1 - 1e-9) this.fill = 1; // lots of tiny steps can stop a hair short of full
     return this.full;
   }
+}
+
+/** How big the shots are: the Sunbeam's grow as the streak fills (src/data/noseCannons.ts). */
+export function sunnySize(weapon: Pick<WeaponStats, 'big' | 'sunny'>, fill: number): number | undefined {
+  return weapon.sunny ? (weapon.big ?? 1) * (1 + (weapon.sunny - 1) * fill) : weapon.big;
 }
 
 /** The streak's extra scrap, paid at the end of a level in whole scrap. */

@@ -17,7 +17,8 @@
 import Phaser from 'phaser';
 import type { BossPart } from '../../data/types';
 import { crackStage, orbitSpot } from '../../systems/bossParts';
-import { addArt, displaySize, hasRealArt } from '../art';
+import { hasAsset } from '../../data/assets';
+import { addArt, displaySize } from '../art';
 import { seeded } from '../drawKit';
 import { PartStub, stubKey } from './PartStub';
 
@@ -52,7 +53,7 @@ export class BossPartSprite {
     this.image = addArt(scene, 0, 0, data.sprite).setDepth(depth).setFlipX(data.flip === true);
     this.cracks = scene.add.graphics().setDepth(depth + 0.01);
     if (data.weakPoint) this.ring = this.makeRing(depth + 0.02);
-    const stubArt = hasRealArt(stubKey(data.sprite)) ? { key: stubKey(data.sprite), flip: data.flip === true } : null;
+    const stubArt = hasAsset(stubKey(data.sprite)) ? { key: stubKey(data.sprite), flip: data.flip === true } : null;
     this.stub = data.stub ? new PartStub(scene, data.hitRadius, depth - 0.005, key, stubArt) : null;
     this.restoreTint();
   }

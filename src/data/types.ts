@@ -63,6 +63,8 @@ export interface WeaponStats {
   damage: number; // per projectile
   shots: Shot[];
   pierce?: number; // how many robots one shot can go through (1 if not set)
+  /** The SUNBEAM: with a full Streak meter its shots are this many times bigger (it grows bit by bit as the streak fills). */
+  sunny?: number;
   /**
    * A SAW instead of a gun (the Wrench Saw). It has no shots: a blade spins in
    * front of the nose and bites every robot touching it. For a saw,
@@ -408,6 +410,19 @@ export interface BossPhase {
   gusts?: { every: number; secs: number; push: number };
   /** It digs up CRYSTAL PILLARS: a new one every `every` seconds, at each of `xs` in turn. See src/systems/pillars.ts. */
   digs?: { every: number; xs: number[] };
+  /**
+   * SOMEBODY NEW: a boss rush (src/systems/bossRush.ts). This phase is another boss, who flies in from the
+   * top when the last one is beaten. This is his name, and `hitRadius` is how big he is to hit.
+   */
+  arrives?: string;
+  hitRadius?: number;
+  /**
+   * GENTLE: don't shoot her! Your shots fly right past, and the phase is over when every one of its
+   * parts has been "popped": they're lamps, and you're lighting them (the end of Countess Candela).
+   * Give the parts shares that add up to 1, and `stub: true`: the '-stub' picture is the lit lamp.
+   */
+  gentle?: boolean;
+  music?: string; // a new song for this phase (the old one carries on if not set)
   line: string; // what the droid says when this phase starts (12 words or fewer)
   /** What the boss shouts over the loudspeaker when this phase starts, in CAPITALS (Emperor Null). */
   shout?: string;
@@ -553,6 +568,10 @@ export interface Level {
   pillars?: PillarSpot[];
   /** Everyone rides a MINE CART: the ground goes by three times as fast (the Mine Cart). */
   cart?: boolean;
+  /** CLAP CLAP: when the Countess switches the lights off, and for how long (the Lantern Ark). See src/systems/blackout.ts. */
+  blackouts?: Blackout[];
+  /** A NIGHT RUN: your own light slowly fades, and lanterns top it up. See src/systems/nightRun.ts. */
+  nightRun?: boolean;
 }
 
 /** A crystal pillar: at `at` seconds it scrolls in at the top, `x` across, `r` big (half its width). Write them with c(20, 300) or gate(20, 300). */
@@ -560,6 +579,12 @@ export interface PillarSpot {
   at: number;
   x: number;
   r: number;
+}
+
+/** The lights go off at `at`, for `secs` seconds (or until somebody lights a lantern). */
+export interface Blackout {
+  at: number;
+  secs: number;
 }
 
 /** A gust: it starts to blow at `at`, for `secs` seconds. `push`: units a second, minus is left. Write them with gust(20, 3, 150). */

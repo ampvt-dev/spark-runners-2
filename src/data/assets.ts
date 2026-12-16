@@ -577,6 +577,30 @@ const newWeapons = [
     pointedShot('player-shard', [10, 20], 'A shard of the broken crystal, pointing UP: a thin pale cyan sliver.'),
     pointedShot('player-drill', [26, 36], 'Mole Drill shot, pointing UP: a short steel drill bit with a cyan #43EDFF spiral.'),
   ]),
+  ...section(3, 'Gear sold on the Lantern Ark', [
+    icon('icon-nose-sunbeam', 'Nose Cannon "Sunbeam" (LEGENDARY): a fat brass cannon with a small smiling sun sitting in its mouth, chunky rays, warm and friendly.'),
+    icon('icon-tail-comet-tail', 'Tail Gun "Comet Tail": a small round icy comet with a swishy three-part sparkly tail.'),
+    icon('icon-shield-chandelier-dome', 'Shield Core "Chandelier Dome": a little gold chandelier hung with crystals inside a shiny see-through bubble.'),
+    icon('icon-power-fairy-lights', 'Power Core "Fairy Lights": a tangled ball of fairy lights in mustard, teal and coral, one bulb off, a plug dangling out.'),
+    mount('nose-sunbeam', 40, 'Sunbeam, bolted onto the nose: a short fat brass barrel pointing UP with a little glowing half-sun in its mouth. Sits over the nose tip.'),
+    mount('tail-comet-tail', 32, 'Comet Tail, bolted onto the tail: a small pale blue icy ball with three sparkly fins pointing DOWN.'),
+    wingbot('jar-bot', 'Wingbot "Jar Bot": a tiny friendly glass jar robot seen from above, facing UP, a gingham lid, two cyan eyes, little stub wings, one green-gold glow-bug inside.'),
+    pointedShot('player-sunbeam', [24, 64], 'Sunbeam shot, pointing UP: a long soft-ended bar of warm white light with a thick cyan #43EDFF edge and a thin dark outline. The code makes it wider.'),
+    pointedShot('player-comet', [20, 40], 'Comet Tail shot, pointing UP: a small white ball with a short cyan #43EDFF tail below it and one sparkle.'),
+    pointedShot('player-glowbug', [26, 30], 'Glow-bug shot, flying UP: a tiny round cyan-green glow-bug with two blurry wings, smiling. Thin dark outline.'),
+  ]),
+  ...section(3, 'Friends from game 1', [
+    portrait('nul1', 'happy', 'NUL-1 (Emperor Null after his reboot): the small, round, friendly tidy-up robot. Same picture as Spark Runners 1.'),
+    portrait('nul1', 'worried', 'NUL-1, feeling bad about something. Same picture as Spark Runners 1.'),
+    portrait('static-prime', 'neutral', 'Static, the crackly radio robot. Same picture as Spark Runners 1.'),
+    portrait('static-prime', 'happy', 'Static, happy. Same picture as Spark Runners 1.'),
+    portrait('static-prime', 'worried', 'Static, worried. Same picture as Spark Runners 1.'),
+  ]),
+  ...section(3, 'Story pictures: the ending', [
+    illustration('story-dot-jars', 'THE ENDING, 1: tiny Dot the night-light, seen from behind, standing all alone in front of a giant wall of shelves with hundreds of glowing jars, a sleepy star in each. The huge empty ball gown lies in a heap beside her. She looks very small. Cozy and a bit sad, never scary. Keep the bottom third calm and dark: the talking goes there.', 0x27305c),
+    illustration('story-stars-home', 'THE ENDING, 2: hundreds of little gold stars streaming UP out of open jars, out through a big round window and into a deep blue night sky that is filling up with light. Small happy robots (magpies, a teacup, a lamp post) hold jar lids and look up. Joyful. Keep the bottom third calm and dark: the talking goes there.', 0x27305c),
+    illustration('story-dot-shelf', 'THE ENDING, 3: a small wooden shelf by a round window full of stars, in a cozy bedroom. On it, side by side: Dot the night-light, glowing warm gold and smiling with her eyes closed, and Lefty the stripy odd sock leaning on her. There is an empty space next to them, just the size of a bear. Keep the bottom third calm and dark: the talking goes there.', 0x3a2f55),
+  ]),
   ...section(3, 'Lefty', [
     portrait('sock', 'happy', 'Lefty, a friendly old odd sock standing up on his own: coral wool with cream stripes, one darned teal patch, two mismatched button eyes, a stitched smile. Warm brown mine behind him, one lit lamp. He has been waiting a long time, and he is cheerful about it.'),
     portrait('sock', 'worried', 'Lefty, the same sock, drooping a little at the top, button eyes looking down. Gentle and brave, never sad enough to upset a young child.'),
@@ -619,6 +643,7 @@ const PLANETS: [string, string][] = [
   ['emberforge', 'Ember Forge: a dark volcanic planet with warm orange lava cracks and one chimney puffing a smoke ring. Same size and drawing style as planet-rustfall.'],
   ['carnival', 'Carnival Comet: a small icy comet with a striped big-top tent and a Ferris wheel on it, strings of light bulbs all round (half of them missing), and a long soft tail of confetti. Same size and drawing style as planet-rustfall.'],
   ['cloudtop', 'Cloudtop Isles: a round blue planet that is nearly all cloud, with little green islands floating above it and one tall red-and-white lighthouse (dark) on the biggest. Same size and drawing style as planet-rustfall.'],
+  ['ark', 'The Lantern Ark: not a planet but a great big round flying house-ship, patched together out of lanterns, prams, chimneys and one piano, with warm light in its little windows and a striped flag. Same size and drawing style as planet-rustfall.'],
   ['geode', 'Geode Mines: a dark, lumpy rock planet cracked open on one side like a geode, violet and teal crystals sparkling inside, a tiny wooden mine lift on the edge. Same size and drawing style as planet-rustfall.'],
 ];
 
@@ -727,6 +752,7 @@ const sounds = [
     sfx('star-free', '1.2', 'A Lost Star gets out of its jar: a cork pop, then a happy twinkle that climbs up and away.'),
     sfx('boing', '0.4', 'A bumper car bounces off you: a big, rubbery cartoon "BOING!".'),
     sfx('gust', '1.2', 'A gust of wind: a big soft whoosh that swells and dies away.'),
+    sfx('clap', '0.4', 'CLAP CLAP: two quick, grand hand claps from somebody wearing big gloves.'),
     sfx('crystal', '0.6', 'A crystal pillar shatters: a bright, glassy crash that ends in tinkles. Pretty, not scary.'),
     sfx('twinkle-hit', '0.2', 'A shot dims Twinkle the star: a small, glassy "tink" going down. Sad for half a second, not scary.'),
     sfx('lava-spurt', '0.7', 'A lava vent spurts: a low bubbling "bloop" that turns into a whoosh. Fun, not scary.'),
@@ -780,6 +806,9 @@ const masteredShips: ImageAsset[] = HULLS.map((h) =>
     `${h.name}, LOOK 5 "Mastered": an edit of ${h.sprites[3]} on the same canvas and center. All its bare metal is gold #F0B63A now, with little wing medals and a proud crest on the nose. Keep the amber enamel #F6A436 exactly where it was: that's the part kids paint.`));
 
 export const ASSETS: Asset[] = [...bought, ...evolvedCannons, ...masteredShips];
+
+/** Is there a picture (or sound) with this name in the list? */
+export const hasAsset = (key: string): boolean => ASSETS.some((a) => a.key === key);
 
 /** Finds an asset by key. Throws if the key is misspelled, so typos are caught early. */
 export function getAsset(key: string): Asset {

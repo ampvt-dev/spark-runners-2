@@ -107,6 +107,9 @@ import { WORLDS } from '../data/worlds';
 import { addText } from '../ui/widgets';
 import { fireRing } from '../game/attacks';
 import { difficultyFor, isPlaying, progressOf } from '../systems/supernova';
+import { Blackouts, CLAP_BONUS, FADE_SECS } from '../systems/blackout';
+import { NightLamp } from '../systems/nightRun';
+import { LampMeter } from '../ui/LampMeter';
 import { bossFor, eliteOf, isEliteFlyer, isEliteSlot, levelFor } from '../systems/elites';
 import { SparkShieldHelper } from '../systems/sparkShield';
 import { MENTOR_NAME } from '../data/names';
@@ -244,6 +247,9 @@ export class LevelScene extends Phaser.Scene {
   private pillars!: CrystalPillars; // crystals that nothing can shoot through (Geode Mines)
   private cart: MineCart | null = null; // we're riding one!
   private bumpers!: Bumpers; // bumper cars that are rolling away
+  private blackouts = new Blackouts(); // the Countess claps, and the lights go off (the Lantern Ark)
+  private lamp: NightLamp | null = null; // how much light we have left, in a Night Run
+  private lampMeter: LampMeter | null = null;
   private twinkle: Twinkle | null = null; // the little star to look after, in an escort level
   private starVisits: number[] = []; // when the Star Catcher still has to fly in
   private bossFire: Burning | null = null; // the boss is burning (a fire gun)
@@ -397,6 +403,8 @@ export class LevelScene extends Phaser.Scene {
     this.chaseVisits = visitsFrom(this.level, startAt);
     this.bumpers = new Bumpers((car, other) => this.bowlOver(car, other));
     this.twinkle = this.level.escort ? this.makeTwinkle() : null;
+    this.blackouts = new Blackouts(this.level.blackouts, startAt);
+    this.lamp = this.level.nightRun ? new NightLamp() : null;
     this.magpies = new Magpies(this, this.pickups, () => this.tips.once(this.profile, 'magpie', { mood: 'worried' }));
     this.createHud(); // first, because it decides how low the ship can fly
     this.createPlayer();
@@ -405,6 +413,7 @@ export class LevelScene extends Phaser.Scene {
     this.endless?.start(this.hud, this.tips, this.layout); // Endless: the score at the top left
     this.speaker = new Loudspeaker(this, this.level.announcements, startAt, 150);
     this.spots = new SecretSpots(this, this.level, startAt, this.run.tagged, this.fx, (tag) => this.clueHint(tag), (tag, x, y) => this.foundClue(tag, x, y));
+    this.lampMeter = this.lamp ? new LampMeter(this, this.layout.stripY + 72) : null;
     this.clock = this.level.timeLimit ? new LevelClock(this, this.layout.stripY + 72) : null;
     this.boostBars = new BoostBars(this, this.layout);
     if (this.coopWorld) this.startCoop();
@@ -415,6 +424,7 @@ export class LevelScene extends Phaser.Scene {
     } else {
       this.tips.say(this.level.intro);
       this.tips.once(this.profile, 'fly');
+      if (this.lamp) this.tips.once(this.profile, 'nightRun');
       if (this.stars > 0) this.hud.banner(`Star ${this.stars}!`, '#FFD277');
     }
     if (this.player.parts.tail) this.tips.once(this.profile, 'tailGun', { pointAt: this.hud.tailPos });
@@ -622,7 +632,8 @@ export class LevelScene extends Phaser.Scene {
     this.updateChase();
     if (!this.downed) this.checkHits();
     this.updateStreak(dt);
-    this.night?.update(dt, this.shipsWithLights(), this.liveRobots(), [...this.buddies.lamps(), ...this.bugs.lamps(), ...this.vents.lamps(), ...this.pillars.lamps(), ...(this.twinkle?.lamps() ?? [])]);
+    this.updateLights(worldDt);
+    this.night?.update(dt, this.shipsWithLights(), this.liveRobots(), [...(this.boss?.lamps() ?? []), ...this.buddies.lamps(), ...this.bugs.lamps(), ...this.vents.lamps(), ...this.pillars.lamps(), ...(this.twinkle?.lamps() ?? [])]);
     this.checkLevelEnd(dt);
     this.updateHud(dt);
     this.boostBars.update(this.player.boosts, dt);
@@ -633,6 +644,31 @@ export class LevelScene extends Phaser.Scene {
     const friends = (this.crew?.living() ?? []).map((s) => ({ seat: s.seat, ship: s.ship, mate: findWingmate(s.pilot.loadout.mate), level: s.pilot.mateLevel, mine: false }));
     const us = { seat: this.mySeat, ship: this.player, mate: findWingmate(this.profile.loadout.mate), level: activeMateLevel(this.profile), mine: true };
     this.buddies.update(dt, this.downed ? friends : [us, ...friends], targets);
+  }
+
+  /** The Countess claps the lights off and on (src/systems/blackout.ts), and a Night Run's lamp runs down (src/systems/nightRun.ts). */
+  private updateLights(dt: number): void {
+    if (!this.night) return;
+    const news = this.blackouts.update(dt, this.timeline.time);
+    if (news) {
+      playSound(this, news === 'off' ? 'sfx-clap' : 'sfx-lantern');
+      this.speaker.announce(news === 'off' ? 'CLAP CLAP! LIGHTS OFF!' : 'CLAP CLAP! LIGHTS ON!');
+      if (news === 'off') this.tips.once(this.profile, 'blackout', { mood: 'worried' });
+    }
+    const dim = Math.max(this.blackouts.gloom, this.boss?.gloom ?? 0);
+    this.night.gloom += Phaser.Math.Clamp(dim - this.night.gloom, -dt / FADE_SECS, dt / FADE_SECS);
+    if (!this.lamp || this.ending) return;
+    if (this.lamp.tick(dt)) this.tips.say('Our lamp is getting low! Light a lantern, quick!', { mood: 'worried' });
+    this.night.reach = this.lamp.reach;
+    this.lampMeter?.update(dt, this.lamp.share);
+  }
+
+  /** A shower of thank-you scrap (before difficulty), with a few words over it. */
+  private thanks(x: number, y: number, scrap: number, words: string): void {
+    const { big, small } = scrapPickups(scrap * this.diff.scrapMult);
+    for (let i = 0; i < big; i++) this.pickups.spawn('scrap-big', x, y, SCRAP_BIG);
+    for (let i = 0; i < small; i++) this.pickups.spawn('scrap', x, y, SCRAP_SMALL);
+    this.hud.floatText(x, y - 60, words, '#FFE38A');
   }
 
   /** Every ship with a headlight: ours, the co-pilots', and any twins. */
@@ -742,10 +778,13 @@ export class LevelScene extends Phaser.Scene {
   private twinkleThanks(): void {
     if (!this.twinkle) return;
     const { x, y, bonus } = this.twinkle;
-    const { big, small } = scrapPickups(bonus * this.diff.scrapMult);
-    for (let i = 0; i < big; i++) this.pickups.spawn('scrap-big', x, y, SCRAP_BIG);
-    for (let i = 0; i < small; i++) this.pickups.spawn('scrap', x, y, SCRAP_SMALL);
-    this.hud.floatText(x, y - 60, this.twinkle.light > 80 ? 'Still sparkling! Thank you!' : 'Thank you, pilot!', '#FFE38A');
+    this.thanks(x, y, bonus, this.twinkle.light > 80 ? 'Still sparkling! Thank you!' : 'Thank you, pilot!');
+  }
+
+  /** A Night Run is won: the light we brought home pays scrap. */
+  private lampThanks(): void {
+    if (!this.lamp) return;
+    this.thanks(GAME_W / 2, 360, this.lamp.bonus, this.lamp.share > 0.6 ? 'So much light! Well done!' : 'We made it! Just!');
   }
 
   /** Robots shoot at the closest ship that's still flying. Some would rather shoot at Twinkle. */
@@ -859,7 +898,7 @@ export class LevelScene extends Phaser.Scene {
       this.hitRobot(r, p.bonkDamage);
     }
     const boss = this.boss;
-    if (!boss?.solid || this.bonked.has(boss) || !bonkTouches(p, boss, boss.data.hitRadius)) return;
+    if (!boss?.solid || this.bonked.has(boss) || !bonkTouches(p, boss, boss.radius)) return;
     this.bonked.add(boss);
     playSound(this, 'sfx-bonk');
     this.cameras.main.shake(160, 0.006);
@@ -873,6 +912,7 @@ export class LevelScene extends Phaser.Scene {
   private updateStreak(dt: number): void {
     if (this.endless || this.downed || this.ending || this.player.destroyed) return;
     if (this.streak.tick(dt)) this.streakFull();
+    this.player.streak = this.streak.fill;
   }
 
   private streakFull(): void {
@@ -1097,12 +1137,24 @@ export class LevelScene extends Phaser.Scene {
           this.cameras.main.shake(300, 0.01);
           playSound(this, 'sfx-explode');
         }
-        this.tips.say(phase.line, { mood: index === 0 ? 'worried' : 'happy' });
+        if (index === 0) this.tips.say(phase.line, { mood: 'worried' });
+        else this.tips.sayNow(phase.line, { mood: 'happy' });
+        if (phase.music) music.play(this, phase.music);
         if (phase.shout) this.speaker.announce(phase.shout); // the boss shouts over the loudspeaker (Emperor Null)
       },
       defeated: (x, y) => this.bossDefeated(x, y),
+      arrives: (name, x, y) => this.nextInTheGang(name, x, y),
     }, this.chase?.headStart);
     this.bossFight = new BossFight(this, this.boss, { fx: this.fx, tips: this.tips, hud: this.hud, net: () => this.net, floor: this.bounds.maxY });
+  }
+
+  /** A boss rush: one's beaten, so the next one flies in (src/systems/bossRush.ts). There's a present for you in between. */
+  private nextInTheGang(name: string, x: number, y: number): void {
+    for (let i = 0; i < 4; i++) this.time.delayedCall(i * 90, () => this.fx.burst(x + Phaser.Math.Between(-90, 90), y + Phaser.Math.Between(-70, 70), 140));
+    this.pickups.spawn('repair', x - 40, y);
+    this.pickups.spawn('shield', x + 40, y);
+    this.thanks(x, y, 60, 'Good game!');
+    this.hud.bossName(name);
   }
 
   /** How much tougher robots (or the boss) are here: their world's toughness, or Endless's heat. */
@@ -1127,11 +1179,18 @@ export class LevelScene extends Phaser.Scene {
   /** The boss is beaten: a shower of scrap, and every robot left bursts too. */
   private bossDefeated(x: number, y: number): void {
     const boss = this.boss!;
-    this.cameras.main.flash(500, 255, 240, 190);
-    this.cameras.main.shake(600, 0.015);
-    playSound(this, 'sfx-explode');
-    for (let i = 0; i < 6; i++) {
-      this.time.delayedCall(i * 90, () => this.fx.burst(x + Phaser.Math.Between(-120, 120), y + Phaser.Math.Between(-100, 100), 160));
+    this.cameras.main.flash(boss.gentle ? 1200 : 500, 255, 240, 190);
+    if (boss.gentle) {
+      // No bang this time. Dot comes with us, and it's light for ever after
+      this.night?.sparkBurst();
+      playSound(this, 'sfx-lantern');
+      for (let i = 0; i < 24; i++) this.time.delayedCall(i * 60, () => this.fx.hitSpark(Phaser.Math.Between(60, GAME_W - 60), Phaser.Math.Between(80, 700)));
+    } else {
+      this.cameras.main.shake(600, 0.015);
+      playSound(this, 'sfx-explode');
+      for (let i = 0; i < 6; i++) {
+        this.time.delayedCall(i * 90, () => this.fx.burst(x + Phaser.Math.Between(-120, 120), y + Phaser.Math.Between(-100, 100), 160));
+      }
     }
     const { big, small } = scrapPickups(boss.data.scrap * this.diff.scrapMult);
     for (let i = 0; i < big; i++) this.pickups.spawn('scrap-big', x + Phaser.Math.Between(-80, 80), y, SCRAP_BIG);
@@ -1221,7 +1280,7 @@ export class LevelScene extends Phaser.Scene {
           this.spent(b, pool, boss);
           continue;
         }
-        if (boss.solid && circlesOverlap(b.x, b.y, b.radius, boss.x, boss.y, boss.data.hitRadius)) {
+        if (boss.solid && circlesOverlap(b.x, b.y, b.radius, boss.x, boss.y, boss.radius)) {
           if (b.missile) this.missileBoom(b, robots, true, true);
           for (const next of this.tricks.zap(b, boss, robots)) this.hitRobot(next, b.damage * (b.zap?.share ?? 1) * elementMult(b, next.kind.weakTo));
           this.spent(b, pool, boss);
@@ -1281,7 +1340,7 @@ export class LevelScene extends Phaser.Scene {
 
     // Flying robots (and the boss) crashing into us. Ground robots drive underneath.
     if (p.isFlashing || p.destroyed) return;
-    if (this.boss?.solid && circlesOverlap(this.boss.x, this.boss.y, this.boss.data.hitRadius * 0.85, p.x, p.y, p.hitRadius)) {
+    if (this.boss?.solid && circlesOverlap(this.boss.x, this.boss.y, this.boss.radius * 0.85, p.x, p.y, p.hitRadius)) {
       this.damageShip(T.CRASH_DAMAGE * this.worldDiff.punch);
       return;
     }
@@ -1357,7 +1416,7 @@ export class LevelScene extends Phaser.Scene {
           this.spent(b, pool, boss);
           continue;
         }
-        if (boss.solid && circlesOverlap(b.x, b.y, b.radius, boss.x, boss.y, boss.data.hitRadius)) {
+        if (boss.solid && circlesOverlap(b.x, b.y, b.radius, boss.x, boss.y, boss.radius)) {
           if (b.missile) this.missileBoom(b, robots, false, true);
           this.tricks.zap(b, boss, robots);
           this.spent(b, pool, boss);
@@ -1384,7 +1443,7 @@ export class LevelScene extends Phaser.Scene {
       .map((robot) => ({ x: robot.x, y: robot.y, radius: robot.kind.hitRadius, robot }));
     for (const target of blastHits(b, m.blastRadius, near)) this.hitRobot(target.robot, m.blastDamage);
     const boss = this.boss;
-    if (!hitBossHeadOn && boss?.vulnerable && circlesOverlap(b.x, b.y, m.blastRadius, boss.x, boss.y, boss.data.hitRadius)) {
+    if (!hitBossHeadOn && boss?.vulnerable && circlesOverlap(b.x, b.y, m.blastRadius, boss.x, boss.y, boss.radius)) {
       this.hitBoss(m.blastDamage);
     }
     this.bossFight?.blast(b, m.blastRadius, m.blastDamage); // and the boss's parts
@@ -1400,7 +1459,7 @@ export class LevelScene extends Phaser.Scene {
     const boss = this.boss;
     for (const blade of blades) {
       const touching = robots.filter((r) => r.active && bladeTouches(blade, { x: r.x, y: r.y, radius: r.kind.hitRadius }));
-      const onBoss = !!boss?.solid && bladeTouches(blade, { x: boss.x, y: boss.y, radius: boss.data.hitRadius });
+      const onBoss = !!boss?.solid && bladeTouches(blade, { x: boss.x, y: boss.y, radius: boss.radius });
       if ((touching.length > 0 || onBoss) && blade.tryBite()) {
         for (const r of touching) {
           // Sparks fly where the blade meets the robot
@@ -1518,6 +1577,10 @@ export class LevelScene extends Phaser.Scene {
     this.night?.flash(r.x, r.y, 160);
     this.fx.hitSpark(r.x, r.y);
     playSound(this, 'sfx-lantern');
+    this.lamp?.topUp('lantern');
+    if (this.blackouts.lanternLit()) {
+      this.thanks(r.x, r.y, CLAP_BONUS, 'You beat the clap! Lights on!');
+    }
     for (let i = 0; i < scrapPickups(r.kind.scrap * this.diff.scrapMult).small; i++) this.pickups.spawn('scrap', r.x, r.y, SCRAP_SMALL);
     if (!this.run.lanterns.includes(r.id)) this.run.lanterns.push(r.id);
     const lit = this.run.lanterns.length;
@@ -1628,6 +1691,7 @@ export class LevelScene extends Phaser.Scene {
         break;
       case 'spark-shard':
         this.addSpark(T.SPARK_PER_SHARD);
+        this.lamp?.topUp('shard');
         this.hud.floatText(p.x, p.y - 60, 'Spark!', '#FFD277');
         playSound(this, 'sfx-pickup-power');
         break;
@@ -1759,6 +1823,7 @@ export class LevelScene extends Phaser.Scene {
     this.endIn = T.LEVEL_END_DELAY;
     this.enemyBullets.clear();
     this.twinkleThanks();
+    this.lampThanks();
     this.hud.banner(this.level.timeLimit ? "Time's up!" : 'Level clear!', '#FFD277');
     playSound(this, 'sfx-level-clear');
     music.play(this, 'victory');

@@ -155,6 +155,13 @@ export class BossFight {
 
   /** A part popped off: a burst of bolts. The last weak point opens the core. */
   private partPopped(part: BossPartSprite, opened: boolean): void {
+    if (this.boss.phase.gentle) {
+      // Not a fight any more: we've lit one of her lamps
+      this.kit.fx.hitSpark(part.x, part.y);
+      playSound(this.scene, 'sfx-lantern');
+      this.kit.hud.floatText(part.x, part.y - 40, 'A light!', '#FFD27A');
+      return;
+    }
     this.kit.fx.burst(part.x, part.y, part.size);
     playSound(this.scene, 'sfx-explode');
     this.scene.cameras.main.shake(160, 0.005);

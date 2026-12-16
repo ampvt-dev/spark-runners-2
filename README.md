@@ -24,7 +24,14 @@ Open http://localhost:5173 on this computer.
 - If your ship has a special move (**ZIP**, **BUBBLE**, **BONK**...), its button sits next to Spark. The ring shows when it's rested and ready.
 - On a computer you can also use the arrow keys or WASD, B for Spark Burst, V for the ship's move, T to switch the Tail Gun, and P to pause.
 
-**New since preview 4 (Chapters 4 to 6):**
+**New since preview 4 (Chapters 4 to 7):**
+- **The Lantern Ark, the finale:** Countess Candela's house-ship, where nothing matches and everything is loved. 5 levels, one of them a secret (the Magpies' tea party). The story ends here, and then the new credits roll.
+- **CLAP CLAP!** (`src/systems/blackout.ts`): the Countess claps the lights off. Light a lantern to clap them back on.
+- **The Night Run** (`src/systems/nightRun.ts`): your lamp slowly runs down, and every lantern you light fills it up. Bring lots of light home for more scrap.
+- **The Old Gang** (`src/systems/bossRush.ts`): all six big bosses, rebuilt and back for a rematch, one after the other.
+- **The last fight ends gently:** nobody shoots Dot. You light her four lamps.
+- **Sunbeam** (a legendary cannon that grows with your Streak), **Comet Tail**, the **Jar Bot**, **Chandelier Dome**, **Fairy Lights** and **Grand Piano Plating**.
+- **Night-Light Logs** 13 and 14.
 - **Geode Mines:** a dark, sparkly mine full of lost things. 5 levels, one of them a secret (it's all socks). Boss: the Big Digger, a giant mole who can't find his glasses.
 - **Crystal pillars** (`src/systems/pillars.ts`): nothing can shoot through them, not even robots. Hide behind one, or Zip Dash right through it.
 - **The Mine Cart:** a trail at three times the speed, with no brakes. Steer for the gaps! The 3:15, a very late train, is at the end of it.

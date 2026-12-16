@@ -40,6 +40,8 @@ export interface BossEvents {
   summon(attack: Extract<BossAttack, { kind: 'summon' }>, x: number): void;
   phaseStart(phase: BossPhase, index: number): void;
   defeated(x: number, y: number): void;
+  /** A boss rush: the last one was beaten at (x, y), and `name` is on his way. */
+  arrives?(name: string, x: number, y: number): void;
 }
 
 /** What the boss tells the fight helper (src/game/BossFight.ts) about parts and moves. */
@@ -137,7 +139,7 @@ export class BossRobot {
   }
   /** True when bullets hurt it (not while its Spark shield is up, or a weak point is still on). */
   get vulnerable(): boolean {
-    return this.state === 'fighting' && !this.shield && !this.parts.guarded;
+    return this.state === 'fighting' && !this.shield && !this.parts.guarded && !this.phase.gentle;
   }
   /** True while a weak point is still on: shots on the core bounce off ("clink!"). */
   get guarded(): boolean {
@@ -149,10 +151,28 @@ export class BossRobot {
   }
   /** True while it's on screen and solid (bullets bounce off even when it can't be hurt). */
   get solid(): boolean {
-    return this.state !== 'dying' && this.state !== 'gone';
+    return this.state !== 'dying' && this.state !== 'gone' && !this.phase.gentle; // (shots fly right past Dot)
+  }
+  /** How big this phase's boss is to hit. */
+  get radius(): number {
+    return this.phase.hitRadius ?? this.data.hitRadius;
+  }
+  /** The lamps you've lit in a gentle phase: they shine in the dark. */
+  lamps(): { x: number; y: number; radius: number }[] {
+    if (!this.phase.gentle || this.state !== 'fighting') return [];
+    return this.parts.list.filter((p) => !p.alive).map((p) => ({ x: p.x, y: p.y, radius: 230 }));
   }
   get gone(): boolean {
     return this.state === 'gone';
+  }
+  /** True if this ended gently (Dot): then there's no bang, just lots of light. */
+  get gentle(): boolean {
+    return this.phase.gentle === true;
+  }
+  /** How dark she makes it, 0 to 1: in a gentle phase the dark comes right down, and every lamp you light pushes it back. */
+  get gloom(): number {
+    if (!this.phase.gentle || (this.state !== 'fighting' && this.state !== 'changing')) return 0;
+    return this.parts.alive.length / Math.max(1, this.parts.list.length);
   }
   /** For the health bar: which phase, and how much of its armor is left (0–1). */
   get health(): { phase: number; fraction: number } {
@@ -194,7 +214,7 @@ export class BossRobot {
         if (k >= 1) {
           this.state = 'fighting';
           this.timer = 0;
-          this.events.phaseStart(this.phase, 0);
+          this.events.phaseStart(this.phase, this.phaseIndex);
         }
         break;
       }
@@ -217,7 +237,7 @@ export class BossRobot {
         break;
       case 'dying':
         // Shake while it pops, then it's gone
-        this.sprite.x = this.swayX + Math.sin(this.timer * 60) * 6;
+        this.sprite.x = this.swayX + (this.gentle ? 0 : Math.sin(this.timer * 60) * 6);
         if (this.timer >= 1.8) {
           this.state = 'gone';
           this.sprite.setVisible(false);
@@ -254,7 +274,7 @@ export class BossRobot {
 
   /** Where the boss is, for its moves. */
   private get spot(): { x: number; y: number; radius: number } {
-    return { x: this.sprite.x, y: this.sprite.y, radius: this.data.hitRadius };
+    return { x: this.sprite.x, y: this.sprite.y, radius: this.radius };
   }
 
   /** The moves happen between the boss and the ship's lowest spot. */
@@ -295,7 +315,7 @@ export class BossRobot {
   private raiseShieldIfLast(): void {
     const last = this.phaseIndex === this.data.phases.length - 1;
     if (!this.data.needsSparkBurst || !last || this.shield) return;
-    this.shield = new SparkShield(this.scene, this.data.hitRadius * 1.15, this.sprite.depth + 1);
+    this.shield = new SparkShield(this.scene, this.radius * 1.15, this.sprite.depth + 1);
   }
 
   /** A Spark Burst hit it. Returns true if that broke its Spark shield. */
@@ -349,7 +369,7 @@ export class BossRobot {
   }
 
   private fire(a: BossAttack, origin: Point, player: Point, bullets: BulletPool, speedScale: number): void {
-    const frontY = origin === this ? this.data.hitRadius * 0.6 : 0;
+    const frontY = origin === this ? this.radius * 0.6 : 0;
     switch (a.kind) {
       case 'aimed':
         for (const from of this.guns(origin, a.at, frontY)) fireAimed(bullets, from, player, a.bulletSpeed * speedScale);
@@ -377,7 +397,7 @@ export class BossRobot {
     const s = this.slots[slot];
     const part = s.part ? this.parts.byId(s.part) : null;
     const from = moveFrom(s.move, this.spot, part ? { x: part.data.x, y: part.data.y } : null);
-    const plan = planMove(s.move, { from, target: [player.x, player.y], radius: this.data.hitRadius, field: this.field, pace: this.pace, rand: Math.random });
+    const plan = planMove(s.move, { from, target: [player.x, player.y], radius: this.radius, field: this.field, pace: this.pace, rand: Math.random });
     if (this.runMove(slot, plan, 0)) this.fight?.moveStart(this.phaseIndex, slot, plan);
   }
 
@@ -426,7 +446,8 @@ export class BossRobot {
     if (this.state !== 'fighting' || !part.alive) return false;
     const wasGuarded = this.parts.guarded;
     if (!part.hit(damage)) return false;
-    this.fight?.partPopped(part, wasGuarded && !this.parts.guarded);
+    this.fight?.partPopped(part, wasGuarded && !this.parts.guarded && !this.phase.gentle);
+    if (this.phase.gentle && this.parts.alive.length === 0) this.phaseBeaten(); // every lamp is lit
     return true;
   }
 
@@ -454,10 +475,14 @@ export class BossRobot {
     this.flash = 0.05;
     this.sprite.setTintFill(0xffffff);
     if (this.armor > 0) return false;
+    this.phaseBeaten();
+    return true;
+  }
 
+  /** On to the next phase, or that was the last one. */
+  private phaseBeaten(): void {
     if (this.phaseIndex + 1 < this.data.phases.length) this.goToPhase(this.phaseIndex + 1);
     else this.startDying();
-    return true;
   }
 
   /** On to another phase: new picture, new armor, new attacks, and a moment of flashing. */
@@ -476,6 +501,13 @@ export class BossRobot {
     this.raiseShieldIfLast();
     this.state = 'changing';
     this.timer = 0;
+    if (!next.arrives) return;
+    // A boss rush: the old one is off, and somebody new slides in from the top
+    this.events.arrives?.(next.arrives, this.sprite.x, this.sprite.y);
+    this.state = 'entering';
+    this.sprite.setAlpha(1).setPosition(GAME_W / 2, -this.tall / 2);
+    this.swayX = GAME_W / 2;
+    this.t = 0;
   }
 
   private startDying(): void {

@@ -74,4 +74,16 @@ export const WINGBOTS: Wingbot[] = [
     // 40 damage a second if both sides hit: tier 5's best Wingbot
     behavior: { kind: 'vee', fireRate: 4, damage: 5, shotSpeed: 1050, angle: 13 },
   },
+  {
+    id: 'wing.jar-bot',
+    slot: 'wing',
+    name: 'Jar Bot',
+    blurb: 'Lets glow-bugs out. They chase robots. They LOVE it.',
+    icon: 'wing-jar-bot',
+    sprite: 'wing-jar-bot',
+    price: 8800,
+    unlock: { kind: 'level', level: 'ark-2' },
+    // 90 damage a second while it has glow-bugs: tier 7's best Wingbot
+    behavior: { kind: 'launcher', ammo: 18, fireEvery: 0.6, damage: 54, shotSpeed: 620, turn: 5, reload: 1.6, shot: 'shot-player-glowbug' },
+  },
 ];

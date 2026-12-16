@@ -30,6 +30,7 @@ import type { BoostKind, Hull, NoseCannon, PowerCore, ShieldCore, TailGun, Weapo
 import { ShipModel } from '../ShipModel';
 import type { ShipLook } from '../../systems/shipLook';
 import { stepToward, shotVelocity, swingAngle, type Bounds, type Point } from '../../systems/motion';
+import { sunnySize } from '../../systems/streak';
 import { absorbHit, chargePool, newEnergyState, rechargeShield, shotCost, trySpend, type EnergyState } from '../../systems/energy';
 import { BiteTimer, bladeCenter, type Blade } from '../../systems/saw';
 import { BoostTimers, MAX_POWER, powerLevelNow, topSpeed } from '../../systems/boosts';
@@ -92,6 +93,8 @@ export class Player {
   private bubble: Phaser.GameObjects.Arc;
   private fireCooldown = 0;
   private gunClock = 0; // seconds of shooting, for a gun that swings
+  /** How full our Streak meter is, 0 to 1: the Sunbeam grows with it. */
+  streak = 0;
   private tailCooldown = 0.2;
   private hurtTimer = 0;
   private heart?: Phaser.GameObjects.Container; // the glowing spot bullets can hit
@@ -336,7 +339,7 @@ export class Player {
         homing: weapon.seek,
         bounce: weapon.bounce,
         splits: weapon.splits,
-        big: weapon.big,
+        big: sunnySize(weapon, this.streak),
         freeze: weapon.freeze,
         burn: weapon.burn && { ...weapon.burn, perSec: weapon.burn.perSec * strength },
         string: weapon.string,

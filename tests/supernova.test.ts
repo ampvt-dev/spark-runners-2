@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { DIFFICULTY, SUPERNOVA, SUPERNOVA_CARRY_OVER } from '../src/data/difficulty';
 import { getLevel } from '../src/data/registry';
 import { BOSSES, ENEMIES, LEVELS, WORLDS } from '../src/data/worlds';
-import type { EnemyAttack, Level } from '../src/data/types';
+import type { BossPhase, EnemyAttack, Level } from '../src/data/types';
 import { ECHO_DELAY, ECHO_EVERY, ELITE, SUPERNOVA_PHASE, bossFor, eliteOf, isEliteFlyer, isEliteSlot, levelFor, toughenAttack, wavesFor } from '../src/systems/elites';
 import { newProfile, type Profile } from '../src/systems/save';
 import { CATALOG, CODE_VERSION, cleanCode, makeSaveCode, readSaveCode, type CodeVersion } from '../src/systems/saveCode';
@@ -170,8 +170,9 @@ describe('the extra boss phase', () => {
         continue;
       }
       expect(sn.phases.length, boss.id).toBe(boss.phases.length + 1);
-      const extra = sn.phases[sn.phases.length - 1];
-      const last = boss.phases[boss.phases.length - 1];
+      const fight = (phases: BossPhase[]) => phases.filter((p) => !p.gentle); // (lighting Dot's lamps isn't a fight)
+      const extra = fight(sn.phases).at(-1)!;
+      const last = fight(boss.phases).at(-1)!;
       if (!boss.supernovaPhase) {
         expect(extra.armor).toBeLessThan(last.armor); // so the fight isn't twice as long
         expect(extra.glow).toBeDefined();

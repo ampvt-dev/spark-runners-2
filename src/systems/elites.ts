@@ -97,7 +97,7 @@ export function isEliteFlyer(n: number): boolean {
 
 /** The general rule's extra phase for a boss: its last phase, gold, faster, with a slow ring of shots. */
 export function autoSupernovaPhase(boss: Boss): BossPhase {
-  const last = boss.phases[boss.phases.length - 1];
+  const last = fightPhases(boss).at(-1)!;
   return {
     ...last,
     armor: Math.round(last.armor * SUPERNOVA_PHASE.armor),
@@ -108,11 +108,14 @@ export function autoSupernovaPhase(boss: Boss): BossPhase {
   };
 }
 
-/** The boss as it's fought: in Supernova, with its extra phase on the end (unless it says 'none'). */
+/** A boss's phases that are a real fight: a gentle one at the end (lighting Dot's lamps) doesn't count. */
+const fightPhases = (boss: Boss): BossPhase[] => boss.phases.filter((p) => !p.gentle);
+
+/** The boss as it's fought: in Supernova, with its extra phase after the last real one (unless it says 'none'). */
 export function bossFor(boss: Boss, supernova: boolean): Boss {
   if (!supernova || boss.supernovaPhase === 'none') return boss;
   const extra = boss.supernovaPhase ?? autoSupernovaPhase(boss);
-  return { ...boss, phases: [...boss.phases, extra] };
+  return { ...boss, phases: [...fightPhases(boss), extra, ...boss.phases.filter((p) => p.gentle)] };
 }
 
 // --- Extra waves ----------------------------------------------------------------------

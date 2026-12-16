@@ -12,8 +12,8 @@ Every picture the game needs is listed here with its exact filename and size.
 |---|---|---|
 | 1 | 99 | 99 |
 | 2 | 200 | 200 |
-| 3 | 250 | 140 |
-| 4 | 55 | 9 |
+| 3 | 313 | 145 |
+| 4 | 57 | 9 |
 
 ## Rules for every picture
 
@@ -689,6 +689,39 @@ Make the later images as edits of the first one.
 | ⬜ | `bullets/shot-player-shard.png` | 128×128 | 10×20 | — | top-down, faces UP | yes | *Code draws it; art optional:* A shard of the broken crystal, pointing UP: a thin pale cyan sliver. |
 | ⬜ | `bullets/shot-player-drill.png` | 128×128 | 26×36 | — | top-down, faces UP | yes | *Code draws it; art optional:* Mole Drill shot, pointing UP: a short steel drill bit with a cyan #43EDFF spiral. |
 
+### Gear sold on the Lantern Ark
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `icons/icon-nose-sunbeam.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Sunbeam" (LEGENDARY): a fat brass cannon with a small smiling sun sitting in its mouth, chunky rays, warm and friendly. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-tail-comet-tail.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Tail Gun "Comet Tail": a small round icy comet with a swishy three-part sparkly tail. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-shield-chandelier-dome.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Shield Core "Chandelier Dome": a little gold chandelier hung with crystals inside a shiny see-through bubble. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-power-fairy-lights.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Power Core "Fairy Lights": a tangled ball of fairy lights in mustard, teal and coral, one bulb off, a plug dangling out. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `ships/mount-nose-sunbeam.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Sunbeam, bolted onto the nose: a short fat brass barrel pointing UP with a little glowing half-sun in its mouth. Sits over the nose tip. |
+| ⬜ | `ships/mount-tail-comet-tail.png` | 256×256 | 32×32 | 16 px | top-down, faces UP | yes | Comet Tail, bolted onto the tail: a small pale blue icy ball with three sparkly fins pointing DOWN. |
+| ⬜ | `ships/wing-jar-bot.png` | 256×256 | 48×48 | 11 px | top-down, faces UP | yes | Wingbot "Jar Bot": a tiny friendly glass jar robot seen from above, facing UP, a gingham lid, two cyan eyes, little stub wings, one green-gold glow-bug inside. Also its own shop icon (about 104 units). |
+| ⬜ | `bullets/shot-player-sunbeam.png` | 128×128 | 24×64 | — | top-down, faces UP | yes | *Code draws it; art optional:* Sunbeam shot, pointing UP: a long soft-ended bar of warm white light with a thick cyan #43EDFF edge and a thin dark outline. The code makes it wider. |
+| ⬜ | `bullets/shot-player-comet.png` | 128×128 | 20×40 | — | top-down, faces UP | yes | *Code draws it; art optional:* Comet Tail shot, pointing UP: a small white ball with a short cyan #43EDFF tail below it and one sparkle. |
+| ⬜ | `bullets/shot-player-glowbug.png` | 128×128 | 26×30 | — | top-down, faces UP | yes | *Code draws it; art optional:* Glow-bug shot, flying UP: a tiny round cyan-green glow-bug with two blurry wings, smiling. Thin dark outline. |
+
+### Friends from game 1
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ✅ | `portraits/portrait-nul1-happy.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | NUL-1 (Emperor Null after his reboot): the small, round, friendly tidy-up robot. Same picture as Spark Runners 1. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-nul1-worried.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | NUL-1, feeling bad about something. Same picture as Spark Runners 1. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-static-prime-neutral.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Static, the crackly radio robot. Same picture as Spark Runners 1. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-static-prime-happy.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Static, happy. Same picture as Spark Runners 1. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-static-prime-worried.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Static, worried. Same picture as Spark Runners 1. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+
+### Story pictures: the ending
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `backgrounds/story-dot-jars.png` | 1024×1536 | full screen | — | illustration | **solid** | THE ENDING, 1: tiny Dot the night-light, seen from behind, standing all alone in front of a giant wall of shelves with hundreds of glowing jars, a sleepy star in each. The huge empty ball gown lies in a heap beside her. She looks very small. Cozy and a bit sad, never scary. Keep the bottom third calm and dark: the talking goes there. |
+| ⬜ | `backgrounds/story-stars-home.png` | 1024×1536 | full screen | — | illustration | **solid** | THE ENDING, 2: hundreds of little gold stars streaming UP out of open jars, out through a big round window and into a deep blue night sky that is filling up with light. Small happy robots (magpies, a teacup, a lamp post) hold jar lids and look up. Joyful. Keep the bottom third calm and dark: the talking goes there. |
+| ⬜ | `backgrounds/story-dot-shelf.png` | 1024×1536 | full screen | — | illustration | **solid** | THE ENDING, 3: a small wooden shelf by a round window full of stars, in a cozy bedroom. On it, side by side: Dot the night-light, glowing warm gold and smiling with her eyes closed, and Lefty the stripy odd sock leaning on her. There is an empty space next to them, just the size of a bear. Keep the bottom third calm and dark: the talking goes there. |
+
 ### Lefty
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
@@ -720,6 +753,7 @@ Make the later images as edits of the first one.
 | ✅ | `map/planet-emberforge.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Ember Forge: a dark volcanic planet with warm orange lava cracks and one chimney puffing a smoke ring. Same size and drawing style as planet-rustfall. |
 | ✅ | `map/planet-carnival.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Carnival Comet: a small icy comet with a striped big-top tent and a Ferris wheel on it, strings of light bulbs all round (half of them missing), and a long soft tail of confetti. Same size and drawing style as planet-rustfall. |
 | ⬜ | `map/planet-cloudtop.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Cloudtop Isles: a round blue planet that is nearly all cloud, with little green islands floating above it and one tall red-and-white lighthouse (dark) on the biggest. Same size and drawing style as planet-rustfall. |
+| ⬜ | `map/planet-ark.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | The Lantern Ark: not a planet but a great big round flying house-ship, patched together out of lanterns, prams, chimneys and one piano, with warm light in its little windows and a striped flag. Same size and drawing style as planet-rustfall. |
 | ⬜ | `map/planet-geode.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Geode Mines: a dark, lumpy rock planet cracked open on one side like a geode, violet and teal crystals sparkling inside, a tiny wooden mine lift on the edge. Same size and drawing style as planet-rustfall. |
 | ✅ | `map/map-node-level.png` | 256×256 | 112×112 | 5 px | flat | yes | Level stop on a world map. The game writes the number or LOCK on it. |
 | ✅ | `map/map-node-level-lit.png` | 256×256 | 112×112 | 5 px | flat | yes | The same level stop, LIT: a level you have cleared. Edited on the same canvas, so it swaps in place. |
@@ -1006,6 +1040,68 @@ Make the later images as edits of the first one.
 | ⬜ | `ground/ground-geode-rock-popper-gun.png` | 256×256 | 64×64 | 8 px | top-down, any angle | yes | Rock Popper gun: a small round steel dome with one short wide pipe for a barrel and a pebble peeking out of it. The code spins it to aim, so make it round and evenly lit, barrel pointing DOWN. |
 | ⬜ | `ground/ground-geode-site-office.png` | 512×512 | 128×128 | 8 px | top-down | yes | Site Office: a square little wooden hut with a tin roof, a chimney, shutters that open at the front (the bottom), a muddy pair of boots on the step, and one big ring eye on the roof. No words on the sign. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
 
+### The Lantern Ark: the places
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `backgrounds/bg-ark-garden-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The front garden of a huge flying house seen from straight above at night: deep blue-green mown lawn in soft stripes, a winding path of round stepping stones, flower beds and little picket fences kept near the left and right edges. The middle is plain and calm. |
+| ⬜ | `backgrounds/bg-ark-corridor-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | A very long corridor seen from straight above: a wide plum-red carpet with a thin gold border running top to bottom, dark polished floorboards either side. Very plain and even in the middle. |
+| ⬜ | `backgrounds/bg-ark-ballroom-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | A ballroom floor seen from straight above: big softly shining diamond tiles in two close shades of dark violet, a thin gold star inlaid here and there near the edges. Low contrast, the middle calm. |
+| ⬜ | `backgrounds/bg-ark-lamproom-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The floor of the lamp room at the very top of the ship seen from straight above: deep midnight-blue boards painted with tiny faded gold stars and one big faded moon off to a side, rows of small glass jars along the left and right edges, each with a soft gold glint inside. The middle plain. |
+| ⬜ | `backgrounds/bg-ark-tearoom-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | One enormous tablecloth seen from straight above: soft cream and dusty teal check, a few crumbs, one round tea stain near an edge. Low contrast, the middle calm. |
+| ⬜ | `backgrounds/bg-ark-mid.png` | 1024×1536 | 768×1152 | 3 px | top-down | yes | Heavy patchwork curtains hanging down both sides of the screen, seen from above, in plum, teal and mustard squares, gold tassels, one tiny unlit bulb here and there. The middle 60% must be fully transparent. |
+| ⬜ | `props/prop-ark-pram.png` | 512×512 | 192×192 | 5 px | top-down | yes | A big old-fashioned pram with its hood up, seen from above, one wheel different from the others. |
+| ⬜ | `props/prop-ark-hedge.png` | 512×512 | 192×192 | 5 px | top-down | yes | A round garden hedge clipped into the shape of a teapot, seen from above. |
+| ⬜ | `props/prop-ark-teapot.png` | 512×512 | 192×192 | 5 px | top-down | yes | A big round teapot with a patched spout, seen from above. |
+| ⬜ | `props/prop-ark-doormat.png` | 512×512 | 192×192 | 5 px | top-down | yes | A bristly brown doormat with a heart on it, seen from above. No words. |
+| ⬜ | `props/prop-ark-chimney.png` | 512×512 | 192×192 | 5 px | top-down | yes | Three crooked brick chimneys side by side, seen from above, one wearing a lampshade. |
+| ⬜ | `props/prop-ark-painting.png` | 512×512 | 192×192 | 5 px | top-down | yes | A painting in a fat gold frame lying tilted: a small cozy bedroom with a shelf, seen from above. No words. |
+| ⬜ | `props/prop-ark-armchair.png` | 512×512 | 192×192 | 5 px | top-down | yes | A squashy armchair with odd cushions, seen from above. |
+| ⬜ | `props/prop-ark-coat-stand.png` | 512×512 | 192×192 | 5 px | top-down | yes | A coat stand with one enormous coat and one tiny hat, seen from above. |
+| ⬜ | `props/prop-ark-lamp-off.png` | 512×512 | 192×192 | 5 px | top-down | yes | A tall standing lamp with a fringed shade, switched OFF, seen from above and a bit in front. |
+| ⬜ | `props/prop-ark-piano-stool.png` | 512×512 | 192×192 | 5 px | top-down | yes | A round red velvet piano stool, seen from above. |
+| ⬜ | `props/prop-ark-cake-stand.png` | 512×512 | 192×192 | 5 px | top-down | yes | A three-story cake stand with one cake missing, seen from above and a bit in front. |
+| ⬜ | `props/prop-ark-jar-shelf.png` | 512×512 | 192×192 | 5 px | top-down | yes | A wooden shelf with a row of six round glass jars, each with a tiny soft gold light inside, seen from above and a bit in front. |
+| ⬜ | `props/prop-ark-star-jar.png` | 512×512 | 192×192 | 5 px | top-down | yes | One big round glass jar with a small sleepy five-pointed star inside, glowing softly gold, a gingham lid, seen from above and a bit in front. |
+| ⬜ | `props/prop-ark-biscuit-tin.png` | 512×512 | 192×192 | 5 px | top-down | yes | An open round biscuit tin full of biscuits, seen from above. |
+
+### The Lantern Ark: the robots
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-ark-lantern.png` | 512×512 | 96×96 | 11 px | top-down | yes | Table Lamp, UNLIT: a friendly round bedside table lamp with a fringed shade, seen from above and a bit in front, dark with one tiny glint. A friendly thing to light up, not a robot: no ring eye. |
+| ⬜ | `ground/ground-ark-lantern-lit.png` | 512×512 | 96×96 | 11 px | top-down | yes | Table Lamp, LIT: the same lamp edited on the same canvas, so the two line up exactly. The shade now glows warm gold #FFD27A. Keep the glow INSIDE the shade: the game adds the light around it. |
+| ⬜ | `enemies/enemy-ark-teacup.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Teacup Bot: a small round flying china teacup robot seen from the front, cream with a teal stripe, a chipped rim, its saucer as a skirt, one purple ring eye. Very polite. |
+| ⬜ | `enemies/enemy-ark-duster.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Feather Duster: a feather duster robot diving straight DOWN, seen from above, fluffy teal and plum feathers at the bottom, a short wooden handle behind, one purple ring eye in the fluff. |
+| ⬜ | `enemies/enemy-ark-butler.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Candle Butler: a tall fat candle robot in a little bow tie and tails, seen from the front and a bit above, wax dripping down its sides, its wick NOT lit, one purple ring eye. Very dignified. |
+| ⬜ | `enemies/enemy-ark-lamppost.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Lamp Post Guard: a short stout old street-lamp robot with a glass lantern head (dark) and two thin arms held like a soldier, seen from the front and a bit above, one purple ring eye inside the lantern. |
+| ⬜ | `enemies/enemy-ark-music-box.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Music Box: a square wooden music box robot with its lid open and a tiny dancer on a spring, a big brass key on the side, seen from the front and a bit above, one purple ring eye on the front. |
+| ⬜ | `enemies/enemy-ark-jar.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Jar Guard: a round glass jar robot with stubby legs and a gingham lid for a hat, a little soft gold light inside, seen from the front, one purple ring eye on the glass. It hugs itself. |
+| ⬜ | `enemies/enemy-ark-croquet.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Croquet Ball: a round wooden ball robot with one wide mustard stripe, a few dents and one purple ring eye in the middle. The code spins it, so light it evenly. |
+| ⬜ | `enemies/enemy-ark-piano.png` | 512×512 | 128×128 | 8 px | top-down, faces DOWN | yes | Grand Piano: a flying grand piano robot seen from above, keys along the front edge at the BOTTOM like a wide grin, dark plum wood, gold trim, three stubby legs tucked in, one big purple ring eye on the lid. |
+| ⬜ | `enemies/enemy-ark-note.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Flat Note: a small round music-note robot, squashed a bit flat, dark plum with a gold tail, seen from the front, one purple ring eye. |
+| ⬜ | `enemies/enemy-ark-pram.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Pram Tank body: a big old pram seen from above, facing DOWN, four odd wheels, a frilly teal edge, one purple ring eye on the front. The middle is flat and plain: the cannon is a separate picture on top. |
+| ⬜ | `enemies/enemy-ark-pram-turret.png` | 256×256 | 48×48 | 11 px | top-down, any angle | yes | Pram Tank gun: a round frilly bonnet seen from straight above with one short fat cannon pointing DOWN out of it. The code spins it to aim, so make it round and evenly lit. |
+| ⬜ | `enemies/enemy-ark-biscuit.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Flying Biscuit: a round golden biscuit robot with a bite taken out of it, chocolate chips, two tiny wings, seen from the front, one purple ring eye. Cheerful. |
+| ⬜ | `bosses/boss-ark-candela.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Countess Candela in her Grand Dress: the same robot as her portrait, seen from the front and a bit above, floating. A pleated lampshade hat, cream porcelain face-plate, one warm gold ring eye and a brass monocle, a high coral collar, and an ENORMOUS round ball gown made of chandeliers, curtains and unlit lanterns that fills most of the picture. Grand and theatrical, never scary. Leave an empty round bracket on each side of the dress at hip height: the two light jars are separate pictures. |
+| ⬜ | `bosses/boss-ark-candela-attack.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Countess Candela, showing off: the same picture edited on the same canvas. Arms thrown wide, every lantern on the dress blazing warm gold, curtains billowing. |
+| ⬜ | `bosses/boss-ark-candela-damaged.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Countess Candela, coming undone: the same picture edited on the same canvas. Lampshade tipped back, half the lanterns out, seams popping, and through a gap in the middle of the dress a tiny warm round glow. Surprised and a bit embarrassed, never hurt. |
+| ⬜ | `bosses/boss-ark-dot.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Dot on her own, very small in the middle of the canvas (she takes up about a third of it): the same little night-light as her portrait, a round cream glass dome on a wooden plug base, seen from the front, floating, dim, eyes wide, holding the edge of a much too big coral collar round her like a blanket. Small and brave, never sad enough to upset a young child. |
+| ⬜ | `bosses/bosspart-ark-dress-jar.png` | 512×512 | 116×116 | 13 px | top-down, faces DOWN | yes | A great big round light jar from the Countess's dress: thick glass, a brass lid with a hook on top, a bright gold light inside, seen from the front. Weak point, so it must look shootable. |
+| ⬜ | `bosses/bosspart-ark-fan.png` | 512×512 | 108×108 | 14 px | top-down, faces DOWN | yes | The Countess's folding fan, opened wide, coral and gold, its brass handle at the top, the fan spreading DOWN, seen from the front. |
+| ⬜ | `bosses/bosspart-ark-jar.png` | 256×256 | 64×64 | 12 px | top-down, faces DOWN | yes | A falling jar: a small round glass jar with a blinking red light inside. Evenly lit (the code spins it). |
+| ⬜ | `bosses/bosspart-ark-lamp.png` | 512×512 | 104×104 | 15 px | top-down, faces DOWN | yes | A little old bedside lamp, UNLIT, hanging in the air on a thin wire, seen from the front: a round shade with a moon cut out of it. Dark, with one tiny glint. |
+| ⬜ | `bosses/bosspart-ark-lamp-stub.png` | 512×512 | 104×104 | 15 px | top-down, faces DOWN | yes | The same little bedside lamp, LIT: edited on the same canvas, so the two line up exactly. The shade glows warm gold and the moon shines. Keep the glow INSIDE the lamp. |
+
+### Lantern Ark ground targets (things on the ground to blow up)
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-ark-lamp-heap.png` | 512×512 | 96×96 | 11 px | top-down | yes | Lamp Heap: a wobbly pile of old lamps, shades and bulbs. No eye: it is just a pile. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+| ⬜ | `ground/ground-ark-candle-cannon.png` | 512×512 | 96×96 | 11 px | top-down | yes | Candle Cannon body: a round brass candle dish with a curly handle, one ring eye on its front edge (the bottom). Body only: the gun is a separate picture on top, so leave the middle plain. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+| ⬜ | `ground/ground-ark-candle-cannon-gun.png` | 256×256 | 64×64 | 8 px | top-down, any angle | yes | Candle Cannon gun: a small round wax dome with one short fat candle for a barrel. The code spins it to aim, so make it round and evenly lit, barrel pointing DOWN. |
+| ⬜ | `ground/ground-ark-dolls-house.png` | 512×512 | 128×128 | 8 px | top-down | yes | Doll's House: a big square doll's house with the roof on, shutters that open at the front (the bottom), four tiny dark windows, and one big ring eye on the roof. No words. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+
 ## Priority 4: worlds 2–6 (M6)
 
 ### Missiles (for later weapons)
@@ -1091,6 +1187,9 @@ Make the later images as edits of the first one.
 | ⬜ | `icons/icon-nose-crystal-chucker-evolved.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | "Chandelier Chucker", what the Crystal Chucker evolves into: a gold chandelier hung with cyan crystals, turned into a launcher. Start from icon-nose-crystal-chucker, keep its colors, and add warm gold #F0B63A trim. Bigger and prouder, but clearly the same gun. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
 | ⬜ | `ships/mount-nose-crystal-chucker-evolved.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | "Chandelier Chucker", bolted onto the nose: a tiny, simple version of its icon (a gold chandelier hung with cyan crystals, turned into a launcher), pointing UP. Same canvas, size and center as mount-nose-crystal-chucker. |
 | ⬜ | `bullets/shot-player-crystal-evolved.png` | 128×128 | 26×42 | — | top-down, faces UP | yes | *Code draws it; art optional:* "Chandelier Chucker" shot: shot-player-crystal with a gold middle. Keep its cyan rim. |
+| ⬜ | `icons/icon-nose-sunbeam-evolved.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | "Sunrise", what the Sunbeam evolves into: a smiling gold half-sun coming up over the end of the cannon, with chunky rays. Start from icon-nose-sunbeam, keep its colors, and add warm gold #F0B63A trim. Bigger and prouder, but clearly the same gun. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `ships/mount-nose-sunbeam-evolved.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | "Sunrise", bolted onto the nose: a tiny, simple version of its icon (a smiling gold half-sun coming up over the end of the cannon, with chunky rays), pointing UP. Same canvas, size and center as mount-nose-sunbeam. |
+| ⬜ | `bullets/shot-player-sunbeam-evolved.png` | 128×128 | 24×64 | — | top-down, faces UP | yes | *Code draws it; art optional:* "Sunrise" shot: shot-player-sunbeam with a gold middle. Keep its cyan rim. |
 
 ### Mastered ships (look 5)
 
@@ -1234,6 +1333,7 @@ Make the later images as edits of the first one.
 | ⬜ | `audio/sfx-star-free.mp3` | 1.2 | no | A Lost Star gets out of its jar: a cork pop, then a happy twinkle that climbs up and away. |
 | ⬜ | `audio/sfx-boing.mp3` | 0.4 | no | A bumper car bounces off you: a big, rubbery cartoon "BOING!". |
 | ⬜ | `audio/sfx-gust.mp3` | 1.2 | no | A gust of wind: a big soft whoosh that swells and dies away. |
+| ⬜ | `audio/sfx-clap.mp3` | 0.4 | no | CLAP CLAP: two quick, grand hand claps from somebody wearing big gloves. |
 | ⬜ | `audio/sfx-crystal.mp3` | 0.6 | no | A crystal pillar shatters: a bright, glassy crash that ends in tinkles. Pretty, not scary. |
 | ⬜ | `audio/sfx-twinkle-hit.mp3` | 0.2 | no | A shot dims Twinkle the star: a small, glassy "tink" going down. Sad for half a second, not scary. |
 | ⬜ | `audio/sfx-lava-spurt.mp3` | 0.7 | no | A lava vent spurts: a low bubbling "bloop" that turns into a whoosh. Fun, not scary. |
@@ -1300,3 +1400,14 @@ Make the later images as edits of the first one.
 | ⬜ | `audio/music-echo-cavern.mp3` | 60–120, loops | yes | Echo Cavern: slow and spacious. Every phrase is answered by a quieter copy. |
 | ⬜ | `audio/music-big-digger.mp3` | 60–120, loops | yes | The Big Digger's boss song: heavy feet, a drill, and no idea where he is going. |
 | ⬜ | `audio/music-sock-seam.mp3` | 60–120, loops | yes | The Sock Seam: soft, stripy and a bit fluffy. |
+
+### The Lantern Ark: songs
+
+| Done | File | Seconds | Loops | Description |
+|---|---|---|---|---|
+| ⬜ | `audio/music-ark.mp3` | 60–120, loops | yes | The Lantern Ark's main song: creeping through somebody's very nice house. |
+| ⬜ | `audio/music-night-run.mp3` | 60–120, loops | yes | The Night Run: quick, quiet steps and one little lamp. |
+| ⬜ | `audio/music-old-gang.mp3` | 60–120, loops | yes | The Old Gang: six old friends who want a rematch. Loud and happy. |
+| ⬜ | `audio/music-candela.mp3` | 60–120, loops | yes | Countess Candela's boss song: grand and galloping, with the Night-Light song hidden inside it. |
+| ⬜ | `audio/music-night-light.mp3` | 60–120, loops | yes | The Night-Light song: a slow, simple lullaby. The gentlest tune in the game. |
+| ⬜ | `audio/music-tea-party.mp3` | 60–120, loops | yes | The Magpies' Tea Party: clinking cups and somebody slurping. |

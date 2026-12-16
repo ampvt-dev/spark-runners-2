@@ -18,6 +18,7 @@ import Phaser from 'phaser';
 import { FANCY_FX, GAME_H, GAME_W } from '../config/display';
 import type { Scenery } from '../data/types';
 import { FLASH_SECS, HEADLIGHT, LANTERN_GLINT, LANTERN_GLOW, ROBOT_GLOW, SHIP_GLOW, darknessNow, flashLeft } from '../systems/light';
+import { gloomy } from '../systems/blackout';
 import type { Point } from '../systems/motion';
 
 /** Above robots (10) and bosses (12, and their parts), below your shots (15). */
@@ -54,6 +55,10 @@ export class NightLayer {
   private flashes: { x: number; y: number; size: number; age: number }[] = [];
   private sinceBurst = Infinity;
   private time = 0;
+  /** 0 = the level's own night, 1 = somebody switched the lights off (src/systems/blackout.ts). */
+  gloom = 0;
+  /** How far the headlights shine, next to the usual 1 (the Night Run: src/systems/nightRun.ts). */
+  reach = 1;
 
   constructor(
     private scene: Phaser.Scene,
@@ -77,7 +82,7 @@ export class NightLayer {
     this.sinceBurst += dt;
     for (const f of this.flashes) f.age += dt;
     this.flashes = this.flashes.filter((f) => f.age < FLASH_SECS);
-    this.dark.setAlpha(darknessNow(this.night.dark, this.sinceBurst));
+    this.dark.setAlpha(darknessNow(gloomy(this.night.dark, this.gloom), this.sinceBurst));
     if (this.dark instanceof Phaser.GameObjects.RenderTexture) this.cutLights(this.dark, ships, robots, lamps);
     this.colorLights(ships, robots);
   }
@@ -97,8 +102,8 @@ export class NightLayer {
   private cutLights(rt: Phaser.GameObjects.RenderTexture, ships: Point[], robots: NightRobot[], lamps: Lamp[]): void {
     this.used = 0;
     for (const ship of ships) {
-      this.eraser('px-headlight', ship.x, ship.y, 1).setOrigin(0.5, 1).setDisplaySize((beamWidth() / SHRINK), HEADLIGHT.reach / SHRINK);
-      this.round(ship.x, ship.y, SHIP_GLOW, 1);
+      this.eraser('px-headlight', ship.x, ship.y, 1).setOrigin(0.5, 1).setDisplaySize((beamWidth() * this.reach) / SHRINK, (HEADLIGHT.reach * this.reach) / SHRINK);
+      this.round(ship.x, ship.y, SHIP_GLOW * this.reach, 1);
     }
     for (const r of robots) {
       if (r.kind.lantern) this.round(r.x, r.y, r.lit ? LANTERN_GLOW * this.flicker(r.x) : r.kind.hitRadius * 2, r.lit ? 1 : LANTERN_GLINT);
@@ -130,10 +135,10 @@ export class NightLayer {
   // --- Warm color in the light ------------------------------------------------------------
 
   private colorLights(ships: Point[], robots: NightRobot[]): void {
-    const day = this.dark.alpha / Math.max(0.01, this.night.dark); // the warm color fades out in daylight
+    const day = Math.min(1, this.dark.alpha / Math.max(0.01, this.night.dark)); // the warm color fades out in daylight
     ships.forEach((ship, i) => {
       const beam = (this.beams[i] ??= this.scene.add.image(0, 0, 'px-headlight').setOrigin(0.5, 1).setTint(LAMP).setBlendMode(Phaser.BlendModes.ADD));
-      beam.setVisible(true).setDepth(this.depth + 0.1).setPosition(ship.x, ship.y).setDisplaySize(beamWidth(), HEADLIGHT.reach).setAlpha((FANCY_FX ? 0.15 : 0.3) * day);
+      beam.setVisible(true).setDepth(this.depth + 0.1).setPosition(ship.x, ship.y).setDisplaySize(beamWidth() * this.reach, HEADLIGHT.reach * this.reach).setAlpha((FANCY_FX ? 0.15 : 0.3) * day);
     });
     for (let i = ships.length; i < this.beams.length; i++) this.beams[i].setVisible(false);
 

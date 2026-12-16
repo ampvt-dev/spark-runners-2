@@ -125,6 +125,23 @@ export const NIGHT_LOGS: NightLog[] = [
     { who: 'pilot', text: "I know her. I don't know how. But I know her." },
     { who: 'droid', text: 'Then let us go and remind her. I will bring biscuits.' },
   ]),
+  log(13, 'ark-1', 84, 80, 'The Small Person', [
+    { who: 'dot', text: 'night log thirteen. the magpies found a picture.' },
+    { who: 'dot', text: 'it is a shelf. there is a bear. there is a sock.' },
+    { who: 'dot', mood: 'happy', text: 'there is a small person, fast asleep. their mouth is open.' },
+    { who: 'dot', mood: 'worried', text: 'i was glowing for THEM. i remember now. i miss them.' },
+    { who: 'droid', text: 'A small person with a wide open mouth. Like YOU, {pilot}.' },
+    { who: 'pilot', text: "I don't sleep with my mouth open." },
+    { who: 'droid', text: 'You do. I have recordings.' },
+  ]),
+  log(14, 'ark-4', 72, 690, 'Nine Hundred and One', [
+    { who: 'dot', text: 'night log fourteen. i have nine hundred jars.' },
+    { who: 'dot', mood: 'worried', text: 'it is very bright here. so why do i feel dark?' },
+    { who: 'dot', text: 'the stars keep looking out of the window.' },
+    { who: 'dot', mood: 'worried', text: 'i think they might have small persons too.' },
+    { who: 'dot', text: 'somebody is at the door. i will do the big voice.' },
+    { who: 'droid', mood: 'worried', text: 'That somebody is US. It is us at the door!' },
+  ]),
 ];
 
 /** The pages hidden in one level. */

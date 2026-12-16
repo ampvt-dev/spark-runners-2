@@ -54,8 +54,9 @@ describe('all the worlds together', () => {
       'carnival-1', 'carnival-2', 'carnival-3', 'carnival-4', 'carnival-mirrors',
       'cloudtop-1', 'cloudtop-2', 'cloudtop-3', 'cloudtop-4', 'cloudtop-nap',
       'geode-1', 'geode-2', 'geode-3', 'geode-4', 'geode-socks',
+      'ark-1', 'ark-2', 'ark-3', 'ark-4', 'ark-tea',
     ];
-    const knownSecrets = ['rustfall-2-glints', 'glowshroom-3-keys', 'emberforge-2-mallows', 'carnival-2-mirrors', 'cloudtop-3-sheep', 'geode-3-socks'];
+    const knownSecrets = ['rustfall-2-glints', 'glowshroom-3-keys', 'emberforge-2-mallows', 'carnival-2-mirrors', 'cloudtop-3-sheep', 'geode-3-socks', 'ark-2-spoons'];
     expect(LEVELS.map((l) => l.id).slice(0, knownLevels.length)).toEqual(knownLevels);
     expect(CATALOG.levels.slice(0, knownLevels.length)).toEqual(knownLevels);
     expect(CATALOG.secrets.slice(0, knownSecrets.length)).toEqual(knownSecrets);

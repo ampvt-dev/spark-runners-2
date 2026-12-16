@@ -196,4 +196,37 @@ export const TAIL_GUNS: TailGun[] = [
       },
     ],
   },
+  {
+    // The Lantern Ark (World 7): a wide, sparkly tail, like a comet's
+    id: 'tail.comet-tail',
+    slot: 'tail',
+    name: 'Comet Tail',
+    blurb: 'Sparkles come out of the back. Pretty AND rude.',
+    icon: 'icon-tail-comet-tail',
+    price: 7800,
+    powerPrice: 500,
+    shotSprite: 'shot-player-comet',
+    mount: 'mount-tail-comet-tail',
+    unlock: { kind: 'level', level: 'ark-2' },
+    modes: [
+      {
+        label: 'Long tail',
+        icon: 'icon-tailmode-back',
+        levels: climbTail(7, [
+          { from: 1, fireRate: 4, shots: at(820, 172, 188) },
+          { from: 4, fireRate: 4.5, shots: at(820, 166, 180, 194) },
+          { from: 8, fireRate: 5, pierce: 2, shots: at(840, 156, 168, 180, 192, 204) },
+        ]),
+      },
+      {
+        label: 'Wide tail',
+        icon: 'icon-tailmode-wide',
+        levels: climbTail(7, [
+          { from: 1, fireRate: 3.5, shots: at(820, -135, 135) },
+          { from: 5, fireRate: 4, shots: at(820, -150, -120, 120, 150) },
+          { from: 9, fireRate: 4.5, shots: at(840, -160, -130, -100, 100, 130, 160) },
+        ]),
+      },
+    ],
+  },
 ];

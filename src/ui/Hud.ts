@@ -269,6 +269,11 @@ export class Hud {
     this.boss = { name: addText(this.scene, GAME_W / 2, this.stripY + 40, name, 22, '#FF9FBD').setDepth(101), phases };
   }
 
+  /** A boss rush: somebody new is here. */
+  bossName(name: string): void {
+    this.boss?.name.setText(name);
+  }
+
   /** Puts the progress bar back after a boss (Endless keeps flying), with a new level name if given. */
   hideBoss(levelName?: string): void {
     this.boss?.name.destroy();

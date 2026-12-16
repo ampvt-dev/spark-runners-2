@@ -29,7 +29,7 @@ import { ENDLESS_LEVEL_ID } from './endless';
  * Spark Runners 2: Endless is switched off for now (it opens after a true ending the
  * sequel doesn't have yet). Add worlds as they arrive.
  */
-export const ENDLESS_WORLDS = ['rustfall', 'glowshroom', 'emberforge', 'carnival', 'cloudtop', 'geode'];
+export const ENDLESS_WORLDS = ['rustfall', 'glowshroom', 'emberforge', 'carnival', 'cloudtop', 'geode', 'ark'];
 
 /** Seconds of robots in each world before its guard (a boss) turns up. */
 export const STRETCH_SECS = 70;
@@ -38,7 +38,7 @@ export const STRETCH_SECS = 70;
 export const WARP_SECS = 4;
 
 /** Bosses Endless leaves out: story fights (finales) that only make sense in the campaign. */
-export const SKIPPED_BOSSES: string[] = [];
+export const SKIPPED_BOSSES: string[] = ['ark-old-gang', 'ark-candela'];
 
 /**
  * Extra armor for each world's robots in Endless, so every world's robots are
@@ -52,6 +52,7 @@ export const EVEN_OUT: Record<string, number> = {
   carnival: 1.7,
   cloudtop: 1.5,
   geode: 1.35,
+  ark: 1.2,
 };
 
 /** Waves this close together (in seconds) arrive as one bunch. */

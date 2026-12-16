@@ -110,6 +110,20 @@ export const SHIELD_CORES: ShieldCore[] = [
     energyPerPoint: 4,
     rechargeDelay: 1.2,
   },
+  {
+    // The Lantern Ark (World 7)
+    id: 'shield.chandelier-dome',
+    slot: 'shield',
+    name: 'Chandelier Dome',
+    blurb: 'Three hundred crystals. Goes tinkle when you are hit.',
+    icon: 'icon-shield-chandelier-dome',
+    price: 9800,
+    unlock: { kind: 'level', level: 'ark-3' },
+    capacity: 66,
+    rechargePerSec: 13,
+    energyPerPoint: 4,
+    rechargeDelay: 1.1,
+  },
 ];
 
 export const POWER_CORES: PowerCore[] = [
@@ -214,5 +228,18 @@ export const POWER_CORES: PowerCore[] = [
     outputPerSec: 140,
     flame: 0xb48cff, // crystal violet
     capacity: 245,
+  },
+  {
+    // The Lantern Ark (World 7): runs the Sunbeam at power 11
+    id: 'power.fairy-lights',
+    slot: 'power',
+    name: 'Fairy Lights',
+    blurb: 'Ninety tiny bulbs. One is blinking. Ignore it.',
+    icon: 'icon-power-fairy-lights',
+    price: 15500,
+    unlock: { kind: 'level', level: 'ark-1' },
+    outputPerSec: 168,
+    flame: 0xffe9a0, // candlelight
+    capacity: 300,
   },
 ];

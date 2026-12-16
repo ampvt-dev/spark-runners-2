@@ -358,4 +358,65 @@ export const GEAR_LOOKS: Record<string, Drawer> = {
     g.fillStyle(CYAN).fillCircle(w * 0.3, h * 0.22, w * 0.06).fillCircle(w * 0.7, h * 0.22, w * 0.06);
     g.lineStyle(ink * 1.4, INK).lineBetween(w * 0.32, h * 0.6, w * 0.68, h * 0.6);
   },
+  // --- The Lantern Ark ---
+  'shot-player-sunbeam': (g, w, h, ink) => {
+    g.fillStyle(INK).fillRoundedRect(0, 0, w, h, w / 2);
+    g.fillStyle(CYAN).fillRoundedRect(ink, ink, w - ink * 2, h - ink * 2, w * 0.42);
+    g.fillStyle(0xfff4cc).fillRoundedRect(w * 0.22, h * 0.06, w * 0.56, h * 0.88, w * 0.28);
+  },
+  'icon-nose-sunbeam': (g, w, h, ink) => {
+    for (let i = 0; i < 9; i++) {
+      const a = Math.PI + (i / 8) * Math.PI;
+      poly(g, w, h, [[0.5 + Math.cos(a - 0.12) * 0.3, 0.44 + Math.sin(a - 0.12) * 0.3], [0.5 + Math.cos(a) * 0.43, 0.44 + Math.sin(a) * 0.43], [0.5 + Math.cos(a + 0.12) * 0.3, 0.44 + Math.sin(a + 0.12) * 0.3]], 0xffb84a, ink * 0.8);
+    }
+    ball(g, w * 0.5, h * 0.44, w * 0.28, 0xffd84d, ink);
+    for (const s of [-1, 1]) g.fillStyle(INK).fillCircle(w * (0.5 + s * 0.09), h * 0.38, w * 0.028);
+    poly(g, w, h, [[0.2, 0.5], [0.8, 0.5], [0.72, 0.95], [0.28, 0.95]], BRASS, ink);
+    g.fillStyle(0xffffff, 0.35).fillRect(w * 0.3, h * 0.56, w * 0.08, h * 0.32);
+  },
+  'mount-nose-sunbeam': (g, w, h, ink) => {
+    ball(g, w / 2, h * 0.2, w * 0.19, 0xffd84d, ink);
+    barrel(g, w, h * 1.02, ink, BRASS, 0.2);
+  },
+  'shot-player-comet': (g, w, h, ink) => {
+    poly(g, w, h, [[0.12, 0.3], [0.88, 0.3], [0.62, 0.7], [0.5, 0.98], [0.38, 0.7]], CYAN, ink);
+    ball(g, w / 2, h * 0.28, w * 0.4, 0xffffff, ink);
+  },
+  'icon-tail-comet-tail': (g, w, h, ink) => {
+    for (const [x, y, c] of [[0.2, 0.9, CYAN], [0.5, 0.97, PAPER], [0.8, 0.9, 0xffd84d]] as const) poly(g, w, h, [[0.3 + x * 0.1, 0.34], [0.6 + x * 0.1, 0.34], [x + 0.06, y], [x - 0.08, y - 0.04]], c, ink);
+    ball(g, w / 2, h * 0.3, w * 0.25, ICE, ink);
+  },
+  'mount-tail-comet-tail': (g, w, h, ink) => {
+    for (const x of [0.26, 0.5, 0.74]) poly(g, w, h, [[0.36, 0.4], [0.64, 0.4], [x, 0.94]], x === 0.5 ? PAPER : CYAN, ink);
+    ball(g, w / 2, h * 0.3, w * 0.24, ICE, ink);
+  },
+  'icon-shield-chandelier-dome': (g, w, h, ink) => {
+    g.fillStyle(ICE, 0.35).fillCircle(w / 2, h / 2, w * 0.45);
+    g.lineStyle(ink * 1.4, BRASS).lineBetween(w * 0.5, h * 0.1, w * 0.5, h * 0.46);
+    g.lineStyle(ink * 2.4, INK).beginPath().arc(w * 0.5, h * 0.38, w * 0.28, 0.1, Math.PI - 0.1).strokePath();
+    g.lineStyle(ink * 1.3, 0xffd84d).beginPath().arc(w * 0.5, h * 0.38, w * 0.28, 0.1, Math.PI - 0.1).strokePath();
+    for (const [x, y] of [[0.22, 0.42], [0.36, 0.64], [0.5, 0.72], [0.64, 0.64], [0.78, 0.42]]) poly(g, w, h, [[x, y], [x + 0.06, y + 0.09], [x, y + 0.18], [x - 0.06, y + 0.09]], 0xd8faff, ink * 0.8);
+    g.lineStyle(ink, INK).strokeCircle(w / 2, h / 2, w * 0.45);
+  },
+  'icon-power-fairy-lights': (g, w, h, ink) => {
+    for (const [x, y, rx, ry] of [[0.5, 0.5, 0.78, 0.5], [0.5, 0.5, 0.5, 0.78], [0.48, 0.52, 0.66, 0.66]]) g.lineStyle(ink * 1.3, 0x4f8a5a).strokeEllipse(w * x, h * y, w * rx, h * ry);
+    const colors = [0xffd84d, 0x4ac8c0, CORAL, 0x565470];
+    for (let i = 0; i < 12; i++) {
+      const [a, r] = [i * 2.4, 0.12 + (i / 12) * 0.28];
+      ball(g, w * (0.5 + Math.cos(a) * r), h * (0.5 + Math.sin(a) * r), w * 0.075, colors[i % 4], ink * 0.8);
+    }
+  },
+  'shot-player-glowbug': (g, w, h, ink) => {
+    for (const s of [-1, 1]) g.fillStyle(0xffffff, 0.75).fillEllipse(w * (0.5 + s * 0.3), h * 0.4, w * 0.34, h * 0.5);
+    ball(g, w / 2, h * 0.55, w * 0.3, GLOW, ink);
+    g.fillStyle(CYAN).fillCircle(w / 2, h * 0.66, w * 0.14);
+    for (const s of [-1, 1]) g.fillStyle(INK).fillCircle(w * (0.5 + s * 0.1), h * 0.42, w * 0.05);
+  },
+  'wing-jar-bot': (g, w, h, ink) => {
+    for (const s of [-1, 1]) poly(g, w, h, [[0.5 + s * 0.26, 0.5], [0.5 + s * 0.48, 0.64], [0.5 + s * 0.26, 0.74]], STEEL, ink);
+    ball(g, w / 2, h * 0.56, w * 0.32, ICE, ink);
+    ball(g, w / 2, h * 0.66, w * 0.13, GLOW, ink);
+    poly(g, w, h, [[0.3, 0.12], [0.7, 0.12], [0.74, 0.3], [0.26, 0.3]], CORAL, ink);
+    for (const s of [-1, 1]) g.fillStyle(CYAN).fillCircle(w * (0.5 + s * 0.12), h * 0.44, w * 0.06);
+  },
 };

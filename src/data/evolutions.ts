@@ -166,4 +166,11 @@ export const EVOLUTIONS: Evolution[] = [
     look: 'a gold chandelier hung with cyan crystals, turned into a launcher',
     change: (w) => popsInto(w, (pop) => ({ count: pop.count + 4 })),
   },
+  {
+    cannon: 'nose.sunbeam',
+    name: 'Sunrise',
+    trick: 'Starts big. Gets bigger. Ends up ENORMOUS.',
+    look: 'a smiling gold half-sun coming up over the end of the cannon, with chunky rays',
+    change: (w) => ({ ...bigger(w, 1.35), sunny: (w.sunny ?? 1) + 0.5 }),
+  },
 ];

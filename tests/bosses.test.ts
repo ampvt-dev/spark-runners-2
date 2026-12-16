@@ -41,7 +41,7 @@ function looksPink(color: number): boolean {
 
 describe('the bosses we know', () => {
   it('finds one big boss at the end of every world, and the rest are mini-bosses', () => {
-    expect(WORLD_BOSS_IDS).toEqual(['rustfall-clawdius', 'glowshroom-king-croak', 'emberforge-old-smelty', 'carnival-razzle-dazzle', 'cloudtop-baron-weathervane', 'geode-big-digger']); // more as Spark Runners 2's worlds arrive
+    expect(WORLD_BOSS_IDS).toEqual(['rustfall-clawdius', 'glowshroom-king-croak', 'emberforge-old-smelty', 'carnival-razzle-dazzle', 'cloudtop-baron-weathervane', 'geode-big-digger', 'ark-candela']); // more as Spark Runners 2's worlds arrive
     expect(miniBosses.length).toBeGreaterThan(0);
   });
 });
@@ -156,7 +156,7 @@ describe('weak points', () => {
 
   it('leaves the core most of the armor, so the fight is just as long', () => {
     for (const b of BOSSES) {
-      for (const p of b.phases) {
+      for (const p of b.phases.filter((phase) => !phase.gentle)) {
         const share = (p.parts ?? []).reduce((sum, part) => sum + part.share, 0);
         expect(share, b.id).toBeLessThanOrEqual(MAX_PARTS_SHARE);
         for (const part of p.parts ?? []) expect(part.share, part.id).toBeGreaterThan(0);

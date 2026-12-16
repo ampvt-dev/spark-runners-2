@@ -150,7 +150,7 @@ export class SparkBursts {
       }
       const boss = this.world.boss();
       this.world.bossFight()?.beam(from, damage);
-      if (boss?.solid && inBeam(from, boss, boss.data.hitRadius)) {
+      if (boss?.solid && inBeam(from, boss, boss.radius)) {
         this.world.sparkle(boss.x + Phaser.Math.Between(-40, 40), boss.y + Phaser.Math.Between(0, 40));
         this.world.hitBoss(damage);
       }

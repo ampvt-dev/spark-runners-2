@@ -456,4 +456,24 @@ export const NOSE_CANNONS: NoseCannon[] = [
       { from: 8, fireRate: 3.2, popcorn: shatter(8, 120, 0.25), shots: fan(920, -9, 0, 9) },
     ]),
   },
+  // --- The Lantern Ark (tier 7) ------------------------------------------------------
+  {
+    // LEGENDARY. A beam of real sunshine: the longer nothing hits you, the wider it gets.
+    // A hit empties the Streak meter, and then it starts small again. (sunnySize, src/systems/streak.ts)
+    id: 'nose.sunbeam',
+    slot: 'nose',
+    name: 'Sunbeam',
+    blurb: 'The longer you dodge, the bigger it shines!',
+    icon: 'icon-nose-sunbeam',
+    price: 15000,
+    powerPrice: 800,
+    shotSprite: 'shot-player-sunbeam',
+    mount: 'mount-nose-sunbeam',
+    unlock: { kind: 'level', level: 'ark-1' },
+    levels: climb(7, 1, [
+      { from: 1, fireRate: 4.5, pierce: 3, sunny: 2.2, shots: [s(0, 0, 1250)] },
+      { from: 4, fireRate: 4.5, pierce: 3, sunny: 2.4, shots: [s(0, -15, 1250), s(0, 15, 1250)] },
+      { from: 8, fireRate: 5, pierce: 4, sunny: 2.6, shots: [s(-4, -24, 1250), s(0, 0, 1300), s(4, 24, 1250)] },
+    ]),
+  },
 ];

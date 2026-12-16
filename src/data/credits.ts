@@ -1,6 +1,6 @@
 /**
- * THE CREDITS: what rolls up the screen after the campaign's last scene
- * (Spark Runners 1's roll, kept as the starting point: S6 rewrites it for Lights Out.) (The screen itself is src/scenes/CreditsScene.ts.)
+ * THE CREDITS: what rolls up the screen after the campaign's last scene.
+ * (The screen itself is src/scenes/CreditsScene.ts.)
  *
  * The list is built from the game's own data, so it stays right when worlds
  * and bosses change: every world on the trail up to the final level, and every
@@ -23,8 +23,8 @@ const head = (text: string): CreditLine => ({ text, style: 'head' });
 const name = (text: string): CreditLine => ({ text, style: 'name' });
 const note = (text: string): CreditLine => ({ text, style: 'note' });
 
-/** The hint at the very end: Supernova mode (made by another part of the game) is waiting. */
-export const SPARKLY_HINT = 'Psst! Something sparkly is waiting in the galaxy...';
+/** The hint at the very end: Midnight is waiting. */
+export const SPARKLY_HINT = 'Psst! Did anybody remember to wake up the SUN?';
 
 /**
  * The whole credits roll, top to bottom.
@@ -42,33 +42,43 @@ export function creditsRoll(worlds: World[], levels: Level[], bosses: Boss[], fi
   // The worlds you flew through, in order
   const worldNames = worlds.filter((w) => w.levels.some((id) => played.includes(id))).map((w) => w.name);
 
-  // Every boss on the way, in the order you met them (Emperor Null is thanked by name above)
+  // Every boss on the way, in the order you met them (the last one is thanked by name above)
+  const finalBoss = levels.find((l) => l.id === finalLevel)?.boss;
   const bossNames: string[] = [];
   for (const id of played) {
-    const bossId = levels.find((l) => l.id === id)?.boss;
-    const boss = bosses.find((b) => b.id === bossId);
-    if (boss && boss.name !== 'Emperor Null' && !bossNames.includes(boss.name)) bossNames.push(boss.name);
+    const level = levels.find((l) => l.id === id);
+    const boss = bosses.find((b) => b.id === level?.boss);
+    if (!boss || boss.id === finalBoss) continue;
+    if (boss.phases[0].arrives) continue; // a boss rush: we know them all already
+    if (!bossNames.includes(boss.name)) bossNames.push(boss.name);
   }
 
   return [
     { text: 'The End', style: 'title' },
-    note('Thanks for playing, {pilot}!'),
+    note('Night night, {pilot}. Thanks for playing!'),
     head('Starring'),
-    name('{pilot}, ace pilot'),
-    name('{droid}, the bravest droid'),
-    name('{mentor}, who built NUL-1'),
-    name('NUL-1 (formerly Emperor Null)'),
-    head('Worlds tidied (but not too tidy)'),
+    name('{pilot}, who never stopped looking'),
+    name('{droid}, only a BIT scared of the dark'),
+    name('{mentor}, who had something in his eye'),
+    name('NUL-1, who said sorry (91 times)'),
+    name('Vega Vroom, who was probably first'),
+    head('Introducing'),
+    name('Dot, as Countess Candela'),
+    name('Lefty, as the sock'),
+    head('Lights switched back on'),
     ...worldNames.map(name),
     head('Robots rebuilt as good as new'),
     ...bossNames.map(name),
     note('No robots were harmed. Just rearranged.'),
+    head('Music'),
+    name('Static, on the crackly radio'),
+    name('Dot, humming'),
     head('Special thanks'),
-    name('Every cube tree, now un-cubed'),
-    name('The Secret Shop, for the receipt'),
-    name('Naps, for being great'),
+    name('Nine hundred jars, now holding jam'),
+    name('The Magpie Bots, for the biscuits'),
+    name('Everybody who ever left a light on'),
     head('And starring YOU'),
-    note('You flew all the way. Thank you!'),
+    note('You lit up the whole sky. Sleep tight!'),
     { text: SPARKLY_HINT, style: 'sparkle' },
   ];
 }

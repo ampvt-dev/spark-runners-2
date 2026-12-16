@@ -4,6 +4,7 @@
  *   tips.say('Drag anywhere to fly!')
  *   tips.say('Tap the glowing button!', { pointAt: { x: 690, y: 950 } })
  *   tips.once(profile, 'spark', TIPS.spark, ...)   → only the first time ever
+ *   tips.sayNow('It is DOT!')                       → skips the queue (big news only)
  *
  * Lines wait in a queue, so two never overlap. The game keeps going while
  * the droid talks.
@@ -13,7 +14,9 @@ import { GAME_W } from '../config/display';
 import { PALETTE } from '../data/palette';
 import { addArt } from '../game/art';
 import { playSound } from '../game/audio';
-import { commit } from '../game/session';
+import { DROID_NAME, MENTOR_NAME } from '../data/names';
+import { activeProfile, commit } from '../game/session';
+import { fillNames } from '../systems/story';
 import type { Profile } from '../systems/save';
 import type { BoostKind } from '../data/types';
 import type { MoveId } from '../data/shipMoves';
@@ -71,6 +74,8 @@ export const TIPS = {
   chase: "That's the Postmaster! Hit him now, and he'll be tired later.",
   pillar: 'Nothing can shoot through a crystal! Hide behind it. Do not hug it.',
   cart: 'A mine cart! Steer for the gaps! I have NO brakes!',
+  blackout: 'She clapped the lights off! Light a lantern to clap them back on!',
+  nightRun: 'Our lamp is running down. Lanterns and Spark shards fill it up!',
   twinkleNap: "Twinkle is having a nap. She's fine! Stars are sleepy.",
   weak: 'See that little icon? That robot hates that kind of shot!',
   zipDash: 'Tap ZIP to dash sideways. Bullets go right through us!',
@@ -123,6 +128,7 @@ export const MOVE_TIPS: Record<MoveId, keyof typeof TIPS> = {
 export class DroidTips {
   private queue: { text: string; opts: TipOptions }[] = [];
   private showing = false;
+  private hurry?: () => void; // sends the bubble on screen away early
 
   constructor(
     private scene: Phaser.Scene,
@@ -133,6 +139,13 @@ export class DroidTips {
   say(text: string, opts: TipOptions = {}): void {
     this.queue.push({ text, opts });
     if (!this.showing) this.next();
+  }
+
+  /** Big news (a boss changes): forget whatever was waiting, and say this right now. */
+  sayNow(text: string, opts: TipOptions = {}): void {
+    this.queue = [];
+    this.say(text, opts);
+    this.hurry?.();
   }
 
   /** Says a tip only the first time this pilot ever sees it. */
@@ -156,7 +169,8 @@ export class DroidTips {
       return;
     }
     this.showing = true;
-    const { text, opts } = item;
+    const { opts } = item;
+    const text = fillNames(item.text, { pilot: activeProfile().name, droid: DROID_NAME, mentor: MENTOR_NAME });
     const scene = this.scene;
 
     const w = 640;
@@ -178,17 +192,23 @@ export class DroidTips {
 
     playSound(scene, 'sfx-droid-blip-1');
     const secs = opts.secs ?? Math.min(5, 2.2 + text.split(' ').length * 0.18);
-    scene.tweens.chain({
+    const done = () => {
+      this.hurry = undefined;
+      bubble.destroy();
+      arrow?.destroy();
+      this.next();
+    };
+    const chain = scene.tweens.chain({
       targets: bubble,
       tweens: [
         { scale: 1, alpha: 1, duration: 220, ease: 'Back.easeOut' },
         { alpha: 0, y: this.y + 20, delay: secs * 1000, duration: 260 },
       ],
-      onComplete: () => {
-        bubble.destroy();
-        arrow?.destroy();
-        this.next();
-      },
+      onComplete: done,
     });
+    this.hurry = () => {
+      chain.destroy();
+      done();
+    };
   }
 }

@@ -10,6 +10,7 @@
  * To add a world: import its looks below and add them to WORLD_LOOKS.
  */
 import type { Drawer } from '../../game/drawKit';
+import { ARK_LOOKS } from './ark/looks';
 import { CARNIVAL_LOOKS } from './carnival/looks';
 import { CLOUDTOP_LOOKS } from './cloudtop/looks';
 import { EMBERFORGE_LOOKS } from './emberforge/looks';
@@ -24,4 +25,5 @@ export const WORLD_LOOKS: Record<string, Drawer> = {
   ...CARNIVAL_LOOKS,
   ...CLOUDTOP_LOOKS,
   ...GEODE_LOOKS,
+  ...ARK_LOOKS,
 };

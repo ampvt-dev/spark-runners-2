@@ -72,6 +72,7 @@ const SYNTHS: Record<string, Synth> = {
   'sfx-move-bonk': { wave: 'sawtooth', from: 120, to: 420, secs: 0.3, vol: 0.16 },
   'sfx-bonk': { wave: 'square', from: 260, to: 90, secs: 0.12, vol: 0.16, minGap: 0.05 },
   'sfx-bubble-eat': { wave: 'sine', from: 900, to: 420, secs: 0.07, vol: 0.1, minGap: 0.04 },
+  'sfx-clap': { wave: 'square', from: 190, to: 70, secs: 0.12, vol: 0.2 },
   'sfx-lantern': { wave: 'triangle', from: 620, to: 1240, secs: 0.4, vol: 0.16 },
   'sfx-streak-full': { wave: 'triangle', from: 780, to: 1960, secs: 0.45, vol: 0.13 },
   'sfx-streak-lost': { wave: 'triangle', from: 520, to: 200, secs: 0.3, vol: 0.1 },
