@@ -12,7 +12,7 @@ Every picture the game needs is listed here with its exact filename and size.
 |---|---|---|
 | 1 | 99 | 99 |
 | 2 | 200 | 200 |
-| 3 | 192 | 82 |
+| 3 | 250 | 82 |
 | 4 | 9 | 1 |
 
 ## Rules for every picture
@@ -672,6 +672,30 @@ Make the later images as edits of the first one.
 | ⬜ | `bullets/shot-player-disco.png` | 128×128 | 22×22 | 12 px | top-down, any angle | yes | Disco ball: a round mirror ball of small white and cyan #43EDFF squares with a thin dark outline. The code makes it bigger. Not pink. |
 | ⬜ | `bullets/shot-player-mine.png` | 128×128 | 17×17 | 15 px | top-down, any angle | yes | Mine: a small round steel ball with eight stubby cyan #43EDFF bumps round the edge and a white light in the middle, thin dark outline. The code makes it bigger and turns it slowly. |
 
+### Gear sold in the Geode Mines
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `icons/icon-nose-vortex-vac.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Vortex Vac": a round old vacuum cleaner squashed into a cannon, a cyan swirl spinning in its wide mouth. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-nose-crystal-chucker.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Crystal Chucker": a wooden catapult-cannon loaded with one big cyan crystal. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-tail-mole-drill.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Tail Gun "Mole Drill": a stubby steel drill with a tiny mole nose and whiskers on the end. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-shield-geode-shell.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Shield Core "Geode Shell": a round gray rock cracked open, sparkling violet crystal inside, under a shiny see-through bubble. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-power-crystal-heart.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Power Core "Crystal Heart": a chunky heart-shaped violet crystal held in a brass ring with two wires. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `ships/mount-nose-vortex-vac.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Vortex Vac, bolted onto the nose: a short fat vacuum nozzle pointing UP with a cyan swirl inside. Sits over the nose tip. |
+| ⬜ | `ships/mount-nose-crystal-chucker.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Crystal Chucker, bolted onto the nose: a little wooden cradle with a cyan crystal in it, pointing UP. Sits over the nose tip. |
+| ⬜ | `ships/mount-tail-mole-drill.png` | 256×256 | 32×32 | 16 px | top-down, faces UP | yes | Mole Drill, bolted onto the tail: a small steel drill pointing DOWN. |
+| ⬜ | `bullets/shot-player-vortex.png` | 128×128 | 52×52 | 5 px | top-down, any angle | yes | Vortex Vac shot: a round swirl of cyan #43EDFF and white, like water going down a plughole. The code spins it, so light it evenly. |
+| ⬜ | `bullets/shot-player-crystal.png` | 128×128 | 26×42 | — | top-down, faces UP | yes | *Code draws it; art optional:* Crystal Chucker shot, pointing UP: one chunky pale cyan crystal with bright facets. |
+| ⬜ | `bullets/shot-player-shard.png` | 128×128 | 10×20 | — | top-down, faces UP | yes | *Code draws it; art optional:* A shard of the broken crystal, pointing UP: a thin pale cyan sliver. |
+| ⬜ | `bullets/shot-player-drill.png` | 128×128 | 26×36 | — | top-down, faces UP | yes | *Code draws it; art optional:* Mole Drill shot, pointing UP: a short steel drill bit with a cyan #43EDFF spiral. |
+
+### Lefty
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `portraits/portrait-sock-happy.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Lefty, a friendly old odd sock standing up on his own: coral wool with cream stripes, one darned teal patch, two mismatched button eyes, a stitched smile. Warm brown mine behind him, one lit lamp. He has been waiting a long time, and he is cheerful about it. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ⬜ | `portraits/portrait-sock-worried.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Lefty, the same sock, drooping a little at the top, button eyes looking down. Gentle and brave, never sad enough to upset a young child. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+
 ### Gear sold on Cloudtop Isles
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
@@ -696,6 +720,7 @@ Make the later images as edits of the first one.
 | ✅ | `map/planet-emberforge.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Ember Forge: a dark volcanic planet with warm orange lava cracks and one chimney puffing a smoke ring. Same size and drawing style as planet-rustfall. |
 | ⬜ | `map/planet-carnival.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Carnival Comet: a small icy comet with a striped big-top tent and a Ferris wheel on it, strings of light bulbs all round (half of them missing), and a long soft tail of confetti. Same size and drawing style as planet-rustfall. |
 | ⬜ | `map/planet-cloudtop.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Cloudtop Isles: a round blue planet that is nearly all cloud, with little green islands floating above it and one tall red-and-white lighthouse (dark) on the biggest. Same size and drawing style as planet-rustfall. |
+| ⬜ | `map/planet-geode.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Geode Mines: a dark, lumpy rock planet cracked open on one side like a geode, violet and teal crystals sparkling inside, a tiny wooden mine lift on the edge. Same size and drawing style as planet-rustfall. |
 | ✅ | `map/map-node-level.png` | 256×256 | 112×112 | 5 px | flat | yes | Level stop on a world map. The game writes the number or LOCK on it. |
 | ✅ | `map/map-node-level-lit.png` | 256×256 | 112×112 | 5 px | flat | yes | The same level stop, LIT: a level you have cleared. Edited on the same canvas, so it swaps in place. |
 | ✅ | `map/map-node-secret.png` | 256×256 | 96×96 | 5 px | flat | yes | Secret level stop: the game writes "???" on it until found. |
@@ -920,6 +945,67 @@ Make the later images as edits of the first one.
 | ⬜ | `ground/ground-cloudtop-foghorn-gun.png` | 256×256 | 64×64 | 8 px | top-down, any angle | yes | Foghorn gun: a small round brass dome with one short fat horn for a barrel. The code spins it to aim, so make it round and evenly lit, barrel pointing DOWN. |
 | ⬜ | `ground/ground-cloudtop-bell-tower.png` | 512×512 | 128×128 | 8 px | top-down | yes | Bell Tower: a square little stone fort with a brass bell on its roof, shutters that open at the front (the bottom), a tiny tattered blue flag, and one big ring eye on the bell. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
 
+### Geode Mines: the places
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `backgrounds/bg-geode-shaft-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The floor of a crystal mine seen from straight above: dusty violet-brown rock with soft cracks, a few small clusters of violet and teal crystal and some wooden planks, all kept near the left and right edges. The middle is plain and calm. |
+| ⬜ | `backgrounds/bg-geode-rails-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | Seven or eight straight mine railway tracks side by side, running top to bottom, seen from straight above: worn wooden sleepers and dull steel rails on dark violet gravel. Very even, so it can rush past fast without flickering. |
+| ⬜ | `backgrounds/bg-geode-cavern-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The floor of a huge dark cave seen from straight above: smooth, deep indigo rock and a still black-blue underground lake, tiny glints of crystal along the left and right edges. Very calm and dark in the middle. |
+| ⬜ | `backgrounds/bg-geode-deep-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The very bottom of the mine seen from straight above: big flat facets of dark violet crystal like the inside of a geode, with long drill grooves down both outer edges. The middle plain. |
+| ⬜ | `backgrounds/bg-geode-seam-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | A wall of warm brown-violet rock seen from straight above, with odd socks packed into it in long wavy stripes like seams of gold: stripy, spotty, woolly, all different. Socks mostly near the edges, the middle 60% quiet. |
+| ⬜ | `backgrounds/bg-geode-mid.png` | 1024×1536 | 768×1152 | 3 px | top-down | yes | Rough rock walls leaning in from the left and right, dark violet with flat comic shading, wooden props here and there and small crystals growing on them. The middle 60% completely empty. |
+| ⬜ | `props/prop-geode-crystals.png` | 512×512 | 192×192 | 5 px | top-down | yes | A small cluster of pointy violet and teal crystals, seen from above and a bit in front. |
+| ⬜ | `props/prop-geode-giant-crystal.png` | 512×512 | 192×192 | 5 px | top-down | yes | One enormous leaning violet crystal with a chipped tip, seen from above and a bit in front. |
+| ⬜ | `props/prop-geode-beam.png` | 512×512 | 192×192 | 5 px | top-down | yes | Two wooden mine props holding up a beam, an unlit lamp hanging from it, seen from above and a bit in front. |
+| ⬜ | `props/prop-geode-barrow.png` | 512×512 | 192×192 | 5 px | top-down | yes | A wheelbarrow full of ordinary rocks and one cheese sandwich, seen from above. |
+| ⬜ | `props/prop-geode-bucket.png` | 512×512 | 192×192 | 5 px | top-down | yes | A dented tin bucket on a rope, seen from above. |
+| ⬜ | `props/prop-geode-toadstool.png` | 512×512 | 192×192 | 5 px | top-down | yes | Three pale cave toadstools in a row, seen from above. |
+| ⬜ | `props/prop-geode-signal.png` | 512×512 | 192×192 | 5 px | top-down | yes | An old railway signal with two round lamps (both off), seen from above and a bit in front. |
+| ⬜ | `props/prop-geode-lost-toys.png` | 512×512 | 192×192 | 5 px | top-down | yes | A little heap of lost things: a one-eared bear, a spinning top, a small wooden shelf. Cosy, a bit sad, seen from above. |
+| ⬜ | `props/prop-geode-sock-pile.png` | 512×512 | 192×192 | 5 px | top-down | yes | A great big heap of odd socks, seen from above. |
+| ⬜ | `props/prop-geode-washing-basket.png` | 512×512 | 192×192 | 5 px | top-down | yes | A wicker washing basket overflowing with odd socks, seen from above. |
+| ⬜ | `props/prop-geode-giant-peg.png` | 512×512 | 192×192 | 5 px | top-down | yes | A giant wooden clothes peg holding one stripy sock, seen from above and a bit in front. |
+
+### Geode Mines: crystals, the cart and the robots
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-geode-pillar.png` | 512×512 | 112×128 | 8 px | top-down | yes | CRYSTAL PILLAR: a tall, chunky violet crystal standing up out of the rock, seen from above and a bit in front, flat bright facets and a thick ink outline. Round-ish and solid: it blocks every shot, so it must look like a thing you can hide behind. The middle of the crystal sits at the middle of the canvas. |
+| ⬜ | `ground/ground-geode-cart.png` | 512×512 | 128×144 | 7 px | top-down | yes | MINE CART for the player's ship to sit in: an open wooden and steel mine cart seen from straight above, rolling UP, four little wheels poking out at the sides, empty and dark inside. The ship is drawn on top of it. |
+| ⬜ | `ground/ground-geode-lantern.png` | 512×512 | 96×96 | 11 px | top-down | yes | Miner's Lamp, UNLIT: a fat brass miner's lamp with a wire cage and a round glass, standing on a rock, seen from above and a bit in front, dark with one tiny glint. A friendly thing to light up, not a robot: no ring eye. |
+| ⬜ | `ground/ground-geode-lantern-lit.png` | 512×512 | 96×96 | 11 px | top-down | yes | Miner's Lamp, LIT: the same lamp edited on the same canvas, so the two line up exactly. The glass now glows warm gold #FFD27A. Keep the glow INSIDE the glass: the game adds the light around it. |
+| ⬜ | `enemies/enemy-geode-bat.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Hard-Hat Bat: a tiny round robot bat wearing a yellow hard hat, flying upside down, seen from the front, stubby patched wings, one purple ring eye, two silly rounded teeth. Cute, not spooky. |
+| ⬜ | `enemies/enemy-geode-canary.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Canary Unit: a small round yellow robot canary diving straight DOWN, seen from above, wings tucked in, orange beak wide open mid-shout, one purple ring eye. |
+| ⬜ | `enemies/enemy-geode-pete.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Pickaxe Pete: a stocky gunmetal miner robot with a neat moustache made of bristles, holding a pickaxe over one shoulder, seen from the front and a bit above, one purple ring eye. |
+| ⬜ | `enemies/enemy-geode-lampy.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Headlamp Harry: a huge round mining helmet with a lamp on the front (off) and two tiny boots sticking out underneath, one purple ring eye peeking out from under the brim. |
+| ⬜ | `enemies/enemy-geode-beetle.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Bling Beetle: a robot beetle seen from above, facing DOWN, its back covered in big cut gems in teal, coral and gold, six stubby legs, one purple ring eye. Very pleased with itself. |
+| ⬜ | `enemies/enemy-geode-pogo.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Pogo Mole: a small round robot mole with big round goggles pushed up, standing on a big coiled-spring pogo stick, seen from the front and a bit above, one purple ring eye. |
+| ⬜ | `enemies/enemy-geode-boulder.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Roly Rocky: a round rolling rock robot with a few bolts and patches and one purple ring eye in the middle. The code spins it, so light it evenly. |
+| ⬜ | `enemies/enemy-geode-hauler.png` | 512×512 | 128×128 | 8 px | top-down, faces DOWN | yes | Dumpy Dave: a chunky flying dump truck robot seen from above, nose DOWN, orange-brown with hazard stripes, its back loaded with three round rocks, one big purple ring eye on the front. |
+| ⬜ | `enemies/enemy-geode-cart.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Tea Trolley body: a loose mine cart seen from above, facing DOWN, with a checked tablecloth, cups and a plate of biscuits round the edge, one purple ring eye on the front edge. The middle is flat and plain: the teapot gun is a separate picture on top. |
+| ⬜ | `enemies/enemy-geode-cart-turret.png` | 256×256 | 48×48 | 11 px | top-down, any angle | yes | Tea Trolley gun: a round teapot seen from straight above with its short spout pointing DOWN. The code spins it to aim, so make it round and evenly lit. |
+| ⬜ | `enemies/enemy-geode-sock.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Odd Sock: a floating robot sock puppet, seen from the front, coral and cream stripes, a darned patch, a brass zip for a mouth, one purple ring eye on the toe. Friendly and a bit floppy. |
+| ⬜ | `bosses/miniboss-geode-train.png` | 512×512 | 224×224 | 7 px | top-down, faces DOWN | yes | The 3:15: a fat old steam train robot coming straight toward you, seen from the front and a bit above, facing DOWN. Dark plum boiler with brass bands, a tall funnel, a cow-catcher grin, a stationmaster's cap, one big cross purple ring eye, an empty round bracket on each side (the lamps are separate pictures). No clock, no numbers. |
+| ⬜ | `bosses/boss-geode-big-digger.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | The Big Digger: a giant round robot mole seen from the front and a bit above, plum-gray plates with dusty brown paws tucked in, a pink-free tan snout ending in a stubby drill, one big squinting purple ring eye, a hard hat, and a big pair of round glasses pushed up on top of it. Leave empty brackets on both sides at chest height: the drill paws are separate pictures. |
+| ⬜ | `bosses/boss-geode-big-digger-attack.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | The Big Digger, digging: the same picture edited on the same canvas. Mouth open in a huge happy grin, snout drill spinning, dust and crystals flying, eye wide open but looking the wrong way. |
+| ⬜ | `bosses/boss-geode-big-digger-damaged.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | The Big Digger, dizzy: the digging picture edited on the same canvas. Hard hat on sideways, glasses dangling off one ear, plates cracked, eye a dizzy swirl. Funny, not sad. |
+| ⬜ | `bosses/bosspart-geode-train-lamp.png` | 512×512 | 92×92 | 17 px | top-down, faces DOWN | yes | The 3:15's headlamp: a big round brass train lamp with a red light in the middle, seen from the front. Weak point, so it must look shootable. |
+| ⬜ | `bosses/bosspart-geode-train-hook.png` | 512×512 | 100×100 | 15 px | top-down, faces DOWN | yes | The 3:15's coupling hook: a chunky steel hook pointing DOWN, a ring on top where the chain hooks on. |
+| ⬜ | `bosses/bosspart-geode-coal.png` | 256×256 | 64×64 | 12 px | top-down, faces DOWN | yes | Hot coal: a round lump of black coal with glowing orange cracks and a blinking red light. Evenly lit (the code spins it). |
+| ⬜ | `bosses/bosspart-geode-digger-paw.png` | 512×512 | 116×116 | 13 px | top-down, faces DOWN | yes | The Digger's drill paw: a big round robot paw with three stubby drill claws pointing DOWN and a red light on the back of it, seen from the front. Weak point, so it must look shootable. |
+| ⬜ | `bosses/bosspart-geode-digger-nose.png` | 512×512 | 104×104 | 15 px | top-down, faces DOWN | yes | The Digger's nose drill: a fat steel drill bit pointing DOWN, a ring on top where the spring hooks on. |
+| ⬜ | `bosses/bosspart-geode-rock.png` | 256×256 | 64×64 | 12 px | top-down, faces DOWN | yes | A falling rock: a round gray-violet rock with a blinking red light in it. Evenly lit (the code spins it). |
+
+### Geode Mines ground targets (things on the ground to blow up)
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-geode-ore-heap.png` | 512×512 | 96×96 | 11 px | top-down | yes | Ore Heap: a spilled pile of rocks and gems with a spade stuck in it. No eye: it is just a pile. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+| ⬜ | `ground/ground-geode-rock-popper.png` | 512×512 | 96×96 | 11 px | top-down | yes | Rock Popper body: a round riveted steel plate bolted to the rock with four fat bolts, one ring eye on its front edge (the bottom). Body only: the gun is a separate picture on top, so leave the middle plain. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+| ⬜ | `ground/ground-geode-rock-popper-gun.png` | 256×256 | 64×64 | 8 px | top-down, any angle | yes | Rock Popper gun: a small round steel dome with one short wide pipe for a barrel and a pebble peeking out of it. The code spins it to aim, so make it round and evenly lit, barrel pointing DOWN. |
+| ⬜ | `ground/ground-geode-site-office.png` | 512×512 | 128×128 | 8 px | top-down | yes | Site Office: a square little wooden hut with a tin roof, a chimney, shutters that open at the front (the bottom), a muddy pair of boots on the step, and one big ring eye on the roof. No words on the sign. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+
 ## Priority 4: worlds 2–6 (M6)
 
 ### Missiles (for later weapons)
@@ -1074,6 +1160,8 @@ Make the later images as edits of the first one.
 |---|---|---|---|---|
 | ⬜ | `audio/sfx-star-free.mp3` | 1.2 | no | A Lost Star gets out of its jar: a cork pop, then a happy twinkle that climbs up and away. |
 | ⬜ | `audio/sfx-boing.mp3` | 0.4 | no | A bumper car bounces off you: a big, rubbery cartoon "BOING!". |
+| ⬜ | `audio/sfx-gust.mp3` | 1.2 | no | A gust of wind: a big soft whoosh that swells and dies away. |
+| ⬜ | `audio/sfx-crystal.mp3` | 0.6 | no | A crystal pillar shatters: a bright, glassy crash that ends in tinkles. Pretty, not scary. |
 | ⬜ | `audio/sfx-twinkle-hit.mp3` | 0.2 | no | A shot dims Twinkle the star: a small, glassy "tink" going down. Sad for half a second, not scary. |
 | ⬜ | `audio/sfx-lava-spurt.mp3` | 0.7 | no | A lava vent spurts: a low bubbling "bloop" that turns into a whoosh. Fun, not scary. |
 
@@ -1129,3 +1217,13 @@ Make the later images as edits of the first one.
 | ⬜ | `audio/music-lighthouse.mp3` | 60–120, loops | yes | Lighthouse Row: slow and lonely, going round and round like a lighthouse beam. |
 | ⬜ | `audio/music-baron.mp3` | 60–120, loops | yes | Baron Weathervane's boss song: very grand and golden, with a cock-a-doodle in it. |
 | ⬜ | `audio/music-lullaby.mp3` | 60–120, loops | yes | Cloud Nine: a lullaby for sheep. |
+
+### Geode Mines: songs
+
+| Done | File | Seconds | Loops | Description |
+|---|---|---|---|---|
+| ⬜ | `audio/music-geode.mp3` | 60–120, loops | yes | The Geode Mines' main song: tiptoeing down a ladder toward something sparkly. |
+| ⬜ | `audio/music-mine-cart.mp3` | 60–120, loops | yes | The Mine Cart: a clackety-clack gallop with no brakes. |
+| ⬜ | `audio/music-echo-cavern.mp3` | 60–120, loops | yes | Echo Cavern: slow and spacious. Every phrase is answered by a quieter copy. |
+| ⬜ | `audio/music-big-digger.mp3` | 60–120, loops | yes | The Big Digger's boss song: heavy feet, a drill, and no idea where he is going. |
+| ⬜ | `audio/music-sock-seam.mp3` | 60–120, loops | yes | The Sock Seam: soft, stripy and a bit fluffy. |

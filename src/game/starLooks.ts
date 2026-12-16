@@ -149,6 +149,22 @@ const dot: Drawer = (g, w, h, ink, _color, key) => {
   g.lineStyle(ink * 0.8, INK).beginPath().arc(w * 0.5, h * (worried ? 0.625 : 0.57), w * 0.034, worried ? Math.PI + 0.3 : 0.3, worried ? -0.3 : Math.PI - 0.3).strokePath();
 };
 
+/** Lefty: an odd sock with two button eyes. */
+const lefty: Drawer = (g, w, h, ink, _color, key) => {
+  const worried = key.endsWith('worried');
+  g.fillStyle(0x4a3a5a).fillCircle(w / 2, h / 2, w / 2);
+  g.fillStyle(0xe0705a).fillRoundedRect(w * 0.32, h * 0.2, w * 0.36, h * 0.66, w * 0.17);
+  for (const y of [0.62, 0.74]) g.fillStyle(CREAM).fillRect(w * 0.32, h * y, w * 0.36, h * 0.06);
+  g.lineStyle(ink, INK).strokeRoundedRect(w * 0.32, h * 0.2, w * 0.36, h * 0.66, w * 0.17);
+  g.fillStyle(0x3a9a96).fillRect(w * 0.56, h * 0.24, w * 0.09, h * 0.09);
+  for (const side of [-1, 1]) {
+    g.fillStyle(CREAM).fillCircle(w * (0.5 + side * 0.075), h * 0.38, w * 0.055);
+    g.lineStyle(ink * 0.7, INK).strokeCircle(w * (0.5 + side * 0.075), h * 0.38, w * 0.055);
+    g.fillStyle(INK).fillCircle(w * (0.5 + side * 0.075), h * (worried ? 0.395 : 0.375), w * 0.022);
+  }
+  g.lineStyle(ink, INK).beginPath().arc(w * 0.5, h * (worried ? 0.54 : 0.46), w * 0.07, worried ? Math.PI + 0.3 : 0.2, worried ? -0.3 : Math.PI - 0.2).strokePath();
+};
+
 export const STAR_LOOKS: Record<string, Drawer> = {
   'pickup-lost-star': (g, w, h, ink) => drawStar(g, w / 2, h / 2, w * 0.4, ink),
   'enemy-rustfall-catcher': catcher,
@@ -163,4 +179,6 @@ export const STAR_LOOKS: Record<string, Drawer> = {
   'portrait-vega-worried': vega,
   'portrait-dot-happy': dot,
   'portrait-dot-worried': dot,
+  'portrait-sock-happy': lefty,
+  'portrait-sock-worried': lefty,
 };

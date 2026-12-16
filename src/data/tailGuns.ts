@@ -163,4 +163,37 @@ export const TAIL_GUNS: TailGun[] = [
       },
     ],
   },
+  {
+    // Geode Mines (World 6): slow, heavy drills that go straight through everything
+    id: 'tail.mole-drill',
+    slot: 'tail',
+    name: 'Mole Drill',
+    blurb: 'Goes through robots. And walls. And teatime.',
+    icon: 'icon-tail-mole-drill',
+    price: 5400,
+    powerPrice: 440,
+    shotSprite: 'shot-player-drill',
+    mount: 'mount-tail-mole-drill',
+    unlock: { kind: 'level', level: 'geode-2' },
+    modes: [
+      {
+        label: 'Dig back',
+        icon: 'icon-tailmode-back',
+        levels: climbTail(6, [
+          { from: 1, fireRate: 2, pierce: 6, shots: at(620, 180) },
+          { from: 4, fireRate: 2, pierce: 7, shots: at(620, 170, 190) },
+          { from: 8, fireRate: 2.2, pierce: 9, shots: at(640, 162, 180, 198) },
+        ]),
+      },
+      {
+        label: 'Dig sideways',
+        icon: 'icon-tailmode-sides',
+        levels: climbTail(6, [
+          { from: 1, fireRate: 1.6, pierce: 6, shots: at(620, -90, 90) },
+          { from: 5, fireRate: 1.7, pierce: 7, shots: at(620, -105, -75, 75, 105) },
+          { from: 9, fireRate: 1.8, pierce: 9, shots: at(640, -115, -90, -65, 65, 90, 115) },
+        ]),
+      },
+    ],
+  },
 ];

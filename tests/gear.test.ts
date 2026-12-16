@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { getNoseCannon, getTailGun } from '../src/data/registry';
 import { BOUNCES, withGizmos } from '../src/systems/gizmos';
+import { vortexPull } from '../src/systems/vortex';
 import { swingAngle } from '../src/systems/motion';
 import { MINE_ROLL_SECS, mineBlinks, mineSpeed } from '../src/systems/mines';
 
@@ -45,5 +46,25 @@ describe('the Lighthouse Beam', () => {
     expect(swingAngle(swing, 2)).toBeCloseTo(0);
     expect(swingAngle(undefined, 0.5)).toBe(0);
     for (const level of getNoseCannon('nose.lighthouse-beam').levels) expect(level.swing!.angle).toBeLessThanOrEqual(25);
+  });
+});
+
+describe('the Vortex Vac', () => {
+  const vortex = { reach: 200, pull: 200 };
+  const orb = { x: 0, y: 0 };
+  it('pulls robots toward the orb, and harder when they are close', () => {
+    const near = vortexPull(orb, { x: 60, y: 0 }, 30, vortex, 0.1);
+    const far = vortexPull(orb, { x: 180, y: 0 }, 30, vortex, 0.1);
+    expect(near.x).toBeLessThan(far.x); // (toward the orb is minus)
+    expect(far.x).toBeLessThan(0);
+    expect(near.y).toBeCloseTo(0);
+  });
+  it('leaves robots alone if they are out of reach, and never pulls one past the middle', () => {
+    expect(vortexPull(orb, { x: 201, y: 0 }, 30, vortex, 0.1)).toEqual({ x: 0, y: 0 });
+    expect(Math.abs(vortexPull(orb, { x: 20, y: 0 }, 30, vortex, 10).x)).toBeLessThan(20);
+  });
+  it('only half moves a big heavy robot', () => {
+    const at = { x: 100, y: 0 };
+    expect(vortexPull(orb, at, 56, vortex, 0.1).x).toBeCloseTo(vortexPull(orb, at, 30, vortex, 0.1).x / 2);
   });
 });

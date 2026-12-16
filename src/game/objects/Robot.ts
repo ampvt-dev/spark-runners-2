@@ -79,9 +79,9 @@ export function setGroundTint(tint: number): void {
   groundTint = tint;
 }
 
-/** Which way the ground scrolls: 1 = down the screen, -1 = up (an upside-down level). Parked ground targets go with it. */
-let groundScroll: 1 | -1 = 1;
-export function setGroundScroll(dir: 1 | -1): void {
+/** How the ground scrolls: 1 = down the screen, -1 = up (an upside-down level), 3 = a mine cart. Parked ground targets go with it. */
+let groundScroll = 1;
+export function setGroundScroll(dir: number): void {
   groundScroll = dir;
 }
 
@@ -275,6 +275,12 @@ export class Robot extends Phaser.GameObjects.Image {
   chill(secs: number): void {
     if (this.kind.lantern) return;
     this.chillFor = Math.max(this.chillFor, secs);
+  }
+
+  /** Something pulled it along (a Vortex Vac's orb). It carries on flying from there. */
+  nudge(dx: number, dy: number): void {
+    this.origin.x += dx;
+    this.origin.y += dy;
   }
 
   /** BOING! It rolls away at this speed (units a second), slowing down, then carries on as if nothing happened. */

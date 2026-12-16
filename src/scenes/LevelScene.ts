@@ -48,6 +48,9 @@
  * SHIP MOVES (src/systems/shipMoves.ts): the round button next to Spark
  * (useMove). Robot bullets fly through a Zip Dash, and a Bubble Guard eats them.
  *
+ * EACH WORLD'S TRICK is in its own file: lava vents, bumper cars, wind (blow),
+ * the pelican chase (updateChase), and crystal pillars and mine carts (updatePillars).
+ *
  * THE STREAK METER (src/systems/streak.ts) fills while nothing hits you. While
  * it's full, scrap pays extra (gotScrap). MAGPIE BOTS steal loose scrap
  * (src/game/Magpies.ts).
@@ -131,6 +134,8 @@ import { SHIP_MOVES } from '../data/shipMoves';
 import { GROUND_TARGETS } from '../data/worlds';
 import { GlowBugs } from '../game/GlowBugs';
 import { LavaVents } from '../game/LavaVents';
+import { CrystalPillars } from '../game/CrystalPillars';
+import { MineCart } from '../game/MineCart';
 import { Moths } from '../game/Moths';
 import { Bumpers } from '../game/Bumpers';
 import { Twinkle } from '../game/Twinkle';
@@ -138,6 +143,7 @@ import { Wind } from '../game/Wind';
 import { BUMP } from '../systems/bumpers';
 import { Chase, runawayId, visitsFrom } from '../systems/chase';
 import { VENT_HURTS } from '../systems/vents';
+import { PILLAR, groundHurry } from '../systems/pillars';
 import { CALM, WIND, windAt, type WindNow } from '../systems/wind';
 import { type MothLight } from '../systems/moths';
 import { burnStep, elementMult, ignite, type Burning } from '../systems/elements';
@@ -234,6 +240,8 @@ export class LevelScene extends Phaser.Scene {
   private chase: Chase | null = null; // how worn out the runaway is (Special Delivery)
   private chaseVisits: number[] = []; // when it still has to fly past
   private vents!: LavaVents; // cracks in the ground that spurt lava
+  private pillars!: CrystalPillars; // crystals that nothing can shoot through (Geode Mines)
+  private cart: MineCart | null = null; // we're riding one!
   private bumpers!: Bumpers; // bumper cars that are rolling away
   private twinkle: Twinkle | null = null; // the little star to look after, in an escort level
   private starVisits: number[] = []; // when the Star Catcher still has to fly in
@@ -345,10 +353,11 @@ export class LevelScene extends Phaser.Scene {
 
     const scenery = getScenery(this.level.scenery);
     this.night = scenery.night && !this.endless ? new NightLayer(this, scenery.night) : null;
-    this.scenery = this.endless?.makeScenery() ?? new SceneryLayers(this, scenery);
+    this.scenery = this.endless?.makeScenery() ?? new SceneryLayers(this, scenery, groundHurry(this.level));
     setGroundTint(scenery.tint ?? 0xffffff);
-    setGroundScroll(scenery.reverse ? -1 : 1);
-    this.groundPlan = this.endless?.ground ?? new GroundPlan(this.level, startAt, scenery.reverse ? -1 : 1);
+    const groundScroll = scenery.reverse ? -1 : groundHurry(this.level);
+    setGroundScroll(groundScroll);
+    this.groundPlan = this.endless?.ground ?? new GroundPlan(this.level, startAt, groundScroll);
     this.playerBullets = new BulletPool(this, 'shot-player-dash', 6, 260, 15);
     this.rockets = new BulletPool(this, 'shot-rocket', 9, 40, 15); // homing rockets and Boom Tube missiles
     this.enemyBullets = new BulletPool(this, 'shot-enemy-disc', 8, 420, 50);
@@ -379,6 +388,8 @@ export class LevelScene extends Phaser.Scene {
     });
     this.bugs = new GlowBugs(this);
     this.vents = new LavaVents(this, this.level.vents, startAt);
+    this.pillars = new CrystalPillars(this, this.level.pillars, startAt, groundHurry(this.level));
+    this.cart = this.level.cart ? new MineCart(this) : null;
     const windyBoss = this.level.boss !== undefined && getBoss(this.level.boss).phases.some((p) => p.gusts);
     this.wind = this.level.gusts || windyBoss ? new Wind(this, () => this.tips.once(this.profile, 'gust', { mood: 'worried' })) : null;
     this.chase = this.level.chase ? new Chase(this.level.chase.visits.length, this.run.chased) : null;
@@ -585,10 +596,13 @@ export class LevelScene extends Phaser.Scene {
     this.player.domed = this.bursts.covers(this.player);
     if (this.bursts.any) this.night?.sparkBurst(); // daylight for as long as it lasts
     this.tricks.update(dt, [this.playerBullets, this.remoteShots]);
+    this.tricks.suck(dt, this.playerBullets, this.liveRobots());
     this.magpies.update(worldDt, this.worldDiff.robotSpeed);
     this.moths.update(worldDt, this.worldDiff.robotSpeed, this.mothLights());
     this.bugs.update(dt);
     this.vents.update(this.timeline.time);
+    this.updatePillars(worldDt);
+    this.cart?.update(dt, this.shipsWithLights());
     for (const robot of this.liveRobots()) {
       if (still) robot.holdStill(dt);
       else if (!robot.step(dt, this.aimFor(robot), this.enemyBullets, this.worldDiff.bulletSpeed, this.worldDiff.enemyFireRate, this.worldDiff.robotSpeed)) {
@@ -607,7 +621,7 @@ export class LevelScene extends Phaser.Scene {
     this.updateChase();
     if (!this.downed) this.checkHits();
     this.updateStreak(dt);
-    this.night?.update(dt, this.shipsWithLights(), this.liveRobots(), [...this.buddies.lamps(), ...this.bugs.lamps(), ...this.vents.lamps(), ...(this.twinkle?.lamps() ?? [])]);
+    this.night?.update(dt, this.shipsWithLights(), this.liveRobots(), [...this.buddies.lamps(), ...this.bugs.lamps(), ...this.vents.lamps(), ...this.pillars.lamps(), ...(this.twinkle?.lamps() ?? [])]);
     this.checkLevelEnd(dt);
     this.updateHud(dt);
     this.boostBars.update(this.player.boosts, dt);
@@ -657,6 +671,31 @@ export class LevelScene extends Phaser.Scene {
       this.fx.hitSpark(r.x, r.y);
       this.hitRobot(r, VENT_HURTS.robot * this.toughness());
     }
+  }
+
+  /** Crystal pillars (src/systems/pillars.ts): they stop every shot, and they shatter if you bump one. */
+  private updatePillars(dt: number): void {
+    const dug = this.boss?.digUp() ?? null;
+    if (dug !== null) this.pillars.stand(dug);
+    this.pillars.update(dt, this.timeline.time);
+    if (!this.pillars.any) return;
+    this.tips.once(this.profile, this.level.cart ? 'cart' : 'pillar', { mood: 'worried' });
+    for (const pool of [this.playerBullets, this.rockets, this.remoteShots, this.remoteRockets, this.enemyBullets]) {
+      for (const b of pool.live()) {
+        const pillar = this.pillars.touching(b.x, b.y, b.radius * 0.4);
+        if (!pillar || b.hits.includes(pillar)) continue;
+        this.fx.hitSpark(b.x, b.y);
+        if (b.boomerang) b.bounceOff(pillar); // a yo-yo just comes back
+        else b.kill();
+      }
+    }
+    const p = this.player;
+    if (p.destroyed || this.downed || this.ending) return;
+    const { isDashing, isFlashing } = p;
+    if (!this.pillars.smash(p.x, p.y, p.hitRadius)) return;
+    this.hud.floatText(p.x, p.y - 70, isDashing ? 'SMASH!' : 'CRUNCH!', '#E4D4FF');
+    this.cameras.main.shake(140, 0.005);
+    if (!isFlashing) this.damageShip(PILLAR.hurtsShip * this.worldDiff.punch);
   }
 
   /** A rolling bumper car ran into another robot: strike! */

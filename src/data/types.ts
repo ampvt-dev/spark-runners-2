@@ -83,6 +83,8 @@ export interface WeaponStats {
   popcorn?: PopStats;
   /** The gun SWINGS from side to side like a lighthouse: `angle` degrees each way, there and back in `secs` (the Lighthouse Beam). */
   swing?: { angle: number; secs: number };
+  /** The shots are VORTEXES: slow orbs that suck robots in (the Vortex Vac). See src/systems/vortex.ts. */
+  vortex?: { reach: number; pull: number };
   /** The shots are MINES: they roll to a stop and wait this many seconds for a robot (the Mine Layer). See src/systems/mines.ts. */
   mine?: number;
   // What GIZMOS add (src/data/gizmos.ts and src/systems/gizmos.ts). A few guns have one built in.
@@ -117,6 +119,7 @@ export interface PopStats {
   spread: number; // they fan out this many degrees to each side
   speed: number; // how fast they fly
   damage: number; // what each little shot does
+  look?: string; // the picture for the little shots, if it isn't popcorn (the Crystal Chucker's shards)
 }
 
 /** A saw blade at one power level. */
@@ -402,6 +405,8 @@ export interface BossPhase {
   pull?: number;
   /** It makes its own WIND: a gust every `every` seconds, to the right, then to the left... See src/systems/wind.ts. */
   gusts?: { every: number; secs: number; push: number };
+  /** It digs up CRYSTAL PILLARS: a new one every `every` seconds, at each of `xs` in turn. See src/systems/pillars.ts. */
+  digs?: { every: number; xs: number[] };
   line: string; // what the droid says when this phase starts (12 words or fewer)
   /** What the boss shouts over the loudspeaker when this phase starts, in CAPITALS (Emperor Null). */
   shout?: string;
@@ -543,6 +548,17 @@ export interface Level {
   gusts?: Gust[];
   /** A CHASE: `robot` (it's the boss, running away) flies past at these times. Every hit makes the last fight shorter. See src/systems/chase.ts. */
   chase?: { robot: string; visits: number[] };
+  /** CRYSTAL PILLARS: nothing shoots through one, and bumping one hurts (Geode Mines). See src/systems/pillars.ts. */
+  pillars?: PillarSpot[];
+  /** Everyone rides a MINE CART: the ground goes by three times as fast (the Mine Cart). */
+  cart?: boolean;
+}
+
+/** A crystal pillar: at `at` seconds it scrolls in at the top, `x` across, `r` big (half its width). Write them with c(20, 300) or gate(20, 300). */
+export interface PillarSpot {
+  at: number;
+  x: number;
+  r: number;
 }
 
 /** A gust: it starts to blow at `at`, for `secs` seconds. `push`: units a second, minus is left. Write them with gust(20, 3, 150). */
@@ -659,6 +675,7 @@ export type Speaker = 'pilot' | 'droid' | 'mentor' | 'null' | 'scrapjaw'
   | 'candela' // Countess Candela, who collects every light there is
   | 'dot' // the little night-light in the Night-Light Logs
   | 'vega' // Vega Vroom, the racer
+  | 'sock' // Lefty, the odd sock from Dot's old shelf
   | 'nul1' // Emperor Null after his reboot: the friendly little NUL-1 (the Null Citadel ending)
   | 'static'; // Static Prime, the crackly signal from the Far Rift
 export type StoryMood = 'neutral' | 'happy' | 'worried' | 'panic';

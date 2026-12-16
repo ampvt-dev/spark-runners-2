@@ -69,6 +69,8 @@ export const TIPS = {
   bumper: 'Bumper cars go BOING! Bump one into the other robots!',
   gust: "Streaks mean wind! Steer against it, and hold on to your hat.",
   chase: "That's the Postmaster! Hit him now, and he'll be tired later.",
+  pillar: 'Nothing can shoot through a crystal! Hide behind it. Do not hug it.',
+  cart: 'A mine cart! Steer for the gaps! I have NO brakes!',
   twinkleNap: "Twinkle is having a nap. She's fine! Stars are sleepy.",
   weak: 'See that little icon? That robot hates that kind of shot!',
   zipDash: 'Tap ZIP to dash sideways. Bullets go right through us!',

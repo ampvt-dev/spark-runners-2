@@ -19,10 +19,11 @@ import type { WorldModule } from '../types';
 import { CARNIVAL } from './carnival';
 import { CLOUDTOP } from './cloudtop';
 import { EMBERFORGE } from './emberforge';
+import { GEODE } from './geode';
 import { GLOWSHROOM } from './glowshroom';
 import { RUSTFALL } from './rustfall';
 
-export const WORLD_MODULES: WorldModule[] = [RUSTFALL, GLOWSHROOM, EMBERFORGE, CARNIVAL, CLOUDTOP];
+export const WORLD_MODULES: WorldModule[] = [RUSTFALL, GLOWSHROOM, EMBERFORGE, CARNIVAL, CLOUDTOP, GEODE];
 
 /** The worlds, in the order you play them. */
 export const WORLDS = WORLD_MODULES.map((m) => m.world);

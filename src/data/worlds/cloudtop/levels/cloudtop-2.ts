@@ -47,6 +47,7 @@ export const CLOUDTOP_2: Level = {
     w(8, 'brolly', 2, 'line', 'sway', MID, { spacing: 260 }),
     // 14: THE PELICAN, first time past
     w(22, 'kite', 4, 'line', 'sway', MID, { spacing: 140 }),
+    w(26, 'cart', 1, 'single', 'ground', 100, { mirror: true }), // the mail carts
     w(30, 'gull', 3, 'line', 'dive', MID, { spacing: 190 }),
     ...sp.ambush(37, 'kite', 4), // SET PIECE: kites from both sides, in the wind
     w(43, 'kite', 7, 'arc', 'sway', MID, { spacing: 85 }),
@@ -58,6 +59,7 @@ export const CLOUDTOP_2: Level = {
     w(76, 'gull', 5, 'arc', 'dive', MID, { spacing: 110 }),
     // 84: the STAR CATCHER
     w(90, 'grump', 2, 'line', 'sway', MID, { spacing: 300 }),
+    w(95, 'cart', 2, 'column', 'ground', 680, { spacing: 200 }),
     ...sp.bombingRun(97, 'gull', 6), // SET PIECE: gulls drop in one by one
 
     // --- Checkpoint 2 (108 s) ---

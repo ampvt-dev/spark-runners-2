@@ -12,7 +12,7 @@ export interface PathParams {
   speed: number; // units per second
   wobble: number; // sideways size of sways and zig-zags
   side: 1 | -1;
-  scroll?: 1 | -1; // which way the ground scrolls: 1 = down the screen (normal), -1 = up (an upside-down level)
+  scroll?: number; // how the ground scrolls: 1 = down the screen (normal), -1 = up (an upside-down level), 3 = a mine cart!
 }
 
 /** Ground robots move with the ground, which scrolls at this speed. */
@@ -69,7 +69,7 @@ export function pathOffset(path: PathName, t: number, p: PathParams): Point {
 
     case 'ground':
       // Drives along with the ground.
-      return { x: 0, y: (GROUND_SPEED + p.speed) * t };
+      return { x: 0, y: (GROUND_SPEED * Math.max(1, p.scroll ?? 1) + p.speed) * t };
 
     case 'pulse': {
       // Swims in spurts, like a jellyfish: a push down, a pause, another push.

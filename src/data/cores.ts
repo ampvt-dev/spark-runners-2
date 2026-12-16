@@ -96,6 +96,20 @@ export const SHIELD_CORES: ShieldCore[] = [
     energyPerPoint: 4,
     rechargeDelay: 1.2,
   },
+  {
+    // Geode Mines (World 6)
+    id: 'shield.geode-shell',
+    slot: 'shield',
+    name: 'Geode Shell',
+    blurb: 'Boring rock outside. Sparkly disco inside.',
+    icon: 'icon-shield-geode-shell',
+    price: 6900,
+    unlock: { kind: 'level', level: 'geode-2' },
+    capacity: 54,
+    rechargePerSec: 11,
+    energyPerPoint: 4,
+    rechargeDelay: 1.2,
+  },
 ];
 
 export const POWER_CORES: PowerCore[] = [
@@ -187,5 +201,18 @@ export const POWER_CORES: PowerCore[] = [
     outputPerSec: 116,
     flame: 0x7fb2ff, // sky blue
     capacity: 200,
+  },
+  {
+    // Geode Mines (World 6): runs any Mines cannon at power 11
+    id: 'power.crystal-heart',
+    slot: 'power',
+    name: 'Crystal Heart',
+    blurb: 'It hums. Nobody knows the words.',
+    icon: 'icon-power-crystal-heart',
+    price: 11000,
+    unlock: { kind: 'level', level: 'geode-1' },
+    outputPerSec: 140,
+    flame: 0xb48cff, // crystal violet
+    capacity: 245,
   },
 ];

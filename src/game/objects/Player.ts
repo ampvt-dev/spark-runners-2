@@ -341,6 +341,7 @@ export class Player {
         burn: weapon.burn && { ...weapon.burn, perSec: weapon.burn.perSec * strength },
         string: weapon.string,
         mine: weapon.mine,
+        vortex: weapon.vortex,
       });
     }
   }

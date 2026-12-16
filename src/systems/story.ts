@@ -32,7 +32,7 @@ export function shouldPlay(storySeen: string[], sceneId: string | undefined): sc
 export function sideOf(who: Speaker): 'left' | 'right' {
   if (who === 'nul1') return 'right'; // after his reboot, NUL-1 stands right where Emperor Null stood
   if (who === 'static') return 'right'; // Static Prime, from the Far Rift
-  return ['null', 'scrapjaw', 'candela', 'vega', 'dot'].includes(who) ? 'right' : 'left';
+  return ['null', 'scrapjaw', 'candela', 'vega', 'dot', 'sock'].includes(who) ? 'right' : 'left';
 }
 
 /** The portrait picture for a speaker. The pilot uses their own avatar. */
@@ -45,6 +45,7 @@ export function portraitKey(who: Speaker, mood: StoryMood, avatar: string): stri
   if (who === 'candela') return `portrait-candela-${mood === 'panic' ? 'worried' : mood}`;
   if (who === 'vega') return `portrait-vega-${mood === 'worried' || mood === 'panic' ? 'worried' : 'happy'}`;
   if (who === 'dot') return `portrait-dot-${mood === 'worried' || mood === 'panic' ? 'worried' : 'happy'}`;
+  if (who === 'sock') return `portrait-sock-${mood === 'worried' || mood === 'panic' ? 'worried' : 'happy'}`;
   if (who === 'static') return `portrait-static-prime-${mood === 'panic' ? 'worried' : mood}`;
   return `portrait-droid-${mood}`;
 }

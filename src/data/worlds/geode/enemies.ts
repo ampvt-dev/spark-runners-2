@@ -1,0 +1,202 @@
+/**
+ * THE GEODE MINES' ROBOTS.
+ * What each number means is explained in src/data/types.ts (see Enemy).
+ * Anything made of wood or wool is weak to FIRE. Anything with a lamp on is weak
+ * to ZAP. Anything hot and dusty is weak to FROST.
+ */
+import type { Enemy, GroundTarget } from '../../types';
+
+export const GEODE_ENEMIES: Enemy[] = [
+  {
+    // A tiny bat in a tiny hard hat. Flies upside down, and thinks YOU do.
+    id: 'geode-bat',
+    name: 'Hard-Hat Bat',
+    sprite: 'enemy-geode-bat',
+    armor: 6,
+    scrap: 10,
+    speed: 170,
+    hitRadius: 27,
+    wobble: 130,
+    attack: { kind: 'aimed', every: [1.8, 2.9], bulletSpeed: 310 },
+    drops: [{ kind: 'spark-shard', chance: 0.04 }],
+    upright: true,
+  },
+  {
+    // A robot canary. Its job is to shout if anything's wrong. It's always shouting.
+    id: 'geode-canary',
+    name: 'Canary Unit',
+    sprite: 'enemy-geode-canary',
+    armor: 7,
+    scrap: 15,
+    speed: 410,
+    hitRadius: 26,
+    wobble: 0,
+    attack: { kind: 'spread', every: [0.9, 1.3], bulletSpeed: 360, count: 3, angle: 12 },
+    drops: [{ kind: 'spark-shard', chance: 0.06 }],
+  },
+  {
+    // Has been digging for nine years. Nobody told him what for.
+    id: 'geode-pete',
+    name: 'Pickaxe Pete',
+    sprite: 'enemy-geode-pete',
+    armor: 14,
+    scrap: 20,
+    speed: 110,
+    hitRadius: 36,
+    wobble: 110,
+    attack: { kind: 'spread', every: [1.9, 2.8], bulletSpeed: 290, count: 3, angle: 18 },
+    drops: [{ kind: 'repair', chance: 0.12 }],
+    upright: true,
+    weakTo: 'fire',
+  },
+  {
+    // Nearly all hat. There might be somebody under it.
+    id: 'geode-lampy',
+    name: 'Headlamp Harry',
+    sprite: 'enemy-geode-lampy',
+    armor: 17,
+    scrap: 23,
+    speed: 95,
+    hitRadius: 38,
+    wobble: 140,
+    attack: { kind: 'ring', every: [2.6, 3.6], bulletSpeed: 215, count: 12 },
+    drops: [{ kind: 'shield', chance: 0.16 }],
+    upright: true,
+    weakTo: 'zap',
+  },
+  {
+    // A beetle covered in real gems. Knows it looks good.
+    id: 'geode-beetle',
+    name: 'Bling Beetle',
+    sprite: 'enemy-geode-beetle',
+    armor: 12,
+    scrap: 26,
+    speed: 150,
+    hitRadius: 34,
+    wobble: 170,
+    attack: { kind: 'aimed', every: [1.6, 2.4], bulletSpeed: 315 },
+    drops: [{ kind: 'spark-shard', chance: 0.2 }],
+    weakTo: 'frost',
+  },
+  {
+    // A very small mole on a very big pogo stick.
+    id: 'geode-pogo',
+    name: 'Pogo Mole',
+    sprite: 'enemy-geode-pogo',
+    armor: 13,
+    scrap: 20,
+    speed: 120,
+    hitRadius: 33,
+    wobble: 90,
+    attack: { kind: 'ring', every: [2.2, 3.1], bulletSpeed: 240, count: 7 },
+    drops: [{ kind: 'shield', chance: 0.14 }],
+    upright: true,
+    weakTo: 'zap',
+  },
+  {
+    // A rolling rock. It does one thing, and it does it very well.
+    id: 'geode-boulder',
+    name: 'Roly Rocky',
+    sprite: 'enemy-geode-boulder',
+    armor: 20,
+    scrap: 18,
+    speed: 190,
+    hitRadius: 37,
+    wobble: 60,
+    attack: { kind: 'none' },
+    drops: [{ kind: 'repair', chance: 0.1 }],
+    spin: 220,
+    weakTo: 'frost',
+  },
+  {
+    // A flying dump truck. Beeps when it backs up. Never backs up.
+    id: 'geode-hauler',
+    name: 'Dumpy Dave',
+    sprite: 'enemy-geode-hauler',
+    armor: 42,
+    scrap: 66,
+    speed: 72,
+    hitRadius: 56,
+    wobble: 70,
+    attack: { kind: 'spread', every: [1.8, 2.6], bulletSpeed: 280, count: 6, angle: 14 },
+    drops: [
+      { kind: 'power', chance: 0.35 },
+      { kind: 'spark-shard', chance: 0.3 },
+    ],
+    split: { enemy: 'geode-boulder', count: 3 },
+  },
+  {
+    // A loose mine cart. The teapot on top does the shooting. It's lunchtime.
+    id: 'geode-cart',
+    name: 'Tea Trolley',
+    sprite: 'enemy-geode-cart',
+    armor: 22,
+    scrap: 32,
+    speed: 16,
+    hitRadius: 40,
+    wobble: 0,
+    attack: { kind: 'aimed', every: [1.5, 2.1], bulletSpeed: 310 },
+    drops: [{ kind: 'repair', chance: 0.16 }],
+    ground: true,
+    turret: 'enemy-geode-cart-turret',
+  },
+  {
+    // Lives in the Sock Seam. Always on its own. That's what makes it odd.
+    id: 'geode-sock',
+    name: 'Odd Sock',
+    sprite: 'enemy-geode-sock',
+    armor: 8,
+    scrap: 34,
+    speed: 150,
+    hitRadius: 34,
+    wobble: 130,
+    attack: { kind: 'none' },
+    drops: [{ kind: 'spark-shard', chance: 0.8 }],
+    upright: true,
+    weakTo: 'fire',
+  },
+];
+
+/** GROUND TARGETS: things on the mine floor, to blow up as you fly over. */
+export const GEODE_GROUND_TARGETS: GroundTarget[] = [
+  {
+    id: 'geode-ore-heap',
+    name: 'Ore Heap',
+    kind: 'heap',
+    sprite: 'ground-geode-ore-heap',
+    armor: 14,
+    scrap: 34,
+    hitRadius: 36,
+  },
+  {
+    id: 'geode-rock-popper',
+    name: 'Rock Popper',
+    kind: 'turret',
+    sprite: 'ground-geode-rock-popper',
+    gun: 'ground-geode-rock-popper-gun',
+    armor: 20,
+    scrap: 25,
+    hitRadius: 34,
+    attack: { kind: 'aimed', every: [2.2, 3.1], bulletSpeed: 270 },
+  },
+  {
+    id: 'geode-site-office',
+    name: 'Site Office',
+    kind: 'base',
+    sprite: 'ground-geode-site-office',
+    armor: 44,
+    scrap: 60,
+    hitRadius: 50,
+    attack: { kind: 'spread', every: [2.2, 3.0], bulletSpeed: 270, count: 6, angle: 13 },
+  },
+  {
+    id: 'geode-lantern',
+    name: 'Miner\'s Lamp',
+    kind: 'lantern',
+    sprite: 'ground-geode-lantern',
+    lit: 'ground-geode-lantern-lit',
+    armor: 1,
+    scrap: 7,
+    hitRadius: 36,
+  },
+];

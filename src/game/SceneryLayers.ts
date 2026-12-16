@@ -45,6 +45,7 @@ export class SceneryLayers {
   constructor(
     private scene: Phaser.Scene,
     private s: Scenery,
+    private hurry = 1, // how many times faster the ground goes by (3 on a mine cart)
   ) {
     // 1. Ground: the far layer
     this.ground = new ScrollingLayer(scene, tex(scene, s.ground), displaySize(s.ground)[0]).setDepth(DEPTH.ground);
@@ -91,8 +92,8 @@ export class SceneryLayers {
   }
 
   update(dt: number): void {
-    this.ground.scroll(T.SCROLL_SPEED * dt * this.dir);
-    this.mid?.scroll(T.MID_SCROLL_SPEED * dt * this.dir);
+    this.ground.scroll(T.SCROLL_SPEED * this.hurry * dt * this.dir);
+    this.mid?.scroll(T.MID_SCROLL_SPEED * this.hurry * dt * this.dir);
     this.updateProps(dt);
     for (const c of this.clouds) {
       c.y += T.CLOUD_SCROLL_SPEED * dt * this.dir;
@@ -137,7 +138,7 @@ export class SceneryLayers {
       }
     }
     for (const prop of this.props.getChildren() as Phaser.GameObjects.Image[]) {
-      prop.y += T.PROP_SCROLL_SPEED * dt * this.dir;
+      prop.y += T.PROP_SCROLL_SPEED * this.hurry * dt * this.dir;
       const spin = prop.getData('spin') as number | undefined; // a clockwork cog (Null Citadel)
       if (spin) prop.angle += spin * dt;
       if (prop.y > GAME_H + 140 || prop.y < -140) prop.destroy();

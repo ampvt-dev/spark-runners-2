@@ -109,6 +109,22 @@ export const NIGHT_LOGS: NightLog[] = [
     { who: 'mentor', mood: 'worried', text: 'Oh, {pilot}. Oh dear.' },
     { who: 'droid', text: 'I know somebody who laughs like that.' },
   ]),
+  log(11, 'geode-1', 81, 700, 'The New Name', [
+    { who: 'dot', text: 'night log eleven. dot is a very small name.' },
+    { who: 'dot', text: 'so i found a big one on a posh chocolate box.' },
+    { who: 'dot', mood: 'happy', text: 'it is COUNTESS CANDELA. i say it in the big voice.' },
+    { who: 'dot', mood: 'worried', text: 'nobody calls me dot any more. that is good. i think.' },
+    { who: 'droid', mood: 'panic', text: 'DOT IS... SHE IS... {pilot}! IT IS HER!' },
+    { who: 'mentor', mood: 'worried', text: 'I know. I worked it out at the dress.' },
+  ]),
+  log(12, 'geode-4', 72, 80, 'The Thing I Forgot', [
+    { who: 'dot', text: 'night log twelve. i have more lights than i can count.' },
+    { who: 'dot', mood: 'worried', text: 'but i woke up and i forgot something. something important.' },
+    { who: 'dot', text: 'i used to glow FOR somebody. who was it for?' },
+    { who: 'dot', mood: 'worried', text: 'if i get every light there is, maybe i will remember.' },
+    { who: 'pilot', text: "I know her. I don't know how. But I know her." },
+    { who: 'droid', text: 'Then let us go and remind her. I will bring biscuits.' },
+  ]),
 ];
 
 /** The pages hidden in one level. */

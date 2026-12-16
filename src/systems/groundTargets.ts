@@ -70,8 +70,8 @@ export function groundRobot(t: GroundTarget): Enemy {
 export const groundRobotId = (n: number) => `g${n}`;
 
 /** Where a ground target starts: just above the screen, or just below it if the ground scrolls up. */
-export function groundStartY(scroll: 1 | -1): number {
-  return scroll === 1 ? -GROUND_START_GAP : GAME_H + GROUND_START_GAP;
+export function groundStartY(scroll: number): number {
+  return scroll > 0 ? -GROUND_START_GAP : GAME_H + GROUND_START_GAP;
 }
 
 /**
@@ -104,7 +104,7 @@ export class GroundPlan {
   constructor(
     level: Level,
     startAt = 0,
-    private scroll: 1 | -1 = 1, // -1 in an upside-down level
+    private scroll = 1, // -1 in an upside-down level
   ) {
     this.spots = [...(level.ground ?? [])].sort((a, b) => a.at - b.at);
     while (this.next < this.spots.length && this.spots[this.next].at < startAt) this.next++;

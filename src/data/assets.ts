@@ -558,6 +558,24 @@ const newWeapons = [
     img('shot-player-disco', 'bullets', 128, [22, 22], 'top-down-round', 'Disco ball: a round mirror ball of small white and cyan #43EDFF squares with a thin dark outline. The code makes it bigger. Not pink.', { shape: 'circle', color: PALETTE.playerShot }),
     img('shot-player-mine', 'bullets', 128, [17, 17], 'top-down-round', 'Mine: a small round steel ball with eight stubby cyan #43EDFF bumps round the edge and a white light in the middle, thin dark outline. The code makes it bigger and turns it slowly.', { shape: 'circle', color: PALETTE.playerShot }),
   ]),
+  ...section(3, 'Gear sold in the Geode Mines', [
+    icon('icon-nose-vortex-vac', 'Nose Cannon "Vortex Vac": a round old vacuum cleaner squashed into a cannon, a cyan swirl spinning in its wide mouth.'),
+    icon('icon-nose-crystal-chucker', 'Nose Cannon "Crystal Chucker": a wooden catapult-cannon loaded with one big cyan crystal.'),
+    icon('icon-tail-mole-drill', 'Tail Gun "Mole Drill": a stubby steel drill with a tiny mole nose and whiskers on the end.'),
+    icon('icon-shield-geode-shell', 'Shield Core "Geode Shell": a round gray rock cracked open, sparkling violet crystal inside, under a shiny see-through bubble.'),
+    icon('icon-power-crystal-heart', 'Power Core "Crystal Heart": a chunky heart-shaped violet crystal held in a brass ring with two wires.'),
+    mount('nose-vortex-vac', 40, 'Vortex Vac, bolted onto the nose: a short fat vacuum nozzle pointing UP with a cyan swirl inside. Sits over the nose tip.'),
+    mount('nose-crystal-chucker', 40, 'Crystal Chucker, bolted onto the nose: a little wooden cradle with a cyan crystal in it, pointing UP. Sits over the nose tip.'),
+    mount('tail-mole-drill', 32, 'Mole Drill, bolted onto the tail: a small steel drill pointing DOWN.'),
+    shot('player-vortex', [52, 52], 'Vortex Vac shot: a round swirl of cyan #43EDFF and white, like water going down a plughole. The code spins it, so light it evenly.', 0x43edff, 'designer'),
+    pointedShot('player-crystal', [26, 42], 'Crystal Chucker shot, pointing UP: one chunky pale cyan crystal with bright facets.'),
+    pointedShot('player-shard', [10, 20], 'A shard of the broken crystal, pointing UP: a thin pale cyan sliver.'),
+    pointedShot('player-drill', [26, 36], 'Mole Drill shot, pointing UP: a short steel drill bit with a cyan #43EDFF spiral.'),
+  ]),
+  ...section(3, 'Lefty', [
+    portrait('sock', 'happy', 'Lefty, a friendly old odd sock standing up on his own: coral wool with cream stripes, one darned teal patch, two mismatched button eyes, a stitched smile. Warm brown mine behind him, one lit lamp. He has been waiting a long time, and he is cheerful about it.'),
+    portrait('sock', 'worried', 'Lefty, the same sock, drooping a little at the top, button eyes looking down. Gentle and brave, never sad enough to upset a young child.'),
+  ]),
   ...section(3, 'Gear sold on Cloudtop Isles', [
     icon('icon-nose-lighthouse-beam', 'Nose Cannon "Lighthouse Beam": a tiny red-and-white lighthouse lying on its side like a cannon, a bright round lamp at the front.'),
     icon('icon-nose-thunder-whistle', 'Nose Cannon "Thunder Whistle": a fat brass referee whistle with a small storm cloud and one lightning bolt coming out.'),
@@ -596,6 +614,7 @@ const PLANETS: [string, string][] = [
   ['emberforge', 'Ember Forge: a dark volcanic planet with warm orange lava cracks and one chimney puffing a smoke ring. Same size and drawing style as planet-rustfall.'],
   ['carnival', 'Carnival Comet: a small icy comet with a striped big-top tent and a Ferris wheel on it, strings of light bulbs all round (half of them missing), and a long soft tail of confetti. Same size and drawing style as planet-rustfall.'],
   ['cloudtop', 'Cloudtop Isles: a round blue planet that is nearly all cloud, with little green islands floating above it and one tall red-and-white lighthouse (dark) on the biggest. Same size and drawing style as planet-rustfall.'],
+  ['geode', 'Geode Mines: a dark, lumpy rock planet cracked open on one side like a geode, violet and teal crystals sparkling inside, a tiny wooden mine lift on the edge. Same size and drawing style as planet-rustfall.'],
 ];
 
 const priority3 = [
@@ -702,6 +721,8 @@ const sounds = [
   ...section(1, 'Sounds: Lost Stars, lava and weak spots', [
     sfx('star-free', '1.2', 'A Lost Star gets out of its jar: a cork pop, then a happy twinkle that climbs up and away.'),
     sfx('boing', '0.4', 'A bumper car bounces off you: a big, rubbery cartoon "BOING!".'),
+    sfx('gust', '1.2', 'A gust of wind: a big soft whoosh that swells and dies away.'),
+    sfx('crystal', '0.6', 'A crystal pillar shatters: a bright, glassy crash that ends in tinkles. Pretty, not scary.'),
     sfx('twinkle-hit', '0.2', 'A shot dims Twinkle the star: a small, glassy "tink" going down. Sad for half a second, not scary.'),
     sfx('lava-spurt', '0.7', 'A lava vent spurts: a low bubbling "bloop" that turns into a whoosh. Fun, not scary.'),
   ]),

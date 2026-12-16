@@ -19,6 +19,7 @@
  */
 import Phaser from 'phaser';
 import { CALM, bossWind, type WindNow } from '../../systems/wind';
+import { digSpot, dugUp } from '../../systems/pillars';
 import { GAME_W } from '../../config/display';
 import { BOSS_ENTER_SECS, BOSS_PHASE_SECS } from '../../config/tuning';
 import type { Boss, BossAttack, BossPhase, GunSpot, SignatureMove } from '../../data/types';
@@ -81,6 +82,7 @@ export class BossRobot {
   private attackList: AttackSpot[] = []; // this phase's attacks, then its parts' attacks
   private moveRest = 0; // seconds before another signature move may start
   private pace = 1; // the difficulty's bullet speed: moves go at this pace too
+  private dug = 0; // crystal pillars dug up in this phase
   private windupClock = 0; // for the flashing before a move
   /** Co-op guest: the host's boss decides the signature moves, and this one follows. */
   follower = false;
@@ -166,6 +168,15 @@ export class BossRobot {
   /** The wind it's making (Baron Weathervane). See src/systems/wind.ts. */
   get wind(): WindNow {
     return this.state === 'fighting' ? bossWind(this.phase.gusts, this.timer) : CALM;
+  }
+
+  /** Where a new crystal pillar has just been dug up, or null (the Big Digger). Ask once a frame. */
+  digUp(): number | null {
+    const { digs } = this.phase;
+    const count = this.state === 'fighting' ? dugUp(digs, this.timer) : 0;
+    const isNew = count > this.dug;
+    this.dug = count; // (a new phase starts counting again)
+    return isNew && digs ? digSpot(digs, count) : null;
   }
 
   /** `fireRate` comes from the difficulty: 1.3 means its attacks come 30% more often. */

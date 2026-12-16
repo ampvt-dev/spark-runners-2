@@ -39,6 +39,8 @@ const CUTS_ALL = 99;
 
 /** What a Popcorn Popper kernel pops into: 4 little shots that each do `damage`. */
 const pops = (damage: number): PopStats => ({ after: 0.45, count: 4, spread: 33, speed: 900, damage });
+/** A crystal (the Crystal Chucker): it shatters into `count` shards that fly off up to `spread` degrees each way. */
+const shatter = (count: number, spread: number, damage: number): PopStats => ({ after: 0.75, count, spread, speed: 820, damage, look: 'shot-player-shard' });
 
 export const NOSE_CANNONS: NoseCannon[] = [
   {
@@ -414,6 +416,44 @@ export const NOSE_CANNONS: NoseCannon[] = [
       { from: 1, fireRate: 3.4, zap: { robots: 3, reach: 220, share: 0.6 }, shots: [s(0, 0, 980)] },
       { from: 4, fireRate: 3.4, zap: { robots: 4, reach: 240, share: 0.6 }, shots: [s(0, -16, 980), s(0, 16, 980)] },
       { from: 8, fireRate: 3.6, zap: { robots: 5, reach: 260, share: 0.65 }, shots: fan(980, -9, 0, 9) },
+    ]),
+  },
+  // --- Geode Mines (tier 6) ----------------------------------------------------------
+  {
+    // VORTEX: a big slow orb that sucks robots in as it floats past. Once they're all
+    // in a clump, it goes through the lot. (src/systems/vortex.ts)
+    id: 'nose.vortex-vac',
+    slot: 'nose',
+    name: 'Vortex Vac',
+    blurb: 'Sucks robots into a heap. Also finds lost coins.',
+    icon: 'icon-nose-vortex-vac',
+    price: 9200,
+    powerPrice: 680,
+    shotSprite: 'shot-player-vortex',
+    mount: 'mount-nose-vortex-vac',
+    unlock: { kind: 'level', level: 'geode-1' },
+    levels: climb(6, 1, [
+      { from: 1, fireRate: 1.8, pierce: 5, vortex: { reach: 150, pull: 170 }, shots: [s(0, 0, 420)] },
+      { from: 4, fireRate: 2, pierce: 6, vortex: { reach: 170, pull: 190 }, shots: [s(-7, -14, 420), s(7, 14, 420)] },
+      { from: 8, fireRate: 2.2, pierce: 8, vortex: { reach: 190, pull: 210 }, shots: fan(430, -14, 0, 14) },
+    ]),
+  },
+  {
+    // CRYSTAL: one big heavy crystal. When it hits, it shatters and the shards fly everywhere.
+    id: 'nose.crystal-chucker',
+    slot: 'nose',
+    name: 'Crystal Chucker',
+    blurb: 'Throws posh rocks. They break into tiny posh rocks.',
+    icon: 'icon-nose-crystal-chucker',
+    price: 9900,
+    powerPrice: 720,
+    shotSprite: 'shot-player-crystal',
+    mount: 'mount-nose-crystal-chucker',
+    unlock: { kind: 'level', level: 'geode-3' },
+    levels: climb(6, 1, [
+      { from: 1, fireRate: 3, popcorn: shatter(6, 80, 0.3), shots: [s(0, 0, 900)] },
+      { from: 4, fireRate: 3, popcorn: shatter(6, 90, 0.3), shots: [s(0, -18, 900), s(0, 18, 900)] },
+      { from: 8, fireRate: 3.2, popcorn: shatter(8, 120, 0.25), shots: fan(920, -9, 0, 9) },
     ]),
   },
 ];

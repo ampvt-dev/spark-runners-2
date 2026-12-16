@@ -63,6 +63,12 @@ const toast: Drawer = (g, w, h, ink) => {
   g.fillStyle(0xffe98a).fillRect(w * 0.38, h * 0.42, w * 0.24, h * 0.2);
 };
 
+/** A cut crystal, pointing up: one side in the light. */
+const gem = (color: number): Drawer => (g, w, h, ink) => {
+  poly(g, w, h, [[0.5, 0.02], [0.92, 0.3], [0.78, 0.96], [0.22, 0.96], [0.08, 0.3]], color, ink);
+  poly(g, w, h, [[0.5, 0.06], [0.5, 0.92], [0.26, 0.92], [0.14, 0.32]], 0xffffff, 0.01);
+};
+
 /** A garden sprinkler: three brass arms with a drop of light on each. */
 const sprinkler: Drawer = (g, w, h, ink) => {
   for (let i = 0; i < 3; i++) {
@@ -107,6 +113,69 @@ const hatch: Drawer = (g, w, h, ink) => {
 };
 
 export const GEAR_LOOKS: Record<string, Drawer> = {
+  // --- Geode Mines ---
+  'shot-player-vortex': (g, w, h, ink) => {
+    g.fillStyle(0x1f6a88).fillCircle(w / 2, h / 2, w * 0.46);
+    for (let arm = 0; arm < 3; arm++) {
+      const pts = Array.from({ length: 14 }, (_, i) => {
+        const [a, r] = [(arm / 3) * Math.PI * 2 + i * 0.32, w * (0.05 + i * 0.031)];
+        return v(w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r);
+      });
+      g.lineStyle(ink * 2.6, arm ? CYAN : PAPER).strokePoints(pts, false);
+    }
+    g.lineStyle(ink, INK).strokeCircle(w / 2, h / 2, w * 0.46);
+  },
+  'icon-nose-vortex-vac': (g, w, h, ink) => {
+    ball(g, w * 0.5, h * 0.68, w * 0.27, CORAL, ink);
+    poly(g, w, h, [[0.4, 0.5], [0.6, 0.5], [0.84, 0.14], [0.16, 0.14]], STEEL, ink);
+    g.fillStyle(CYAN).fillEllipse(w * 0.5, h * 0.14, w * 0.66, h * 0.16);
+    g.lineStyle(ink, INK).strokeEllipse(w * 0.5, h * 0.14, w * 0.66, h * 0.16);
+    g.lineStyle(ink, PAPER).strokeEllipse(w * 0.5, h * 0.14, w * 0.36, h * 0.07);
+    ball(g, w * 0.5, h * 0.7, w * 0.1, BRASS, ink);
+  },
+  'mount-nose-vortex-vac': (g, w, h, ink) => {
+    barrel(g, w, h, ink, CORAL, 0.16);
+    poly(g, w, h, [[0.38, 0.3], [0.62, 0.3], [0.78, 0.08], [0.22, 0.08]], STEEL, ink);
+  },
+  'shot-player-crystal': gem(0xa8f2ff),
+  'shot-player-shard': gem(0xd8faff),
+  'icon-nose-crystal-chucker': (g, w, h, ink) => {
+    poly(g, w, h, [[0.18, 0.66], [0.82, 0.66], [0.74, 0.94], [0.26, 0.94]], BRASS, ink);
+    for (const x of [0.14, 0.74]) poly(g, w, h, [[x, 0.4], [x + 0.12, 0.4], [x + 0.12, 0.8], [x, 0.8]], 0x8a6a4a, ink);
+    poly(g, w, h, [[0.5, 0.04], [0.72, 0.28], [0.66, 0.66], [0.34, 0.66], [0.28, 0.28]], 0xa8f2ff, ink);
+    poly(g, w, h, [[0.5, 0.04], [0.5, 0.66], [0.34, 0.66], [0.28, 0.28]], PAPER, ink * 0.6);
+  },
+  'mount-nose-crystal-chucker': (g, w, h, ink) => {
+    barrel(g, w, h, ink, 0x8a6a4a, 0.18);
+    poly(g, w, h, [[0.5, 0.02], [0.64, 0.16], [0.6, 0.36], [0.4, 0.36], [0.36, 0.16]], 0xa8f2ff, ink);
+  },
+  'shot-player-drill': (g, w, h, ink) => {
+    poly(g, w, h, [[0.5, 0.02], [0.86, 0.7], [0.8, 0.96], [0.2, 0.96], [0.14, 0.7]], STEEL, ink);
+    for (const y of [0.36, 0.54, 0.72]) g.lineStyle(ink * 1.8, CYAN).lineBetween(w * (0.5 - y * 0.4), h * (y + 0.08), w * (0.5 + y * 0.4), h * (y - 0.04));
+  },
+  'icon-tail-mole-drill': (g, w, h, ink) => {
+    ball(g, w * 0.5, h * 0.3, w * 0.27, 0x9a7a6a, ink);
+    for (const s of [1, -1]) g.lineStyle(ink * 0.7, INK).lineBetween(w * (0.5 + s * 0.2), h * 0.34, w * (0.5 + s * 0.46), h * 0.28).lineBetween(w * (0.5 + s * 0.2), h * 0.4, w * (0.5 + s * 0.46), h * 0.42);
+    poly(g, w, h, [[0.28, 0.5], [0.72, 0.5], [0.5, 0.98]], STEEL, ink);
+    g.lineStyle(ink, INK).lineBetween(w * 0.36, h * 0.66, w * 0.62, h * 0.58).lineBetween(w * 0.42, h * 0.8, w * 0.56, h * 0.74);
+    for (const s of [1, -1]) g.fillStyle(INK).fillCircle(w * (0.5 + s * 0.09), h * 0.26, w * 0.03);
+  },
+  'mount-tail-mole-drill': (g, w, h, ink) => {
+    ball(g, w / 2, h * 0.32, w * 0.24, BRASS, ink);
+    poly(g, w, h, [[0.3, 0.42], [0.7, 0.42], [0.5, 0.94]], STEEL, ink);
+  },
+  'icon-shield-geode-shell': (g, w, h, ink) => {
+    ball(g, w / 2, h / 2, w * 0.43, 0x8a8296, ink);
+    poly(g, w, h, [[0.3, 0.2], [0.62, 0.16], [0.78, 0.46], [0.66, 0.76], [0.36, 0.78], [0.24, 0.5]], 0x6a4aa8, ink);
+    for (const [x, y] of [[0.4, 0.34], [0.6, 0.38], [0.48, 0.58], [0.64, 0.62]]) poly(g, w, h, [[x, y - 0.1], [x + 0.06, y], [x, y + 0.1], [x - 0.06, y]], 0xd8c4ff, ink * 0.6);
+  },
+  'icon-power-crystal-heart': (g, w, h, ink) => {
+    poly(g, w, h, [[0.5, 0.92], [0.12, 0.48], [0.14, 0.22], [0.32, 0.1], [0.5, 0.26], [0.68, 0.1], [0.86, 0.22], [0.88, 0.48]], 0xb48cff, ink);
+    poly(g, w, h, [[0.5, 0.92], [0.12, 0.48], [0.34, 0.4]], 0x8a62d8, 0.01);
+    poly(g, w, h, [[0.5, 0.26], [0.34, 0.4], [0.5, 0.92], [0.66, 0.4]], 0xd8c4ff, 0.01);
+    g.lineStyle(ink * 1.6, BRASS).strokeCircle(w / 2, h * 0.48, w * 0.43);
+  },
+
   // --- Cloudtop Isles ---
   'shot-player-lamplight': (g, w, h, ink) => {
     poly(g, w, h, [[0.5, 0.02], [0.9, 0.2], [0.84, 0.9], [0.5, 0.98], [0.16, 0.9], [0.1, 0.2]], CYAN, ink);

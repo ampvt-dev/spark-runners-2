@@ -6,6 +6,8 @@
  *  - POPCORN pops into a fan of little shots (src/systems/popcorn.ts).
  *  - A shot from a gun with a Wishbone Chip SPLITS in two (src/systems/gizmos.ts).
  *
+ *  - A VORTEX sucks robots in as it floats past (src/systems/vortex.ts).
+ *  - A CRYSTAL shatters: it's popcorn with sharper shots (PopStats.look).
  *  - A YO-YO is a boomerang on a string: this draws the string.
  *
  * (Boomerangs do their own flying: see Bullet.ts.)
@@ -16,6 +18,7 @@ import { PALETTE } from '../data/palette';
 import { canBeHit } from '../systems/groundTargets';
 import { popShots, readyToPop } from '../systems/popcorn';
 import type { Point } from '../systems/motion';
+import { vortexPull } from '../systems/vortex';
 import { zapChain } from '../systems/zap';
 import { playSound } from './audio';
 import type { Effects } from './fx';
@@ -48,6 +51,18 @@ export class NoseTricks {
       for (const b of pool.live()) {
         if (b.popcorn && readyToPop(b.age, b.popcorn)) this.pop(b, pool);
         if (b.string && b.boomerang) this.strings.lineBetween(b.boomerang.home.x, b.boomerang.home.y - 30, b.x, b.y);
+      }
+    }
+  }
+
+  /** Vortex orbs pull flying robots in. Runaways and things on the ground hold on tight. */
+  suck(dt: number, pool: BulletPool, robots: Robot[]): void {
+    for (const b of pool.live()) {
+      if (!b.vortex) continue;
+      for (const r of robots) {
+        if (!r.active || r.kind.ground || r.kind.runaway || r.y < 0 || b.hits.includes(r)) continue;
+        const by = vortexPull(b, r, r.kind.hitRadius, b.vortex, dt);
+        r.nudge(by.x, by.y);
       }
     }
   }
@@ -87,7 +102,7 @@ export class NoseTricks {
     this.fx.hitSpark(x, y);
     playSound(this.scene, 'sfx-popcorn');
     for (const shot of popShots(popcorn)) {
-      const little = pool.fire(x, y, shot.vx, shot.vy, { damage: popcorn.damage, texture: POPPED });
+      const little = pool.fire(x, y, shot.vx, shot.vy, { damage: popcorn.damage, texture: popcorn.look ?? POPPED });
       little?.hits.push(...alreadyHit);
     }
   }

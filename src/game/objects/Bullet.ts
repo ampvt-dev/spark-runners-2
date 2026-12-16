@@ -15,6 +15,7 @@
  *  - popcorn: pops into little shots after a moment (Popcorn Popper)
  *    (For both of those, the level scene does the hopping and popping.)
  *  - mine: rolls to a stop and waits for a robot (Mine Layer)
+ *  - vortex: sucks robots in as it floats past (Vortex Vac)
  *  - GIZMOS (src/systems/gizmos.ts) add more: bounce, split in two, big, freeze
  *
  * DRAW ORDER: every bullet is drawn at its pool's depth. Player shots (15)
@@ -29,6 +30,7 @@ import { artScale, tex } from '../art';
 import { glowShot, wantsGlow, type GlowShot } from '../shotGlow';
 import { BLADE_LIFE, bladeSpeed, caught, comingBack, homeward } from '../../systems/boomerang';
 import { mineBlinks, mineSpeed } from '../../systems/mines';
+import type { VortexStats } from '../../systems/vortex';
 import { missileSpeed } from '../../systems/missiles';
 import type { Point } from '../../systems/motion';
 
@@ -44,6 +46,7 @@ export interface ShotOptions {
   zap?: ZapStats;
   popcorn?: PopStats;
   mine?: number; // rolls to a stop, and waits this many seconds
+  vortex?: VortexStats; // sucks robots in as it floats past
   scale?: number; // drawn this much bigger or smaller than usual (1 = normal size)
   // What gizmos add
   bounce?: number; // bounces off the edges this many times
@@ -73,6 +76,7 @@ export class Bullet extends Phaser.GameObjects.Image {
   zap: ZapStats | null = null;
   popcorn: PopStats | null = null;
   mine = 0;
+  vortex: VortexStats | null = null;
   bounce = 0;
   splits = 0;
   freeze = 0;
@@ -89,6 +93,7 @@ export class Bullet extends Phaser.GameObjects.Image {
     this.age += dt;
     if (this.missile) this.missileThrust();
     if (this.mine > 0) this.mineWait(dt);
+    if (this.vortex) this.setRotation(this.age * 7); // round and round it goes
     this.x += this.vx * dt;
     this.y += this.vy * dt;
     if (this.bounce > 0) this.bounceEdge();
@@ -238,6 +243,7 @@ export class BulletPool {
     b.zap = opts.zap ?? null;
     b.popcorn = opts.popcorn ?? null;
     b.mine = opts.mine ?? 0;
+    b.vortex = opts.vortex ?? null;
     b.setAlpha(1); // (it may have been a blinking mine)
     b.bounce = opts.bounce ?? 0;
     b.splits = opts.splits ?? 0;
