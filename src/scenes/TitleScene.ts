@@ -56,9 +56,8 @@ export class TitleScene extends Phaser.Scene {
     if (hasRealArt('ui-logo')) {
       addArt(this, GAME_W / 2, logoY, 'ui-logo');
     } else {
-      addText(this, GAME_W / 2, logoY - 20, 'SPARK\nRUNNERS', 104, toHex(PALETTE.heroEnamel)).setLineSpacing(-12);
+      addText(this, GAME_W / 2, logoY - 20, 'SPARK\nRUNNERS 2', 104, toHex(PALETTE.heroEnamel)).setLineSpacing(-12);
     }
-    this.sequelBadge(GAME_W / 2 + 235, logoY + 90);
 
     // The hero ship, bobbing gently
     const shipY = spread(m, 560);
@@ -102,21 +101,11 @@ export class TitleScene extends Phaser.Scene {
    * opens the Parent area. A bar fills up so grown-ups can see it's working.
    * A quick tap on the logo just starts the game, like anywhere else.
    */
-  /** Spark Runners 2: a gold "2" on the logo's corner (drawn in code until the new logo art arrives). */
-  private sequelBadge(x: number, y: number): void {
-    const badge = this.add.container(x, y, [
-      this.add.circle(0, 0, 56, 0xffd27a).setStrokeStyle(7, 0x211a2b),
-      addText(this, 0, 2, '2', 80, '#211A2B'),
-    ]);
-    badge.setAngle(-12);
-    this.tweens.add({ targets: badge, scale: 1.08, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-  }
-
   private holdLogoForParents(logoY: number): void {
     const HOLD_MS = 3000;
-    const zone = this.add.zone(GAME_W / 2, logoY - 10, 520, 280).setInteractive();
-    const barBack = this.add.rectangle(GAME_W / 2, logoY + 145, 300, 12, 0x000000, 0.5).setVisible(false);
-    const bar = this.add.rectangle(GAME_W / 2 - 150, logoY + 145, 0, 12, 0xffd277).setOrigin(0, 0.5).setVisible(false);
+    const zone = this.add.zone(GAME_W / 2, logoY - 10, 420, 380).setInteractive();
+    const barBack = this.add.rectangle(GAME_W / 2, logoY + 216, 300, 12, 0x000000, 0.5).setVisible(false);
+    const bar = this.add.rectangle(GAME_W / 2 - 150, logoY + 216, 0, 12, 0xffd277).setOrigin(0, 0.5).setVisible(false);
     let heldSince: number | null = null;
     let timer: Phaser.Time.TimerEvent | undefined;
 

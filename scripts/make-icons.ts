@@ -3,8 +3,6 @@
  *
  * Uses the designer's public/pwa/pwa-icon.png if it exists. Until then it
  * draws a simple placeholder (the scrap ship on Rustfall clay).
- * Spark Runners 2 adds a gold "2" badge in the corner, so the two games'
- * icons look different side by side on the iPad.
  * Runs automatically before `npm run dev` and `npm run build`.
  */
 import sharp from 'sharp';
@@ -30,27 +28,18 @@ const PLACEHOLDER_SVG = `
   <circle cx="512" cy="482" r="26" fill="#FFFFFF" opacity="0.8"/>
 </svg>`;
 
-/** The gold "2" badge, drawn as shapes (no font needed). Warm gold from the art brief. */
-const BADGE_SVG = `
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <circle cx="800" cy="800" r="178" fill="#FFD27A" stroke="#211A2B" stroke-width="26"/>
-  <path d="M712 735 C712 655 888 655 888 735 C888 790 820 815 730 905 L895 905"
-        fill="none" stroke="#211A2B" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>`;
-
 mkdirSync(OUT, { recursive: true });
-const art = existsSync(SOURCE)
+const base = existsSync(SOURCE)
   ? await sharp(SOURCE).resize(1024, 1024, { fit: 'cover' }).png().toBuffer()
   : await sharp(Buffer.from(PLACEHOLDER_SVG)).png().toBuffer();
-const base = await sharp(art).composite([{ input: Buffer.from(BADGE_SVG) }]).png().toBuffer();
 
 for (const size of [180, 192, 512]) {
   await sharp(base).resize(size, size).png().toFile(join(OUT, `icon-${size}.png`));
 }
 
-// "Maskable" icon: Android may crop it to a circle, so shrink it onto a clay square
+// "Maskable" icon: Android may crop it to a circle, so shrink it onto a night-blue square
 const inner = await sharp(base).resize(400, 400).png().toBuffer();
-await sharp({ create: { width: 512, height: 512, channels: 4, background: '#794638' } })
+await sharp({ create: { width: 512, height: 512, channels: 4, background: '#191c42' } })
   .composite([{ input: inner, left: 56, top: 56 }])
   .png()
   .toFile(join(OUT, 'icon-512-maskable.png'));

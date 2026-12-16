@@ -11,7 +11,7 @@ Every picture the game needs is listed here with its exact filename and size.
 | Priority | Designer files | Delivered |
 |---|---|---|
 | 1 | 99 | 99 |
-| 2 | 200 | 198 |
+| 2 | 200 | 200 |
 | 3 | 192 | 82 |
 | 4 | 9 | 1 |
 
@@ -209,7 +209,7 @@ Make the later images as edits of the first one.
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
 |---|---|---|---|---|---|---|---|
-| ✅ | `pwa/pwa-icon.png` | 1024×1024 | full screen | — | flat | **solid** | Home-screen app icon: the hero ship on Rustfall clay. NOT transparent: iOS needs a solid square. Keep it simple and bold. |
+| ✅ | `pwa/pwa-icon.png` | 1024×1024 | full screen | — | flat | **solid** | Home-screen app icon: the hero ship and a lit lantern with a 2 on it, on night blue. NOT transparent: iOS needs a solid square. Keep it simple and bold. |
 
 ### Story characters: Spark Runners 2
 
@@ -413,15 +413,15 @@ Make the later images as edits of the first one.
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
 |---|---|---|---|---|---|---|---|
-| ✅ | `backgrounds/bg-hangar.png` | 1024×1536 | full screen | — | illustration | **solid** | The Hangar: a cozy junkyard workbench full of parts (borrowing Tin Toy Turbo's idea). Keep the middle calm; UI sits on top. |
-| ✅ | `backgrounds/bg-title.png` | 1024×1536 | full screen | — | illustration | **solid** | Title screen: the scrap ship launching from the Rustfall junkyard at dusk, Null drones on the horizon. Leave the top third clear for the logo. |
-| ✅ | `ui/ui-logo.png` | 1024×512 | 560×280 | 4 px | flat | yes | SPARK RUNNERS title logo. Chunky, scrappy, junkyard-comic lettering with a spark. |
+| ✅ | `backgrounds/bg-hangar.png` | 1024×1536 | full screen | — | illustration | **solid** | The Hangar at night: a cozy junkyard workbench full of parts under one warm lamp, night sky in the windows. Keep the middle calm; UI sits on top. |
+| ✅ | `backgrounds/bg-title.png` | 1024×1536 | full screen | — | illustration | **solid** | Title screen: the Rustfall junkyard on a moonlit night, strung with lanterns and bunting, an empty launch pad at the bottom. Leave the top half clear for the logo and the ship. |
+| ✅ | `ui/ui-logo.png` | 1024×512 | 840×420 | 2 px | flat | yes | SPARK RUNNERS: LIGHTS OUT title logo. Game 1's lettering with a spark, a hanging lantern with a 2 in its glass, and LIGHTS OUT on a riveted sign under it. |
 | ✅ | `ui/ui-panel.png` | 256×256 | stretches (keep 48 px border) | — | flat | yes | Stretchable panel (9-slice) for windows and the results screen. Plain middle. |
 | ✅ | `ui/ui-card.png` | 256×256 | stretches (keep 40 px border) | — | flat | yes | Stretchable shop item card (9-slice). Plain middle. |
 | ✅ | `ui/ui-button.png` | 256×128 | stretches (keep 40 px border) | — | flat | yes | Stretchable text button (9-slice). |
 | ✅ | `ui/ui-button-pressed.png` | 256×128 | stretches (keep 40 px border) | — | flat | yes | The same text button, pressed in. |
-| ⬜ | `ui/ui-button-lit.png` | 256×128 | stretches (keep 40 px border) | — | flat | yes | The LIT button, lantern gold: the main thing to tap on a screen. Same shape and rivets as ui-button. |
-| ⬜ | `ui/ui-button-go.png` | 256×128 | stretches (keep 40 px border) | — | flat | yes | The GO button, glow-bug green: Fly, Launch, Ready. An edit of ui-button-lit, so the two line up exactly. |
+| ✅ | `ui/ui-button-lit.png` | 256×128 | stretches (keep 40 px border) | — | flat | yes | The LIT button, lantern gold: the main thing to tap on a screen. Same shape and rivets as ui-button. |
+| ✅ | `ui/ui-button-go.png` | 256×128 | stretches (keep 40 px border) | — | flat | yes | The GO button, glow-bug green: Fly, Launch, Ready. An edit of ui-button-lit, so the two line up exactly. |
 | ✅ | `ui/ui-button-unlit.png` | 256×128 | stretches (keep 40 px border) | — | flat | yes | A quiet button with its light off: Back, Settings, Done. Same shape as ui-button. |
 | ✅ | `ui/ui-button-danger.png` | 256×128 | stretches (keep 40 px border) | — | flat | yes | A careful button, ember red: Delete, Sell. Same shape as ui-button. |
 | ✅ | `backgrounds/bg-menu-night.png` | 1024×1536 | full screen | — | illustration | **solid** | The background behind every plain menu: moonlit Rustfall from straight above, party bits and lantern strings down both sides, a calm middle. It scrolls, so the top edge must join the bottom edge. |

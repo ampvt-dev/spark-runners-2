@@ -256,7 +256,7 @@ const priority1 = [
   ]),
   ...section(1, 'App icon', [
     img('pwa-icon', 'pwa', 1024, 'full-screen', 'flat',
-      'Home-screen app icon: the hero ship on Rustfall clay. NOT transparent: iOS needs a solid square. Keep it simple and bold.',
+      'Home-screen app icon: the hero ship and a lit lantern with a 2 on it, on night blue. NOT transparent: iOS needs a solid square. Keep it simple and bold.',
       { shape: 'ship', color: LANE }, { transparent: false, file: 'pwa/pwa-icon.png' }),
   ]),
 ];
@@ -379,9 +379,9 @@ const priority2 = [
     slotIcon('wing-right', 'Right Wingbot slot: a little drone with a right arrow.'),
   ]),
   ...section(2, 'Screens and UI', [
-    illustration('bg-hangar', 'The Hangar: a cozy junkyard workbench full of parts (borrowing Tin Toy Turbo\'s idea). Keep the middle calm; UI sits on top.', LANE),
-    illustration('bg-title', 'Title screen: the scrap ship launching from the Rustfall junkyard at dusk, Null drones on the horizon. Leave the top third clear for the logo.', LANE),
-    ui('ui-logo', [1024, 512], [560, 280], 'SPARK RUNNERS title logo. Chunky, scrappy, junkyard-comic lettering with a spark.'),
+    illustration('bg-hangar', 'The Hangar at night: a cozy junkyard workbench full of parts under one warm lamp, night sky in the windows. Keep the middle calm; UI sits on top.', LANE),
+    illustration('bg-title', 'Title screen: the Rustfall junkyard on a moonlit night, strung with lanterns and bunting, an empty launch pad at the bottom. Leave the top half clear for the logo and the ship.', LANE),
+    ui('ui-logo', [1024, 512], [840, 420], 'SPARK RUNNERS: LIGHTS OUT title logo. Game 1\'s lettering with a spark, a hanging lantern with a 2 in its glass, and LIGHTS OUT on a riveted sign under it.'),
     ui('ui-panel', [256, 256], 'stretch', 'Stretchable panel (9-slice) for windows and the results screen. Plain middle.', 48),
     ui('ui-card', [256, 256], 'stretch', 'Stretchable shop item card (9-slice). Plain middle.', 40),
     ui('ui-button', [256, 128], 'stretch', 'Stretchable text button (9-slice).', 40),
