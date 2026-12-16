@@ -5,6 +5,9 @@
  * lights up; the words type themselves out in the box at the bottom.
  * Tap to finish the line, tap again for the next one. "Skip" jumps to the end.
  *
+ * When a line brings a big story picture (like the endings), the portraits turn
+ * into little badges on top of the words box, so nobody stands in front of it.
+ *
  * To play scenes from another screen, use playStories() at the bottom of this file.
  *
  * On a tall phone the title goes to the top edge, the words box to the bottom
@@ -54,12 +57,14 @@ const NAME_COLORS: Record<Speaker, string> = {
 };
 const LETTERS_PER_SEC = 45;
 const PORTRAIT = 300;
+const BADGE = 0.42; // how big a portrait is while a story picture is up (1 = full size)
 
 /** One side of the stage: a portrait in a round frame, with a name plate. */
 interface Stand {
   container: Phaser.GameObjects.Container;
   face: Phaser.GameObjects.Image;
   name: Phaser.GameObjects.Text;
+  plate: Phaser.GameObjects.GameObject & { setVisible(on: boolean): unknown };
   who: Speaker | null;
 }
 
@@ -78,6 +83,8 @@ export class StoryScene extends Phaser.Scene {
   private finished = false;
   private picture?: Phaser.GameObjects.Image; // a big story picture, when a line asks for one
   private dim?: Phaser.GameObjects.Rectangle; // darkens the background so the words stand out
+  private size = 1; // how big the portraits are: 1, or BADGE while a picture is up
+  private badgeY = 0; // where the little badges sit: on top of the words box
 
   constructor() {
     super('Story');
@@ -97,6 +104,7 @@ export class StoryScene extends Phaser.Scene {
     this.profile = activeProfile();
     this.index = 0;
     this.finished = false;
+    this.size = 1;
 
     // The Hangar, or the ground of the world the scene happens on
     drawMenuBackground(this, this.story.place === 'hangar', backdropOf(this.story));
@@ -117,6 +125,7 @@ export class StoryScene extends Phaser.Scene {
 
     // The words box
     const dy = pinBottom(m, 800) - 800; // the words box sits at the bottom of the screen (0 on an iPad)
+    this.badgeY = dy + 610;
     box(this, GAME_W / 2, dy + 800, 712, 250);
     this.nameTag = addText(this, 60, dy + 708, '', 28).setOrigin(0, 0.5);
     this.words = addText(this, 60, dy + 740, '', 32).setOrigin(0, 0).setAlign('left').setWordWrapWidth(640).setLineSpacing(6);
@@ -140,7 +149,7 @@ export class StoryScene extends Phaser.Scene {
     const plate = box(this, 0, PORTRAIT / 2 + 34, 230, 52);
     const name = addText(this, 0, PORTRAIT / 2 + 33, '', 24);
     const container = this.add.container(x, y, [ring, back, face, plate, name]).setVisible(false);
-    return { container, face, name, who: null };
+    return { container, face, name, plate, who: null };
   }
 
   /** Puts the speaker on their side of the stage, lights them up, and starts typing. */
@@ -161,10 +170,10 @@ export class StoryScene extends Phaser.Scene {
     this.tweens.killTweensOf(stand.container);
     stand.container.setAlpha(1);
     if (changed) {
-      stand.container.setScale(0.6);
-      this.tweens.add({ targets: stand.container, scale: 1, duration: 260, ease: 'Back.easeOut' });
+      stand.container.setScale(0.6 * this.size);
+      this.tweens.add({ targets: stand.container, scale: this.size, duration: 260, ease: 'Back.easeOut' });
     } else {
-      this.tweens.add({ targets: stand.container, scale: { from: 1.05, to: 1 }, duration: 160 });
+      this.tweens.add({ targets: stand.container, scale: { from: 1.05 * this.size, to: this.size }, duration: 160 });
     }
     // Emperor Null glitches when he's annoyed
     if (line.who === 'null' && mood === 'worried') {
@@ -174,7 +183,7 @@ export class StoryScene extends Phaser.Scene {
     // The one not talking steps back into the shadows
     if (other.who) {
       this.tweens.killTweensOf(other.container);
-      this.tweens.add({ targets: other.container, scale: 0.88, alpha: 0.55, duration: 200 });
+      this.tweens.add({ targets: other.container, scale: 0.88 * this.size, alpha: 0.55, duration: 200 });
     }
 
     this.nameTag.setText(name).setColor(NAME_COLORS[line.who]);
@@ -203,8 +212,22 @@ export class StoryScene extends Phaser.Scene {
     const m = currentMenuLayout();
     pic.setScale(Math.max(GAME_W / pic.width, (m.bottom - m.top) / pic.height)); // fill the screen (a phone's too)
     this.dim?.setAlpha(0.2); // lighter, so you can see the picture
+    if (first) this.makeRoom(m.top);
     if (first) this.tweens.add({ targets: pic, alpha: { from: 0, to: 1 }, duration: 400 });
     else this.tweens.add({ targets: pic, alpha: { from: 0.4, to: 1 }, duration: 300 });
+  }
+
+  /** A picture is up: the portraits shrink to badges in the corners, and the title gets a dark edge behind it. */
+  private makeRoom(top: number): void {
+    this.size = BADGE;
+    for (const [stand, x] of [[this.stands.left, 92], [this.stands.right, GAME_W - 92]] as const) {
+      stand.container.setPosition(x, this.badgeY).setScale(BADGE);
+      stand.plate.setVisible(false); // (the name is in the words box too)
+      stand.name.setVisible(false);
+    }
+    const shade = this.add.graphics();
+    shade.fillGradientStyle(0x0c0912, 0x0c0912, 0x0c0912, 0x0c0912, 0.85, 0.85, 0, 0).fillRect(0, top, GAME_W, 230);
+    this.children.moveTo(shade, this.children.getIndex(this.dim!) + 1); // under the title
   }
 
   private doneTyping(): void {

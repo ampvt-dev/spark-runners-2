@@ -26,7 +26,7 @@ The engine (Phaser 3.90, TypeScript, Vite, Vitest, an installable web app) comes
 | **S5: Chapters 4 to 6** | ✅ Done Dec 16, 2026 ([build sheet](design/sequel/s5-chapters-4-to-6.md)) | Carnival Comet, Cloudtop Isles, Geode Mines, weapon evolution, mastered ships, the Sticker Book. Some art still on order |
 | **S6: The finale and Midnight** | ✅ Built Dec 16, 2026; art still code-drawn | The Lantern Ark, Countess Candela, the ending and credits; Midnight mode, the Dark Drawer, the Snooze and Lord Snooze, the true ending "Dawn"; three more ships and Midnight gear |
 | **S7: Together** | ✅ Built Dec 16, 2026; race art still code-drawn | Co-op 2.0 (Mega Burst, waking up a friend, stickers); Spark Runs: 7 courses, cups, ghosts, ghost codes, racing live with friends, and a world board for each course (off until its server is deployed) |
-| S8: 2.0 ship | Version 2.0 preview 5, Dec 16, 2026. Left: the last four art orders, then version 2.0.0 | Difficulty pass (bosses, prices, Midnight's climb); older-iPad pass (each level loads its own world's pictures: 286 MB at the start became 95); save codes checked against the published preview, and shorter ones for finished pilots; every level flown by a test pilot |
+| S8: 2.0 ship | Version 2.0 preview 5, Dec 16, 2026. Left: the last three art orders, then version 2.0.0 | Difficulty pass (bosses, prices, Midnight's climb); older-iPad pass (each level loads its own world's pictures: 286 MB at the start became 95); save codes checked against the published preview, and shorter ones for finished pilots; every level flown by a test pilot |
 
 ## What S1 left asleep (on purpose)
 

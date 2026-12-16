@@ -397,7 +397,11 @@ export class HangarScene extends Phaser.Scene {
     const hasPower = (slot === 'nose' || slot === 'tail') && !!id;
     const powerBelow = hasPower && isSmallScreen();
     const nameY = powerBelow ? top + 34 : top + 32 + (h - 86) / 2;
-    tile.add(addText(this, -w / 2 + 84, nameY, id ? asFlown(p.loadout, getItem(id)).name : 'Empty', 26, id ? '#FFFFFF' : '#7F88AE').setOrigin(0, 0.5));
+    const badge = (slot === 'nose' && readyToEvolve(p)) || this.hasNew(slot);
+    const name = addText(this, -w / 2 + 84, nameY, id ? asFlown(p.loadout, getItem(id)).name : 'Empty', 26, id ? '#FFFFFF' : '#7F88AE').setOrigin(0, 0.5);
+    const room = w - 84 - (badge ? 84 : 18); // a long name shrinks a little, so it never goes under the badge
+    if (name.width > room) name.setScale(room / name.width);
+    tile.add(name);
     if (hasPower) {
       const power = `Power ${p.loadout[slot === 'nose' ? 'noseLevel' : 'tailLevel']}`;
       if (powerBelow) tile.add(addText(this, -w / 2 + 84, nameY + 34, power, 18, '#8FF3FF').setOrigin(0, 0.5));

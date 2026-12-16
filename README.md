@@ -4,7 +4,7 @@ The sequel to [Spark Runners](https://github.com/ampvt-dev/spark-runners), an or
 
 **Play it:** https://ampvt-dev.github.io/spark-runners-2/ (Spark Runners 1 stays at https://ampvt-dev.github.io/spark-runners/).
 
-**Version 2.0 preview 5** (December 16, 2026): the whole game is built. Nine worlds, 41 levels, 14 ships, 20 cannons, co-op, races, Midnight mode and the true ending. The designer is still drawing the last pictures (the Lantern Ark, the Snooze, the Dark Drawer and the races), so those use code-drawn ones for now. When they're in, this becomes 2.0.0.
+**Version 2.0 preview 5** (December 16, 2026): the whole game is built. Nine worlds, 41 levels, 14 ships, 20 cannons, co-op, races, Midnight mode and the true ending. The designer is still drawing the last pictures (the Snooze, the Dark Drawer and the races), so those use code-drawn ones for now. When they're in, this becomes 2.0.0.
 
 The plan (story, ships, weapons, roadmap and the family's picks) is in [design/sequel/spark-runners-2.md](design/sequel/spark-runners-2.md); [PLAN.md](PLAN.md) tracks the milestones; the art list for the designer is [ASSETS.md](ASSETS.md).
 
@@ -30,6 +30,7 @@ Open http://localhost:5173 on this computer.
 - **Balanced from end to end:** a pretend pilot flew the whole story as Cadet and Ace, buying gear as it went. Each big boss is now a longer fight than the last, late-game gear costs about a third less, and Midnight robots get tougher world by world, all the way to Lord Snooze (`tests/balance.test.ts`).
 - **Kinder to older iPads:** robots, bosses and scenery load one level at a time, so the game starts with a third of the pictures in memory (`src/systems/worldArt.ts`).
 - **Save codes** for a pilot who has done everything are less than half as long, and fit on the Restore screen.
+- **The Lantern Ark has its real art:** 61 pictures, with three for the ending. While a story picture is up, the speakers shrink to little badges so nobody stands in front of it.
 - **Easier on the eyes:** a boss never flashes more than three times a second, however fast your cannon is, and the droid's speech bubble turns to glass when your ship flies under it (`src/systems/seeThrough.ts`).
 - **Spark Runs, a race mode:** no shooting, just zooming (the **Races** button on the galaxy map). 7 courses, one for each world once you've cleared its first level. Every lantern gate lights a lamp, and more lamps mean more speed. Gold gates are tiny and count double. Mind the Conebots! Every ship is exactly as fast as the next.
 - **Ghosts:** race Vega Vroom's ghost, your own best race, or a friend's. A **ghost code** is your whole race in about 20 letters: read it out, and somebody can race you on their iPad, any time. Beat Vega for the gold cup.
