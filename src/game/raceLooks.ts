@@ -21,21 +21,21 @@ const post = (glass: number, rim: number): Drawer => (g, w, h, ink) => {
   g.fillStyle(0xffffff, 0.7).fillCircle(w * 0.43, h * 0.31, w * 0.06);
 };
 
-/** A traffic cone with eyes and tiny boots. Grumpy, or dizzy after a bump. */
+/** A traffic cone with one purple eye and tiny boots. Grumpy, or dizzy after a bump. */
 const conebot = (dizzy: boolean): Drawer => (g, w, h, ink) => {
   for (const x of [0.3, 0.58]) poly(g, w, h, [[x, 0.84], [x + 0.12, 0.84], [x + 0.14, 0.96], [x - 0.02, 0.96]], 0x4a3f63, ink);
   poly(g, w, h, [[0.1, 0.74], [0.9, 0.74], [0.94, 0.86], [0.06, 0.86]], 0xd9531e, ink);
   poly(g, w, h, [[0.43, 0.06], [0.57, 0.06], [0.8, 0.76], [0.2, 0.76]], 0xff7a1f, ink);
   poly(g, w, h, [[0.37, 0.26], [0.63, 0.26], [0.68, 0.4], [0.32, 0.4]], 0xfff6e0, ink);
-  for (const s of [-1, 1]) {
-    const x = w * (0.5 + s * 0.11);
-    g.fillStyle(INK).fillCircle(x, h * 0.55, w * 0.09);
-    g.fillStyle(0xfff6e0).fillCircle(x, h * 0.55, w * 0.07);
-    if (dizzy) g.lineStyle(ink * 0.8, INK).lineBetween(x - w * 0.04, h * 0.52, x + w * 0.04, h * 0.58).lineBetween(x + w * 0.04, h * 0.52, x - w * 0.04, h * 0.58);
-    else {
-      g.fillStyle(INK).fillCircle(x, h * 0.565, w * 0.03);
-      g.lineStyle(ink * 1.3, INK).lineBetween(x - s * w * 0.08, h * 0.5, x + s * w * 0.07, h * 0.44); // cross eyebrows
-    }
+  const x = w / 2;
+  const y = h * 0.55;
+  g.fillStyle(INK).fillCircle(x, y, w * 0.13);
+  g.fillStyle(0xfff6e0).fillCircle(x, y, w * 0.1);
+  if (dizzy) g.lineStyle(ink * 0.8, 0x8a4dff).lineBetween(x - w * 0.06, y - h * 0.05, x + w * 0.06, y + h * 0.05).lineBetween(x + w * 0.06, y - h * 0.05, x - w * 0.06, y + h * 0.05);
+  else {
+    g.fillStyle(0x8a4dff).fillCircle(x, y, w * 0.07);
+    g.fillStyle(INK).fillCircle(x, y, w * 0.035);
+    g.lineStyle(ink * 1.6, INK).lineBetween(x - w * 0.14, h * 0.47, x + w * 0.12, h * 0.43); // a cross eyebrow
   }
   g.lineStyle(ink, INK).lineBetween(w * 0.42, h * 0.69, w * 0.58, h * 0.69);
 };

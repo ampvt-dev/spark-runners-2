@@ -709,8 +709,8 @@ Make the later images as edits of the first one.
 | ⬜ | `fx/race-post.png` | 256×256 | 56×56 | 9 px | 3/4 view | yes | Race gate post, not lit yet: a round lantern with dark blue glass on a stubby brass post. Two of them make a gate, and the ship flies between. |
 | ⬜ | `fx/race-post-lit.png` | 256×256 | 56×56 | 9 px | 3/4 view | yes | EDIT of race-post: the same post, the same size and place, with warm cream light on (#FFE9A8). |
 | ⬜ | `fx/race-post-gold.png` | 256×256 | 56×56 | 9 px | 3/4 view | yes | EDIT of race-post: the same post in shiny gold with a gold light. Gold gates count double. |
-| ⬜ | `fx/race-conebot.png` | 256×256 | 72×72 | 7 px | 3/4 view | yes | A Conebot: an orange traffic cone robot with a white stripe, two grumpy round eyes and tiny boots. It stands on the track with its arms folded and does NOT want to be bumped. |
-| ⬜ | `fx/race-conebot-dizzy.png` | 256×256 | 72×72 | 7 px | 3/4 view | yes | EDIT of race-conebot: the same Conebot just after a bump, eyes as little crosses, hat-tip bent. Silly, not hurt. |
+| ⬜ | `fx/race-conebot.png` | 256×256 | 72×72 | 7 px | 3/4 view | yes | A Conebot: an orange traffic cone robot with a white stripe, one purple ring eye under a grumpy eyebrow, folded arms and tiny boots. It does NOT want to be bumped. |
+| ⬜ | `fx/race-conebot-dizzy.png` | 256×256 | 72×72 | 7 px | 3/4 view | yes | EDIT of race-conebot: the same Conebot just after a bump: its eye is a dizzy swirl and the tip of the cone is bent. Silly, not hurt. |
 | ⬜ | `ui/race-cup-bronze.png` | 256×256 | 120×120 | 4 px | flat | yes | A race cup with two handles and a little lantern on the front, in bronze. |
 | ⬜ | `ui/race-cup-silver.png` | 256×256 | 120×120 | 4 px | flat | yes | EDIT of race-cup-bronze: the same cup in silver. |
 | ⬜ | `ui/race-cup-gold.png` | 256×256 | 120×120 | 4 px | flat | yes | EDIT of race-cup-bronze: the same cup in shiny gold, the lantern lit. |
