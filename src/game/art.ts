@@ -26,9 +26,12 @@ import { GAME_W, GAME_H } from '../config/display';
 import { drawPlaceholder } from './placeholders';
 import { BigArtKeeper } from '../systems/bigArt';
 import { isWorldArt } from '../systems/worldArt';
+import { shippedFile } from '../systems/shippedArt';
 import { goldPlate } from '../systems/goldPlate';
 
 const present = new Set(presentFiles);
+/** The file to load: in the finished game the big backgrounds are WebP, which is quicker to download. */
+const fileOf = (a: { file: string }) => shippedFile(a.file, import.meta.env.PROD);
 const images = new Map<string, ImageAsset>();
 for (const a of ASSETS) if (a.kind === 'image') images.set(a.key, a);
 
@@ -89,28 +92,28 @@ export function loadBigArt(scene: Phaser.Scene, keys: string[]): void {
     const asset = imageAsset(key);
     const shownElsewhere = keeperOf(key).inUse(key); // by another screen that's still open
     useBig(scene, key);
-    if (!present.has(asset.file)) continue;
+    if (!present.has(fileOf(asset))) continue;
     if (scene.textures.exists(key)) {
       // Already loaded. (A code-drawn stand-in gets swapped for the real picture, unless another screen is showing it.)
       if (!standIns.has(key) || shownElsewhere) continue;
       scene.textures.remove(key);
       standIns.delete(key);
     }
-    scene.load.image(key, asset.file);
+    scene.load.image(key, fileOf(asset));
   }
 }
 
 /** True once the designer's real file for `key` is in public/assets. */
 export function hasRealArt(key: string): boolean {
   const asset = images.get(key);
-  return !!asset && present.has(asset.file);
+  return !!asset && present.has(fileOf(asset));
 }
 
 /** Asks Phaser to load every real file. Call this from a scene's preload(). */
 export function queueAssetLoads(scene: Phaser.Scene): void {
   scene.load.setPath(import.meta.env.BASE_URL);
   for (const a of ASSETS) {
-    if (!a.file.startsWith('assets/') || !present.has(a.file)) continue;
+    if (!a.file.startsWith('assets/') || !present.has(fileOf(a))) continue;
     if (a.kind === 'image' && isBig(a)) continue; // big pictures load per screen: see loadBigArt()
     if (a.kind === 'image') scene.load.image(a.key, a.file);
     else scene.load.audio(a.key, a.file);
@@ -122,7 +125,7 @@ export function tex(scene: Phaser.Scene, key: string): string {
   const asset = imageAsset(key);
   if (isBig(asset)) useBig(scene, key); // so it's let go when this screen closes
   if (!scene.textures.exists(key)) {
-    if (isBig(asset) && present.has(asset.file)) {
+    if (isBig(asset) && present.has(fileOf(asset))) {
       // The real picture exists, but this screen didn't ask for it in preload(): draw a stand-in
       console.warn(`Big picture "${key}" wasn't loaded. Add it to loadBigArt() in the ${scene.sys.settings.key} screen's preload().`);
       standIns.add(key);

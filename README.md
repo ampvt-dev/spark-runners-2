@@ -29,6 +29,7 @@ Open http://localhost:5173 on this computer.
 **New since preview 4 (racing, better co-op, Chapters 4 to 7, the hidden one, and the very last one):**
 - **Balanced from end to end:** a pretend pilot flew the whole story as Cadet and Ace, buying gear as it went. Each big boss is now a longer fight than the last, late-game gear costs about a third less, and Midnight robots get tougher world by world, all the way to Lord Snooze (`tests/balance.test.ts`).
 - **Kinder to older iPads:** robots, bosses and scenery load one level at a time, so the game starts with a third of the pictures in memory (`src/systems/worldArt.ts`).
+- **A much smaller download:** 33 MB instead of 81 MB. The build turns the big backgrounds into WebP (`src/systems/shippedArt.ts`).
 - **Save codes** for a pilot who has done everything are less than half as long, and fit on the Restore screen.
 - **The Lantern Ark and the Snooze have their real art:** 124 pictures, with three for the ending and one for the true ending. While a story picture is up, the speakers shrink to little badges so nobody stands in front of it.
 - **Easier on the eyes:** a boss never flashes more than three times a second, however fast your cannon is, and the droid's speech bubble turns to glass when your ship flies under it (`src/systems/seeThrough.ts`).

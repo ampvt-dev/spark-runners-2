@@ -7,14 +7,16 @@
  *
  * This copies public/ into .lean-public/ and shrinks each picture to twice its
  * on-screen size, which is still sharp on Retina screens. The build uses
- * .lean-public/. The originals in public/assets are never changed, so the
+ * .lean-public/. It also turns the big backgrounds into WebP files, which are
+ * about ten times quicker to download (src/systems/shippedArt.ts). The originals in public/assets are never changed, so the
  * designer's full-size files are kept.
  */
 import sharp from 'sharp';
-import { cpSync, existsSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ASSETS, type ImageAsset } from '../src/data/assets';
 import { isWorldArt } from '../src/systems/worldArt';
+import { shippedFile, shipsAsWebp } from '../src/systems/shippedArt';
 
 const ROOT = join(import.meta.dirname, '..');
 const FROM = join(ROOT, 'public');
@@ -70,9 +72,24 @@ for (const a of ASSETS) {
   after += w * h * 4;
   if (!big) atStart += w * h * 4;
 }
+
+// The big backgrounds: PNG in, WebP out
+let pngBytes = 0;
+let webpBytes = 0;
+for (const a of ASSETS) {
+  const file = join(TO, a.file);
+  if (!shipsAsWebp(a.file) || !existsSync(file)) continue;
+  const out = join(TO, shippedFile(a.file, true));
+  await sharp(file).webp({ quality: 94, alphaQuality: 100, smartSubsample: true, effort: 5 }).toFile(out);
+  pngBytes += statSync(file).size;
+  webpBytes += statSync(out).size;
+  rmSync(file);
+}
+
 const mb = (n: number) => `${Math.round(n / 1e6)} MB`;
 console.log(`Lean art: pictures use ${mb(after)} of iPad memory instead of ${mb(before)}.`);
 console.log(`Lean art: ${mb(atStart)} loads at the start; backgrounds, robots, bosses and scenery load one level at a time.`);
+console.log(`Lean art: backgrounds are ${mb(webpBytes)} to download instead of ${mb(pngBytes)}.`);
 if (atStart > START_BUDGET) {
   console.warn(`WARNING: that's over the ${mb(START_BUDGET)} start budget, and iPhones may close the game. Shrink some pictures.`);
 }
