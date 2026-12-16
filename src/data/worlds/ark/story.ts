@@ -141,7 +141,7 @@ export const ARK_STORY: StoryScene[] = [
       { who: 'dot', mood: 'happy', text: 'one. two. three. oh. look. they know the way home.' },
       { who: 'droid', mood: 'happy', text: 'The sky is FULL! I can see EVERYTHING! Even my foot!' },
       { who: 'static', mood: 'happy', text: 'This one is for Dot. It goes: you are not alone. Crackle.' },
-      { who: 'dot', text: 'is there a shelf where you live? i only need a small one.', picture: 'story-dot-shelf' },
+      { who: 'dot', text: 'is there a shelf where you live? just a small one.', picture: 'story-dot-shelf' },
       { who: 'pilot', text: "There's been an empty one all along. Right by the window." },
       { who: 'dot', mood: 'happy', text: 'night night, everybody. i will keep the light on.' },
     ],
