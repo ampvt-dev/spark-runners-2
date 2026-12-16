@@ -32,7 +32,7 @@ export class CrewPips {
     layout: LevelLayout,
   ) {
     this.left = 18 + layout.insetLeft;
-    this.top = layout.stripY + 30;
+    this.top = layout.stripY + 58; // below the Streak meter and its name
     this.g = scene.add.graphics().setDepth(DEPTH);
   }
 

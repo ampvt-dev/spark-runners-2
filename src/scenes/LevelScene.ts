@@ -2223,7 +2223,7 @@ export class LevelScene extends Phaser.Scene {
     playSound(this, 'sfx-explode');
     this.cameras.main.shake(400, 0.012);
     this.rebootIn = REBOOT_SECS;
-    this.rebootText = addText(this, GAME_W / 2, this.hud.dashTop - 150, '', 32, '#9BE7FF').setDepth(60);
+    this.rebootText = addText(this, GAME_W / 2, this.hud.dashTop - 240, '', 32, '#9BE7FF').setDepth(60);
     const at = bubbleSpot(p, this.bounds);
     this.bubbles?.add(this.mySeat, at, seatColor(this.mySeat));
     this.net?.send({ type: 'down', ...at });
