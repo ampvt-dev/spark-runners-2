@@ -578,6 +578,18 @@ const newWeapons = [
     pointedShot('player-shard', [10, 20], 'A shard of the broken crystal, pointing UP: a thin pale cyan sliver.'),
     pointedShot('player-drill', [26, 36], 'Mole Drill shot, pointing UP: a short steel drill bit with a cyan #43EDFF spiral.'),
   ]),
+  ...section(3, 'Co-op 2.0: emote stickers', [
+    glyph('icon-emote-nice', 'Emote "Nice!": a thumbs up in a chunky glove.'),
+    glyph('icon-emote-help', 'Emote "Help!": a round lifebelt, stripes in two greys.'),
+    glyph('icon-emote-ha', 'Emote "Ha ha!" (and the button that opens the stickers): a round face laughing with its eyes shut.'),
+    glyph('icon-emote-thanks', 'Emote "Thank you!": a chunky heart.'),
+    glyph('icon-emote-follow', 'Emote "Follow me!": a little triangle flag on a pole, waving.'),
+    glyph('icon-emote-honk', 'Emote "HONK!": an old bicycle horn with a round rubber bulb, three small lines coming out.'),
+    sfx('emote', '0.12', 'An emote sticker: a tiny friendly "bip".'),
+    sfx('honk', '0.3', 'HONK! An old bicycle horn. Silly, not too loud.'),
+    sfx('wake-up', '0.4', 'Waking up a friend: a quick happy climb of three notes.'),
+    sfx('mega-burst', '0.8', 'MEGA BURST: two Spark Bursts at once. A huge rising whoosh and a soft boom.'),
+  ]),
   ...section(3, 'Midnight mode: three ships', [
     ...hullLooks('midnight-raven', 'Midnight Raven (its move is Tiptoe: it goes see-through)', 'a sleek, quiet raven: long swept wings with feather-shaped edges, a short pointed beak for a nose, amber enamel panels (so paint jobs work) with deep midnight blue feather tips and trim, two sleepy cyan cockpit windows like half-shut eyes. Elegant and a bit cheeky, never scary.', 0x4a5690),
     ...hullLooks('dawnbreaker', 'Dawnbreaker, THE LEGENDARY SHIP (its move is Sunup: robot bullets turn into scrap)', 'the grandest ship of all, like a rooster made of sunrise: proud wings that sweep FORWARD like opening arms, a rounded red comb-shaped fin on top, a tail of five fanned-out feathers, a round warm glowing window in the middle like a little sun.', 0xf0a050),

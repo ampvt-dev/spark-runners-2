@@ -20,8 +20,11 @@ import type { CoopMsgType } from '../game/coop/protocol';
 /** How often each iPad sends its update, per second. */
 export const TICKS_PER_SEC = 15;
 
-/** How long a downed ship takes to come back, while the co-pilots keep flying. */
-export const REBOOT_SECS = 5;
+/**
+ * How long a downed ship takes to come back by itself, while the co-pilots keep
+ * flying. A friend can wake it up sooner (src/systems/teamwork.ts).
+ */
+export const REBOOT_SECS = 8;
 
 /** Seconds a ship can't be hurt after it comes back. */
 export const REBOOT_SAFE_SECS = 2;

@@ -93,6 +93,7 @@ export const TIPS = {
   lightningFork: 'Lightning Fork zaps hop between robots. Aim for a crowd!',
   boomerangBlades: 'Boomerang Blades come back! Move to steer them home.',
   workshop: 'The Workshop! Turtle wings on a fox? Yes please!',
+  wakeUp: 'Fly over that bubble to wake your friend up!',
   popcornPopper: 'Popcorn Popper! Kernels pop into little shots. I smell butter.',
 } as const;
 

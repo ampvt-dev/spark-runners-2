@@ -190,6 +190,42 @@ export const NIGHT_PARTS_LOOKS: Record<string, Drawer> = {
     g.lineStyle(ink * 4, INK).lineBetween(w * 0.1, h * 0.72, w * 0.9, h * 0.72);
     g.lineStyle(ink * 2, 0xffffff).lineBetween(w * 0.1, h * 0.72, w * 0.9, h * 0.72);
   },
+  // --- Emote stickers (co-op) ---
+  'icon-emote-nice': (g, w, h, ink) => {
+    poly(g, w, h, [[0.34, 0.46], [0.5, 0.12], [0.62, 0.2], [0.56, 0.42], [0.86, 0.42], [0.84, 0.82], [0.34, 0.84]], 0xffffff, ink);
+    poly(g, w, h, [[0.12, 0.46], [0.28, 0.46], [0.28, 0.86], [0.12, 0.86]], 0xffffff, ink);
+    for (const y of [0.55, 0.68]) g.lineStyle(ink, INK).lineBetween(w * 0.6, h * y, w * 0.84, h * y);
+  },
+  'icon-emote-help': (g, w, h, ink) => {
+    g.lineStyle(w * 0.24 + ink * 2, INK).strokeCircle(w / 2, h / 2, w * 0.3);
+    g.lineStyle(w * 0.24, 0xffffff).strokeCircle(w / 2, h / 2, w * 0.3);
+    for (let i = 0; i < 4; i++) g.lineStyle(w * 0.24, 0x8a8fa8).beginPath().arc(w / 2, h / 2, w * 0.3, (i * Math.PI) / 2 + 0.5, (i * Math.PI) / 2 + 1.07).strokePath();
+  },
+  'icon-emote-ha': (g, w, h, ink) => {
+    g.fillStyle(INK).fillCircle(w / 2, h / 2, w * 0.42 + ink);
+    g.fillStyle(0xffffff).fillCircle(w / 2, h / 2, w * 0.42);
+    for (const s of [-1, 1]) g.lineStyle(ink * 1.6, INK).beginPath().arc(w * (0.5 + s * 0.17), h * 0.42, w * 0.09, Math.PI, 0).strokePath();
+    g.fillStyle(INK).slice(w / 2, h * 0.54, w * 0.25, 0, Math.PI, false).fillPath();
+  },
+  'icon-emote-thanks': (g, w, h, ink) => {
+    const heart = (r: number, color: number) => {
+      g.fillStyle(color);
+      for (const s of [-1, 1]) g.fillCircle(w * (0.5 + s * 0.18), h * 0.38, w * 0.2 + r);
+      g.fillTriangle(w * 0.14 - r, h * 0.46 + r * 0.4, w * 0.86 + r, h * 0.46 + r * 0.4, w / 2, h * 0.88 + r * 1.4);
+    };
+    heart(ink, INK);
+    heart(0, 0xffffff);
+  },
+  'icon-emote-follow': (g, w, h, ink) => {
+    poly(g, w, h, [[0.2, 0.08], [0.3, 0.08], [0.3, 0.94], [0.2, 0.94]], 0xffffff, ink);
+    poly(g, w, h, [[0.3, 0.12], [0.9, 0.34], [0.3, 0.58]], 0xffffff, ink);
+  },
+  'icon-emote-honk': (g, w, h, ink) => {
+    poly(g, w, h, [[0.42, 0.42], [0.82, 0.16], [0.82, 0.8], [0.42, 0.58]], 0xffffff, ink);
+    g.fillStyle(INK).fillCircle(w * 0.26, h * 0.5, w * 0.2 + ink);
+    g.fillStyle(0xffffff).fillCircle(w * 0.26, h * 0.5, w * 0.2);
+    for (const y of [0.3, 0.48, 0.66]) g.lineStyle(ink * 1.4, INK).lineBetween(w * 0.88, h * y, w * 0.99, h * (y + (y - 0.48) * 0.3));
+  },
   'fx-mini-bee': (g, w, h, ink) => bee(g, w / 2, h / 2, w * 0.42, ink),
 
   // --- The Streak meter: a shooting star ---

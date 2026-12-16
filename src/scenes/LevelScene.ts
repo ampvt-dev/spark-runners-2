@@ -76,6 +76,8 @@ import { CoopLevel, type CutOff, type Tick } from '../game/coop/CoopLevel';
 import { coop } from '../game/coop/coopSession';
 import type { CoopMsg } from '../game/coop/protocol';
 import { Crew } from '../game/coop/Crew';
+import { Emotes } from '../game/coop/Emotes';
+import { SleepyBubbles } from '../game/coop/SleepyBubbles';
 import type { RemoteShip } from '../game/coop/RemoteShip';
 import { shipPartsFor } from '../game/shipParts';
 import { BossRobot } from '../game/objects/Boss';
@@ -87,7 +89,8 @@ import { Robot, WaveGroup, setGroundTint } from '../game/objects/Robot';
 import { SCRAP_BIG, SCRAP_SMALL, scrapAfterFail, scrapPickups } from '../systems/economy';
 import { formationSlots, mirrorX } from '../systems/formations';
 import { LagMeter, isLightest } from '../systems/graphics';
-import { HOST_SEAT, PauseVotes, REBOOT_SAFE_SECS, REBOOT_SECS, allDown, bossFixFromTick, closestShip, crewLine, flyerRobotId, outOfStep, startOffset, summonRobotId, waveRobotId, withCrewToughness } from '../systems/coop';
+import { TeamBurst, WAKE_SPARK, bubbleSpot, megaBossDamage, megaDamage } from '../systems/teamwork';
+import { HOST_SEAT, PauseVotes, REBOOT_SAFE_SECS, REBOOT_SECS, allDown, bossFixFromTick, closestShip, crewLine, flyerRobotId, outOfStep, seatColor, startOffset, summonRobotId, waveRobotId, withCrewToughness } from '../systems/coop';
 import { clueText, newlyFoundSecrets, secretNews } from '../systems/secrets';
 import { blastHits } from '../systems/missiles';
 import { bladeTouches, type Blade } from '../systems/saw';
@@ -292,6 +295,9 @@ export class LevelScene extends Phaser.Scene {
   private coopWorld: DifficultyId | null = null;
   private rebootIn = 0; // seconds until our downed ship comes back (co-op)
   private rebootText: Phaser.GameObjects.Text | null = null;
+  private team = new TeamBurst(); // spots two Spark Bursts going off together
+  private bubbles: SleepyBubbles | null = null; // ships waiting for a friend to wake them up (co-op)
+  private emotes: Emotes | null = null; // stickers (co-op)
 
   constructor() {
     super('Level');
@@ -351,6 +357,9 @@ export class LevelScene extends Phaser.Scene {
     this.pauseShown = null;
     this.rebootIn = 0;
     this.rebootText = null;
+    this.team = new TeamBurst();
+    this.bubbles = null;
+    this.emotes = null;
 
     this.streak = new StreakMeter();
     this.bonked.clear();
@@ -589,6 +598,7 @@ export class LevelScene extends Phaser.Scene {
     this.player.update(dt, targets);
     this.crew?.update(dt, targets);
     this.updateReboot(realDt);
+    this.updateTeam(realDt);
     this.updateBuddies(dt, targets);
 
     if (!this.downed && !this.ending && !still) this.runTimeline(dt);
@@ -875,11 +885,7 @@ export class LevelScene extends Phaser.Scene {
   private sunup(mine: boolean): void {
     this.night?.sparkBurst();
     this.cameras.main.flash(420, 255, 214, 150);
-    this.enemyBullets.live().forEach((b, i) => {
-      if (mine && i < SUNUP_SCRAP) this.pickups.spawn('scrap', b.x, b.y, SCRAP_SMALL);
-      this.fx.hitSpark(b.x, b.y);
-      b.kill();
-    });
+    this.bulletsToScrap(mine);
   }
 
   /** A Lantern Moth's Flare (ours or a co-pilot's): daylight, dizzy robots, and secrets shine. */
@@ -1775,6 +1781,45 @@ export class LevelScene extends Phaser.Scene {
     if (this.boss?.breakShield()) this.shieldBroken();
     if (!this.boss?.shielded) this.hud.banner(burst.id === 'nova' ? 'Spark Burst!' : `${burst.name}!`, toHex(burst.color));
     this.net?.send({ type: 'spark', burst: burst.id });
+    this.megaBurst(this.mySeat);
+  }
+
+  /** Co-op: did that Burst go off together with a friend's? Then it's a MEGA BURST (src/systems/teamwork.ts). */
+  private megaBurst(seat: number): void {
+    if (!this.net) return;
+    const pair = this.team.burst(seat, performance.now() / 1000);
+    if (!pair) {
+      // A friend went first: be quick!
+      if (seat !== this.mySeat && this.spark >= 1 && !this.player.destroyed) this.tips.sayNow(`${this.nameOf(seat)} set off a Burst! Quick, do yours too!`);
+      return;
+    }
+    this.cameras.main.flash(500, 255, 250, 220);
+    this.cameras.main.shake(450, 0.014);
+    playSound(this, 'sfx-mega-burst');
+    this.hud.banner('MEGA BURST!', '#FFF3B0');
+    for (const who of pair) {
+      const ship = who === this.mySeat ? this.player : this.crew?.get(who)?.ship;
+      if (!ship) continue;
+      for (let i = 0; i < 3; i++) {
+        const ring = this.add.circle(ship.x, ship.y, 60).setStrokeStyle(14 - i * 4, Phaser.Display.Color.HexStringToColor(seatColor(who)).color).setDepth(43);
+        this.tweens.add({ targets: ring, scale: 16, alpha: 0, duration: 900, delay: i * 130, ease: 'Cubic.easeOut', onComplete: () => ring.destroy() });
+      }
+    }
+    this.bulletsToScrap(); // for everybody, even a pilot who was just watching
+    if (!pair.includes(this.mySeat)) return; // the two who did it send the hits, half each
+    const { noseDamage } = this.player;
+    for (const r of this.liveRobots()) if (r.x > 0 && r.x < GAME_W && r.y > 0 && r.y < GAME_H) this.hitRobot(r, megaDamage(noseDamage));
+    this.bossFight?.spark(megaBossDamage(noseDamage));
+    this.hitBoss(megaBossDamage(noseDamage));
+  }
+
+  /** Every robot bullet on the screen turns into a bit of scrap for us (up to SUNUP_SCRAP of them; the rest just pop). */
+  private bulletsToScrap(mine = true): void {
+    this.enemyBullets.live().forEach((b, i) => {
+      if (mine && i < SUNUP_SCRAP) this.pickups.spawn('scrap', b.x, b.y, SCRAP_SMALL);
+      this.fx.hitSpark(b.x, b.y);
+      b.kill();
+    });
   }
 
   /** The Nova: blast every robot on the screen (and the boss), and pop every bullet. */
@@ -1980,6 +2025,13 @@ export class LevelScene extends Phaser.Scene {
       if (seat !== this.mySeat && card) this.crew.add(seat, card);
     }
     this.flewWith = this.crew.names();
+    this.bubbles = new SleepyBubbles(this);
+    const shipAt = (seat: number): Point | null => {
+      if (seat === this.mySeat) return this.player.destroyed ? this.bubbles?.spot(seat) ?? null : this.player;
+      const friend = this.crew?.get(seat);
+      return friend?.alive ? friend : this.bubbles?.spot(seat) ?? null;
+    };
+    this.emotes = new Emotes(this, this.layout, this.mySeat, shipAt, (id) => this.net?.send({ type: 'emote', id }));
   }
 
   /** A co-pilot's name, for banners. */
@@ -2043,6 +2095,7 @@ export class LevelScene extends Phaser.Scene {
         }
         this.hud.banner(`${name}: ${getBurst(msg.burst).name}!`, toHex(getBurst(msg.burst).color));
         if (this.boss?.breakShield()) this.shieldBroken(); // it breaks Lord Snooze's shield on our screen too
+        this.megaBurst(from);
         break;
       case 'down': {
         const ship = this.crew?.get(from);
@@ -2052,13 +2105,26 @@ export class LevelScene extends Phaser.Scene {
           ship.down();
           this.bursts.stop(from);
           playSound(this, 'sfx-explode');
-          this.hud.banner(`${name} is rebooting!`, '#9BE7FF');
+          this.bubbles?.add(from, { x: msg.x, y: msg.y }, seatColor(from));
+          this.hud.banner(`${name} is asleep!`, '#9BE7FF');
+          this.tips.once(this.profile, 'wakeUp', { pointAt: { x: msg.x, y: msg.y - 60 } });
         }
         this.checkAllDown();
         break;
       }
       case 'up':
-        this.crew?.get(from)?.up(this.startSpot(from));
+        this.crew?.get(from)?.up({ x: msg.x, y: msg.y });
+        this.bubbles?.remove(from);
+        break;
+      case 'wake':
+        // A friend flew over our bubble. Up we get!
+        if (msg.seat === this.mySeat && this.rebootIn > 0) {
+          this.finishReboot(this.bubbles?.spot(this.mySeat) ?? undefined);
+          this.hud.banner(`${name} woke you up!`, seatColor(from));
+        }
+        break;
+      case 'emote':
+        this.emotes?.show(from, msg.id);
         break;
       case 'pause':
         // (If we paused too, at the same moment, we keep our own pause screen: it has the Resume button)
@@ -2104,6 +2170,7 @@ export class LevelScene extends Phaser.Scene {
     const ship = this.crew?.remove(seat);
     if (!ship) return;
     this.bursts.stop(seat);
+    this.bubbles?.remove(seat);
     this.hud.banner(`${ship.pilot.name} left. Keep going!`, '#9BE7FF');
     this.changePauses(() => this.pauses.resume(seat)); // don't leave us stuck on their pause screen
     this.checkAllDown(); // maybe everyone still here is down
@@ -2126,6 +2193,9 @@ export class LevelScene extends Phaser.Scene {
     if (this.boss) this.boss.follower = false; // our boss picks its own signature moves now
     this.crew?.destroy();
     this.crew = null;
+    this.bubbles?.clear();
+    this.emotes?.destroy();
+    this.emotes = null;
     if (why === 'host-left' || why === 'lost') coop.leave();
     // If the others' pauses were holding us, don't leave us stuck on their pause screen (ours stays)
     this.changePauses(() => {
@@ -2153,8 +2223,10 @@ export class LevelScene extends Phaser.Scene {
     playSound(this, 'sfx-explode');
     this.cameras.main.shake(400, 0.012);
     this.rebootIn = REBOOT_SECS;
-    this.rebootText = addText(this, GAME_W / 2, this.hud.dashTop - 150, '', 36, '#9BE7FF').setDepth(60);
-    this.net?.send({ type: 'down' });
+    this.rebootText = addText(this, GAME_W / 2, this.hud.dashTop - 150, '', 32, '#9BE7FF').setDepth(60);
+    const at = bubbleSpot(p, this.bounds);
+    this.bubbles?.add(this.mySeat, at, seatColor(this.mySeat));
+    this.net?.send({ type: 'down', ...at });
     this.checkAllDown();
   }
 
@@ -2166,21 +2238,35 @@ export class LevelScene extends Phaser.Scene {
     this.coopRetry(this.timeline.checkpointBefore(this.timeline.time), [this.mySeat, ...this.crew.seats()]);
   }
 
+  /** Co-op, every frame: sleeping friends (fly over one to wake them up), and the stickers. */
+  private updateTeam(realDt: number): void {
+    if (!this.net) return;
+    this.emotes?.update(realDt);
+    const me = this.player.destroyed || this.downed ? null : this.player;
+    for (const seat of this.bubbles?.update(realDt, me, this.mySeat) ?? []) {
+      this.net.send({ type: 'wake', seat });
+      this.addSpark(WAKE_SPARK);
+      playSound(this, 'sfx-wake-up');
+      this.hud.floatText(this.player.x, this.player.y - 70, `Wakey wakey, ${this.nameOf(seat)}!`, '#FFE38A');
+    }
+  }
+
   /** Counts down our reboot, then brings the ship back. */
   private updateReboot(realDt: number): void {
     if (this.rebootIn <= 0 || this.downed) return;
     this.rebootIn -= realDt;
-    this.rebootText?.setText(`Rebooting... ${Math.max(1, Math.ceil(this.rebootIn))}`);
+    this.rebootText?.setText(`Asleep! ${Math.max(1, Math.ceil(this.rebootIn))}\nA friend can fly over and wake you up`);
     if (this.rebootIn <= 0) this.finishReboot();
   }
 
-  private finishReboot(): void {
+  /** Our ship comes back: in its usual place, or right where a friend woke it up. */
+  private finishReboot(at: Point = this.startSpot(this.mySeat)): void {
     this.rebootIn = 0;
     this.rebootText?.destroy();
     this.rebootText = null;
-    const at = this.startSpot(this.mySeat);
+    this.bubbles?.remove(this.mySeat);
     this.player.revive(at.x, at.y, REBOOT_SAFE_SECS);
-    this.net?.send({ type: 'up' });
+    this.net?.send({ type: 'up', x: Math.round(at.x), y: Math.round(at.y) });
     this.hud.banner('Back online!', '#9BE7FF');
   }
 
