@@ -12,8 +12,8 @@ Every picture the game needs is listed here with its exact filename and size.
 |---|---|---|
 | 1 | 99 | 99 |
 | 2 | 201 | 201 |
-| 3 | 424 | 410 |
-| 4 | 64 | 62 |
+| 3 | 424 | 424 |
+| 4 | 64 | 64 |
 
 ## Rules for every picture
 
@@ -695,25 +695,25 @@ Make the later images as edits of the first one.
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
 |---|---|---|---|---|---|---|---|
-| ⬜ | `ui/icon-emote-nice.png` | 128×128 | 48×48 | 5 px | flat | yes | Emote "Nice!": a thumbs up in a chunky glove. White symbol with a dark outline; sits on a round button. |
-| ⬜ | `ui/icon-emote-help.png` | 128×128 | 48×48 | 5 px | flat | yes | Emote "Help!": a round lifebelt, stripes in two greys. White symbol with a dark outline; sits on a round button. |
-| ⬜ | `ui/icon-emote-ha.png` | 128×128 | 48×48 | 5 px | flat | yes | Emote "Ha ha!" (and the button that opens the stickers): a round face laughing with its eyes shut. White symbol with a dark outline; sits on a round button. |
-| ⬜ | `ui/icon-emote-thanks.png` | 128×128 | 48×48 | 5 px | flat | yes | Emote "Thank you!": a chunky heart. White symbol with a dark outline; sits on a round button. |
-| ⬜ | `ui/icon-emote-follow.png` | 128×128 | 48×48 | 5 px | flat | yes | Emote "Follow me!": a little triangle flag on a pole, waving. White symbol with a dark outline; sits on a round button. |
-| ⬜ | `ui/icon-emote-honk.png` | 128×128 | 48×48 | 5 px | flat | yes | Emote "HONK!": an old bicycle horn with a round rubber bulb, three small lines coming out. White symbol with a dark outline; sits on a round button. |
+| ✅ | `ui/icon-emote-nice.png` | 128×128 | 48×48 | 5 px | flat | yes | Emote "Nice!": a thumbs up in a chunky glove. White symbol with a dark outline; sits on a round button. |
+| ✅ | `ui/icon-emote-help.png` | 128×128 | 48×48 | 5 px | flat | yes | Emote "Help!": a round lifebelt, stripes in two greys. White symbol with a dark outline; sits on a round button. |
+| ✅ | `ui/icon-emote-ha.png` | 128×128 | 48×48 | 5 px | flat | yes | Emote "Ha ha!" (and the button that opens the stickers): a round face laughing with its eyes shut. White symbol with a dark outline; sits on a round button. |
+| ✅ | `ui/icon-emote-thanks.png` | 128×128 | 48×48 | 5 px | flat | yes | Emote "Thank you!": a chunky heart. White symbol with a dark outline; sits on a round button. |
+| ✅ | `ui/icon-emote-follow.png` | 128×128 | 48×48 | 5 px | flat | yes | Emote "Follow me!": a little triangle flag on a pole, waving. White symbol with a dark outline; sits on a round button. |
+| ✅ | `ui/icon-emote-honk.png` | 128×128 | 48×48 | 5 px | flat | yes | Emote "HONK!": an old bicycle horn with a round rubber bulb, three small lines coming out. White symbol with a dark outline; sits on a round button. |
 
 ### Spark Runs: the races
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
 |---|---|---|---|---|---|---|---|
-| ⬜ | `fx/race-post.png` | 256×256 | 56×56 | 9 px | 3/4 view | yes | Race gate post, not lit yet: a round lantern with dark blue glass on a stubby brass post. Two of them make a gate, and the ship flies between. |
-| ⬜ | `fx/race-post-lit.png` | 256×256 | 56×56 | 9 px | 3/4 view | yes | EDIT of race-post: the same post, the same size and place, with warm cream light on (#FFE9A8). |
-| ⬜ | `fx/race-post-gold.png` | 256×256 | 56×56 | 9 px | 3/4 view | yes | EDIT of race-post: the same post in shiny gold with a gold light. Gold gates count double. |
-| ⬜ | `fx/race-conebot.png` | 256×256 | 72×72 | 7 px | 3/4 view | yes | A Conebot: an orange traffic cone robot with a white stripe, one purple ring eye under a grumpy eyebrow, folded arms and tiny boots. It does NOT want to be bumped. |
-| ⬜ | `fx/race-conebot-dizzy.png` | 256×256 | 72×72 | 7 px | 3/4 view | yes | EDIT of race-conebot: the same Conebot just after a bump: its eye is a dizzy swirl and the tip of the cone is bent. Silly, not hurt. |
-| ⬜ | `ui/race-cup-bronze.png` | 256×256 | 120×120 | 4 px | flat | yes | A race cup with two handles and a little lantern on the front, in bronze. |
-| ⬜ | `ui/race-cup-silver.png` | 256×256 | 120×120 | 4 px | flat | yes | EDIT of race-cup-bronze: the same cup in silver. |
-| ⬜ | `ui/race-cup-gold.png` | 256×256 | 120×120 | 4 px | flat | yes | EDIT of race-cup-bronze: the same cup in shiny gold, the lantern lit. |
+| ✅ | `fx/race-post.png` | 256×256 | 56×56 | 9 px | 3/4 view | yes | Race gate post, not lit yet: a round lantern with dark blue glass on a stubby brass post. Two of them make a gate, and the ship flies between. |
+| ✅ | `fx/race-post-lit.png` | 256×256 | 56×56 | 9 px | 3/4 view | yes | EDIT of race-post: the same post, the same size and place, with warm cream light on (#FFE9A8). |
+| ✅ | `fx/race-post-gold.png` | 256×256 | 56×56 | 9 px | 3/4 view | yes | EDIT of race-post: the same post in shiny gold with a gold light. Gold gates count double. |
+| ✅ | `fx/race-conebot.png` | 256×256 | 72×72 | 7 px | 3/4 view | yes | A Conebot: an orange traffic cone robot with a white stripe, one purple ring eye under a grumpy eyebrow, folded arms and tiny boots. It does NOT want to be bumped. |
+| ✅ | `fx/race-conebot-dizzy.png` | 256×256 | 72×72 | 7 px | 3/4 view | yes | EDIT of race-conebot: the same Conebot just after a bump: its eye is a dizzy swirl and the tip of the cone is bent. Silly, not hurt. |
+| ✅ | `ui/race-cup-bronze.png` | 256×256 | 120×120 | 4 px | flat | yes | A race cup with two handles and a little lantern on the front, in bronze. |
+| ✅ | `ui/race-cup-silver.png` | 256×256 | 120×120 | 4 px | flat | yes | EDIT of race-cup-bronze: the same cup in silver. |
+| ✅ | `ui/race-cup-gold.png` | 256×256 | 120×120 | 4 px | flat | yes | EDIT of race-cup-bronze: the same cup in shiny gold, the lantern lit. |
 
 ### Midnight mode: three ships
 
@@ -1291,8 +1291,8 @@ Make the later images as edits of the first one.
 | ✅ | `decals/decal-not-a-scratch.png` | 128×128 | 20×20 | 13 px | top-down | yes | Not a Scratch: a shiny blue shield with a big green check mark. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
 | ✅ | `decals/decal-boss-buster.png` | 128×128 | 20×20 | 13 px | top-down | yes | Boss Buster: a boss's gold crown, knocked crooked, with a crack. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
 | ✅ | `decals/decal-star-collector.png` | 128×128 | 20×20 | 13 px | top-down | yes | Star Collector: three gold stars in a row, the middle one bigger. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
-| ⬜ | `decals/decal-vroom.png` | 128×128 | 20×20 | 13 px | top-down | yes | Vroom!: a mint-green racing helmet with a white stripe and two speed lines behind it. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
-| ⬜ | `decals/decal-gold-cup.png` | 128×128 | 20×20 | 13 px | top-down | yes | Champion: a big shiny gold cup with two handles and a star on it. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
+| ✅ | `decals/decal-vroom.png` | 128×128 | 20×20 | 13 px | top-down | yes | Vroom!: a mint-green racing helmet with a white stripe and two speed lines behind it. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
+| ✅ | `decals/decal-gold-cup.png` | 128×128 | 20×20 | 13 px | top-down | yes | Champion: a big shiny gold cup with two handles and a star on it. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
 
 ### Rare power-ups (code draws these; art optional)
 

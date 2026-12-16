@@ -44,6 +44,7 @@ import {
 } from '../systems/cosmetics';
 import type { Profile } from '../systems/save';
 import { pinBottom, pinTop, spread } from '../systems/screenLayout';
+import { BIG_TILES, SMALL_TILES, gridFor, type TileGrid } from '../systems/shopGrid';
 import { EARNABLE, goalText, isEarnable, progressToward } from '../systems/milestones';
 import { addText, box, Button, coverScreen, fitImage } from '../ui/widgets';
 
@@ -63,15 +64,7 @@ const INFO_Y = 425;
 const INFO_W = 700;
 const INFO_H = 130;
 const TABS_Y = 550;
-/** Tiles: 5 to a row. Two rows fit (10 tiles a tab); more switch to the smaller tiles below. */
-const PER_ROW = 5;
-const ROW_Y = 670;
-const ROW_STEP = 140;
-const TILE_W = 124;
-const TILE_H = 128;
-const TILE_STEP = 136;
-/** The Earned tab (or a tab with more than 10) has more to show: smaller tiles, 8 to a row (two rows fit 16). */
-const SMALL = { perRow: 8, rowStep: 128, w: 86, h: 112, step: 92 };
+const ROW_Y = 670; // the first row of tiles (their sizes are in src/systems/shopGrid.ts)
 
 export class PaintShop {
   private objects: Phaser.GameObjects.GameObject[] = [];
@@ -155,11 +148,9 @@ export class PaintShop {
     const paints = PAINTS.filter((paint) => !paint.earn && (!paint.reward || this.profile.cosmeticsOwned.includes(paint.id)));
     const decals = DECALS.filter((decal) => !decal.earn);
     const choices: Choice[] = this.tab === 'paint' ? paints : this.tab === 'decal' ? ['no-decal', ...decals] : EARNABLE;
-    // More than two rows of big tiles (a Spark Runners 1 pilot's keepsake paints, say)? Then small tiles, like Earned.
-    const big = { perRow: PER_ROW, rowStep: ROW_STEP, w: TILE_W, h: TILE_H, step: TILE_STEP };
-    const grid = this.tab === 'earned' || choices.length > 2 * PER_ROW ? SMALL : big;
+    const grid = gridFor(choices.length, this.tab === 'earned');
     choices.forEach((choice, i) => {
-      // Rows of 5 (or 8), and a shorter last row sits in the middle
+      // Rows of 5 (or 9), and a shorter last row sits in the middle
       const row = Math.floor(i / grid.perRow);
       const inRow = Math.min(grid.perRow, choices.length - row * grid.perRow);
       const col = i % grid.perRow;
@@ -229,12 +220,12 @@ export class PaintShop {
   }
 
   /** One square to tap: a paint blob or a sticker, with its price (or "Yours", or "Wearing") underneath. */
-  private tile(choice: Choice, x: number, y: number, grid: { w: number; h: number } = { w: TILE_W, h: TILE_H }): void {
+  private tile(choice: Choice, x: number, y: number, grid: TileGrid): void {
     const { scene, profile: p } = this;
     const item = choice === 'no-decal' ? null : choice;
     const worn = item ? isWorn(p.loadout, item) : wornDecal(p.loadout) === null;
-    const small = grid.w < TILE_W; // the Earned tab's smaller tiles
-    const k = grid.w / TILE_W; // how much smaller
+    const small = grid === SMALL_TILES; // the Earned tab's smaller tiles
+    const k = grid.w / BIG_TILES.w; // how much smaller
     const locked = item !== null && isEarnable(item) && !ownsCosmetic(p, item);
     // Gold edge = wearing it, white edge = trying it on
     const edge = worn ? PALETTE.supernovaGold : choice === this.picked ? 0xffffff : 0x56608c;
