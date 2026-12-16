@@ -61,7 +61,7 @@ export class SettingsScene extends Phaser.Scene {
     addText(this, cx, dy + 240, 'Graphics', 34);
     this.pick(cx - 150, dy + 320, 'Pretty', this.choice.quality === 'pretty', () => (this.choice.quality = 'pretty'));
     this.pick(cx + 150, dy + 320, 'Fast', this.choice.quality === 'fast', () => (this.choice.quality = 'fast'));
-    addText(this, cx, dy + 410, QUALITY_INFO[this.choice.quality], 22, '#B9AECB').setWordWrapWidth(650);
+    addText(this, cx, dy + 410, QUALITY_INFO[this.choice.quality], 22, '#B4BCDD').setWordWrapWidth(650);
 
     // Frame rate
     dy = spread(m, 610) - 610;
@@ -69,7 +69,7 @@ export class SettingsScene extends Phaser.Scene {
     addText(this, cx, dy + 520, 'Frame rate', 34);
     this.pick(cx - 150, dy + 600, 'Smooth (60)', this.choice.fps === 60, () => (this.choice.fps = 60));
     this.pick(cx + 150, dy + 600, 'Steady (30)', this.choice.fps === 30, () => (this.choice.fps = 30));
-    addText(this, cx, dy + 690, FPS_INFO[this.choice.fps], 22, '#B9AECB').setWordWrapWidth(650);
+    addText(this, cx, dy + 690, FPS_INFO[this.choice.fps], 22, '#B4BCDD').setWordWrapWidth(650);
 
     addText(this, cx, spread(m, 790), 'Game freezing or stuttering?\nPick Fast and Steady.', 26, '#8FF3FF').setLineSpacing(6);
 
@@ -79,7 +79,7 @@ export class SettingsScene extends Phaser.Scene {
       width: 400,
       height: 90,
       size: 32,
-      style: changed ? 'go' : 'normal',
+      style: changed ? 'gold' : 'quiet',
     });
   }
 

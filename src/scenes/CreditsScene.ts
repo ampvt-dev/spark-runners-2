@@ -1,6 +1,6 @@
 /**
- * CREDITS: "The End". Plays once, after the campaign's very last story scene
- * (Emperor Null reboots as NUL-1). The names roll slowly up over a starry
+ * CREDITS: "The End". Plays once, after the campaign's very last story scene.
+ * The names roll slowly up over a starry
  * sky, then a sparkly hint says something is still waiting in the galaxy.
  *
  * Tap (or press Space) to make the roll go faster. "Skip" jumps to the end.
@@ -32,7 +32,7 @@ const LOOK: Record<CreditStyle, { size: number; color: string; gap: number }> = 
   title: { size: 72, color: '#FFD277', gap: 0 },
   head: { size: 30, color: '#C9B6FF', gap: 70 },
   name: { size: 28, color: '#FFFFFF', gap: 10 },
-  note: { size: 24, color: '#B9AECB', gap: 18 },
+  note: { size: 24, color: '#B4BCDD', gap: 18 },
   sparkle: { size: 28, color: '#FFE89A', gap: 120 },
 };
 const ROLL_SPEED = 70; // how fast the names roll up, in game units a second
@@ -70,11 +70,11 @@ export class CreditsScene extends Phaser.Scene {
       const text = this.addLine(line, fillNames(line.text, names), y);
       y += text.height;
     }
-    // Little NUL-1 waves goodbye under the last line
-    const nul = fitImage(addArt(this, 0, y + 110, 'portrait-nul1-happy'), 150);
-    this.roll.add(nul);
-    this.tweens.add({ targets: nul, angle: { from: -8, to: 8 }, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    // It stops when NUL-1 sits a little above the middle of the screen
+    // Little Dot waves goodbye under the last line
+    const dot = fitImage(addArt(this, 0, y + 110, 'portrait-dot-happy'), 150);
+    this.roll.add(dot);
+    this.tweens.add({ targets: dot, angle: { from: -8, to: 8 }, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    // It stops when Dot sits a little above the middle of the screen
     this.rollEnd = (m.top + m.bottom) / 2 - (y + 110) + 40;
 
     new Button(this, GAME_W - 80, pinTop(m, 52), 'Skip >', () => this.finish(), { width: 130, height: 56, size: 22, style: 'quiet' });

@@ -43,8 +43,8 @@ export default defineConfig(({ command }) => ({
         description: 'The stars are going out! Fly by lantern light and bring them home.',
         display: 'fullscreen',
         orientation: 'portrait',
-        background_color: '#211A2B',
-        theme_color: '#211A2B',
+        background_color: '#1A1F3D',
+        theme_color: '#1A1F3D',
         icons: [
           { src: 'pwa/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa/icon-512.png', sizes: '512x512', type: 'image/png' },

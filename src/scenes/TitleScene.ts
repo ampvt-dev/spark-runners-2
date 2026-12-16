@@ -74,10 +74,10 @@ export class TitleScene extends Phaser.Scene {
     musicToggle(this, GAME_W - 120, pinTop(m, 50));
     new Button(this, 120, pinTop(m, 50), 'Settings', () => this.scene.start('Settings'), { width: 190, height: 56, size: 22, style: 'quiet' });
     const extras = [isInstalled() && 'installed', GRAPHICS.quality === 'fast' && 'fast graphics', GRAPHICS.fps === 30 && '30 fps'].filter((x): x is string => Boolean(x));
-    const version = addText(this, GAME_W / 2, pinBottom(m, GAME_H - 40), versionLine(__APP_VERSION__, __BUILT_AT__, extras), 20, '#E8DCCB'); // see src/systems/version.ts
+    const version = addText(this, GAME_W / 2, pinBottom(m, GAME_H - 40), versionLine(__APP_VERSION__, __BUILT_AT__, extras), 20, '#F4ECD8'); // see src/systems/version.ts
     const roomy = GAME_W - 40;
     if (version.width > roomy) version.setScale(roomy / version.width); // a long line (installed, fast graphics...) shrinks to fit
-    addText(this, GAME_W / 2, pinBottom(m, GAME_H - 70), 'Grown-ups: hold the logo for 3 seconds', 18, '#B9AECB');
+    addText(this, GAME_W / 2, pinBottom(m, GAME_H - 70), 'Grown-ups: hold the logo for 3 seconds', 18, '#B4BCDD');
 
     // A newer version is waiting: offer it here, never mid-game. If it finishes
     // downloading while this screen is up, the button pops in right then.

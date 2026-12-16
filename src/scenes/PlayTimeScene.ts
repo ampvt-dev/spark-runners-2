@@ -61,14 +61,14 @@ export class PlayTimeScene extends Phaser.Scene {
     coverScreen(this, 0x0c0912, 0.55);
     addText(this, cx, pinTop(m, 70), 'Play time', 52, '#FFD277');
     const intro = 'Gentle reminders. A level is never stopped halfway.';
-    addText(this, cx, pinTop(m, 122), this.message || intro, 22, this.message ? '#9BE27A' : '#B9AECB').setWordWrapWidth(680);
+    addText(this, cx, pinTop(m, 122), this.message || intro, 22, this.message ? '#9BE27A' : '#B4BCDD').setWordWrapWidth(680);
 
     this.breakBox(spread(m, 250));
     const save = getSave();
     ([0, 1] as const).forEach((slot) => this.pilotBox(slot, save.profiles[slot], spread(m, 470 + slot * 230)));
 
     addText(this, cx, spread(m, 860), "For a hard lock, use Screen Time in the iPad's Settings.", 22, '#9BE7FF').setWordWrapWidth(680);
-    new Button(this, cx, pinBottom(m, 950), 'Done', () => this.scene.start('Parents'), { width: 280, height: 76, size: 30 });
+    new Button(this, cx, pinBottom(m, 950), 'Done', () => this.scene.start('Parents'), { width: 280, height: 76, size: 30, style: 'quiet' });
   }
 
   /** The stretch reminder: one button that steps through Off, 20, 30, 45, 60. */
@@ -77,7 +77,7 @@ export class PlayTimeScene extends Phaser.Scene {
     const settings = getSave().settings;
     box(this, cx, y, 700, 150);
     addText(this, cx - 320, y - 28, 'Stretch reminder', 28).setOrigin(0, 0.5);
-    addText(this, cx - 320, y + 22, 'After this much play, at the next stop.', 18, '#B9AECB').setOrigin(0, 0.5).setWordWrapWidth(380).setAlign('left');
+    addText(this, cx - 320, y + 22, 'After this much play, at the next stop.', 18, '#B4BCDD').setOrigin(0, 0.5).setWordWrapWidth(380).setAlign('left');
     const label = settings.breakEveryMins > 0 ? `Every ${settings.breakEveryMins} min` : 'Off';
     new Button(this, cx + 205, y, label, () => {
       settings.breakEveryMins = nextChoice(BREAK_CHOICES, settings.breakEveryMins);
@@ -92,13 +92,13 @@ export class PlayTimeScene extends Phaser.Scene {
     const cx = GAME_W / 2;
     box(this, cx, y, 700, 200);
     if (!p) {
-      addText(this, cx, y, `Pilot ${slot + 1}: empty`, 28, '#7D7290');
+      addText(this, cx, y, `Pilot ${slot + 1}: empty`, 28, '#7F88AE');
       return;
     }
     const today = dayKey(new Date());
     const pt = p.playTime;
     addText(this, cx, y - 62, `Pilot ${slot + 1}: ${p.name}`, 28, '#FFD277');
-    addText(this, cx, y - 20, this.todayLine(p, today), 22, '#E8DCCB').setWordWrapWidth(660);
+    addText(this, cx, y - 20, this.todayLine(p, today), 22, '#F4ECD8').setWordWrapWidth(660);
 
     new Button(this, cx - 170, y + 50, `Daily limit: ${minsLabel(pt.limitMins)}`, () => {
       pt.limitMins = nextChoice(LIMIT_CHOICES, pt.limitMins);

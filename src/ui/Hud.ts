@@ -58,7 +58,7 @@ export interface HudState {
 
 const COLORS = {
   ink: PALETTE.outline,
-  empty: 0x3a2f4a,
+  empty: 0x2c365c,
   armor: PALETTE.heroPatch,
   shield: 0x8fd8ff,
   energy: PALETTE.supernovaGold,
@@ -160,27 +160,27 @@ export class Hud {
       });
       for (const up of ['pointerup', 'pointerout']) button.on(up, () => button.setScale(MOVE_SCALE));
       this.moveButton = button;
-      addText(scene, this.movePos.x, d + 146, setup.move.label, 16, '#E8DCCB').setDepth(102);
+      addText(scene, this.movePos.x, d + 146, setup.move.label, 16, '#F4ECD8').setDepth(102);
     }
     this.ring = scene.add.graphics().setDepth(101);
     this.sparkButton = roundButton(scene, this.sparkPos.x, this.sparkPos.y, setup.sparkIcon, setup.onSpark).setDepth(102);
-    this.sparkLabel = addText(scene, this.sparkPos.x, d + 148, 'SPARK', 16, '#E8DCCB').setDepth(102);
+    this.sparkLabel = addText(scene, this.sparkPos.x, d + 148, 'SPARK', 16, '#F4ECD8').setDepth(102);
 
     // --- Top strip: progress, level name, scrap, pause
     this.top = scene.add.graphics().setDepth(100);
-    this.levelText = addText(scene, GAME_W / 2, this.stripY + 32, setup.levelName, 20, '#E8DCCB').setDepth(101);
+    this.levelText = addText(scene, GAME_W / 2, this.stripY + 32, setup.levelName, 20, '#F4ECD8').setDepth(101);
     if (setup.streak) {
       this.streakX = 44 + layout.insetLeft;
       this.streakIcon = addArt(scene, this.streakX - 22, this.stripY + 5, 'hud-streak').setDepth(101);
       this.streakIcon.setScale(this.streakIcon.scale * 0.85);
-      addText(scene, this.streakX + STREAK_W / 2, this.stripY + 27, 'STREAK', 13, '#E8DCCB').setDepth(101);
+      addText(scene, this.streakX + STREAK_W / 2, this.stripY + 27, 'STREAK', 13, '#F4ECD8').setDepth(101);
     }
     const pauseX = GAME_W - 54 - layout.insetRight;
     const pauseY = this.stripY + 30;
     this.scrapText = addText(scene, pauseX - 56, pauseY, '0', 28).setOrigin(1, 0.5).setDepth(101);
     this.scrapIcon = addArt(scene, 0, pauseY, 'hud-scrap').setDepth(101);
     roundButton(scene, pauseX, pauseY, 'icon-btn-pause', setup.onPause).setScale(0.8);
-    this.fpsText = addText(scene, 14 + layout.insetLeft, this.stripY + 48, '', 14, '#E8DCCB').setOrigin(0, 0.5).setAlpha(0.6).setDepth(101);
+    this.fpsText = addText(scene, 14 + layout.insetLeft, this.stripY + 48, '', 14, '#F4ECD8').setOrigin(0, 0.5).setAlpha(0.6).setDepth(101);
     // Flashes just above the dashboard while the Power Core is stalled
     this.lowPower = addText(scene, GAME_W / 2, this.dashTop - 34, 'LOW POWER!', 30, '#FF6B5B').setDepth(101).setVisible(false);
   }
@@ -314,7 +314,7 @@ export class Hud {
     }
     this.sparkButton.setAlpha(full ? 1 : 0.7);
     const blink = full && Math.floor(this.time * 3) % 2 === 0;
-    this.sparkLabel.setText(full ? 'TAP ME!' : 'SPARK').setColor(blink ? '#FFD277' : '#E8DCCB');
+    this.sparkLabel.setText(full ? 'TAP ME!' : 'SPARK').setColor(blink ? '#FFD277' : '#F4ECD8');
   }
 
   /** The ring round the move button: it fills as the move rests, then the button gives a little hop. */

@@ -79,7 +79,7 @@ export function showStretchCard(scene: Phaser.Scene, onDone: () => void = () => 
   const cy = GAME_H / 2;
   const card = openCard(scene, 580, 'happy');
   card.keep(addText(scene, cx, cy - 190, PLAY_TIME_LINES.stretchTitle, 44, '#FFD277'));
-  card.keep(addText(scene, cx, cy - 130, `"${PLAY_TIME_LINES.stretch}"`, 24, '#E8DCCB').setWordWrapWidth(580));
+  card.keep(addText(scene, cx, cy - 130, `"${PLAY_TIME_LINES.stretch}"`, 24, '#F4ECD8').setWordWrapWidth(580));
 
   // What to do, one line each
   STRETCH_STEPS.forEach((step, i) => {
@@ -88,7 +88,7 @@ export function showStretchCard(scene: Phaser.Scene, onDone: () => void = () => 
 
   // A countdown, then the button
   let left = STRETCH_SECS;
-  const countdown = card.keep(addText(scene, cx, cy + 175, `Stretch with me... ${left}`, 26, '#B9AECB'));
+  const countdown = card.keep(addText(scene, cx, cy + 175, `Stretch with me... ${left}`, 26, '#B4BCDD'));
   scene.time.addEvent({
     delay: 1000,
     repeat: STRETCH_SECS - 1,
@@ -122,7 +122,7 @@ export function showAllDoneCard(scene: Phaser.Scene, onHangar: () => void, onMor
   const cy = GAME_H / 2;
   const card = openCard(scene, 520, 'happy');
   card.keep(addText(scene, cx, cy - 150, PLAY_TIME_LINES.doneTitle, 44, '#FFD277'));
-  card.keep(addText(scene, cx, cy - 85, `"${PLAY_TIME_LINES.done}"`, 28, '#E8DCCB').setWordWrapWidth(580));
+  card.keep(addText(scene, cx, cy - 85, `"${PLAY_TIME_LINES.done}"`, 28, '#F4ECD8').setWordWrapWidth(580));
 
   card.button(
     new Button(scene, cx, cy + 30, 'Hangar', () => {

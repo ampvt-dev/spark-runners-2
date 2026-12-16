@@ -1501,7 +1501,7 @@ export class LevelScene extends Phaser.Scene {
     if (!chip || owned.includes(chip.id)) return;
     owned.push(chip.id);
     commit();
-    this.hud.banner('Night-Light Log!', '#FF8FD8');
+    this.hud.banner('Night-Light Log!', '#E3D2FF');
     playSound(this, 'sfx-pickup-power');
     this.tips.say("A page of Dot's diary! Read it from the galaxy map.");
   }

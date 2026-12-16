@@ -103,7 +103,7 @@ export class BoostBars {
     g.lineStyle(3, nearlyGone ? 0xffffff : color, 1).strokeRoundedRect(this.x, y, this.w, this.h, 12);
     const barX = this.x + 48;
     const barY = y + this.h - BAR_H - 7;
-    g.fillStyle(0x3a2f4a, 1).fillRoundedRect(barX, barY, this.barW, BAR_H, 4);
+    g.fillStyle(0x2c365c, 1).fillRoundedRect(barX, barY, this.barW, BAR_H, 4);
     const w = Phaser.Math.Clamp(boosts.share(kind), 0, 1) * this.barW;
     if (w >= 2) g.fillStyle(nearlyGone ? 0xffffff : color, 1).fillRoundedRect(barX, barY, Math.max(w, BAR_H), BAR_H, 4);
   }

@@ -107,7 +107,7 @@ export class ResultsScene extends Phaser.Scene {
     coverScreen(this, 0x211a2b);
     panel(this, cx, 500, 640, 880);
     addText(this, cx, 128, 'Level clear!', 64, '#FFD277');
-    const title = addText(this, cx, 190, report.partner ? `${level.name}, with ${report.partner}` : level.name, 30, '#E8DCCB');
+    const title = addText(this, cx, 190, report.partner ? `${level.name}, with ${report.partner}` : level.name, 30, '#F4ECD8');
     if (title.width > 600) title.setScale(600 / title.width); // a long crew shrinks to fit the panel
 
     // The droid's line (with its portrait once the art exists)
@@ -152,7 +152,7 @@ export class ResultsScene extends Phaser.Scene {
     rows.forEach(([label, value, good], i) => {
       const y = 340 + i * rowGap;
       addText(this, 140, y, label, rowText, label === 'Untouchable!' ? '#FFD277' : '#FFFFFF').setOrigin(0, 0.5);
-      addText(this, GAME_W - 140, y, value, rowText, good ? '#FFFFFF' : '#9D90B0').setOrigin(1, 0.5);
+      addText(this, GAME_W - 140, y, value, rowText, good ? '#FFFFFF' : '#98A1C8').setOrigin(1, 0.5);
     });
 
     if (stars > 0) this.starLine(stars, starExtraScrap(pay, stars), newStar);
@@ -183,7 +183,7 @@ export class ResultsScene extends Phaser.Scene {
         const x = cx + (i - (newParts.length - 1) / 2) * (named ? 150 : Math.min(90, 580 / newParts.length));
         fitImage(addArt(this, x, named ? 726 : 728, item.icon), 64);
         if (!named) return;
-        const name = addText(this, x, 772, item.name, 18, '#E8DCCB');
+        const name = addText(this, x, 772, item.name, 18, '#F4ECD8');
         if (isSmallScreen()) name.setWordWrapWidth(145).setOrigin(0.5, 0.3); // bigger text on a phone: two lines, so names don't bump
       });
     }
@@ -210,13 +210,13 @@ export class ResultsScene extends Phaser.Scene {
     if (earned.length > 0) lines.push((at) => earnedNews(this, cx, at, earned));
     if (grew) lines.push((at) => grewNews(this, cx, at, grew, mateLevel(flightsWith(profile, grew.id))));
     if (finale) lines.push((at) => addText(this, cx, at, finale, 26, '#FFD277'));
-    if (starMissed) lines.push((at) => addText(this, cx, at, 'The Star Catcher got away! Fly again to free its star.', 22, '#B9AECB'));
+    if (starMissed) lines.push((at) => addText(this, cx, at, 'The Star Catcher got away! Fly again to free its star.', 22, '#B4BCDD'));
     if (newParts.length > 0) lines[0]?.(newParts.length <= 4 ? 806 : 792);
     else lines.forEach((show, i) => show(690 + i * 54));
     if (beatCampaign) {
       // The campaign is beaten! The ending story plays, then the credits roll, then home.
       const home = report.partner ? coopHome() : 'Hangar';
-      new Button(this, cx, y, 'The End...', () => playStories(this, [after], 'Credits', { next: home }), { width: 340, height: 88, size: 32, style: 'go' });
+      new Button(this, cx, y, 'The End...', () => playStories(this, [after], 'Credits', { next: home }), { width: 340, height: 88, size: 32, style: 'gold' });
     } else if (news) {
       // Big Supernova news: its story, then the gold Supernova scene
       new Button(this, cx, y, 'Continue', () => playStories(this, [after, ...NEWS_SCENES[news]], 'Supernova', { show: news }), { width: 380, height: 88, size: 34, style: 'gold' });
@@ -227,14 +227,14 @@ export class ResultsScene extends Phaser.Scene {
       new Button(this, cx - 150, y, 'Hangar', toHangar, { width: 270, height: 88, size: 32 });
       new Button(this, cx + 150, y, label, () => playStories(this, [after], home), { width: 270, height: 88, size: 30, style: 'go' });
     } else if (next) {
-      new Button(this, cx - 150, y, 'Hangar', toHangar, { width: 270, height: 88, size: 32, style: newParts.length ? 'go' : 'normal' });
+      new Button(this, cx - 150, y, 'Hangar', toHangar, { width: 270, height: 88, size: 32, style: newParts.length ? 'gold' : 'normal' });
       // The trail splits here? Off to the map, to pick a path
       if (forksAfter(level.id, worlds)) new Button(this, cx + 150, y, 'Pick a path', () => playStories(this, [after], 'Missions'), { width: 270, height: 88, size: 30, style: newParts.length ? 'normal' : 'go' });
       else new Button(this, cx + 150, y, 'Next level', () => toLevel(next), { width: 270, height: 88, size: 32, style: newParts.length ? 'normal' : 'go' });
     } else {
       // The very end of the trail, or a secret level
       new Button(this, cx - 150, y, 'Play again', () => toLevel(level.id, stars), { width: 270, height: 88, size: 30 });
-      new Button(this, cx + 150, y, 'Hangar', toHangar, { width: 270, height: 88, size: 32, style: 'go' });
+      new Button(this, cx + 150, y, 'Hangar', toHangar, { width: 270, height: 88, size: 32, style: 'gold' });
     }
 
     // Play time: the end of a level is a good place to stop, or to stretch

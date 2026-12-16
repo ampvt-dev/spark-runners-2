@@ -86,7 +86,7 @@ export class GalaxyScene extends Phaser.Scene {
     const p = activeProfile();
     const worlds = worldsFor(p, WORLDS); // the Far Rift only shows in Supernova
     if (p.supernova.unlocked) this.supernovaSwitch(pinTop(m, 116));
-    else addText(this, cx, pinTop(m, 112), "Somebody is switching off the stars. Pick a world!", 22, '#E8DCCB');
+    else addText(this, cx, pinTop(m, 112), "Somebody is switching off the stars. Pick a world!", 22, '#F4ECD8');
     new Button(this, 100, pinTop(m, 60), '< Hangar', () => this.scene.start('Hangar'), { width: 170, height: 60, size: 22, style: 'quiet' });
     new Button(this, GAME_W - 100, pinTop(m, 60), 'Station', () => this.scene.start('Station'), { width: 170, height: 60, size: 22 });
 
@@ -110,7 +110,7 @@ export class GalaxyScene extends Phaser.Scene {
     for (let k = 1; k < onPath.length; k++) {
       const a = spots[onPath[k - 1]];
       const b = spots[onPath[k]];
-      g.fillStyle(isWorldOpen(progressOf(p), worlds, worlds[onPath[k]]) ? PALETTE.supernovaGold : 0x5a4e72, 1);
+      g.fillStyle(isWorldOpen(progressOf(p), worlds, worlds[onPath[k]]) ? PALETTE.supernovaGold : 0x56608c, 1);
       for (let s = 1; s < 14; s++) {
         const x = a.x + ((b.x - a.x) * s) / 14;
         const y = a.y + ((b.y - a.y) * s) / 14;
@@ -172,10 +172,10 @@ export class GalaxyScene extends Phaser.Scene {
     let disc: Phaser.GameObjects.Image | Phaser.GameObjects.Arc;
     if (this.textures.exists(art)) {
       disc = this.add.image(x, y, art).setDisplaySize(r * 2.2, r * 2.2);
-      if (!open) disc.setTint(0x2c2440); // a dark silhouette until you can fly there
+      if (!open) disc.setTint(0x20284a); // a dark silhouette until you can fly there
     } else {
       this.add.circle(x, y, r + 5, PALETTE.outline);
-      disc = this.add.circle(x, y, r, open ? PLANET_COLORS[world.id] ?? 0x8a8a9a : 0x2c2440);
+      disc = this.add.circle(x, y, r, open ? PLANET_COLORS[world.id] ?? 0x8a8a9a : 0x20284a);
       this.add.circle(x - r * 0.3, y - r * 0.3, r * 0.35, 0xffffff, open ? 0.18 : 0.05); // a shine
     }
     // A gentle pulse: 6% bigger than its own size (a picture's scale isn't 1, so multiply, don't set 1.06)
@@ -183,9 +183,9 @@ export class GalaxyScene extends Phaser.Scene {
     if (finished) this.add.star(x + r * 0.75, y - r * 0.75, 5, 12, 28, 0xfff3b0).setStrokeStyle(4, PALETTE.outline);
 
     if (!open) {
-      addText(this, x, y, '???', 34, world.hidden ? '#D8C4FF' : '#7D7290');
+      addText(this, x, y, '???', 34, world.hidden ? '#D8C4FF' : '#7F88AE');
       // A hidden world whispers how to find it
-      if (world.hidden) this.label(x, y + r + 26, this.secretsHint(world), 20, '#B9AECB');
+      if (world.hidden) this.label(x, y + r + 26, this.secretsHint(world), 20, '#B4BCDD');
     } else {
       this.label(x, y + r + 26, world.name, 28, '#FFFFFF');
       const bits = [`${stats.done}/${stats.total} levels`];
@@ -193,7 +193,7 @@ export class GalaxyScene extends Phaser.Scene {
       if (stats.logsTotal > 0) bits.push(`${stats.logsFound}/${stats.logsTotal} logs`);
       // Two short lines, so the stats fit beside the other planets
       const line = `${bits[0]}\n${bits.slice(1).join(' · ')}`;
-      this.label(x, y + r + 58, line.trim(), 18, '#B9AECB', 0.25);
+      this.label(x, y + r + 58, line.trim(), 18, '#B4BCDD', 0.25);
     }
 
     disc.setInteractive({ useHandCursor: true }).on('pointerup', () => {

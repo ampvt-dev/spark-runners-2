@@ -60,8 +60,8 @@ export class LeaderboardScene extends Phaser.Scene {
     drawMenuBackground(this, false);
     coverScreen(this, 0x0c0912, 0.6);
     addText(this, cx, pinTop(m, 64), 'World Leaderboard', 50, '#FFD277');
-    addText(this, cx, pinTop(m, 120), `Top ${TOP_COUNT} Endless scores. Every name is made up.`, 20, '#B9AECB').setWordWrapWidth(680);
-    if (message) addText(this, cx, spread(m, 480), message, 26, '#E8DCCB').setWordWrapWidth(640);
+    addText(this, cx, pinTop(m, 120), `Top ${TOP_COUNT} Endless scores. Every name is made up.`, 20, '#B4BCDD').setWordWrapWidth(680);
+    if (message) addText(this, cx, spread(m, 480), message, 26, '#F4ECD8').setWordWrapWidth(640);
     new Button(this, cx, pinBottom(m, 950), '< Back', () => this.scene.start(this.back), { width: 260, height: 76, size: 28, style: 'quiet' });
   }
 
@@ -75,7 +75,7 @@ export class LeaderboardScene extends Phaser.Scene {
     const y = spread(m, 470);
     box(this, cx, y, 640, h);
     words.setY(y - h / 2 + 24 + words.height / 2);
-    new Button(this, cx, y + h / 2 - 54, 'Try again', () => void this.fetchScores(), { width: 240, height: 70, size: 26, style: 'go' });
+    new Button(this, cx, y + h / 2 - 54, 'Try again', () => void this.fetchScores(), { width: 240, height: 70, size: 26, style: 'gold' });
   }
 
   /** The top scores, one row each: place, callsign, score, day. */
@@ -89,11 +89,11 @@ export class LeaderboardScene extends Phaser.Scene {
     const step = (spread(m, 880) - top) / (TOP_COUNT - 1);
     rows.forEach((row, i) => {
       const y = top + i * step;
-      const color = row.name === mine ? '#FFD277' : i < 3 ? '#FFFFFF' : '#E8DCCB';
+      const color = row.name === mine ? '#FFD277' : i < 3 ? '#FFFFFF' : '#F4ECD8';
       addText(this, 112, y, `${i + 1}.`, 24, color).setOrigin(1, 0.5);
       addText(this, 132, y, row.name, 24, color).setOrigin(0, 0.5);
       addText(this, 580, y, row.score.toLocaleString('en-US'), 24, color).setOrigin(1, 0.5);
-      addText(this, 700, y, dayText(row.day), 18, '#9D90B0').setOrigin(1, 0.5);
+      addText(this, 700, y, dayText(row.day), 18, '#98A1C8').setOrigin(1, 0.5);
     });
   }
 }

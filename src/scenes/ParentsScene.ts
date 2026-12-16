@@ -76,7 +76,7 @@ export class ParentsScene extends Phaser.Scene {
     coverScreen(this, 0x0c0912, 0.55);
     addText(this, cx, pinTop(m, 70), 'Grown-ups', 52, '#FFD277');
     // (on a phone the bigger words wrap onto two lines, so they sit a little lower, clear of the title)
-    addText(this, cx, pinTop(m, isSmallScreen() ? 134 : 120), this.message || 'Write down each save code, in case this iPad loses the game.', 22, this.message ? '#9BE27A' : '#B9AECB')
+    addText(this, cx, pinTop(m, isSmallScreen() ? 134 : 120), this.message || 'Write down each save code, in case this iPad loses the game.', 22, this.message ? '#9BE27A' : '#B4BCDD')
       .setWordWrapWidth(680);
 
     const save = getSave();
@@ -86,7 +86,7 @@ export class ParentsScene extends Phaser.Scene {
     const by = pinBottom(m, 940);
     new Button(this, cx - 245, by, 'Graphics', () => this.scene.start('Settings'), { width: 225, height: 76, size: 26, style: 'quiet' });
     new Button(this, cx, by, 'Play time', () => this.scene.start('PlayTime'), { width: 225, height: 76, size: 26 });
-    new Button(this, cx + 245, by, 'Done', () => this.scene.start('Title'), { width: 225, height: 76, size: 30 });
+    new Button(this, cx + 245, by, 'Done', () => this.scene.start('Title'), { width: 225, height: 76, size: 30, style: 'quiet' });
   }
 
   private pilotCard(slot: 0 | 1, p: Profile | null, y: number): void {
@@ -96,9 +96,9 @@ export class ParentsScene extends Phaser.Scene {
     const restore = () => this.scene.start('SaveCode', { slot });
 
     if (!p) {
-      addText(this, cx, y - 80, `Pilot ${slot + 1}: empty`, 30, '#7D7290');
-      addText(this, cx, y - 25, 'Bring a pilot back from a save code:', 22, '#E8DCCB');
-      new Button(this, cx, y + 55, 'Restore from code', restore, { width: 340, height: 72, size: 26, style: 'go' });
+      addText(this, cx, y - 80, `Pilot ${slot + 1}: empty`, 30, '#7F88AE');
+      addText(this, cx, y - 25, 'Bring a pilot back from a save code:', 22, '#F4ECD8');
+      new Button(this, cx, y + 55, 'Restore from code', restore, { width: 340, height: 72, size: 26, style: 'gold' });
       return;
     }
 
@@ -106,12 +106,12 @@ export class ParentsScene extends Phaser.Scene {
     const cleared = p.campaign.levelsDone.filter((id) => trail.includes(id)).length;
     const secrets = LEVELS.flatMap((l) => l.secrets ?? []).length;
     addText(this, cx, y + look.nameY, `Pilot ${slot + 1}: ${p.name} (${p.difficulty === 'ace' ? 'Ace' : 'Cadet'})`, 30, '#FFD277');
-    addText(this, cx, y + look.statsY, `${p.scrap.toLocaleString('en-US')} scrap · ${cleared} of ${trail.length} levels · ${p.campaign.secretsFound.length} of ${secrets} secrets`, 20, '#B9AECB');
+    addText(this, cx, y + look.statsY, `${p.scrap.toLocaleString('en-US')} scrap · ${cleared} of ${trail.length} levels · ${p.campaign.secretsFound.length} of ${secrets} secrets`, 20, '#B4BCDD');
     const code = makeSaveCode(p);
     const lines = codeLines(code);
     const threeLines = lines.split('\n').length > 2; // a late-game code with a big garage: smaller letters, so it fits
     const fourLines = lines.split('\n').length > 3; // the very longest (Star levels everywhere too): smaller still
-    if (!threeLines || (look.showLabel3 && !fourLines)) addText(this, cx, y + look.labelY, 'Save code', 18, '#7D7290');
+    if (!threeLines || (look.showLabel3 && !fourLines)) addText(this, cx, y + look.labelY, 'Save code', 18, '#7F88AE');
     const codeY = fourLines ? look.codeY4 : threeLines ? look.codeY3 : look.codeY;
     const fiveLines = lines.split('\n').length > 4; // everything there is, in the Workshop too
     addText(this, cx, y + codeY, lines, fiveLines ? 15 : fourLines ? 18 : threeLines ? 22 : 26, '#FFFFFF')

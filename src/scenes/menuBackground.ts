@@ -1,6 +1,7 @@
 /**
- * The background behind menu screens: a slowly scrolling ground (Rustfall's,
- * unless another one is asked for), darkened so the buttons stand out.
+ * The background behind menu screens: moonlit Rustfall from above, with lantern
+ * strings down the sides, scrolling slowly (or another world's ground, if one is
+ * asked for). It's darkened a little, so the buttons stand out.
  * Uses the designer's Hangar picture when `hangar` is true and it exists.
  * On a tall phone screen it fills the extra height above and below too.
  */
@@ -10,13 +11,18 @@ import { displaySize, hasRealArt, tex } from '../game/art';
 import { ScrollingLayer } from '../game/ScrollingLayer';
 import { fullScreenPicture } from '../ui/screenFill';
 
+/** The party yard at night: the designer's picture, or plain Rustfall if it's missing. */
+const NIGHT_YARD = hasRealArt('bg-menu-night') ? 'bg-menu-night' : 'bg-rustfall-far';
+/** How dark it gets behind the buttons: the night picture is already dark, a level's ground isn't. */
+const SHADE = { night: 0.3, ground: 0.55 };
+
 /** The big pictures drawMenuBackground() shows: load these in the screen's preload(). */
-export function menuBackgroundArt(hangar = false, groundKey = 'bg-rustfall-far'): string[] {
+export function menuBackgroundArt(hangar = false, groundKey = NIGHT_YARD): string[] {
   if (hangar) return hasRealArt('bg-hangar') ? ['bg-hangar'] : []; // otherwise the workshop is drawn by code
   return [groundKey];
 }
 
-export function drawMenuBackground(scene: Phaser.Scene, hangar = false, groundKey = 'bg-rustfall-far', shiftY = 0): void {
+export function drawMenuBackground(scene: Phaser.Scene, hangar = false, groundKey = NIGHT_YARD, shiftY = 0): void {
   if (hangar && hasRealArt('bg-hangar')) {
     fullScreenPicture(scene, 'bg-hangar', shiftY); // shiftY lines the workbench up under the ship on a phone
     return;
@@ -27,7 +33,7 @@ export function drawMenuBackground(scene: Phaser.Scene, hangar = false, groundKe
   }
   const { top, bottom } = currentMenuLayout(); // 0 to 1024 on an iPad, taller on a phone
   const ground = new ScrollingLayer(scene, tex(scene, groundKey), displaySize(groundKey)[0], top, bottom);
-  scene.add.rectangle(GAME_W / 2, (top + bottom) / 2, GAME_W, bottom - top, 0x140f1c, 0.55);
+  scene.add.rectangle(GAME_W / 2, (top + bottom) / 2, GAME_W, bottom - top, 0x0e1226, groundKey === 'bg-menu-night' ? SHADE.night : SHADE.ground);
   const scroll = (_t: number, delta: number) => ground.scroll((delta / 1000) * 20);
   scene.events.on(Phaser.Scenes.Events.UPDATE, scroll);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.UPDATE, scroll));
@@ -37,12 +43,12 @@ export function drawMenuBackground(scene: Phaser.Scene, hangar = false, groundKe
 function drawWorkshop(scene: Phaser.Scene): void {
   const g = scene.add.graphics();
   const { top, bottom } = currentMenuLayout(); // the whole screen, a phone's extra height too
-  g.fillStyle(0x251d31, 1).fillRect(0, top, GAME_W, bottom - top);
+  g.fillStyle(0x1a1f3d, 1).fillRect(0, top, GAME_W, bottom - top);
   // Pegboard wall: rows of little holes
-  g.fillStyle(0x1a1424, 1);
+  g.fillStyle(0x141a33, 1);
   for (let y = 120; y < 520; y += 28) for (let x = 14 + ((y / 28) % 2) * 14; x < GAME_W; x += 28) g.fillCircle(x, y, 3);
   // Hanging tools (simple silhouettes)
-  g.fillStyle(0x3a2f4a, 1);
+  g.fillStyle(0x2c365c, 1);
   g.fillRoundedRect(40, 150, 14, 120, 6).fillCircle(47, 150, 22);
   g.fillRoundedRect(GAME_W - 70, 170, 12, 110, 5).fillRect(GAME_W - 88, 160, 48, 20);
   g.fillRoundedRect(90, 200, 10, 90, 5).fillTriangle(80, 200, 110, 200, 95, 175);

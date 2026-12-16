@@ -55,18 +55,18 @@ export class EndlessScene extends Phaser.Scene {
     coverScreen(this, 0x0c0912, 0.5);
 
     addText(this, cx, pinTop(m, 70), 'Endless Run', 56, '#FFD277');
-    addText(this, cx, pinTop(m, 128), 'Fly through every world. It keeps getting harder!', 22, '#E8DCCB').setWordWrapWidth(680);
+    addText(this, cx, pinTop(m, 128), 'Fly through every world. It keeps getting harder!', 22, '#F4ECD8').setWordWrapWidth(680);
 
     // Your best
     const bestY = spread(m, online ? 280 : 300);
     box(this, cx, bestY, 680, 190);
-    addText(this, cx, bestY - 62, `${p.name}'s best`, 26, '#E8DCCB');
+    addText(this, cx, bestY - 62, `${p.name}'s best`, 26, '#F4ECD8');
     if (rec.runs === 0) {
       addText(this, cx, bestY + 8, 'No runs yet!', 44, '#FFD277');
     } else {
       addText(this, cx, bestY - 4, rec.best.toLocaleString('en-US'), 56, '#FFD277');
       const runs = `${rec.runs} run${rec.runs === 1 ? '' : 's'}`;
-      addText(this, cx, bestY + 56, `${distanceText(rec.bestMetres)} · ${rec.bestRobots} robots · ${runs}`, 20, '#B9AECB');
+      addText(this, cx, bestY + 56, `${distanceText(rec.bestMetres)} · ${rec.bestRobots} robots · ${runs}`, 20, '#B4BCDD');
     }
 
     if (online) this.callsignBox(spread(m, 530));
@@ -81,9 +81,9 @@ export class EndlessScene extends Phaser.Scene {
     if (!online) {
       box(this, cx, howY, 680, 230);
       addText(this, cx, howY - 80, 'How it works', 30);
-      lines.forEach((line, i) => addText(this, cx, howY - 25 + i * 48, line, 22, '#E8DCCB'));
+      lines.forEach((line, i) => addText(this, cx, howY - 25 + i * 48, line, 22, '#F4ECD8'));
     } else {
-      addText(this, cx, howY, lines.join('\n'), 20, '#B9AECB').setLineSpacing(6);
+      addText(this, cx, howY, lines.join('\n'), 20, '#B4BCDD').setLineSpacing(6);
     }
 
     // Buttons
@@ -107,14 +107,14 @@ export class EndlessScene extends Phaser.Scene {
     if (c.adj !== before.adj || c.noun !== before.noun) commit();
 
     box(this, cx, y, 680, 270);
-    addText(this, cx, y - 102, 'Your leaderboard name', 24, '#E8DCCB');
+    addText(this, cx, y - 102, 'Your leaderboard name', 24, '#F4ECD8');
     addText(this, cx, y - 52, callsignName(c), 46, '#8FF3FF');
 
     // Each word has its own arrows: < Turbo >   < Otter >
     const pickRow = y + 22;
     this.wordPicker(cx - 170, pickRow, ADJECTIVES[c.adj], (step) => this.choose({ adj: stepWord(c.adj, step, ADJECTIVES.length), noun: c.noun }));
     this.wordPicker(cx + 170, pickRow, NOUNS[c.noun], (step) => this.choose({ adj: c.adj, noun: stepWord(c.noun, step, NOUNS.length) }));
-    new Button(this, cx, y + 95, 'Re-roll', () => this.choose(rerollCallsign(c)), { width: 220, height: 64, size: 26, style: 'go' });
+    new Button(this, cx, y + 95, 'Re-roll', () => this.choose(rerollCallsign(c)), { width: 220, height: 64, size: 26, style: 'gold' });
   }
 
   /** One word with a < and > button either side. */

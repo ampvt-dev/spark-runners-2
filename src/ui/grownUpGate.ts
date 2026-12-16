@@ -54,7 +54,7 @@ export function askGrownUp(scene: Phaser.Scene, onPass: () => void, onCancel: ()
   keep(box(scene, cx, cy, 560, 800).setDepth(DEPTH));
   keep(addText(scene, cx, cy - 345, 'Grown-ups only', 40, '#FFD277').setDepth(DEPTH));
   const ask = keep(addText(scene, cx, cy - 285, `What is ${question.text}?`, 36).setDepth(DEPTH));
-  keep(box(scene, cx, cy - 205, 260, 80, 0x5a4e72, 0x1a1424).setDepth(DEPTH));
+  keep(box(scene, cx, cy - 205, 260, 80, 0x56608c, 0x141a33).setDepth(DEPTH));
   const answer = keep(addText(scene, cx, cy - 205, '', 44).setDepth(DEPTH));
   const note = keep(addText(scene, cx, cy - 140, '', 22, '#FF9F8F').setDepth(DEPTH));
 

@@ -83,7 +83,7 @@ interface Info {
   title: string;
   words: string;
   on?: boolean; // gold edge
-  button?: { label: string; style?: 'go' | 'quiet' | 'normal'; enabled?: boolean; twoTaps?: boolean; press: () => void };
+  button?: { label: string; style?: 'go' | 'gold' | 'quiet' | 'normal'; enabled?: boolean; twoTaps?: boolean; press: () => void };
   note?: string; // small and red, under the button
 }
 
@@ -150,7 +150,7 @@ export class Workshop {
     this.destroy();
     const { scene, profile: p } = this;
     const cx = GAME_W / 2;
-    this.keep(coverScreen(scene, 0x1a1424, 1).setInteractive().setDepth(COVER_DEPTH));
+    this.keep(coverScreen(scene, 0x141a33, 1).setInteractive().setDepth(COVER_DEPTH));
     this.keep(fitImage(addArt(scene, 60, this.y.title, 'icon-workshop'), 54).setDepth(UI));
     this.text(104, this.y.title, 'Workshop', 42, '#FFD277').setOrigin(0, 0.5);
     this.keep(addArt(scene, GAME_W - 210, this.y.title, 'hud-scrap').setDepth(UI));
@@ -162,7 +162,7 @@ export class Workshop {
     else if (this.tab === 'gizmos') this.gizmoTab();
     else if (this.tab === 'burst') this.burstTab();
     else this.buddyTab();
-    this.keep(new Button(scene, cx, this.y.done, 'Done', () => this.onDone(), { width: 300, height: 84, size: 34, depth: UI }).container);
+    this.keep(new Button(scene, cx, this.y.done, 'Done', () => this.onDone(), { width: 300, height: 84, size: 34, style: 'quiet', depth: UI }).container);
   }
 
   /** The ship you've built, its silly name, and what it's like: armor and speed on the left, power and energy on the right. */
@@ -187,8 +187,8 @@ export class Workshop {
         at += size + 12;
       }
     };
-    column(34, 0, [[shipName(p.loadout), 30, '#FFD277'], [`Armor ${hull.armor}`, 22, '#E8DCCB'], [`Speed ${hull.speed}`, 22, '#E8DCCB']]);
-    column(GAME_W - 34, 1, [['Ship Power', 20, '#E8DCCB'], [shipPowerOf(p.loadout).total.toLocaleString('en-US'), 34, '#FFD277'], [`Energy: ${word}`, 20, color]]);
+    column(34, 0, [[shipName(p.loadout), 30, '#FFD277'], [`Armor ${hull.armor}`, 22, '#F4ECD8'], [`Speed ${hull.speed}`, 22, '#F4ECD8']]);
+    column(GAME_W - 34, 1, [['Ship Power', 20, '#F4ECD8'], [shipPowerOf(p.loadout).total.toLocaleString('en-US'), 34, '#FFD277'], [`Energy: ${word}`, 20, color]]);
   }
 
   private tabButtons(): void {
@@ -251,7 +251,7 @@ export class Workshop {
         return {
           picture: fitImage(addArt(this.scene, 0, 0, ship.icon), 76),
           words: ship.id === own.id ? 'Its own' : ship.name,
-          color: on ? '#FFD277' : '#E8DCCB',
+          color: on ? '#FFD277' : '#F4ECD8',
           on,
           picked: false,
           tap: () => this.swap(piece, ship),
@@ -287,7 +287,7 @@ export class Workshop {
     else if (sockets.length >= SOCKETS) {
       info.button = { label: 'Plug it in', enabled: false, press: () => {} };
       info.note = 'Both sockets are full!';
-    } else info.button = { label: 'Plug it in', style: 'go', press: () => this.done(plugIn(p, this.gun, g.id).ok) };
+    } else info.button = { label: 'Plug it in', style: 'gold', press: () => this.done(plugIn(p, this.gun, g.id).ok) };
     // It's fine to plug in one that rests, but say so
     if (open && !weapon) info.words = `${g.blurb} (You have no Tail Gun yet.)`;
     else if (open && weapon && !gizmoFits(weapon, g.id)) info.words = `It just naps in this ${gunName}. Try it in another one!`;
@@ -320,14 +320,14 @@ export class Workshop {
     const b = this.burst;
     const on = l.burst === b.id;
     this.infoBox({ title: b.name, words: this.isOpen(b.unlock) ? b.blurb : lockedWords(b.unlock), on });
-    this.text(GAME_W / 2, this.y.switches, 'What should the SPARK button do?', 24, '#E8DCCB');
+    this.text(GAME_W / 2, this.y.switches, 'What should the SPARK button do?', 24, '#F4ECD8');
     this.tiles(
       BURSTS.map((burst): Tile => {
         const unlocked = this.isOpen(burst.unlock);
         return {
           picture: fitImage(addArt(this.scene, 0, 0, burst.icon), 64),
           words: unlocked ? (l.burst === burst.id ? 'Ready!' : burst.name) : 'Locked',
-          color: l.burst === burst.id ? '#FFD277' : unlocked ? '#E8DCCB' : '#B9AECB',
+          color: l.burst === burst.id ? '#FFD277' : unlocked ? '#F4ECD8' : '#B4BCDD',
           on: l.burst === burst.id,
           picked: burst === b,
           locked: !unlocked,
@@ -355,19 +355,19 @@ export class Workshop {
     else if (open) {
       info.button = here
         ? { label: 'Stay home', style: 'quiet', press: () => this.done(bringWingmate(p, null).ok, 'sfx-ui-sell') }
-        : { label: 'Come along!', style: 'go', press: () => this.done(bringWingmate(p, w).ok) };
+        : { label: 'Come along!', style: 'gold', press: () => this.done(bringWingmate(p, w).ok) };
     }
     this.infoBox(info);
     // How grown up they are: a row of stars, and how long till the next one
     if (open && ownsWingmate(p, w)) {
       const flights = flightsWith(p, w.id);
       const left = flightsToGrow(flights);
-      const words = this.text(GAME_W / 2 + 84, this.y.switches, left === null ? 'All grown up! So proud.' : `Clear ${left} more ${left === 1 ? 'level' : 'levels'} together to grow!`, 22, '#E8DCCB');
+      const words = this.text(GAME_W / 2 + 84, this.y.switches, left === null ? 'All grown up! So proud.' : `Clear ${left} more ${left === 1 ? 'level' : 'levels'} together to grow!`, 22, '#F4ECD8');
       const start = words.x - words.width / 2 - 26 - (TOP_LEVEL - 1) * 30;
       for (let i = 0; i < TOP_LEVEL; i++) {
-        this.keep(this.scene.add.star(start + i * 30, this.y.switches, 5, 6, 13, i < mateLevel(flights) ? PALETTE.supernovaGold : 0x3a2f4a).setStrokeStyle(3, PALETTE.outline).setDepth(UI));
+        this.keep(this.scene.add.star(start + i * 30, this.y.switches, 5, 6, 13, i < mateLevel(flights) ? PALETTE.supernovaGold : 0x2c365c).setStrokeStyle(3, PALETTE.outline).setDepth(UI));
       }
-    } else this.text(GAME_W / 2, this.y.switches, 'Buddies grow when you clear levels together!', 24, '#E8DCCB');
+    } else this.text(GAME_W / 2, this.y.switches, 'Buddies grow when you clear levels together!', 24, '#F4ECD8');
     this.tiles(
       WINGMATES.map((mate): Tile => {
         const unlocked = this.isOpen(mate.unlock);
@@ -392,12 +392,12 @@ export class Workshop {
   private infoBox(info: Info): void {
     const cx = GAME_W / 2;
     const y = this.y.info;
-    this.keep(box(this.scene, cx, y, INFO_W, INFO_H, info.on ? PALETTE.supernovaGold : PALETTE.heroEnamel).setDepth(UI));
+    this.keep(box(this.scene, cx, y, INFO_W, INFO_H, info.on ? PALETTE.supernovaGold : PALETTE.brass).setDepth(UI));
     const left = cx - INFO_W / 2 + 26;
     const room = info.button ? 420 : INFO_W - 52;
     const title = this.text(left, y - 34, info.title, 28).setOrigin(0, 0.5);
     if (title.width > room) title.setScale(room / title.width);
-    this.text(left, y + 16, info.words, 20, '#E8DCCB').setOrigin(0, 0.5).setAlign('left').setWordWrapWidth(room);
+    this.text(left, y + 16, info.words, 20, '#F4ECD8').setOrigin(0, 0.5).setAlign('left').setWordWrapWidth(room);
     if (!info.button) return;
     const { label, style = 'normal', enabled = true, twoTaps, press } = info.button;
     const bx = cx + INFO_W / 2 - 112;
@@ -411,7 +411,7 @@ export class Workshop {
   private forSale(info: Info, price: number, buy: () => boolean): void {
     const cost = shopPrice(price, this.priceMult);
     const short = cost - this.profile.scrap;
-    info.button = { label: `Buy ${cost}`, style: 'go', enabled: short <= 0, twoTaps: true, press: () => this.done(buy(), 'sfx-ui-buy', 'Ooh, shiny!') };
+    info.button = { label: `Buy ${cost}`, style: 'gold', enabled: short <= 0, twoTaps: true, press: () => this.done(buy(), 'sfx-ui-buy', 'Ooh, shiny!') };
     if (short > 0) info.note = `Need ${short} more`;
   }
 
@@ -427,7 +427,7 @@ export class Workshop {
 
   /** The words under a gizmo or a buddy: locked, its price, or what it's up to. */
   private tileWords(unlocked: boolean, owned: boolean, busy: string | null, price: number, idle = 'Yours'): { words: string; color: string } {
-    if (!unlocked) return { words: 'Locked', color: '#B9AECB' };
+    if (!unlocked) return { words: 'Locked', color: '#B4BCDD' };
     if (busy) return { words: busy, color: '#FFD277' };
     if (owned) return { words: idle, color: '#9BE27A' };
     const cost = shopPrice(price, this.priceMult);
@@ -449,7 +449,7 @@ export class Workshop {
 
   private tile(t: Tile, x: number, y: number, w: number, h: number): void {
     const { scene } = this;
-    const edge = t.on ? PALETTE.supernovaGold : t.picked ? 0xffffff : 0x5a4e72;
+    const edge = t.on ? PALETTE.supernovaGold : t.picked ? 0xffffff : 0x56608c;
     const tile = this.keep(scene.add.container(x, y, [box(scene, 0, 0, w, h, edge)]).setDepth(UI));
     t.picture.setPosition(0, -13);
     if (t.locked) t.picture.setTint(0x333333);

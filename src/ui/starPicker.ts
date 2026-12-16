@@ -46,7 +46,7 @@ export function starPicker(
       style: n === picked ? 'gold' : 'normal',
     }).setEnabled(!locked);
     if (n === 0) button.container.add(fitWord(scene, 'Normal', locked));
-    else button.container.add(starRow(scene, 0, -1, n, 13, locked ? 0x7d7290 : PALETTE.supernovaGold));
+    else button.container.add(starRow(scene, 0, -1, n, 13, locked ? 0x7f88ae : PALETTE.supernovaGold));
     buttons.push(button.container);
   }
   return buttons;
@@ -69,7 +69,7 @@ function starRow(scene: Phaser.Scene, x: number, y: number, count: number, size:
 
 /** A word that shrinks to fit inside a picker button (words grow on a phone). */
 function fitWord(scene: Phaser.Scene, word: string, locked: boolean): Phaser.GameObjects.Text {
-  const text = addText(scene, 0, -1, word, 20, locked ? '#7D7290' : '#FFFFFF');
+  const text = addText(scene, 0, -1, word, 20, locked ? '#7F88AE' : '#FFFFFF');
   const room = BUTTON_W - 14;
   if (text.width > room) text.setScale(room / text.width);
   return text;

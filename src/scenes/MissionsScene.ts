@@ -126,7 +126,7 @@ export class MissionsScene extends Phaser.Scene {
     const partnerLine = names.length > 0 ? `Playing with ${crewLine(names)}!` : 'Waiting for your co-pilot...';
     const supernova = isPlaying(this.profile);
     if (supernova && !together) addText(this, GAME_W / 2, pinTop(m, 112), 'SUPERNOVA: gold robots, extra waves, lots more scrap!', 22, '#FFE9A8');
-    else addText(this, GAME_W / 2, pinTop(m, 112), together ? partnerLine : world.blurb, 22, together ? '#9BE7FF' : '#E8DCCB');
+    else addText(this, GAME_W / 2, pinTop(m, 112), together ? partnerLine : world.blurb, 22, together ? '#9BE7FF' : '#F4ECD8');
     new Button(this, 100, pinTop(m, 60), '< Galaxy', () => this.scene.start('Galaxy'), { width: 170, height: 60, size: 22, style: 'quiet' });
     if (!supernova || together) {
       new Button(this, GAME_W - 100, pinTop(m, 60), together ? 'Co-op' : 'Together', () => this.scene.start('Coop'), { width: 170, height: 60, size: 22, style: together ? 'go' : 'normal' });
@@ -145,7 +145,7 @@ export class MissionsScene extends Phaser.Scene {
       const a = this.spots[from];
       const b = this.spots[to];
       const done = progress.levelsDone.includes(world.levels[from]);
-      g.fillStyle(done ? PALETTE.supernovaGold : 0x5a4e72, 1);
+      g.fillStyle(done ? PALETTE.supernovaGold : 0x56608c, 1);
       const steps = 12;
       for (let s = 1; s < steps; s++) g.fillCircle(a.x + ((b.x - a.x) * s) / steps, a.y + ((b.y - a.y) * s) / steps, 5);
     }
@@ -182,17 +182,18 @@ export class MissionsScene extends Phaser.Scene {
 
     const ring = this.add.circle(x, y, r + 12, 0x000000, 0).setStrokeStyle(6, 0xffffff).setVisible(false);
     this.rings.set(id, ring);
-    const color = done ? PALETTE.supernovaGold : open ? PALETTE.heroEnamel : 0x4a4058;
-    const disc = this.nodeDisc(x, y, r, level.boss ? 'map-node-boss' : 'map-node-level', color, open);
+    const color = done ? PALETTE.supernovaGold : open ? PALETTE.heroEnamel : 0x3f4768;
+    const disc = this.nodeDisc(x, y, r, level.boss ? 'map-node-boss' : done ? 'map-node-level-lit' : 'map-node-level', color, open);
     if (open && !done) this.tweens.add({ targets: disc, scale: disc.scale * 1.08, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
 
     // What's on the node: a number, a star, a lock, or a boss face
-    const mark = !open ? 'LOCK' : level.boss ? '!' : `${index + 1}`;
-    addText(this, x, y - 2, mark, !open ? 22 : level.boss ? 64 : 48, open ? '#FFFFFF' : '#7D7290');
+    const eye = hasRealArt('map-node-boss'); // the designer's boss stop already has a robot eye on it
+    const mark = !open ? 'LOCK' : level.boss ? (eye ? '' : '!') : `${index + 1}`;
+    addText(this, x, y - 2, mark, !open ? 22 : level.boss ? 64 : 48, open ? '#FFFFFF' : '#7F88AE');
     if (done) this.add.star(x + r * 0.7, y - r * 0.7, 5, 10, 24, 0xfff3b0).setStrokeStyle(4, PALETTE.outline);
     starMarks(this, x, y + r - 2, starsCleared(progress, id)); // a gold star for each Star level cleared
     if (open && starHolder(level) !== 'nobody') this.lostStar(x - r * 0.78, y - r * 0.78, starsHome(progress).includes(id));
-    addText(this, x, y + r + 26, level.name, 22, open ? '#FFFFFF' : '#7D7290');
+    addText(this, x, y + r + 26, level.name, 22, open ? '#FFFFFF' : '#7F88AE');
 
     disc.setInteractive({ useHandCursor: true }).on('pointerup', () => {
       if (!open) {
@@ -207,20 +208,19 @@ export class MissionsScene extends Phaser.Scene {
   /** This level's Lost Star: glowing if you've brought it home, a dark little shape if it's still in a jar. */
   private lostStar(x: number, y: number, home: boolean): void {
     const star = fitImage(addArt(this, x, y, 'pickup-lost-star'), 46);
-    if (!home) star.setTintFill(0x2c2440).setAlpha(0.85);
+    if (!home) star.setTintFill(0x20284a).setAlpha(0.85);
   }
 
   /**
-   * The round stop under a level's number: the designer's node picture if it has
-   * arrived, else a code-drawn disc. The white level node takes the state's color
-   * (gold done, amber open, grey locked); the boss and secret nodes keep their own
-   * colors and just go dark while locked.
+   * The lantern under a level's number: the designer's picture if it has arrived,
+   * else a code-drawn disc. A level you've cleared is LIT. One you can play now has
+   * a warm glow behind its dark glass, and a locked one just goes dark.
    */
   private nodeDisc(x: number, y: number, r: number, art: string, color: number, open: boolean): Phaser.GameObjects.Image | Phaser.GameObjects.Arc {
     if (hasRealArt(art)) {
       const img = addArt(this, x, y, art);
-      if (art === 'map-node-level') img.setTint(color);
-      else if (!open) img.setTint(0x6b6080);
+      if (!open) img.setTint(0x66709c);
+      else if (art === 'map-node-level') img.setTint(0xffe0b0);
       return img;
     }
     this.add.circle(x, y, r + 4, PALETTE.outline);
@@ -241,7 +241,7 @@ export class MissionsScene extends Phaser.Scene {
     if (!found && !progress.levelsDone.includes(source.level.id)) return; // not even a whisper yet
 
     // A dotted path from the level the secret hides in (if it's on this map)
-    trail.fillStyle(found ? PALETTE.supernovaGold : 0x5a4e72, 1);
+    trail.fillStyle(found ? PALETTE.supernovaGold : 0x56608c, 1);
     if (from) for (let s = 2; s < 10; s += 2) trail.fillCircle(from.x + ((spot.x - from.x) * s) / 10, from.y + ((spot.y - from.y) * s) / 10, 4);
 
     const { x, y } = spot;
@@ -249,12 +249,12 @@ export class MissionsScene extends Phaser.Scene {
     const ring = this.add.circle(x, y, r + 12, 0x000000, 0).setStrokeStyle(6, 0xffffff).setVisible(false);
     this.rings.set(id, ring);
     const done = progress.levelsDone.includes(id);
-    const disc = this.nodeDisc(x, y, r, 'map-node-secret', found ? 0x9b6bff : 0x3a2f52, found);
+    const disc = this.nodeDisc(x, y, r, 'map-node-secret', found ? 0x9b6bff : 0x33406e, found);
     if (found && !done) this.tweens.add({ targets: disc, scale: disc.scale * 1.08, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    addText(this, x, y - 2, found ? '?' : '???', found ? 44 : 24, found ? '#FFFFFF' : '#9D90B0');
+    addText(this, x, y - 2, found ? '?' : '???', found ? 44 : 24, found ? '#FFFFFF' : '#98A1C8');
     if (done) this.add.star(x + r * 0.7, y - r * 0.7, 5, 10, 24, 0xfff3b0).setStrokeStyle(4, PALETTE.outline);
     starMarks(this, x, y + r - 2, starsCleared(progress, id));
-    addText(this, x, y + r + 24, found ? getLevel(id).name : 'Secret?', 22, found ? '#D8C4FF' : '#7D7290');
+    addText(this, x, y + r + 24, found ? getLevel(id).name : 'Secret?', 22, found ? '#D8C4FF' : '#7F88AE');
     disc.setInteractive({ useHandCursor: true }).on('pointerup', () => {
       playSound(this, 'sfx-ui-tap');
       this.select(id);
@@ -279,17 +279,17 @@ export class MissionsScene extends Phaser.Scene {
     const progress = progressOf(this.profile);
     const done = progress.levelsDone.includes(id);
     const dy = pinBottom(this.m, 900) - 900; // the panel sits at the bottom of the screen (0 on an iPad)
-    keep(box(this, cx, dy + 900, 720, 220, isPlaying(this.profile) ? PALETTE.supernovaGold : PALETTE.heroEnamel));
+    keep(box(this, cx, dy + 900, 720, 220, isPlaying(this.profile) ? PALETTE.supernovaGold : PALETTE.brass));
 
     // A secret level you haven't found yet: just a hint
     if (isSecretLevel(id, this.worlds) && !isLevelOpen(progress, this.worlds, id)) {
       const hint = secretSource(id, LEVELS)?.secret.hint;
       keep(addText(this, cx, dy + 840, 'A secret level!', 34, '#D8C4FF'));
-      if (hint) keep(addText(this, cx, dy + 915, `Hint: ${this.profile.difficulty === 'ace' ? hint.ace : hint.cadet}`, 24, '#E8DCCB').setWordWrapWidth(640));
+      if (hint) keep(addText(this, cx, dy + 915, `Hint: ${this.profile.difficulty === 'ace' ? hint.ace : hint.cadet}`, 24, '#F4ECD8').setWordWrapWidth(640));
       return;
     }
     keep(addText(this, cx, dy + 822, level.name + (level.boss ? '  (Boss!)' : ''), 34, level.boss ? '#FF9F8F' : '#FFD277'));
-    keep(addText(this, cx, dy + 868, `"${level.intro}"`, 22, '#E8DCCB').setWordWrapWidth(660));
+    keep(addText(this, cx, dy + 868, `"${level.intro}"`, 22, '#F4ECD8').setWordWrapWidth(660));
 
     // Watch this level's story again
     const seen = [level.story?.before, level.story?.after].filter((s): s is string => !!s && this.profile.storySeen.includes(s));

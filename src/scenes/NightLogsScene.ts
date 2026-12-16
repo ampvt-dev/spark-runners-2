@@ -63,8 +63,8 @@ export class NightLogsScene extends Phaser.Scene {
     const cx = GAME_W / 2;
     const m = currentMenuLayout();
     const look = isSmallScreen() ? LOOKS.phone : LOOKS.ipad;
-    addText(this, cx, pinTop(m, 70), 'Dot\'s Night-Light Logs', 46, '#FF8FD8');
-    addText(this, cx, pinTop(m, 124), `${found} of ${NIGHT_LOGS.length} found. Catch the pages that float by!`, 22, '#E8DCCB');
+    addText(this, cx, pinTop(m, 70), 'Dot\'s Night-Light Logs', 46, '#E3D2FF');
+    addText(this, cx, pinTop(m, 124), `${found} of ${NIGHT_LOGS.length} found. Catch the pages that float by!`, 22, '#F4ECD8');
 
     const pages = Math.max(1, Math.ceil(NIGHT_LOGS.length / PER_PAGE));
     const onPage = NIGHT_LOGS.slice(this.page * PER_PAGE, (this.page + 1) * PER_PAGE);
@@ -77,7 +77,7 @@ export class NightLogsScene extends Phaser.Scene {
 
     if (pages > 1) {
       const pageY = pinBottom(m, 900);
-      addText(this, cx, pageY, `Page ${this.page + 1} of ${pages}`, 22, '#B9AECB');
+      addText(this, cx, pageY, `Page ${this.page + 1} of ${pages}`, 22, '#B4BCDD');
       new Button(this, cx - 200, pageY, '<', () => this.turn(-1), { width: 90, height: 64, size: 30 }).setEnabled(this.page > 0);
       new Button(this, cx + 200, pageY, '>', () => this.turn(1), { width: 90, height: 64, size: 30 }).setEnabled(this.page < pages - 1);
     }
@@ -90,15 +90,15 @@ export class NightLogsScene extends Phaser.Scene {
     const look = isSmallScreen() ? LOOKS.phone : LOOKS.ipad;
     box(this, x, y, CARD_W, look.h);
     this.add.image(x - CARD_W / 2 + 44, y, tex(this, 'icon-night-log')).setDisplaySize(56, 56).setAlpha(have ? 1 : 0.3);
-    addText(this, x + 30, y + look.labelY, `Page ${n}`, 18, '#B9AECB');
+    addText(this, x + 30, y + look.labelY, `Page ${n}`, 18, '#B4BCDD');
     if (have) {
       addText(this, x + 30, y + look.titleY, chip.scene.title, 22, '#FFD277').setWordWrapWidth(CARD_W - 110);
-      new Button(this, x + 30, y + look.bottomY, 'Read', () => replayStory(this, [chip.id], 'NightLogs'), { width: 150, height: 44, size: 20, style: 'go' });
+      new Button(this, x + 30, y + look.bottomY, 'Read', () => replayStory(this, [chip.id], 'NightLogs'), { width: 150, height: 44, size: 20, style: 'gold' });
     } else {
-      addText(this, x + 30, y + look.titleY, '???', 30, '#7D7290');
+      addText(this, x + 30, y + look.titleY, '???', 30, '#7F88AE');
       const p = activeProfile();
       const open = isLevelOpen(p.campaign, WORLDS, chip.levelId) || (p.supernova.unlocked && isLevelOpen(p.supernova, WORLDS, chip.levelId));
-      addText(this, x + 30, y + look.bottomY, open ? `Hidden in ${getLevel(chip.levelId).name}` : 'Keep exploring!', 18, '#9D90B0').setWordWrapWidth(CARD_W - 110);
+      addText(this, x + 30, y + look.bottomY, open ? `Hidden in ${getLevel(chip.levelId).name}` : 'Keep exploring!', 18, '#98A1C8').setWordWrapWidth(CARD_W - 110);
     }
   }
 

@@ -20,6 +20,11 @@ export const PALETTE = {
   enemyShotRim: 0xff428d,
   rustfallLane: 0x794638, // the dark clay in the middle of Rustfall levels
   supernovaGold: 0xffd277, // Supernova Mode's star-gold theme
+  // The night menus (Spark Runners 2's makeover: design/sequel/art-brief-02-makeover.md)
+  night: 0x1a1f3d, // the night sky, behind everything
+  brass: 0xb8862f, // the rim round every window and card
+  lanternGold: 0xffd27a, // anything lit
+  glowBug: 0x8fe36b, // the green "go" button
 } as const;
 
 /** One accent color per world, for scenery edges, briefing art and map nodes. Add each new world's color here. */

@@ -62,7 +62,7 @@ export class StationScene extends Phaser.Scene {
   }
 
   preload(): void {
-    loadBigArt(this, hasRealArt('bg-galaxy-map') ? ['bg-galaxy-map'] : menuBackgroundArt());
+    loadBigArt(this, [...(hasRealArt('bg-galaxy-map') ? ['bg-galaxy-map'] : menuBackgroundArt()), ...STATION_ROOMS.map((room) => `station-${room.id}`)]);
   }
 
   create(): void {
@@ -96,7 +96,7 @@ export class StationScene extends Phaser.Scene {
     const next = nextRoom(stars);
     const more = next ? next.stars - stars : 0;
     const words = next ? `Next to light up: ${next.does === 'bedroom' ? '???' : next.name}. ${more} more ${more === 1 ? 'star' : 'stars'}!` : 'The whole Station is glowing!';
-    addText(this, cx, this.rowY(4) + ROOM.h / 2 + 37, words, 24, '#E8DCCB');
+    addText(this, cx, this.rowY(4) + ROOM.h / 2 + 37, words, 24, '#F4ECD8');
   }
 
   // --- The house -------------------------------------------------------------------------
@@ -259,9 +259,9 @@ export class StationScene extends Phaser.Scene {
       this.panel.push(obj);
       return obj;
     };
-    keep(coverScreen(this, 0x1a1424, 0.96).setInteractive());
+    keep(coverScreen(this, 0x141a33, 0.96).setInteractive());
     keep(addText(this, GAME_W / 2, pinTop(this.m, 90), title, 46, '#FFD277'));
-    keep(new Button(this, GAME_W / 2, pinBottom(this.m, 950), 'Done', () => this.closePanel(), { width: 300, height: 84, size: 34 }).container);
+    keep(new Button(this, GAME_W / 2, pinBottom(this.m, 950), 'Done', () => this.closePanel(), { width: 300, height: 84, size: 34, style: 'quiet' }).container);
     return keep;
   }
 
@@ -285,9 +285,9 @@ export class StationScene extends Phaser.Scene {
     trophies(this.profile, WORLDS, LEVELS, NIGHT_LOGS.map((l) => l.id), secrets).forEach((t, i) => {
       const y = spread(this.m, 230 + i * 120);
       const all = t.got >= t.of;
-      keep(box(this, GAME_W / 2, y, 560, 100, all ? PALETTE.supernovaGold : 0x5a4e72));
+      keep(box(this, GAME_W / 2, y, 560, 100, all ? PALETTE.supernovaGold : 0x56608c));
       keep(addText(this, GAME_W / 2 - 250, y - 16, t.name, 28).setOrigin(0, 0.5));
-      keep(addText(this, GAME_W / 2 + 250, y - 16, all ? 'ALL of them!' : `${t.got} of ${t.of}`, 26, all ? '#FFD277' : '#E8DCCB').setOrigin(1, 0.5));
+      keep(addText(this, GAME_W / 2 + 250, y - 16, all ? 'ALL of them!' : `${t.got} of ${t.of}`, 26, all ? '#FFD277' : '#F4ECD8').setOrigin(1, 0.5));
       const bar = keep(this.add.graphics());
       bar.fillStyle(PALETTE.outline, 1).fillRoundedRect(GAME_W / 2 - 252, y + 14, 504, 20, 10);
       if (t.got > 0) bar.fillStyle(PALETTE.supernovaGold, 1).fillRoundedRect(GAME_W / 2 - 248, y + 18, Math.max(14, 496 * (t.got / t.of)), 12, 6);

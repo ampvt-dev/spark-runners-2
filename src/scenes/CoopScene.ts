@@ -174,20 +174,20 @@ export class CoopScene extends Phaser.Scene {
   private drawMenu(): void {
     const cx = GAME_W / 2;
     const m = currentMenuLayout();
-    addText(this, cx, pinTop(m, 130), 'Fly a mission with up to 3 co-pilots on other iPads.', 22, '#E8DCCB');
+    addText(this, cx, pinTop(m, 130), 'Fly a mission with up to 3 co-pilots on other iPads.', 22, '#F4ECD8');
     if (this.note) addText(this, cx, spread(m, 200), this.note, 24, '#FF9F8F').setWordWrapWidth(660);
-    new Button(this, cx, spread(m, 330), this.busy ? 'Starting...' : 'Host a game', () => this.host(), { width: 440, height: 100, size: 36, style: 'go' }).setEnabled(!this.busy);
-    addText(this, cx, spread(m, 410), 'You get a code to tell your co-pilots.', 22, '#B9AECB');
+    new Button(this, cx, spread(m, 330), this.busy ? 'Starting...' : 'Host a game', () => this.host(), { width: 440, height: 100, size: 36, style: 'gold' }).setEnabled(!this.busy);
+    addText(this, cx, spread(m, 410), 'You get a code to tell your co-pilots.', 22, '#B4BCDD');
     new Button(this, cx, spread(m, 540), 'Join a game', () => this.openJoin(), { width: 440, height: 100, size: 36 });
-    addText(this, cx, spread(m, 620), 'Your co-pilot hosts and tells you the code.', 22, '#B9AECB');
-    addText(this, cx, spread(m, 760), 'Every iPad needs the internet.\nOnly someone with your code can join.', 22, '#7D7290');
+    addText(this, cx, spread(m, 620), 'Your co-pilot hosts and tells you the code.', 22, '#B4BCDD');
+    addText(this, cx, spread(m, 760), 'Every iPad needs the internet.\nOnly someone with your code can join.', 22, '#7F88AE');
     new Button(this, cx, pinBottom(m, 930), 'Back', () => this.scene.start('Missions'), { width: 280, height: 80, size: 28, style: 'quiet' });
   }
 
   private drawJoining(): void {
     const cx = GAME_W / 2;
     const m = currentMenuLayout();
-    addText(this, cx, pinTop(m, 130), "Type your co-pilot's code.", 24, '#E8DCCB');
+    addText(this, cx, pinTop(m, 130), "Type your co-pilot's code.", 24, '#F4ECD8');
     const codeY = spread(m, 230);
     box(this, cx, codeY, 360, 110);
     const shown = this.code.padEnd(4, '·').split('').join(' ');
@@ -223,14 +223,14 @@ export class CoopScene extends Phaser.Scene {
     const others = coop.others;
     const dy = spread(m, 210) - 210; // the code box spreads down on a phone (0 on an iPad)
     if (coop.isHost) {
-      addText(this, cx, dy + 140, 'Your code', 24, '#B9AECB');
+      addText(this, cx, dy + 140, 'Your code', 24, '#B4BCDD');
       box(this, cx, dy + 210, 360, 100);
       addText(this, cx, dy + 210, coop.code.split('').join(' '), 62, '#FFFFFF');
       const room = MAX_PILOTS - 1 - others.length;
       const line = others.length === 0 ? 'Tell up to 3 co-pilots this code.' : room > 0 ? `${others.length + 1} pilots here. Room for ${room} more!` : 'Full crew: 4 pilots!';
-      addText(this, cx, dy + 290, line, 26, others.length > 0 ? '#9BE27A' : '#E8DCCB');
+      addText(this, cx, dy + 290, line, 26, others.length > 0 ? '#9BE27A' : '#F4ECD8');
     } else {
-      addText(this, cx, dy + 150, `Game ${coop.code.split('').join(' ')}`, 26, '#B9AECB');
+      addText(this, cx, dy + 150, `Game ${coop.code.split('').join(' ')}`, 26, '#B4BCDD');
     }
 
     // A card for each seat: the host top-left, then the guests
@@ -249,11 +249,11 @@ export class CoopScene extends Phaser.Scene {
 
     if (coop.isHost) {
       const someone = others.some((p) => p.card && !p.clash);
-      new Button(this, cx, spread(m, 800), 'Pick a mission', () => this.scene.start('Missions'), { width: 440, height: 96, size: 34, style: 'go' }).setEnabled(someone);
+      new Button(this, cx, spread(m, 800), 'Pick a mission', () => this.scene.start('Missions'), { width: 440, height: 96, size: 34, style: 'gold' }).setEnabled(someone);
     } else {
       const host = coop.card(HOST_SEAT);
       const picking = coop.hostPicking ? `Looking at: ${getLevel(coop.hostPicking).name}` : '';
-      addText(this, cx, spread(m, 760), host ? `Waiting for ${host.name} to pick a mission...` : '', 26, '#E8DCCB').setWordWrapWidth(680);
+      addText(this, cx, spread(m, 760), host ? `Waiting for ${host.name} to pick a mission...` : '', 26, '#F4ECD8').setWordWrapWidth(680);
       if (picking) addText(this, cx, spread(m, 760) + 44, picking, 22, '#FFD277');
       new Button(this, cx, spread(m, 860), 'Hangar', () => this.scene.start('Hangar'), { width: 280, height: 70, size: 26 });
     }
@@ -263,23 +263,23 @@ export class CoopScene extends Phaser.Scene {
   /** What our own card says under our name. */
   private myState(): { text: string; color: string } {
     if (coop.isHost) return { text: 'Picks missions', color: '#FFD277' };
-    return timeIsUpNow() ? { text: 'All done today', color: '#7D7290' } : { text: 'Ready!', color: '#9BE27A' };
+    return timeIsUpNow() ? { text: 'All done today', color: '#7F88AE' } : { text: 'Ready!', color: '#9BE27A' };
   }
 
   /** What another pilot's card says under their name. */
   private stateOf(seat: number, ready: boolean, clash: boolean): { text: string; color: string } {
     if (clash) return { text: 'Needs an update', color: '#FF9F8F' };
     if (seat === HOST_SEAT) return { text: 'Picks missions', color: '#FFD277' };
-    return ready ? { text: 'Ready!', color: '#9BE27A' } : { text: 'Not ready yet', color: '#B9AECB' };
+    return ready ? { text: 'Ready!', color: '#9BE27A' } : { text: 'Not ready yet', color: '#B4BCDD' };
   }
 
   /** A pilot's picture, name, difficulty, ship, and ready or not. Their name is in their seat color (like the tag under their ship in a level). */
   private pilotCard(x: number, y: number, seat: number, pilot: PilotCard, who: string, state: { text: string; color: string }): void {
     box(this, x, y, 340, 180);
     fitImage(addArt(this, x - 118, y - 36, avatarPortrait(pilot.avatar)), 76);
-    addText(this, x - 68, y - 62, who, 20, '#B9AECB').setOrigin(0, 0.5);
+    addText(this, x - 68, y - 62, who, 20, '#B4BCDD').setOrigin(0, 0.5);
     addText(this, x - 68, y - 30, pilot.name, 28, seatColor(seat)).setOrigin(0, 0.5);
-    addText(this, x - 68, y + 2, pilot.difficulty === 'ace' ? 'Ace' : 'Cadet', 20, '#E8DCCB').setOrigin(0, 0.5);
+    addText(this, x - 68, y + 2, pilot.difficulty === 'ace' ? 'Ace' : 'Cadet', 20, '#F4ECD8').setOrigin(0, 0.5);
     addText(this, x - 150, y + 58, state.text, 22, state.color).setOrigin(0, 0.5);
     const parts = shipPartsFor(pilot.loadout, pilot.look, DIFFICULTY[pilot.difficulty].bonusShield);
     new ShipModel(this, x + 112, y + 42, parts, { depth: 10, scale: 0.6 });
@@ -288,7 +288,7 @@ export class CoopScene extends Phaser.Scene {
   /** A seat nobody is in (yet). */
   private emptySeat(x: number, y: number, text: string): void {
     box(this, x, y, 340, 180);
-    addText(this, x, y, text, 24, '#7D7290');
+    addText(this, x, y, text, 24, '#7F88AE');
   }
 
   // --- Actions -------------------------------------------------------------------

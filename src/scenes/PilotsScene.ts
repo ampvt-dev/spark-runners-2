@@ -46,7 +46,7 @@ export class PilotsScene extends Phaser.Scene {
       else this.emptyCard(slot, y);
     });
 
-    addText(this, GAME_W / 2, pinBottom(m, 960), 'Each pilot has their own ship and scrap.', 22, '#B9AECB');
+    addText(this, GAME_W / 2, pinBottom(m, 960), 'Each pilot has their own ship and scrap.', 22, '#B4BCDD');
   }
 
   private pilotCard(slot: 0 | 1, y: number, p: Profile): void {
@@ -58,7 +58,7 @@ export class PilotsScene extends Phaser.Scene {
     const world = currentWorld(p.campaign, WORLDS); // the world they're up to
     const done = world.levels.filter((id) => p.campaign.levelsDone.includes(id)).length;
     const info = addText(this, -CARD_W / 2 + 222, 40, `Scrap: ${p.scrap.toLocaleString('en-US')}`, 26, '#FFD277').setOrigin(0, 0.5);
-    const levels = addText(this, -CARD_W / 2 + 222, 82, `${world.name}: ${done} / ${world.levels.length} levels`, 22, '#E8DCCB').setOrigin(0, 0.5);
+    const levels = addText(this, -CARD_W / 2 + 222, 82, `${world.name}: ${done} / ${world.levels.length} levels`, 22, '#F4ECD8').setOrigin(0, 0.5);
     card.add([face, name, chip, info, levels]);
 
     card.setSize(CARD_W, CARD_H).setInteractive(new Phaser.Geom.Rectangle(0, 0, CARD_W, CARD_H), Phaser.Geom.Rectangle.Contains);

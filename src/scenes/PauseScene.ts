@@ -43,7 +43,7 @@ export class PauseScene extends Phaser.Scene {
     if (data.partner || data.coop) {
       const waiting = !!data.partner;
       addText(this, cx, cy - 260, waiting ? `${data.partner} paused` : 'Paused', waiting ? 44 : 60);
-      addText(this, cx, cy - 190, waiting ? 'Waiting for your co-pilot...' : (data.others ?? 1) > 1 ? 'Your co-pilots are waiting too.' : 'Your co-pilot is waiting too.', 26, '#E8DCCB');
+      addText(this, cx, cy - 190, waiting ? 'Waiting for your co-pilot...' : (data.others ?? 1) > 1 ? 'Your co-pilots are waiting too.' : 'Your co-pilot is waiting too.', 26, '#F4ECD8');
       if (!waiting) textButton(this, cx, cy - 80, 'Resume', () => this.resumeLevel());
       textButton(this, cx, cy + 60, 'Leave mission', () => {
         level.leaveCoopMission(); // keeps your scrap; your co-pilots fly on
@@ -60,7 +60,7 @@ export class PauseScene extends Phaser.Scene {
     }
 
     addText(this, cx, cy - 260, 'Paused', 60);
-    addText(this, cx, cy - 190, 'Catching our breath. Good idea!', 26, '#E8DCCB');
+    addText(this, cx, cy - 190, 'Catching our breath. Good idea!', 26, '#F4ECD8');
 
     textButton(this, cx, cy - 80, 'Resume', () => this.resumeLevel());
     textButton(this, cx, cy + 40, 'Start over', () => {

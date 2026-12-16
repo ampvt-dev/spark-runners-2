@@ -54,15 +54,15 @@ export class EndlessResultsScene extends Phaser.Scene {
     coverScreen(this, 0x211a2b);
     panel(this, cx, 500, 660, 900);
     addText(this, cx, 110, 'Run over!', 60, '#FF9F8F');
-    addText(this, cx, 170, `"${Phaser.Utils.Array.GetRandom(CHEERS)}"`, 26, '#E8DCCB');
+    addText(this, cx, 170, `"${Phaser.Utils.Array.GetRandom(CHEERS)}"`, 26, '#F4ECD8');
 
-    addText(this, cx, 232, 'Score', 26, '#B9AECB');
+    addText(this, cx, 232, 'Score', 26, '#B4BCDD');
     const score = addText(this, cx, 290, report.score.toLocaleString('en-US'), 72, '#FFD277');
     if (banked.newBest) {
       const best = addText(this, cx, 356, 'NEW BEST!', 34, '#9BE27A');
       this.tweens.add({ targets: [best, score], scale: 1.08, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     } else {
-      addText(this, cx, 356, `Best: ${profile.endless.best.toLocaleString('en-US')}`, 26, '#B9AECB');
+      addText(this, cx, 356, `Best: ${profile.endless.best.toLocaleString('en-US')}`, 26, '#B4BCDD');
     }
 
     const scrapText = `+${banked.scrap.toLocaleString('en-US')}`;
@@ -78,7 +78,7 @@ export class EndlessResultsScene extends Phaser.Scene {
       addText(this, 130, y, label, 28).setOrigin(0, 0.5);
       addText(this, GAME_W - 130, y, value, 28, '#FFFFFF').setOrigin(1, 0.5);
     });
-    if (banked.capped) addText(this, cx, 616, `(You keep up to ${ENDLESS_SCRAP_CAP.toLocaleString('en-US')} scrap from one run.)`, 18, '#9D90B0');
+    if (banked.capped) addText(this, cx, 616, `(You keep up to ${ENDLESS_SCRAP_CAP.toLocaleString('en-US')} scrap from one run.)`, 18, '#98A1C8');
 
     if (leaderboardEnabled() && isSendableScore(report.score)) this.askToSend(report.score);
     if (banked.earned.length > 0) earnedNews(this, cx, 812, banked.earned);
@@ -112,7 +112,7 @@ export class EndlessResultsScene extends Phaser.Scene {
     this.sendArea.push(box(this, cx, 718, 600, 150));
     this.sendArea.push(addText(this, cx, 672, 'Send to the leaderboard?', 26));
     this.sendArea.push(addText(this, cx, 712, `as ${callsignName(c)}`, 28, '#8FF3FF'));
-    const send = new Button(this, cx - 120, 760, 'Send', () => this.send(score), { width: 200, height: 56, size: 26, style: 'go' });
+    const send = new Button(this, cx - 120, 760, 'Send', () => this.send(score), { width: 200, height: 56, size: 26, style: 'gold' });
     const no = new Button(this, cx + 120, 760, 'No thanks', () => this.clearSendArea(), { width: 200, height: 56, size: 24, style: 'quiet' });
     this.sendArea.push(send.container, no.container);
   }
@@ -120,7 +120,7 @@ export class EndlessResultsScene extends Phaser.Scene {
   private async send(score: number): Promise<void> {
     const cx = GAME_W / 2;
     this.clearSendArea();
-    const status = addText(this, cx, 718, 'Sending...', 26, '#E8DCCB').setWordWrapWidth(600);
+    const status = addText(this, cx, 718, 'Sending...', 26, '#F4ECD8').setWordWrapWidth(600);
     this.sendArea.push(status);
     const result = await sendScore(callsignOf(activeProfile().endless), score);
     if (!status.active) return; // the screen was left while sending

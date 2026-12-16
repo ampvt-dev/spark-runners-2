@@ -44,7 +44,7 @@ music.setVolume(getSave().settings.music);
 const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
-  backgroundColor: '#211A2B',
+  backgroundColor: '#1A1F3D',
   // Drawn at 2× for sharp Retina art (1× in Fast graphics); every scene's camera zooms to the
   // 768-unit-wide game. A phone's canvas is taller, to fill the screen (see src/config/display.ts).
   ...canvasSize(),

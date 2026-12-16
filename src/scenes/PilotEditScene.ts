@@ -78,7 +78,7 @@ export class PilotEditScene extends Phaser.Scene {
     this.keep(new Button(this, 90, pinTop(m, 60), '< Back', () => this.scene.start('Pilots'), { width: 140, height: 60, size: 22, style: 'quiet' }).container);
 
     // Six pictures to choose from
-    this.keep(addText(this, cx, spread(m, 150), 'Pick your picture', 26, '#E8DCCB'));
+    this.keep(addText(this, cx, spread(m, 150), 'Pick your picture', 26, '#F4ECD8'));
     AVATARS.forEach((avatar, i) => {
       const x = cx + (i - 2.5) * 116;
       const y = spread(m, 245);
@@ -94,7 +94,7 @@ export class PilotEditScene extends Phaser.Scene {
     });
 
     // The name, as it's typed
-    this.keep(addText(this, cx, spread(m, 345), 'Spell your name', 26, '#E8DCCB'));
+    this.keep(addText(this, cx, spread(m, 345), 'Spell your name', 26, '#F4ECD8'));
     this.keep(box(this, cx, spread(m, 410), 460, 84, PALETTE.canopy, 0x10302f));
     this.nameText = this.keep(addText(this, cx, spread(m, 410), '', 46));
     this.refreshName();
@@ -142,7 +142,7 @@ export class PilotEditScene extends Phaser.Scene {
   }
 
   private refreshName(): void {
-    this.nameText.setText(this.name || ' ').setColor(this.name ? '#FFFFFF' : '#7D7290');
+    this.nameText.setText(this.name || ' ').setColor(this.name ? '#FFFFFF' : '#7F88AE');
     if (!this.name) this.nameText.setText('...');
     this.nextButton?.setEnabled(this.name.length > 0);
   }
@@ -173,7 +173,7 @@ export class PilotEditScene extends Phaser.Scene {
     const choice = (y: number, id: DifficultyId, title: string, color: string, lines: string[]) => {
       const card = this.keep(this.add.container(cx, y, [box(this, 0, 0, 620, 280)]));
       card.add(addText(this, 0, -90, title, 52, color));
-      lines.forEach((line, i) => card.add(addText(this, 0, -20 + i * 40, line, 26, '#E8DCCB')));
+      lines.forEach((line, i) => card.add(addText(this, 0, -20 + i * 40, line, 26, '#F4ECD8')));
       card.setSize(620, 280).setInteractive(new Phaser.Geom.Rectangle(0, 0, 620, 280), Phaser.Geom.Rectangle.Contains);
       card.on('pointerdown', () => card.setScale(0.97));
       card.on('pointerout', () => card.setScale(1));
@@ -186,6 +186,6 @@ export class PilotEditScene extends Phaser.Scene {
     };
     choice(spread(m, 330), 'cadet', 'Cadet', '#9BE27A', ['Slower robot bullets.', 'Cheaper parts. Keep all your scrap.', 'Great for learning!']);
     choice(spread(m, 680), 'ace', 'Ace', '#FF9FBD', ['The real deal.', 'Robots are tougher. Parts cost more.', 'For brave pilots only!']);
-    this.keep(addText(this, cx, pinBottom(m, 920), 'You can only pick this once.', 22, '#B9AECB'));
+    this.keep(addText(this, cx, pinBottom(m, 920), 'You can only pick this once.', 22, '#B4BCDD'));
   }
 }

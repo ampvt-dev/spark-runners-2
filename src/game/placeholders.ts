@@ -329,6 +329,23 @@ const SPECIAL: Record<string, Drawer> = {
   ...BOOST_LOOKS, // the rare power-up pickups (src/game/boostLooks.ts)
 };
 
+/** A lit lantern button: the same plate as the designer's ui-button, with the light on. */
+function drawLitButton(glass: number, rim: number): Drawer {
+  return (g, w, h) => {
+    const plate = (inset: number, cut: number, color: number) => {
+      const corners = [[inset + cut, inset], [w - inset - cut, inset], [w - inset, inset + cut], [w - inset, h - inset - cut], [w - inset - cut, h - inset], [inset + cut, h - inset], [inset, h - inset - cut], [inset, inset + cut]];
+      g.fillStyle(color).fillPoints(corners.map(([x, y]) => v(x, y)), true);
+    };
+    plate(2, 18, INK);
+    plate(5, 17, rim);
+    plate(11, 16, INK);
+    plate(14, 15, glass);
+    g.fillStyle(lighten(glass, 14)).fillRect(34, 16, w - 68, 5);
+    g.fillStyle(darken(glass, 14)).fillRect(34, h - 20, w - 68, 4);
+    for (const x of [17, w - 17]) for (const y of [17, h - 17]) g.fillStyle(INK).fillCircle(x, y, 7).fillStyle(rim).fillCircle(x, y, 4);
+  };
+}
+
 /** Drawings shared by every key that starts with a prefix. */
 const SPECIAL_PREFIX: [string, Drawer][] = [
   ['hull-', drawHullLook],
@@ -347,6 +364,8 @@ const SPECIAL_PREFIX: [string, Drawer][] = [
   ['portrait-scrapjaw-', drawScrapjaw],
   ['bg-', drawGround],
   ['prop-', drawProp],
+  ['ui-button-lit', drawLitButton(PALETTE.lanternGold, PALETTE.brass)],
+  ['ui-button-go', drawLitButton(PALETTE.glowBug, PALETTE.brass)],
   ['ui-panel', drawPanel],
   ['ui-card', drawPanel],
   ['ui-button', drawPanel],

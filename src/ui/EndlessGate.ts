@@ -40,7 +40,7 @@ export function drawEndlessGate(scene: Phaser.Scene, m: MenuLayout, labels: Phas
 
   // The words beside the ring, made first so we know how much room they need
   const name = addText(scene, 0, 0, 'Endless', 30, '#FFFFFF').setOrigin(0, 0.5);
-  const sub = addText(scene, 0, 0, p.endless.runs === 0 ? 'New! Fly forever' : `Best: ${p.endless.best.toLocaleString('en-US')}`, 18, '#B9AECB').setOrigin(0, 0.5);
+  const sub = addText(scene, 0, 0, p.endless.runs === 0 ? 'New! Fly forever' : `Best: ${p.endless.best.toLocaleString('en-US')}`, 18, '#B4BCDD').setOrigin(0, 0.5);
   const ringW = (RING + 8) * 2;
   const w = ringW + 12 + Math.max(name.width, sub.width) + 8;
   const h = ringW;

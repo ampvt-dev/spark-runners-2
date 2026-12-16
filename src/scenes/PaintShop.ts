@@ -130,7 +130,7 @@ export class PaintShop {
     const cx = GAME_W / 2;
 
     // Cover the Hangar behind, and swallow taps
-    this.keep(coverScreen(scene, 0x1a1424, 1).setInteractive().setDepth(COVER_DEPTH));
+    this.keep(coverScreen(scene, 0x141a33, 1).setInteractive().setDepth(COVER_DEPTH));
     const titleY = this.y.title;
     this.keep(paintBlob(scene, 60, titleY, this.tryPaint.color, 24).setDepth(UI));
     this.keep(addText(scene, 104, titleY, 'Paint Shop', 42, '#FFD277').setOrigin(0, 0.5).setDepth(UI));
@@ -165,7 +165,7 @@ export class PaintShop {
       const col = i % grid.perRow;
       this.tile(choice, cx + (col - (inRow - 1) / 2) * grid.step, spread(currentMenuLayout(), ROW_Y + row * grid.rowStep), grid);
     });
-    this.keep(new Button(scene, cx, this.y.done, 'Done', () => this.onDone(), { width: 300, height: 84, size: 34, depth: UI }).container);
+    this.keep(new Button(scene, cx, this.y.done, 'Done', () => this.onDone(), { width: 300, height: 84, size: 34, style: 'quiet', depth: UI }).container);
     // Seen the Earned tab? Then its new ones aren't NEW any more (next time).
     if (this.tab === 'earned') this.markEarnedSeen();
   }
@@ -179,13 +179,13 @@ export class PaintShop {
     const worn = item ? isWorn(p.loadout, item) : wornDecal(p.loadout) === null;
     const INFO_Y = this.y.info; // (moved on a phone)
 
-    this.keep(box(scene, cx, INFO_Y, INFO_W, INFO_H, worn ? PALETTE.supernovaGold : PALETTE.heroEnamel).setDepth(UI));
+    this.keep(box(scene, cx, INFO_Y, INFO_W, INFO_H, worn ? PALETTE.supernovaGold : PALETTE.brass).setDepth(UI));
     const left = cx - INFO_W / 2 + 26;
     this.keep(addText(scene, left, INFO_Y - 30, item ? item.name : 'No sticker', 28).setOrigin(0, 0.5).setDepth(UI));
     const locked = item !== null && isEarnable(item) && !ownsCosmetic(p, item);
     const goal = locked && item.earn ? progressToward(p, item.earn) : null;
     const blurb = !item ? 'Plain and clean. Peel it off!' : goal && item.earn ? `${goalText(item.earn)}. So far: ${goal.have.toLocaleString('en-US')}!` : item.blurb;
-    this.keep(addText(scene, left, INFO_Y + 16, blurb, 19, '#E8DCCB').setOrigin(0, 0.5).setAlign('left').setWordWrapWidth(410).setDepth(UI));
+    this.keep(addText(scene, left, INFO_Y + 16, blurb, 19, '#F4ECD8').setOrigin(0, 0.5).setAlign('left').setWordWrapWidth(410).setDepth(UI));
 
     // The button on the right
     const bx = cx + INFO_W / 2 - 105;
@@ -206,7 +206,7 @@ export class PaintShop {
     }
     const cost = cosmeticPrice(item, this.priceMult);
     const label = `Buy ${cost}`;
-    const buy: Button = new Button(scene, bx, INFO_Y, label, () => this.confirmThen(buy, label, () => this.buy(item)), { ...opts, style: 'go' });
+    const buy: Button = new Button(scene, bx, INFO_Y, label, () => this.confirmThen(buy, label, () => this.buy(item)), { ...opts, style: 'gold' });
     buy.setEnabled(canAffordCosmetic(p, item, this.priceMult));
     this.keep(buy.container);
     if (!buy.enabled) this.keep(addText(scene, bx, INFO_Y + 48, `Need ${cost - p.scrap} more`, 18, '#FF9F8F').setDepth(UI));
@@ -237,7 +237,7 @@ export class PaintShop {
     const k = grid.w / TILE_W; // how much smaller
     const locked = item !== null && isEarnable(item) && !ownsCosmetic(p, item);
     // Gold edge = wearing it, white edge = trying it on
-    const edge = worn ? PALETTE.supernovaGold : choice === this.picked ? 0xffffff : 0x5a4e72;
+    const edge = worn ? PALETTE.supernovaGold : choice === this.picked ? 0xffffff : 0x56608c;
     const tile = this.keep(scene.add.container(x, y, [box(scene, 0, 0, grid.w, grid.h, edge)]).setDepth(UI));
     const TILE_W_NOW = grid.w;
     const TILE_H_NOW = grid.h;
@@ -259,10 +259,10 @@ export class PaintShop {
       if (text.width > TILE_W_NOW - 10) text.setScale((TILE_W_NOW - 10) / text.width);
       tile.add(text);
     };
-    if (!item) label('None', '#B9AECB');
+    if (!item) label('None', '#B4BCDD');
     else if (locked && item.earn) {
       const goal = progressToward(p, item.earn);
-      label(`${shortNumber(goal.have)}/${shortNumber(goal.need)}`, '#B9AECB');
+      label(`${shortNumber(goal.have)}/${shortNumber(goal.need)}`, '#B4BCDD');
     } else if (worn) label('Wearing', '#FFD277');
     else if (ownsCosmetic(p, item)) label('Yours', '#9BE27A');
     else {
@@ -387,7 +387,7 @@ export function paintBlob(scene: Phaser.Scene, x: number, y: number, color: numb
 function noStickerIcon(scene: Phaser.Scene, x: number, y: number): Phaser.GameObjects.Graphics {
   const g = scene.add.graphics({ x, y });
   const r = 30;
-  g.lineStyle(5, 0x7d7290, 1).strokeCircle(0, 0, r);
+  g.lineStyle(5, 0x7f88ae, 1).strokeCircle(0, 0, r);
   g.lineBetween(-r * 0.7, r * 0.7, r * 0.7, -r * 0.7);
   return g;
 }

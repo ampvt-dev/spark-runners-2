@@ -34,7 +34,7 @@ export class DownedScene extends Phaser.Scene {
     coverScreen(this, 0x000000, 0.6).setInteractive(); // (all of a phone's screen too)
     panel(this, cx, cy, 560, 580);
     addText(this, cx, cy - 210, 'Ship down!', 60, '#E46A53');
-    addText(this, cx, cy - 140, Phaser.Utils.Array.GetRandom(JOKES), 26, '#E8DCCB');
+    addText(this, cx, cy - 140, Phaser.Utils.Array.GetRandom(JOKES), 26, '#F4ECD8');
 
     const scrapLine =
       data.lost > 0 ? `You kept ${data.carry.collected} scrap (lost ${data.lost})` : `You kept all ${data.carry.collected} scrap`;

@@ -34,7 +34,7 @@ export class EndlessHud {
     const x = 16 + layout.insetLeft;
     this.maxW = GAME_W / 2 - KEEP_CLEAR - x;
     this.scoreText = addText(scene, x, layout.stripY + 4, 'SCORE 0', 24, '#FFD277').setOrigin(0, 0.5).setDepth(101);
-    this.distanceLine = addText(scene, x, layout.stripY + 34, '', 17, '#E8DCCB').setOrigin(0, 0.5).setDepth(101);
+    this.distanceLine = addText(scene, x, layout.stripY + 34, '', 17, '#F4ECD8').setOrigin(0, 0.5).setDepth(101);
   }
 
   /** Call every frame; it only redraws the words when they change. */

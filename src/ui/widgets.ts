@@ -82,7 +82,7 @@ export function textButton(
   width = 380,
   height = 100,
 ): Phaser.GameObjects.Container {
-  const inset = 40; // matches nineSlice in src/data/assets.ts
+  const inset = BUTTON_BORDER;
   // Drawn at 2× and scaled down by half, so the borders stay crisp.
   const slice = (key: string) => scene.add.nineslice(0, 0, tex(scene, key), undefined, width * 2, height * 2, inset, inset, inset, inset).setScale(0.5);
   const bg = slice('ui-button');
@@ -116,19 +116,31 @@ export function panel(scene: Phaser.Scene, x: number, y: number, width: number, 
     .setScale(0.5);
 }
 
-// --- Code-drawn buttons with colors and an on/off state --------------------------------
+// --- Buttons with colors and an on/off state -------------------------------------------
 
-export type ButtonStyle = 'normal' | 'go' | 'quiet' | 'danger' | 'locked'
-  | 'gold'; // Supernova's star-gold (the galaxy map's Supernova switch)
+/**
+ * Every button is a little lantern. The main ones are LIT, the others aren't:
+ *   gold    the main thing to do on this screen
+ *   go      green means GO: Fly, Launch, Start
+ *   normal  everything else
+ *   quiet   its light is off: Back, Settings, Done
+ *   danger  red: be careful with this one
+ *   locked  you can't tap it yet
+ */
+export type ButtonStyle = 'normal' | 'go' | 'quiet' | 'danger' | 'locked' | 'gold';
 
-const BUTTON_COLORS: Record<ButtonStyle, { fill: number; edge: number; text: string }> = {
-  normal: { fill: 0x3a2f52, edge: PALETTE.heroEnamel, text: '#FFFFFF' },
-  go: { fill: 0x2f8a4e, edge: 0x9be27a, text: '#FFFFFF' },
-  quiet: { fill: 0x2a2238, edge: 0x5a4e72, text: '#B9AECB' },
-  danger: { fill: 0x8a3340, edge: PALETTE.heroPatch, text: '#FFFFFF' },
-  locked: { fill: 0x2a2238, edge: 0x4a4058, text: '#7D7290' },
-  gold: { fill: 0x5a4210, edge: PALETTE.supernovaGold, text: '#FFF3B0' },
+const INK = toHex(PALETTE.outline);
+/** Each style's picture, and the color of the words (and the line round them) on it. */
+const BUTTON_LOOKS: Record<ButtonStyle, { art: string; text: string; line: string; dim?: number }> = {
+  normal: { art: 'ui-button', text: '#FFFFFF', line: INK },
+  go: { art: 'ui-button-go', text: INK, line: '#D6FFC4' },
+  gold: { art: 'ui-button-lit', text: INK, line: '#FFF0C8' },
+  quiet: { art: 'ui-button-unlit', text: '#C3CAE8', line: INK },
+  danger: { art: 'ui-button-danger', text: '#FFFFFF', line: INK },
+  locked: { art: 'ui-button-unlit', text: '#7F88AE', line: INK, dim: 0.75 },
 };
+/** The border that never stretches (matches nineSlice in src/data/assets.ts). */
+const BUTTON_BORDER = 40;
 
 export interface ButtonOptions {
   width?: number;
@@ -138,13 +150,10 @@ export interface ButtonOptions {
   depth?: number;
 }
 
-/**
- * A rounded button drawn by code, so it can change color: green for "go",
- * red for selling, grey when you can't tap it yet.
- */
+/** A button that can change its look: green for "go", red for selling, dark when you can't tap it yet. */
 export class Button {
   readonly container: Phaser.GameObjects.Container;
-  private bg: Phaser.GameObjects.Graphics;
+  private bg: Phaser.GameObjects.NineSlice;
   private text: Phaser.GameObjects.Text;
   private style: ButtonStyle;
   private readonly w: number;
@@ -152,7 +161,7 @@ export class Button {
   enabled = true;
 
   constructor(
-    scene: Phaser.Scene,
+    private scene: Phaser.Scene,
     x: number,
     y: number,
     label: string,
@@ -162,7 +171,10 @@ export class Button {
     this.w = opts.width ?? 300;
     this.h = opts.height ?? 80;
     this.style = opts.style ?? 'normal';
-    this.bg = scene.add.graphics();
+    // Drawn big and scaled down, so the border stays crisp (even on a small button)
+    const shrink = Math.min(0.5, this.h / (BUTTON_BORDER * 2 + 12));
+    const edge = BUTTON_BORDER;
+    this.bg = scene.add.nineslice(0, 0, tex(scene, 'ui-button'), undefined, this.w / shrink, this.h / shrink, edge, edge, edge, edge).setScale(shrink);
     this.text = addText(scene, 0, -1, label, opts.size ?? 30);
     this.container = scene.add.container(x, y, [this.bg, this.text]).setSize(this.w, this.h).setDepth(opts.depth ?? 200);
     this.container.setInteractive(touchArea(this.w, this.h), Phaser.Geom.Rectangle.Contains);
@@ -183,15 +195,9 @@ export class Button {
   }
 
   private draw(): void {
-    const c = BUTTON_COLORS[this.enabled ? this.style : 'locked'];
-    const { w, h } = this;
-    const r = Math.min(22, h / 2.4);
-    this.bg.clear();
-    this.bg.fillStyle(PALETTE.outline, 1).fillRoundedRect(-w / 2 - 3, -h / 2 - 3, w + 6, h + 6, r + 3);
-    this.bg.fillStyle(c.edge, 1).fillRoundedRect(-w / 2, -h / 2, w, h, r);
-    this.bg.fillStyle(c.fill, 1).fillRoundedRect(-w / 2 + 4, -h / 2 + 4, w - 8, h - 8, r - 3);
-    this.bg.fillStyle(0xffffff, 0.08).fillRoundedRect(-w / 2 + 8, -h / 2 + 6, w - 16, h * 0.35, r - 6);
-    this.text.setColor(c.text);
+    const look = BUTTON_LOOKS[this.enabled ? this.style : 'locked'];
+    this.bg.setTexture(tex(this.scene, look.art)).setAlpha(look.dim ?? 1);
+    this.text.setColor(look.text).setStroke(look.line, this.text.style.strokeThickness);
   }
 
   setLabel(label: string): this {
@@ -236,20 +242,45 @@ export function coverScreen(scene: Phaser.Scene, color: number, alpha = 1): Phas
   return scene.add.rectangle(GAME_W / 2, (m.top + m.bottom) / 2, GAME_W, m.bottom - m.top, color, alpha);
 }
 
-/** A dark rounded box, centered on (x, y). Handy for cards and panels drawn by code. */
+/** The inside of a box: the night sky, seen through a window. */
+const NIGHT_GLASS = 0x1f2747;
+
+/**
+ * A window onto the night, centered on (x, y): dark blue glass, cut corners and a
+ * riveted rim. Handy for cards and panels. The rim is brass unless you ask for
+ * another color (gold means "picked" or "new").
+ */
 export function box(
   scene: Phaser.Scene,
   x: number,
   y: number,
   width: number,
   height: number,
-  edge: number = PALETTE.heroEnamel,
-  fill = 0x2a2238,
+  edge: number = PALETTE.brass,
+  fill = NIGHT_GLASS,
 ): Phaser.GameObjects.Graphics {
   const g = scene.add.graphics({ x, y });
-  g.fillStyle(PALETTE.outline, 1).fillRoundedRect(-width / 2 - 3, -height / 2 - 3, width + 6, height + 6, 20);
-  g.fillStyle(edge, 1).fillRoundedRect(-width / 2, -height / 2, width, height, 18);
-  g.fillStyle(fill, 1).fillRoundedRect(-width / 2 + 4, -height / 2 + 4, width - 8, height - 8, 15);
+  const cut = Math.min(20, height * 0.2);
+  /** A rectangle with its corners cut off, `out` units bigger all round. */
+  const plate = (out: number, color: number, alpha = 1) => {
+    const [w, h] = [width / 2 + out, height / 2 + out];
+    const c = cut + out * 0.4;
+    const corners = [[-w + c, -h], [w - c, -h], [w, -h + c], [w, h - c], [w - c, h], [-w + c, h], [-w, h - c], [-w, -h + c]];
+    g.fillStyle(color, alpha).fillPoints(corners.map(([px, py]) => new Phaser.Math.Vector2(px, py)), true);
+  };
+  plate(3, PALETTE.outline);
+  plate(0, edge);
+  plate(-4.5, PALETTE.outline);
+  plate(-6, fill);
+  g.fillStyle(0xffffff, 0.35).fillRect(-width / 2 + cut, -height / 2 + 1, width - cut * 2, 1.5); // the moon on the top edge
+  if (height < 64) return g; // too small for rivets
+  for (const sx of [-1, 1]) {
+    for (const sy of [-1, 1]) {
+      const [rx, ry] = [sx * (width / 2 - cut * 0.62), sy * (height / 2 - cut * 0.62)];
+      g.fillStyle(PALETTE.outline, 1).fillCircle(rx, ry, 4.5);
+      g.fillStyle(edge, 1).fillCircle(rx, ry, 3);
+    }
+  }
   return g;
 }
 

@@ -105,7 +105,7 @@ export class StoryScene extends Phaser.Scene {
     if (this.story.music) music.play(this, this.story.music);
 
     // Chapter and scene title
-    addText(this, GAME_W / 2, pinTop(m, 64), this.story.chapter, 24, '#B9AECB');
+    addText(this, GAME_W / 2, pinTop(m, 64), this.story.chapter, 24, '#B4BCDD');
     addText(this, GAME_W / 2, pinTop(m, 112), this.story.title, 48, '#FFD277');
     new Button(this, GAME_W - 80, pinTop(m, 52), 'Skip >', () => this.finish(), { width: 130, height: 56, size: 22, style: 'quiet' });
 
@@ -120,7 +120,7 @@ export class StoryScene extends Phaser.Scene {
     this.words = addText(this, 60, dy + 740, '', 32).setOrigin(0, 0).setAlign('left').setWordWrapWidth(640).setLineSpacing(6);
     this.more = this.add.triangle(GAME_W - 70, dy + 900, 0, 0, 28, 0, 14, 18, PALETTE.supernovaGold).setVisible(false);
     this.tweens.add({ targets: this.more, y: dy + 908, duration: 400, yoyo: true, repeat: -1 });
-    addText(this, GAME_W / 2, dy + 975, 'Tap to keep going', 20, '#7D7290');
+    addText(this, GAME_W / 2, dy + 975, 'Tap to keep going', 20, '#7F88AE');
 
     this.input.on('pointerup', (_p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
       if (over.length === 0) this.advance(); // ignore taps on the Skip button
