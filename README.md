@@ -4,7 +4,9 @@ The sequel to [Spark Runners](https://github.com/ampvt-dev/spark-runners), an or
 
 **Play it:** https://ampvt-dev.github.io/spark-runners-2/ (Spark Runners 1 stays at https://ampvt-dev.github.io/spark-runners/).
 
-**Version 2.0 preview 4** (December 16, 2026): milestones **S3, the Workshop**, and **S4, chapters 1 to 3**, with the designer's art and the night makeover in. Build your own ship from the ships you own, plug gizmos into your guns, pick a Spark Burst and bring a buddy who grows. New pieces use code-drawn pictures until the designer's art arrives. The whole plan (story, ships, weapons, roadmap and the family's picks) is in [design/sequel/spark-runners-2.md](design/sequel/spark-runners-2.md); [PLAN.md](PLAN.md) tracks the milestones. The art list for the designer is in [ASSETS.md](ASSETS.md), the first art brief is [design/sequel/art-brief-01.md](design/sequel/art-brief-01.md), and the makeover brief (every screen redrawn for the night) is [design/sequel/art-brief-02-makeover.md](design/sequel/art-brief-02-makeover.md).
+**Version 2.0, release candidate 1** (December 16, 2026): the whole game is built. Nine worlds, 41 levels, 14 ships, 20 cannons, co-op, races, Midnight mode and the true ending. The designer is still drawing the last pictures (the Lantern Ark, the Snooze, the Dark Drawer and the races), so those use code-drawn ones for now. When they're in, this becomes 2.0.0.
+
+The plan (story, ships, weapons, roadmap and the family's picks) is in [design/sequel/spark-runners-2.md](design/sequel/spark-runners-2.md); [PLAN.md](PLAN.md) tracks the milestones; the art list for the designer is [ASSETS.md](ASSETS.md).
 
 ## Run it
 
@@ -25,6 +27,9 @@ Open http://localhost:5173 on this computer.
 - On a computer you can also use the arrow keys or WASD, B for Spark Burst, V for the ship's move, T to switch the Tail Gun, and P to pause.
 
 **New since preview 4 (racing, better co-op, Chapters 4 to 7, the hidden one, and the very last one):**
+- **Balanced from end to end:** a pretend pilot flew the whole story as Cadet and Ace, buying gear as it went. Each big boss is now a longer fight than the last, late-game gear costs about a third less, and Midnight robots get tougher world by world, all the way to Lord Snooze (`tests/balance.test.ts`).
+- **Kinder to older iPads:** robots, bosses and scenery load one level at a time, so the game starts with a third of the pictures in memory (`src/systems/worldArt.ts`).
+- **Save codes** for a pilot who has done everything are less than half as long, and fit on the Restore screen.
 - **Spark Runs, a race mode:** no shooting, just zooming (the **Races** button on the galaxy map). 7 courses, one for each world once you've cleared its first level. Every lantern gate lights a lamp, and more lamps mean more speed. Gold gates are tiny and count double. Mind the Conebots! Every ship is exactly as fast as the next.
 - **Ghosts:** race Vega Vroom's ghost, your own best race, or a friend's. A **ghost code** is your whole race in about 20 letters: read it out, and somebody can race you on their iPad, any time. Beat Vega for the gold cup.
 - **Race together:** up to four friends, live, from the co-op lobby (**Race!**).

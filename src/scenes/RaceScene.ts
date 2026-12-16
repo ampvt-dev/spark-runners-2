@@ -39,6 +39,7 @@ import { Wind } from '../game/Wind';
 import { callsignName } from '../systems/callsigns';
 import { HOST_SEAT, seatColor } from '../systems/coop';
 import { callsignOf } from '../systems/endless';
+import { worldArtFor } from '../systems/worldArt';
 import { boardOfCourse, raceScore, rankText } from '../systems/leaderboard';
 import { earnCosmetics } from '../systems/milestones';
 import { dragTarget, stepToward } from '../systems/motion';
@@ -119,7 +120,7 @@ export class RaceScene extends Phaser.Scene {
   preload(): void {
     const { course } = (this.sys.settings.data ?? {}) as RaceStart;
     const scenery = getScenery(getCourse(course ?? RACE_COURSES[0].id).scenery);
-    loadBigArt(this, scenery.mid ? [scenery.ground, scenery.mid] : [scenery.ground]);
+    loadBigArt(this, [...(scenery.mid ? [scenery.ground, scenery.mid] : [scenery.ground]), ...worldArtFor(null, scenery)]);
   }
 
   create(data: RaceStart = {}): void {

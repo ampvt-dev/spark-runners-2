@@ -23,10 +23,11 @@ import { BOSS_ARMOR_SHARE, ENDLESS_SCRAP_CAP, bankEndlessRun, endlessScore, endl
 import { evenOut, stretchAt, type Stretch } from '../../systems/endlessPlan';
 import { EndlessGround, EndlessTimeline } from '../../systems/endlessTimeline';
 import type { LevelLayout } from '../../systems/hudLayout';
+import { worldArtFor } from '../../systems/worldArt';
 import type { DroidTips } from '../../ui/DroidTips';
 import { EndlessHud } from '../../ui/EndlessHud';
 import type { Hud } from '../../ui/Hud';
-import { loadBigArt } from '../art';
+import { dropPictures, loadBigArt } from '../art';
 import { music } from '../music';
 import { activeProfile, commit } from '../session';
 import { EndlessScenery, bigArtOf } from './EndlessScenery';
@@ -41,11 +42,18 @@ export interface RunSoFar {
 /** The seed for the next run: picked in preload (to load the right pictures), used when the run starts. */
 let nextSeed = 1;
 
+/** How long after a warp the old world's pictures stay (its last robots and props may still be on screen). */
+const OLD_WORLD_STAYS_MS = 20_000;
+
+/** The robots, guard and scenery pictures a stretch of the run shows. */
+const stretchArt = (s: Stretch) => worldArtFor(s.world.id, s);
+
 export class EndlessRun {
   /** Call from the level's preload(): picks this run's seed and loads its first world's pictures. */
   static preload(scene: Phaser.Scene): void {
     nextSeed = 1 + Math.floor(Math.random() * 1_000_000_000);
-    loadBigArt(scene, bigArtOf(getScenery(stretchAt(0, nextSeed).scenery)));
+    const first = stretchAt(0, nextSeed);
+    loadBigArt(scene, [...bigArtOf(getScenery(first.scenery)), ...stretchArt(first)]);
   }
 
   readonly timeline: EndlessTimeline;
@@ -56,6 +64,8 @@ export class EndlessRun {
   private readonly best: number; // the pilot's best score when the run began
   private bosses = 0;
   private scenery: EndlessScenery | null = null;
+  private art: string[] = []; // the robots and scenery pictures of the world we're in
+  private nextArt: string[] = []; // ...and of the one loading for the next warp
   private hud: Hud | null = null;
   private tips: DroidTips | null = null;
   private scoreHud: EndlessHud | null = null;
@@ -198,7 +208,14 @@ export class EndlessRun {
   /** Loads the next world's pictures in the background, while you fly. */
   private loadNext(): void {
     this.nextReady = false;
-    this.scenery?.load(getScenery(this.timeline.next.scenery), () => {
+    const next = this.timeline.next;
+    const last = this.art;
+    this.art = stretchArt(this.timeline.stretch);
+    this.nextArt = stretchArt(next);
+    // Once the last of the old world has drifted off the screen, let go of its pictures:
+    // the iPad only ever holds this world and the next
+    this.scene.time.delayedCall(OLD_WORLD_STAYS_MS, () => dropPictures(this.scene, last.filter((key) => !this.art.includes(key) && !this.nextArt.includes(key))));
+    this.scenery?.load(getScenery(next.scenery), this.nextArt, () => {
       this.nextReady = true;
       if (this.waiting) this.swap(this.waiting);
     });

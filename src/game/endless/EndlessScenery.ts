@@ -62,11 +62,11 @@ export class EndlessScenery {
     }
   }
 
-  /** Starts loading a background's big pictures. `ready` runs once they're in (straight away if they already are). */
-  load(s: Scenery, ready: () => void): void {
+  /** Starts loading a background's big pictures, and its world's robots. `ready` runs once they're in (straight away if they already are). */
+  load(s: Scenery, robots: string[], ready: () => void): void {
     const loader = this.scene.load;
     this.loading = bigArtOf(s);
-    loadBigArt(this.scene, this.loading);
+    loadBigArt(this.scene, [...this.loading, ...robots]);
     if (loader.list.size === 0 && !loader.isLoading()) {
       ready();
       return;

@@ -127,6 +127,7 @@ import { BoostBars } from '../ui/BoostBars';
 import { BOOST_TIPS } from '../ui/DroidTips';
 import { EndlessRun } from '../game/endless/EndlessRun';
 import { ENDLESS_LEVEL_ID } from '../systems/endless';
+import { worldArtFor } from '../systems/worldArt';
 import { starsToPlay, withStars } from '../systems/stars';
 import { SPARK_PER_CLOSE_CALL, cheerFor, closeCallStep } from '../systems/closeCalls';
 import { novaBossDamage, novaDamage } from '../systems/bursts';
@@ -307,8 +308,9 @@ export class LevelScene extends Phaser.Scene {
   preload(): void {
     const data = (this.sys.settings.data ?? {}) as LevelStart;
     if (data.levelId === ENDLESS_LEVEL_ID) return EndlessRun.preload(this); // Endless picks its first world's pictures
-    const scenery = getScenery(getLevel(data.levelId ?? FIRST_LEVEL).scenery);
-    loadBigArt(this, scenery.mid ? [scenery.ground, scenery.mid] : [scenery.ground]);
+    const level = getLevel(data.levelId ?? FIRST_LEVEL);
+    const scenery = getScenery(level.scenery);
+    loadBigArt(this, [...(scenery.mid ? [scenery.ground, scenery.mid] : [scenery.ground]), ...worldArtFor(level.world, level)]);
   }
 
   create(data: LevelStart = {}): void {

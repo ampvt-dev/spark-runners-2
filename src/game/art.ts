@@ -14,6 +14,10 @@
  * an iPhone's memory. A screen that shows one asks for it in its preload():
  *   preload() { loadBigArt(this, ['bg-title']); }
  * When the screen closes, its big pictures are let go (see systems/bigArt.ts).
+ *
+ * WORLD PICTURES (robots, bosses, ground things, scenery) work the same way:
+ * a level loads its own world's, and lets go of the last world's.
+ * src/systems/worldArt.ts works out which ones a level needs.
  */
 import Phaser from 'phaser';
 import presentFiles from 'virtual:asset-files';
@@ -21,6 +25,7 @@ import { ASSETS, type ImageAsset } from '../data/assets';
 import { GAME_W, GAME_H } from '../config/display';
 import { drawPlaceholder } from './placeholders';
 import { BigArtKeeper } from '../systems/bigArt';
+import { isWorldArt } from '../systems/worldArt';
 import { goldPlate } from '../systems/goldPlate';
 
 const present = new Set(presentFiles);
@@ -35,31 +40,42 @@ function imageAsset(key: string): ImageAsset {
 
 /** How many big pictures nobody is showing may stay in memory (each is about 6 MB). */
 const SPARE_BIG_PICTURES = 3;
-const keeper = new BigArtKeeper(SPARE_BIG_PICTURES);
+const bigKeeper = new BigArtKeeper(SPARE_BIG_PICTURES);
+/** How many world pictures nobody is showing may stay: about one world's worth, so playing a level again starts fast. */
+const SPARE_WORLD_PICTURES = 60;
+const worldKeeper = new BigArtKeeper(SPARE_WORLD_PICTURES);
+const keeperOf = (key: string) => (isWorldArt(key) ? worldKeeper : bigKeeper);
 /** Screens we're already waiting on to close. */
 const watching = new Set<string>();
 /** Big pictures drawn by code because the real file wasn't loaded in time. */
 const standIns = new Set<string>();
 
-/** Big pictures are the full-screen ones: they load per screen, not at the start. */
+/** Full-screen pictures and world pictures load per screen, not at the start. */
 function isBig(a: ImageAsset): boolean {
-  return a.file.startsWith('assets/backgrounds/');
+  return a.file.startsWith('assets/backgrounds/') || isWorldArt(a.key);
 }
 
 /** Notes that `scene` shows big picture `key`, and lets it go when the scene closes. */
 function useBig(scene: Phaser.Scene, key: string): void {
   const screen = scene.sys.settings.key;
-  keeper.use(key, screen);
+  keeperOf(key).use(key, screen);
   if (watching.has(screen)) return;
   watching.add(screen);
   // By the time this runs, Phaser has already cleared the closing screen's pictures off it.
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
     watching.delete(screen);
-    for (const old of keeper.release(screen)) {
-      standIns.delete(old);
-      if (scene.textures.exists(old)) scene.textures.remove(old);
-    }
+    dropPictures(scene, [...bigKeeper.release(screen), ...worldKeeper.release(screen)]);
   });
+}
+
+/** Really throws pictures away, to free the iPad's memory. (Never one that something on screen still shows.) */
+export function dropPictures(scene: Phaser.Scene, keys: string[]): void {
+  const shown = new Set(scene.children.list.map((thing) => (thing as Phaser.GameObjects.GameObject & { texture?: Phaser.Textures.Texture }).texture?.key));
+  for (const old of keys) {
+    if (shown.has(old)) continue;
+    standIns.delete(old);
+    if (scene.textures.exists(old)) scene.textures.remove(old);
+  }
 }
 
 /**
@@ -71,7 +87,7 @@ export function loadBigArt(scene: Phaser.Scene, keys: string[]): void {
   scene.load.setPath(import.meta.env.BASE_URL);
   for (const key of keys) {
     const asset = imageAsset(key);
-    const shownElsewhere = keeper.inUse(key); // by another screen that's still open
+    const shownElsewhere = keeperOf(key).inUse(key); // by another screen that's still open
     useBig(scene, key);
     if (!present.has(asset.file)) continue;
     if (scene.textures.exists(key)) {
