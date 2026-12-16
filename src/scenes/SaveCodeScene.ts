@@ -13,7 +13,7 @@ import { GAME_W, currentMenuLayout, isSmallScreen, setupCamera } from '../config
 import { PALETTE } from '../data/palette';
 import { commit, getSave } from '../game/session';
 import type { Profile } from '../systems/save';
-import { cleanCode, codeLines, readGame1Code, readSaveCode } from '../systems/saveCode';
+import { MAX_CODE_LETTERS, cleanCode, codeLines, readGame1Code, readSaveCode } from '../systems/saveCode';
 import { pilotFromGame1 } from '../systems/keepsakes';
 import { PAINTS } from '../data/cosmetics';
 import { loadBigArt } from '../game/art';
@@ -23,7 +23,6 @@ import { drawMenuBackground, menuBackgroundArt } from './menuBackground';
 import type { ParentsData } from './ParentsScene';
 
 const ROWS = ['01234567', '89ABCDEF', 'GHJKMNPQ', 'RSTVWXYZ'];
-const MAX_LETTERS = 160; // codes grow a little with every world; the longest (everything owned, everywhere) is about 140
 
 export class SaveCodeScene extends Phaser.Scene {
   private slot: 0 | 1 = 0;
@@ -85,7 +84,7 @@ export class SaveCodeScene extends Phaser.Scene {
   }
 
   private type(ch: string): void {
-    if (this.code.length < MAX_LETTERS) this.setCode(this.code + ch);
+    if (this.code.length < MAX_CODE_LETTERS) this.setCode(this.code + ch);
   }
 
   private erase(): void {
@@ -93,7 +92,7 @@ export class SaveCodeScene extends Phaser.Scene {
   }
 
   private setCode(code: string): void {
-    this.code = cleanCode(code).slice(0, MAX_LETTERS);
+    this.code = cleanCode(code).slice(0, MAX_CODE_LETTERS);
     this.note.setText('');
     this.refresh();
   }

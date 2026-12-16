@@ -4,8 +4,12 @@ import type { PoweredWeapon } from '../src/data/types';
 import { DIFFICULTY } from '../src/data/difficulty';
 import { buyItem, buyPowerLevel, equipItem, gunLevel, ownsPart } from '../src/systems/hangar';
 import { ITEMS } from '../src/data/items';
+import { LEVELS, WORLDS } from '../src/data/worlds';
+import { RACE_COURSES } from '../src/data/races';
+import { starLevels } from '../src/systems/lostStars';
+import { masteredHulls } from '../src/systems/evolution';
 import { newProfile, type Profile } from '../src/systems/save';
-import { CATALOG, cleanCode, codeLines, makeSaveCode, readSaveCode, type CodeVersion } from '../src/systems/saveCode';
+import { CATALOG, MAX_CODE_LETTERS, cleanCode, codeLines, makeSaveCode, readSaveCode, type CodeVersion } from '../src/systems/saveCode';
 
 /** A pilot who has played a while: bought parts, power levels, cleared levels. */
 function veteran(): Profile {
@@ -351,9 +355,61 @@ describe('save codes, version 4: Star levels', () => {
     p.flights = Object.fromEntries([...CATALOG.hulls, ...CATALOG.mates].map((id) => [id, 15]));
     const code = makeSaveCode(p);
     expect(roundTrip(p).loadout).toEqual(p.loadout);
-    expect(cleanCode(code).length).toBeLessThanOrEqual(150); // (src/scenes/SaveCodeScene.ts takes 160)
+    expect(cleanCode(code).length).toBeLessThanOrEqual(150);
     expect(codeLines(code).split('\n').length).toBeLessThanOrEqual(5);
     expect(roundTrip(p).supernova.stars).toEqual(p.supernova.stars);
+  });
+
+  /** Everything in the whole game: every part, level, secret, log, star, cup and buddy. `mixed`: every number different. */
+  function everything(mixed: boolean): Profile {
+    const p = newProfile(1, 'Abcdefghij', 'hero-2', 'ace');
+    const C = CATALOG;
+    const n = (i: number, most: number) => (mixed ? 1 + ((i * 5) % most) : most);
+    p.scrap = 987654;
+    p.campaignBeaten = true;
+    p.partsOwned = [C.hulls, C.noses, C.tails, C.shields, C.powers, C.wings, C.mates, C.gizmos.map((id) => `gizmo.${id}`)].flat();
+    p.cosmeticsOwned = [...C.paints, ...C.decals];
+    Object.assign(p.loadout, {
+      hull: C.hulls[4], nose: C.noses[19], noseLevel: 11, tail: C.tails[5], tailLevel: 11, shield: C.shields[8], power: C.powers[9], wingL: C.wings[5], wingR: C.wings[4],
+      paint: C.paints[8], decal: C.decals[7], burst: C.bursts[4], wingsFrom: C.hulls[3], engineFrom: C.hulls[5], noseGizmos: C.gizmos.slice(0, 2), tailGizmos: C.gizmos.slice(2, 4),
+      mate: C.mates[3], plating: 6, evolved: [...C.noses],
+    });
+    [...C.noses, ...C.tails].forEach((id, i) => { if (id !== p.loadout.nose && id !== p.loadout.tail && n(i, 11) > 1) p.gunLevels[id] = n(i, 11); });
+    Object.assign(p.supernova, { unlocked: true, farRiftUnlocked: true, trueEnding: true });
+    for (const progress of [p.campaign, p.supernova]) {
+      progress.levelsDone = [...C.levels];
+      progress.secretsFound = [...C.secrets];
+      progress.memoryChips = [...C.chips];
+      progress.stars = Object.fromEntries(C.levels.map((id, i) => [id, n(i, 3)]));
+      progress.lostStars = starLevels(WORLDS, LEVELS);
+    }
+    p.flights = Object.fromEntries([...C.hulls, ...C.mates].map((id, i) => [id, n(i, 15)]));
+    p.robotsBy = Object.fromEntries(C.hulls.map((id) => [id, 99999]));
+    p.races.cups = Object.fromEntries(RACE_COURSES.map((c, i) => [c.id, n(i, 3)]));
+    return p;
+  }
+
+  it('bring back a pilot who did EVERYTHING, and the Restore screen has room for the code', () => {
+    for (const mixed of [false, true]) {
+      const p = everything(mixed);
+      const back = roundTrip(p);
+      expect(back.loadout).toEqual(p.loadout);
+      expect(back.gunLevels).toEqual(p.gunLevels);
+      expect(back.flights).toEqual(p.flights);
+      expect(back.races.cups).toEqual(p.races.cups);
+      expect(ownedParts(back)).toEqual(ownedParts(p));
+      expect([...back.cosmeticsOwned].sort()).toEqual([...p.cosmeticsOwned].sort());
+      expect(masteredHulls(back)).toEqual(masteredHulls(p));
+      for (const world of ['campaign', 'supernova'] as const) {
+        for (const list of ['levelsDone', 'secretsFound', 'memoryChips'] as const) expect(back[world][list], list).toEqual(p[world][list]);
+        expect(back[world].stars).toEqual(p[world].stars);
+        expect([...back[world].lostStars!].sort()).toEqual([...p[world].lostStars!].sort());
+      }
+      const code = makeSaveCode(p);
+      expect(cleanCode(code).length).toBeLessThanOrEqual(mixed ? 155 : 90); // (was 205 before version 5's shortcuts)
+      expect(cleanCode(code).length).toBeLessThan(MAX_CODE_LETTERS - 40); // room to grow
+      expect(codeLines(code).split('\n').length).toBeLessThanOrEqual(mixed ? 5 : 3);
+    }
   });
 
   it("leave Supernova's stars out until Supernova is unlocked", () => {
@@ -435,6 +491,16 @@ describe('save codes, version 5: the Workshop', () => {
     expect(back.partsOwned).toContain('hull.blinkfox');
     expect(back.loadout).toMatchObject({ burst: 'nova', wingsFrom: null, engineFrom: null, noseGizmos: [], tailGizmos: [], mate: null });
     expect(back.flights).toEqual({});
+  });
+
+  it('still read a real code from the published preview (it must work forever)', () => {
+    const result = readSaveCode('HRY2-RG6H-Q025-A01S-1611-001F-R000-0032-211', 1);
+    if (!result.ok) throw new Error(result.reason);
+    const p = result.profile;
+    expect(p).toMatchObject({ name: 'Rando', difficulty: 'ace', scrap: 4436 });
+    expect(p.loadout).toMatchObject({ hull: 'hull.scrapper', nose: 'nose.wrench-saw', noseLevel: 10, tail: 'tail.back-blaster', tailLevel: 4, shield: 'shield.hubcap', power: 'power.dynamo' });
+    expect(p.campaign.levelsDone).toEqual(['rustfall-1', 'rustfall-2', 'rustfall-3', 'rustfall-4', 'rustfall-vault']);
+    expect(p.campaign.stars).toEqual({ 'rustfall-2': 2, 'rustfall-4': 1 });
   });
 
   it('cost a pilot with nothing in the Workshop at most one letter', () => {

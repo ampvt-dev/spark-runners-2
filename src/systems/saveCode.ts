@@ -82,6 +82,11 @@ import { supernovaOpenExtras } from './supernova';
  *     Then plating, Lost Stars, evolved cannons, mastered ships and race
  *     cups (see writeHome below). Version 5 hadn't shipped yet when they were added, so
  *     they're part of it. 1 bit if there are none.
+ *     Version 5 also learned a few shortcuts, because a pilot who has done
+ *     EVERYTHING had a code over 200 letters long: "all of them" is 1 bit
+ *     in every yes/no list, "full power" is 1 bit for a gun, and "all grown
+ *     up" is 1 bit for the ships and the buddies. That pilot's code is now
+ *     under 90 letters.
  */
 export const CODE_VERSION = 5;
 const MAX_SCRAP = 2 ** 20 - 1; // about a million: more than anyone will hold
@@ -152,18 +157,18 @@ export function makeSaveCode(p: Profile, version: CodeVersion = CODE_VERSION): s
   out.write(l.wingL ? indexOf(CATALOG.wings, l.wingL) + 1 : 0, 5);
   out.write(l.wingR ? indexOf(CATALOG.wings, l.wingR) + 1 : 0, 5);
   const bits = COUNT_BITS[version];
-  writeFlags(out, CATALOG.levels, p.campaign.levelsDone, bits.levels);
-  writeFlags(out, CATALOG.secrets, p.campaign.secretsFound, bits.secrets);
+  writeFlags(out, CATALOG.levels, p.campaign.levelsDone, bits.levels, version);
+  writeFlags(out, CATALOG.secrets, p.campaign.secretsFound, bits.secrets, version);
   if ('paints' in bits) {
     // Version 2: paint and sticker worn (sticker 0 = none), what's owned, and Night-Light Logs
     out.write(indexOf(CATALOG.paints, l.paint), 5);
     out.write(l.decal ? indexOf(CATALOG.decals, l.decal) + 1 : 0, 5);
-    writeFlags(out, CATALOG.paints, p.cosmeticsOwned, bits.paints);
-    writeFlags(out, CATALOG.decals, p.cosmeticsOwned, bits.decals);
-    writeFlags(out, CATALOG.chips, p.campaign.memoryChips, bits.chips);
+    writeFlags(out, CATALOG.paints, p.cosmeticsOwned, bits.paints, version);
+    writeFlags(out, CATALOG.decals, p.cosmeticsOwned, bits.decals, version);
+    writeFlags(out, CATALOG.chips, p.campaign.memoryChips, bits.chips, version);
   }
-  if (version >= 3) writeSupernova(out, p, COUNT_BITS[3]);
-  if (version >= 4) writeGarage(out, p);
+  if (version >= 3) writeSupernova(out, p, COUNT_BITS[3], version);
+  if (version >= 4) writeGarage(out, p, version);
   if (version >= 4) writeStars(out, p, COUNT_BITS[4].levels);
   if (version >= 5) writeWorkshop(out, p);
   if (version >= 5) writeHome(out, p);
@@ -264,17 +269,17 @@ export function readSaveCode(code: string, slot: 1 | 2): CodeResult {
     l.wingL = pickOrNone(CATALOG.wings, r.read(5));
     l.wingR = pickOrNone(CATALOG.wings, r.read(5));
     const bits = COUNT_BITS[version as CodeVersion];
-    profile.campaign.levelsDone = readFlags(r, CATALOG.levels, bits.levels);
-    profile.campaign.secretsFound = readFlags(r, CATALOG.secrets, bits.secrets);
+    profile.campaign.levelsDone = readFlags(r, CATALOG.levels, bits.levels, version);
+    profile.campaign.secretsFound = readFlags(r, CATALOG.secrets, bits.secrets, version);
     if ('paints' in bits) {
       // Version 2 and up. (A version 1 code keeps a new pilot's paint: amber, no sticker.)
       l.paint = CATALOG.paints[r.read(5)] ?? STARTER_PAINT;
       l.decal = CATALOG.decals[r.read(5) - 1] ?? null;
-      profile.cosmeticsOwned = [...readFlags(r, CATALOG.paints, bits.paints), ...readFlags(r, CATALOG.decals, bits.decals)];
-      profile.campaign.memoryChips = readFlags(r, CATALOG.chips, bits.chips);
+      profile.cosmeticsOwned = [...readFlags(r, CATALOG.paints, bits.paints, version), ...readFlags(r, CATALOG.decals, bits.decals, version)];
+      profile.campaign.memoryChips = readFlags(r, CATALOG.chips, bits.chips, version);
     }
-    if (version >= 3) readSupernova(r, profile, COUNT_BITS[3]);
-    if (version >= 4) readGarage(r, profile);
+    if (version >= 3) readSupernova(r, profile, COUNT_BITS[3], version);
+    if (version >= 4) readGarage(r, profile, version);
     if (version >= 4) readStars(r, profile, COUNT_BITS[4].levels);
     if (version >= 5) readWorkshop(r, profile);
     if (version >= 5) readHome(r, profile);
@@ -333,29 +338,29 @@ function fillInTheRest(p: Profile): void {
 type FlagBits = { levels: number; secrets: number; chips: number };
 
 /** Writes the Midnight part of a version 3 code (see CODE_VERSION for the layout). */
-function writeSupernova(out: BitWriter, p: Profile, bits: FlagBits): void {
+function writeSupernova(out: BitWriter, p: Profile, bits: FlagBits, version: number): void {
   const sn = p.supernova;
   out.write(p.campaignBeaten ? 1 : 0, 1);
   out.write(sn.unlocked ? 1 : 0, 1);
   if (!sn.unlocked) return;
   out.write(sn.farRiftUnlocked ? 1 : 0, 1);
   out.write(sn.trueEnding ? 1 : 0, 1);
-  writeFlags(out, CATALOG.levels, sn.levelsDone, bits.levels);
-  writeFlags(out, CATALOG.secrets, sn.secretsFound, bits.secrets);
-  writeFlags(out, CATALOG.chips, sn.memoryChips, bits.chips);
+  writeFlags(out, CATALOG.levels, sn.levelsDone, bits.levels, version);
+  writeFlags(out, CATALOG.secrets, sn.secretsFound, bits.secrets, version);
+  writeFlags(out, CATALOG.chips, sn.memoryChips, bits.chips, version);
 }
 
 /** Reads it back. A restored pilot starts with the Midnight switch off. */
-function readSupernova(r: BitReader, p: Profile, bits: FlagBits): void {
+function readSupernova(r: BitReader, p: Profile, bits: FlagBits, version: number): void {
   const sn = p.supernova;
   p.campaignBeaten = r.read(1) === 1;
   sn.unlocked = r.read(1) === 1;
   if (!sn.unlocked) return;
   sn.farRiftUnlocked = r.read(1) === 1;
   sn.trueEnding = r.read(1) === 1;
-  sn.levelsDone = readFlags(r, CATALOG.levels, bits.levels);
-  sn.secretsFound = readFlags(r, CATALOG.secrets, bits.secrets);
-  sn.memoryChips = readFlags(r, CATALOG.chips, bits.chips);
+  sn.levelsDone = readFlags(r, CATALOG.levels, bits.levels, version);
+  sn.secretsFound = readFlags(r, CATALOG.secrets, bits.secrets, version);
+  sn.memoryChips = readFlags(r, CATALOG.chips, bits.chips, version);
 }
 
 // --- Version 4: the garage -------------------------------------------------------------
@@ -390,10 +395,11 @@ const GARAGE_COUNT_BITS = 5;
  *       - any other part: 1 bit, yours or not (left out if you own them all).
  *       - a gun that's yours but not on the ship: its power level, as 1 bit
  *         "powered up?" and, only if it is, 4 bits (power level - 1).
+ *         (Version 5 asks "full power?" first, so a full-power gun is 2 bits.)
  * So a pilot with nothing extra in the garage adds just 1 bit.
  */
-function writeGarage(out: BitWriter, p: Profile): void {
-  const blocks = GARAGE.map((g) => garageBlock(p, g));
+function writeGarage(out: BitWriter, p: Profile, version: number): void {
+  const blocks = GARAGE.map((g) => garageBlock(p, g, version));
   const anything = blocks.some((block) => block !== null);
   out.write(anything ? 1 : 0, 1);
   if (!anything) return;
@@ -404,7 +410,7 @@ function writeGarage(out: BitWriter, p: Profile): void {
 }
 
 /** The bits for one parts list (see writeGarage), or null if there's nothing to say. */
-function garageBlock(p: Profile, g: GarageList): BitWriter | null {
+function garageBlock(p: Profile, g: GarageList, version: number): BitWriter | null {
   const list = CATALOG[g.list];
   // (Free parts are everybody's, so a code never spends a letter on them)
   const parts = list.map((id, i) => garagePart(p, g, i, p.partsOwned.includes(id) && getItem(id).price > 0));
@@ -421,13 +427,13 @@ function garageBlock(p: Profile, g: GarageList): BitWriter | null {
   block.write(ownsAll ? 1 : 0, 1);
   for (let i = 0; i < count; i++) {
     if (parts[i].needsBit && !ownsAll) block.write(parts[i].owned ? 1 : 0, 1);
-    if (parts[i].hasLevel) writeLevel(block, level(i));
+    if (parts[i].hasLevel) writeLevel(block, level(i), version);
   }
   return block;
 }
 
 /** Reads the garage back (see writeGarage). Parts from a newer game are skipped. */
-function readGarage(r: BitReader, p: Profile): void {
+function readGarage(r: BitReader, p: Profile, version: number): void {
   if (r.read(1) === 0) return; // nothing extra in the garage
   for (const g of GARAGE) {
     if (r.read(1) === 0) continue;
@@ -441,7 +447,7 @@ function readGarage(r: BitReader, p: Profile): void {
       const part = garagePart(p, g, i, bought);
       if (part.owned && id && !p.partsOwned.includes(id)) p.partsOwned.push(id);
       if (part.hasLevel) {
-        const level = readLevel(r);
+        const level = readLevel(r, version);
         if (id && level > 1) p.gunLevels[id] = level;
       }
     }
@@ -464,14 +470,19 @@ function garagePart(p: Profile, g: GarageList, i: number, bought: boolean) {
   };
 }
 
-function writeLevel(out: BitWriter, level: number): void {
+const FULL_POWER = 11;
+
+function writeLevel(out: BitWriter, level: number, version: number): void {
   const powered = level > 1;
   out.write(powered ? 1 : 0, 1);
-  if (powered) out.write(Math.min(11, level) - 1, 4);
+  if (!powered) return;
+  if (version >= 5) out.write(level >= FULL_POWER ? 1 : 0, 1);
+  if (version < 5 || level < FULL_POWER) out.write(Math.min(FULL_POWER, level) - 1, 4);
 }
-function readLevel(r: BitReader): number {
+function readLevel(r: BitReader, version: number): number {
   if (r.read(1) === 0) return 1;
-  return range(r.read(4) + 1, 1, 11);
+  if (version >= 5 && r.read(1) === 1) return FULL_POWER;
+  return range(r.read(4) + 1, 1, FULL_POWER);
 }
 
 // --- Version 4 (still): Star levels ------------------------------------------------------
@@ -535,7 +546,8 @@ const MAX_FLIGHTS = 15;
  *   5 + 5    the ships the wings and the engine come from (0 = the body's own)
  *   flags    gizmos owned (5-bit count), then 4 sockets of 5 bits (nose, nose, tail, tail; 0 = empty)
  *   flags    buddies owned (5-bit count), then 5 bits for the one who's flying (0 = nobody)
- *   flights  for the ships, then the buddies: a 5-bit count, then 4 bits each, up to 15
+ *   flights  for the ships, then the buddies: a 5-bit count, then (if it's more than 0)
+ *            1 bit "all at 15?", and only if they aren't, 4 bits each, up to 15
  */
 function writeWorkshop(out: BitWriter, p: Profile): void {
   const block = new BitWriter();
@@ -544,16 +556,19 @@ function writeWorkshop(out: BitWriter, p: Profile): void {
   block.write(indexOf(CATALOG.bursts, l.burst), 4);
   block.write(orNone(CATALOG.hulls, l.wingsFrom), 5);
   block.write(orNone(CATALOG.hulls, l.engineFrom), 5);
-  writeFlags(block, CATALOG.gizmos, CATALOG.gizmos.filter((id) => ownsGizmo(p, id)), 5);
+  writeFlags(block, CATALOG.gizmos, CATALOG.gizmos.filter((id) => ownsGizmo(p, id)), 5, 5);
   for (const sockets of [l.noseGizmos, l.tailGizmos]) for (const i of [0, 1]) block.write(orNone(CATALOG.gizmos, sockets[i]), 5);
-  writeFlags(block, CATALOG.mates, p.partsOwned, 5);
+  writeFlags(block, CATALOG.mates, p.partsOwned, 5, 5);
   block.write(orNone(CATALOG.mates, l.mate), 5);
   for (const list of [CATALOG.hulls, CATALOG.mates]) {
     const flights = list.map((id) => Math.min(MAX_FLIGHTS, flightsWith(p, id)));
     let count = flights.length;
     while (count > 0 && flights[count - 1] === 0) count--;
     block.write(count, 5);
-    for (const n of flights.slice(0, count)) block.write(n, 4);
+    if (count === 0) continue;
+    const allUp = flights.slice(0, count).every((n) => n === MAX_FLIGHTS);
+    block.write(allUp ? 1 : 0, 1);
+    if (!allUp) for (const n of flights.slice(0, count)) block.write(n, 4);
   }
   const anything = block.bits.some((bit) => bit === 1); // (everything left alone is all 0s)
   out.write(anything ? 1 : 0, 1);
@@ -567,16 +582,17 @@ function readWorkshop(r: BitReader, p: Profile): void {
   l.burst = CATALOG.bursts[r.read(4)] ?? l.burst;
   l.wingsFrom = CATALOG.hulls[r.read(5) - 1] ?? null;
   l.engineFrom = CATALOG.hulls[r.read(5) - 1] ?? null;
-  p.partsOwned.push(...readFlags(r, CATALOG.gizmos, 5).map(gizmoPart));
+  p.partsOwned.push(...readFlags(r, CATALOG.gizmos, 5, 5).map(gizmoPart));
   const socket = () => CATALOG.gizmos[r.read(5) - 1];
   l.noseGizmos = [socket(), socket()].filter(Boolean);
   l.tailGizmos = [socket(), socket()].filter(Boolean);
-  p.partsOwned.push(...readFlags(r, CATALOG.mates, 5));
+  p.partsOwned.push(...readFlags(r, CATALOG.mates, 5, 5));
   l.mate = CATALOG.mates[r.read(5) - 1] ?? null;
   for (const list of [CATALOG.hulls, CATALOG.mates]) {
     const count = r.read(5);
+    const allUp = count > 0 && r.read(1) === 1;
     for (let i = 0; i < count; i++) {
-      const n = r.read(4);
+      const n = allUp ? MAX_FLIGHTS : r.read(4);
       if (n > 0 && list[i]) p.flights[list[i]] = n;
     }
   }
@@ -587,13 +603,17 @@ function readWorkshop(r: BitReader, p: Profile): void {
 /**
  *   1 bit    anything to say?   ...and only if there is:
  *   4 bits   how many platings are bought (src/data/platings.ts)
- *   flags    the levels whose Lost Star is home (7-bit count), in the campaign
+ *   flags    the levels whose Lost Star is home (7-bit count; only levels that
+ *            hide one are on this list, see STAR_LEVELS), in the campaign
  *            and then, only if it's unlocked, the same for Midnight
  *   flags    the Nose Cannons that have evolved (5-bit count)
  *   flags    the ships that are mastered (5-bit count)
  *   cups     the Spark Runs cups: a 4-bit count, then 2 bits for each course
  * How many robots you've scrapped with the others isn't kept: they start again.
  */
+/** The levels with a Lost Star, in the order of the levels list (so new ones still go at the end). */
+const STAR_LEVELS = LEVELS.map((l) => l.id).filter((id) => starLevels(WORLDS, LEVELS).includes(id));
+
 function writeHome(out: BitWriter, p: Profile): void {
   const lists = starLists(p).map((progress) => progress.lostStars ?? []);
   const mastered = masteredHulls(p);
@@ -601,18 +621,18 @@ function writeHome(out: BitWriter, p: Profile): void {
   out.write(anything ? 1 : 0, 1);
   if (!anything) return;
   out.write(range(p.loadout.plating, 0, 15), 4);
-  for (const list of lists) writeFlags(out, CATALOG.levels, list, 7);
-  writeFlags(out, CATALOG.noses, p.loadout.evolved, 5);
-  writeFlags(out, CATALOG.hulls, mastered, 5);
+  for (const list of lists) writeFlags(out, STAR_LEVELS, list, 7, 5);
+  writeFlags(out, CATALOG.noses, p.loadout.evolved, 5, 5);
+  writeFlags(out, CATALOG.hulls, mastered, 5, 5);
   writeCups(out, p);
 }
 
 function readHome(r: BitReader, p: Profile): void {
   if (r.read(1) === 0) return;
   p.loadout.plating = r.read(4);
-  for (const progress of starLists(p)) progress.lostStars = readFlags(r, CATALOG.levels, 7);
-  p.loadout.evolved = readFlags(r, CATALOG.noses, 5);
-  for (const id of readFlags(r, CATALOG.hulls, 5)) p.robotsBy[id] = MASTER_ROBOTS;
+  for (const progress of starLists(p)) progress.lostStars = readFlags(r, STAR_LEVELS, 7, 5);
+  p.loadout.evolved = readFlags(r, CATALOG.noses, 5, 5);
+  for (const id of readFlags(r, CATALOG.hulls, 5, 5)) p.robotsBy[id] = MASTER_ROBOTS;
   readCups(r, p);
 }
 
@@ -648,15 +668,23 @@ const pickOrNone = (list: string[], n: number) => (n === 0 ? null : pick(list, n
 /**
  * A count, then one yes/no bit for each entry in the list. The "no"s at the
  * end are left off (the count says where to stop), so a new pilot's code stays short.
+ * From version 5, 1 bit right after the count says "yes to all of them!", and
+ * then no yes/no bits are needed (a list with nothing in it skips that bit).
  */
-function writeFlags(out: BitWriter, list: string[], have: string[], countBits: number): void {
+function writeFlags(out: BitWriter, list: string[], have: string[], countBits: number, version: number): void {
   let count = list.length;
   while (count > 0 && !have.includes(list[count - 1])) count--;
   out.write(count, countBits);
+  if (version >= 5 && count > 0) {
+    const all = list.slice(0, count).every((id) => have.includes(id));
+    out.write(all ? 1 : 0, 1);
+    if (all) return;
+  }
   for (const id of list.slice(0, count)) out.write(have.includes(id) ? 1 : 0, 1);
 }
-function readFlags(r: BitReader, list: string[], countBits: number): string[] {
+function readFlags(r: BitReader, list: string[], countBits: number, version: number): string[] {
   const count = r.read(countBits);
+  if (version >= 5 && count > 0 && r.read(1) === 1) return list.slice(0, count);
   const out: string[] = [];
   for (let i = 0; i < count; i++) if (r.read(1) === 1 && list[i]) out.push(list[i]); // unknown ones (from a newer game) are skipped
   return out;
@@ -664,17 +692,25 @@ function readFlags(r: BitReader, list: string[], countBits: number): string[] {
 
 /** The most groups of 4 letters that fit on one line of the grown-ups screen. */
 const GROUPS_PER_LINE = 8;
+const MAX_LINES = 5;
+
+/**
+ * The most letters the Restore screen takes. The longest code there can be
+ * today is about 150 (everything owned, with every number different); a pilot who
+ * really finished everything has under 90. tests/saveCode.test.ts checks this.
+ */
+export const MAX_CODE_LETTERS = 240;
 
 /**
  * "ABCD-EFGH-JKMN-PQRS-TVWX-YZ01" → shorter lines of about the same length,
  * so a long code fits on screen: one line for a short code, two for most,
- * three for a long late-game code with a big garage, and four for the very
- * longest (a full garage and Star levels on every level).
+ * three or four for a long late-game code with a big garage. The very longest
+ * ones get longer lines too, so they never need more than five.
  */
 export function codeLines(code: string): string {
   const groups = code.split('-');
   if (groups.length <= 5) return code;
-  const lines = Math.max(2, Math.ceil(groups.length / GROUPS_PER_LINE));
+  const lines = Math.min(MAX_LINES, Math.max(2, Math.ceil(groups.length / GROUPS_PER_LINE)));
   const perLine = Math.ceil(groups.length / lines);
   const out: string[] = [];
   for (let i = 0; i < groups.length; i += perLine) out.push(groups.slice(i, i + perLine).join('-'));
