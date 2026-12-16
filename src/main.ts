@@ -32,6 +32,8 @@ import { SupernovaScene } from './scenes/SupernovaScene';
 import { EndlessScene } from './scenes/EndlessScene';
 import { EndlessResultsScene } from './scenes/EndlessResultsScene';
 import { LeaderboardScene } from './scenes/LeaderboardScene';
+import { RacesScene } from './scenes/RacesScene';
+import { RaceScene } from './scenes/RaceScene';
 import { getSave, initSession } from './game/session';
 import { startPlayClock } from './game/playClock';
 import { music } from './game/music';
@@ -82,6 +84,8 @@ const game = new Phaser.Game({
     EndlessScene, // Endless mode and the world leaderboard
     EndlessResultsScene,
     LeaderboardScene,
+    RacesScene, // Spark Runs: the race board, and a race
+    RaceScene,
   ],
 });
 

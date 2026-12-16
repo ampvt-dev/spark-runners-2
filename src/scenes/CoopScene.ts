@@ -3,7 +3,7 @@
  *
  * One pilot taps "Host a game" and gets a 4-letter code. Up to three
  * friends tap "Join a game" and type it. Then the host picks a mission on
- * the map and every ready iPad launches together. Friends only: nobody can
+ * the map (or a race, src/scenes/RacesScene.ts) and every ready iPad launches together. Friends only: nobody can
  * find you without your code, and there's no chat.
  *
  * Screens: menu → hosting (show the code) or joining (type the code) →
@@ -25,6 +25,7 @@ import Phaser from 'phaser';
 import { GAME_W, currentMenuLayout, isSmallScreen, setupCamera } from '../config/display';
 import { DIFFICULTY } from '../data/difficulty';
 import { avatarPortrait } from '../data/names';
+import { RACE_COURSES } from '../data/races';
 import { getLevel } from '../data/registry';
 import { addArt } from '../game/art';
 import { hostCoop, joinCoop, joinProblem } from '../game/coop/connect';
@@ -32,10 +33,12 @@ import { coop, myPilotCard } from '../game/coop/coopSession';
 import type { PilotCard } from '../game/coop/protocol';
 import { music } from '../game/music';
 import { PLAY_TIME_UP, timeIsUpNow } from '../game/playClock';
+import { activeProfile } from '../game/session';
 import { ShipModel } from '../game/ShipModel';
 import { shipPartsFor } from '../game/shipParts';
 import { ROOM_CODE_ALPHABET, cleanRoomCode, isRoomCode } from '../net/roomCode';
 import { HOST_SEAT, MAX_PILOTS, seatColor } from '../systems/coop';
+import { courseOpen } from '../systems/race';
 import { pinBottom, pinTop, spread } from '../systems/screenLayout';
 import { checkForUpdate } from '../pwa';
 import { showAllDoneCard } from '../ui/playTimeCards';
@@ -87,6 +90,8 @@ export class CoopScene extends Phaser.Scene {
             this.note = 'The others launched without you. Catch the next one!';
             this.draw();
           }
+        } else if (msg.type === 'race' && msg.course && !coop.isHost) {
+          if (msg.crew.includes(coop.seat)) this.scene.start('Race', { course: msg.course, crew: msg.crew });
         } else if (msg.type === 'picking') {
           this.draw();
         }
@@ -249,7 +254,8 @@ export class CoopScene extends Phaser.Scene {
 
     if (coop.isHost) {
       const someone = others.some((p) => p.card && !p.clash);
-      new Button(this, cx, spread(m, 800), 'Pick a mission', () => this.scene.start('Missions'), { width: 440, height: 96, size: 34, style: 'gold' }).setEnabled(someone);
+      new Button(this, cx - 130, spread(m, 800), 'Pick a mission', () => this.scene.start('Missions'), { width: 400, height: 96, size: 34, style: 'gold' }).setEnabled(someone);
+      new Button(this, cx + 210, spread(m, 800), 'Race!', () => this.scene.start('Races'), { width: 250, height: 96, size: 34 }).setEnabled(someone && RACE_COURSES.some((course) => courseOpen(activeProfile(), course)));
     } else {
       const host = coop.card(HOST_SEAT);
       const picking = coop.hostPicking ? `Looking at: ${getLevel(coop.hostPicking).name}` : '';

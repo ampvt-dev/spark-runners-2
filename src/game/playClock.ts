@@ -41,7 +41,7 @@ export const PLAY_TIME_UP = 'play-time-up';
  * Not counted: Title, Pilots, PilotEdit, Settings, Parents, PlayTime, SaveCode,
  * and Pause (the level is paused under it, so nothing here is running).
  */
-const PLAY_SCENES = ['Level', 'Results', 'Hangar', 'Galaxy', 'Missions', 'Story', 'NightLogs', 'StickerBook', 'Station', 'Coop', 'Downed', 'Supernova', 'Credits'];
+const PLAY_SCENES = ['Level', 'Results', 'Hangar', 'Galaxy', 'Missions', 'Story', 'NightLogs', 'StickerBook', 'Station', 'Coop', 'Downed', 'Supernova', 'Credits', 'Races', 'Race'];
 
 /** A slow frame (or waking up from the background) never counts as more than 1 second. */
 const MAX_STEP_SECS = 1;

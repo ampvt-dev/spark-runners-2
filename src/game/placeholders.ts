@@ -14,6 +14,7 @@ import { RENDER_SCALE, GAME_W, GAME_H } from '../config/display';
 import { type Drawer, type G, INK, darken, hazard, lighten, seeded, v } from './drawKit';
 import { WORLD_LOOKS } from '../data/worlds/looks';
 import { drawDecal } from './placeholderDecals';
+import { RACE_LOOKS } from './raceLooks';
 import { BOOST_LOOKS } from './boostLooks';
 import { GEAR_LOOKS } from './gearLooks';
 import { NIGHT_PARTS_LOOKS } from './nightPartsLooks';
@@ -326,6 +327,7 @@ const SPECIAL: Record<string, Drawer> = {
   ...GEAR_LOOKS, // the guns, cores and Wingbots sold from Glowshroom Bog on (src/game/gearLooks.ts)
   ...STATION_LOOKS, // the Spark Station's ten rooms (src/game/stationLooks.ts)
   ...STAR_LOOKS, // Lost Stars, Catchers, weak-spot icons, Candela, Vega and Dot (src/game/starLooks.ts)
+  ...RACE_LOOKS, // Spark Runs: gates, Conebots and cups (src/game/raceLooks.ts)
   ...BOOST_LOOKS, // the rare power-up pickups (src/game/boostLooks.ts)
 };
 

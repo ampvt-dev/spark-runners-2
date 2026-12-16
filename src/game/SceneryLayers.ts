@@ -45,7 +45,7 @@ export class SceneryLayers {
   constructor(
     private scene: Phaser.Scene,
     private s: Scenery,
-    private hurry = 1, // how many times faster the ground goes by (3 on a mine cart)
+    public hurry = 1, // how many times faster the ground goes by (3 on a mine cart; a race changes it all the time)
   ) {
     // 1. Ground: the far layer
     this.ground = new ScrollingLayer(scene, tex(scene, s.ground), displaySize(s.ground)[0]).setDepth(DEPTH.ground);
@@ -131,7 +131,7 @@ export class SceneryLayers {
 
   private updateProps(dt: number): void {
     for (const side of ['left', 'right'] as const) {
-      this.propIn[side] -= dt;
+      this.propIn[side] -= dt * Math.max(1, this.hurry / 3); // (racing: props go by so fast that more are needed)
       if (this.propIn[side] <= 0) {
         this.propIn[side] = Phaser.Math.FloatBetween(...T.PROP_EVERY);
         this.spawnProp(side, this.dir > 0 ? -120 : GAME_H + 120); // upside-down: new props come in at the bottom

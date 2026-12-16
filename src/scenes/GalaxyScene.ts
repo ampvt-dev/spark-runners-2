@@ -21,12 +21,16 @@
  * yellow "Tough", or red "Upgrade!". The robots never change to match your
  * ship; the badge just tells you how your ship measures up.
  *
+ * RACES: the gold button at the top right goes to Spark Runs, once there's a
+ * course to race (src/scenes/RacesScene.ts).
+ *
  * ENDLESS (src/ui/EndlessGate.ts): after the true ending, a swirly warp ring
  * in an empty patch of sky opens Endless mode.
  */
 import Phaser from 'phaser';
 import { GAME_W, setupCamera } from '../config/display';
 import { LEVELS } from '../data/levels';
+import { RACE_COURSES } from '../data/races';
 import { NIGHT_LOGS } from '../data/nightLogs';
 import { PALETTE, WORLD_ACCENT } from '../data/palette';
 import type { World } from '../data/types';
@@ -38,6 +42,7 @@ import { activeProfile, commit } from '../game/session';
 import { isPlaying, needsSupernovaIntro, progressOf, setPlaying, worldsFor } from '../systems/supernova';
 import { readiness, shipPowerOf, suggestedPower, type Readiness } from '../systems/power';
 import { PLANET_R, galaxySpots, isWorldOpen, mapOrder, pathPoint, worldStats, type Spot } from '../systems/galaxy';
+import { courseOpen } from '../systems/race';
 import { secretsToGo } from '../systems/unlocks';
 import { pinBottom, pinTop, spread, type MenuLayout } from '../systems/screenLayout';
 import { drawEndlessGate } from '../ui/EndlessGate';
@@ -86,9 +91,10 @@ export class GalaxyScene extends Phaser.Scene {
     const p = activeProfile();
     const worlds = mapOrder(worldsFor(p, WORLDS)); // the Snooze only shows at Midnight
     if (p.supernova.unlocked) this.supernovaSwitch(pinTop(m, 116));
-    else addText(this, cx, pinTop(m, 112), "Somebody is switching off the stars. Pick a world!", 22, '#F4ECD8');
+    else addText(this, cx, pinTop(m, 116), 'Somebody is switching off\nthe stars. Pick a world!', 22, '#F4ECD8');
     new Button(this, 100, pinTop(m, 60), '< Hangar', () => this.scene.start('Hangar'), { width: 170, height: 60, size: 22, style: 'quiet' });
     new Button(this, GAME_W - 100, pinTop(m, 60), 'Station', () => this.scene.start('Station'), { width: 170, height: 60, size: 22 });
+    if (RACE_COURSES.some((course) => courseOpen(p, course))) new Button(this, GAME_W - 100, pinTop(m, 130), 'Races', () => this.scene.start('Races'), { width: 170, height: 60, size: 22, style: 'gold' });
 
     this.drawStars();
     const spots = galaxySpots(worlds.length, GAME_W, spread(m, 320), spread(m, 790));

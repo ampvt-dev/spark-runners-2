@@ -86,8 +86,8 @@ export type CoopMsg =
   | { type: 'race'; course: string | null; crew: number[] }
   /** I'm on the starting line. */
   | { type: 'raceReady' }
-  /** Host only: everyone's here. 3, 2, 1... */
-  | { type: 'raceGo' }
+  /** Host only: these seats are racing. 3, 2, 1... */
+  | { type: 'raceGo'; crew: number[] }
   /** Racing: how far along the track my ship is, where on the screen, and how fast. Ten times a second. */
   | { type: 'racer'; d: number; x: number; v: number }
   /** I finished! Here's my whole race (one 1 or 0 for each gate and Conebot), so every iPad works out the same time. */

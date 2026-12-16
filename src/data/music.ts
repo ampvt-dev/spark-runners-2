@@ -174,6 +174,30 @@ const MAIN_SONGS: Song[] = [
     },
   },
   {
+    id: 'race',
+    name: 'Zoom Zoom Vroom',
+    bpm: 172,
+    bass: 'octave',
+    arp: 'up',
+    drums: 'fast',
+    loop: true,
+    order: ['A', 'A', 'B', 'A', 'B', 'C'],
+    parts: {
+      A: {
+        chords: ['C', 'G', 'Am', 'F'],
+        melody: bars('C5 - E5 G5 - E5 G5 -', 'D5 - G5 B5 - G5 D5 -', 'C5 - E5 A5 - E5 C6 -', 'A5 - F5 - G5 - A5 B5'),
+      },
+      B: {
+        chords: ['F', 'G', 'Em', 'Am'],
+        melody: bars('C6 - A5 - F5 - A5 C6', 'D6 - B5 - G5 - B5 D6', 'E6 - D6 B5 - G5 E5 -', 'A5 - - C6 - - E6 -'),
+      },
+      C: {
+        chords: ['F', 'F', 'G', 'G'],
+        melody: bars('A5 A5 . A5 C6 . A5 .', 'F5 F5 . A5 C6 . F6 .', 'B5 B5 . B5 D6 . B5 .', 'G5 A5 B5 C6 D6 E6 F6 D6'),
+      },
+    },
+  },
+  {
     id: 'victory',
     name: 'Level Clear!',
     bpm: 140,
