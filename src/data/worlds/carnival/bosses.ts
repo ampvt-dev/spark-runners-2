@@ -80,7 +80,7 @@ export const CARNIVAL_BOSSES: Boss[] = [
       {
         armor: 225,
         sprite: 'boss-carnival-razzle-dazzle',
-        move: { y: 226, range: 140, rate: 0.5 },
+        move: { y: 250, range: 140, rate: 0.5 },
         line: 'Two latches on the box! Shoot those off first!',
         parts: LATCHES,
         attacks: [
@@ -93,7 +93,7 @@ export const CARNIVAL_BOSSES: Boss[] = [
       {
         armor: 250,
         sprite: 'boss-carnival-razzle-dazzle-attack',
-        move: { y: 236, range: 180, rate: 0.7 },
+        move: { y: 266, range: 180, rate: 0.7 },
         line: "POP! He's out! And now he's juggling?!",
         parts: ring(5, 196, 74, { sprite: BALL, hitRadius: 30, share: 0.06 }, 'ball'),
         attacks: [
@@ -105,7 +105,7 @@ export const CARNIVAL_BOSSES: Boss[] = [
       {
         armor: 285,
         sprite: 'boss-carnival-razzle-dazzle-damaged',
-        move: { y: 230, range: 220, rate: 0.9 },
+        move: { y: 266, range: 220, rate: 0.9 },
         line: 'His spring has gone all wobbly! Finish the show!',
         attacks: [
           { kind: 'spiral', every: [0.14, 0.14], bulletSpeed: 208, arms: 3, turn: 17 },
