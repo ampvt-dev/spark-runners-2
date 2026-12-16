@@ -164,7 +164,7 @@ export class StoryScene extends Phaser.Scene {
     const changed = stand.who !== line.who;
     stand.who = line.who;
     stand.face.setTexture(tex(this, portraitKey(line.who, mood, this.profile.avatar)));
-    fitImage(stand.face, PORTRAIT);
+    fitImage(stand.face, line.who === 'snooze' ? PORTRAIT * 1.2 : PORTRAIT); // (his picture has its own round edge, a bit in from the sides)
     stand.name.setText(name).setColor(NAME_COLORS[line.who]);
     stand.container.setVisible(true);
     this.tweens.killTweensOf(stand.container);
