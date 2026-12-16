@@ -1,0 +1,186 @@
+/**
+ * CARNIVAL COMET'S ROBOTS.
+ * What each number means is explained in src/data/types.ts (see Enemy).
+ * Anything with a motor is weak to ZAP. Anything made of wood is weak to FIRE.
+ */
+import type { Enemy, GroundTarget } from '../../types';
+
+export const CARNIVAL_ENEMIES: Enemy[] = [
+  {
+    // A balloon with a job. It floats about and pops. That's the whole job.
+    id: 'carnival-balloon',
+    name: 'Balloon Bot',
+    sprite: 'enemy-carnival-balloon',
+    armor: 4,
+    scrap: 8,
+    speed: 150,
+    hitRadius: 27,
+    wobble: 80,
+    attack: { kind: 'aimed', every: [1.9, 3.0], bulletSpeed: 300 },
+    drops: [{ kind: 'spark-shard', chance: 0.04 }],
+    upright: true,
+  },
+  {
+    // Straight from the dart stall: in, THUNK, out again.
+    id: 'carnival-dart',
+    name: 'Dart Bot',
+    sprite: 'enemy-carnival-dart',
+    armor: 5,
+    scrap: 13,
+    speed: 400,
+    hitRadius: 26,
+    wobble: 0,
+    attack: { kind: 'spread', every: [0.9, 1.3], bulletSpeed: 350, count: 3, angle: 10 },
+    drops: [{ kind: 'spark-shard', chance: 0.06 }],
+    weakTo: 'fire',
+  },
+  {
+    // A BUMPER CAR. It can't shoot. It doesn't need to. BOING!
+    id: 'carnival-bumper',
+    name: 'Bumper Car',
+    sprite: 'enemy-carnival-bumper',
+    armor: 15,
+    scrap: 20,
+    speed: 170,
+    hitRadius: 42,
+    wobble: 210,
+    attack: { kind: 'none' },
+    drops: [{ kind: 'shield', chance: 0.15 }],
+    bumper: true,
+    weakTo: 'zap',
+  },
+  {
+    // A merry-go-round horse that got off the merry-go-round. Up, down, up, down.
+    id: 'carnival-pony',
+    name: 'Merry Pony',
+    sprite: 'enemy-carnival-pony',
+    armor: 10,
+    scrap: 17,
+    speed: 125,
+    hitRadius: 36,
+    wobble: 90,
+    attack: { kind: 'aimed', every: [2.0, 3.0], bulletSpeed: 290 },
+    drops: [{ kind: 'repair', chance: 0.1 }],
+    upright: true,
+    weakTo: 'fire',
+  },
+  {
+    // Juggles five balls at once. Throws all five at once, too.
+    id: 'carnival-juggler',
+    name: 'Juggler',
+    sprite: 'enemy-carnival-juggler',
+    armor: 11,
+    scrap: 18,
+    speed: 110,
+    hitRadius: 36,
+    wobble: 100,
+    attack: { kind: 'spread', every: [2.2, 3.1], bulletSpeed: 265, count: 5, angle: 16 },
+    drops: [{ kind: 'shield', chance: 0.12 }],
+    upright: true,
+  },
+  {
+    // A teacup off the teacup ride, still spinning. It feels sick.
+    id: 'carnival-teacup',
+    name: 'Teacup',
+    sprite: 'enemy-carnival-teacup',
+    armor: 10,
+    scrap: 17,
+    speed: 140,
+    hitRadius: 36,
+    wobble: 190,
+    attack: { kind: 'ring', every: [2.6, 3.6], bulletSpeed: 225, count: 10 },
+    drops: [{ kind: 'shield', chance: 0.15 }],
+    spin: 280,
+    weakTo: 'zap',
+  },
+  {
+    // The strongest robot at the fair. Scrap it and you find out his weights were balloons.
+    id: 'carnival-strongbot',
+    name: 'Mighty Boris',
+    sprite: 'enemy-carnival-strongbot',
+    armor: 32,
+    scrap: 54,
+    speed: 78,
+    hitRadius: 54,
+    wobble: 60,
+    attack: { kind: 'spread', every: [1.9, 2.8], bulletSpeed: 270, count: 5, angle: 15 },
+    drops: [
+      { kind: 'power', chance: 0.35 },
+      { kind: 'spark-shard', chance: 0.3 },
+    ],
+    split: { enemy: 'carnival-balloon', count: 3 },
+  },
+  {
+    // A hot dog cart with a mustard gun. Nobody asked for mustard.
+    id: 'carnival-hotdog',
+    name: 'Hot Dog Cart',
+    sprite: 'enemy-carnival-hotdog',
+    armor: 17,
+    scrap: 26,
+    speed: 14,
+    hitRadius: 40,
+    wobble: 0,
+    attack: { kind: 'aimed', every: [1.5, 2.2], bulletSpeed: 300 },
+    drops: [{ kind: 'repair', chance: 0.16 }],
+    ground: true,
+    turret: 'enemy-carnival-hotdog-turret',
+  },
+  {
+    // Lives in the Hall of Mirrors. Has looked in a wonky mirror so long that it went wonky.
+    id: 'carnival-wobbly',
+    name: 'Wobbly',
+    sprite: 'enemy-carnival-wobbly',
+    armor: 6,
+    scrap: 30,
+    speed: 170,
+    hitRadius: 34,
+    wobble: 130,
+    attack: { kind: 'none' },
+    drops: [{ kind: 'spark-shard', chance: 0.8 }],
+    upright: true,
+  },
+];
+
+/** GROUND TARGETS: things on the fairground, to blow up as you fly over. */
+export const CARNIVAL_GROUND_TARGETS: GroundTarget[] = [
+  {
+    id: 'carnival-prize-heap',
+    name: 'Prize Heap',
+    kind: 'heap',
+    sprite: 'ground-carnival-prize-heap',
+    armor: 10,
+    scrap: 26,
+    hitRadius: 36,
+  },
+  {
+    id: 'carnival-popgun',
+    name: 'Popgun Stall',
+    kind: 'turret',
+    sprite: 'ground-carnival-popgun',
+    gun: 'ground-carnival-popgun-gun',
+    armor: 14,
+    scrap: 19,
+    hitRadius: 34,
+    attack: { kind: 'aimed', every: [2.3, 3.3], bulletSpeed: 260 },
+  },
+  {
+    id: 'carnival-ticket-fort',
+    name: 'Ticket Fort',
+    kind: 'base',
+    sprite: 'ground-carnival-ticket-fort',
+    armor: 34,
+    scrap: 46,
+    hitRadius: 50,
+    attack: { kind: 'spread', every: [2.4, 3.2], bulletSpeed: 260, count: 5, angle: 14 },
+  },
+  {
+    id: 'carnival-lantern',
+    name: 'Big Bulb',
+    kind: 'lantern',
+    sprite: 'ground-carnival-lantern',
+    lit: 'ground-carnival-lantern-lit',
+    armor: 1,
+    scrap: 5,
+    hitRadius: 36,
+  },
+];

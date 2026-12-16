@@ -81,7 +81,9 @@ export interface WeaponStats {
   boomerang?: BoomerangStats;
   /** The shots are POPCORN (the Popcorn Popper): each one pops into little shots. See src/systems/popcorn.ts. */
   popcorn?: PopStats;
-  // What GIZMOS add (src/data/gizmos.ts and src/systems/gizmos.ts). No gun has these by itself.
+  /** The shots are MINES: they roll to a stop and wait this many seconds for a robot (the Mine Layer). See src/systems/mines.ts. */
+  mine?: number;
+  // What GIZMOS add (src/data/gizmos.ts and src/systems/gizmos.ts). A few guns have one built in.
   bounce?: number; // its shots bounce off the edges of the screen this many times
   seek?: number; // its shots curve toward robots, radians per second
   splits?: number; // a shot that's done hitting splits in two, each doing this share of the damage
@@ -283,6 +285,8 @@ export interface Enemy {
   thief?: ThiefStats;
   /** It's a MOTH DRONE: it flies toward the nearest light, and a lit lantern beats your headlight. See src/systems/moths.ts. */
   moth?: MothStats;
+  /** It's a BUMPER CAR: it doesn't crash into you, it goes BOING and bowls over other robots. See src/systems/bumpers.ts. */
+  bumper?: boolean;
   /**
    * It's a CATCHER, carrying a glass jar. Scrap it and what's inside gets out:
    *   'glow-bugs': they light up the night for a few seconds.
@@ -380,6 +384,8 @@ export interface BossPart {
    * (code draws a socket until the designer's picture arrives).
    */
   stub?: boolean;
+  /** It rides round and round the boss's middle, this many degrees a second (Big Wheely's cabins). Minus goes the other way. */
+  orbit?: number;
 }
 
 /** A boss fight has phases. The health bar shows one segment per phase. */
@@ -397,6 +403,8 @@ export interface BossPhase {
   glow?: number;
   /** Parts bolted on for this phase (armor plates, arm cannons...). Weak points must go before the core can be hurt. */
   parts?: BossPart[];
+  /** A picture behind the boss that keeps turning, degrees a second (a Ferris wheel's spokes, a big drill). */
+  spinner?: { sprite: string; speed: number };
 }
 
 export interface Boss {
@@ -523,6 +531,8 @@ export interface Level {
   miniBoss?: boolean;
   /** LAVA VENTS on the ground: each one glows, then spurts (Ember Forge). See src/systems/vents.ts. */
   vents?: VentSpot[];
+  /** ESCORT: Twinkle the star floats along, and robots shoot at her light (the Star Parade). See src/systems/escort.ts. */
+  escort?: boolean;
 }
 
 /** A lava vent: at `at` seconds it scrolls in at the top, `x` across. Write them with v(20, 300) (a world's levels/helpers.ts). */
@@ -679,6 +689,7 @@ export interface Scenery {
   lightColor?: number;
   /** Floaty bits that drift past slowly, like weather: green leaves falling, or glowing spores rising (Verdance). */
   drift?: 'leaves' | 'spores'
+    | 'confetti' // bits of colored paper, still falling after the party (Carnival Comet)
     | 'papers'; // sheets of paper fluttering down from the filing cabinets (Null Citadel)
   /** Rain streaking down, nearest of all: 0 = none, 0.4 = a light drizzle, 1 = a downpour. Mixes with any weather. */
   rain?: number;

@@ -77,6 +77,22 @@ export const NIGHT_LOGS: NightLog[] = [
     { who: 'dot', mood: 'happy', text: 'i wonder how good THREE would be.' },
     { who: 'droid', text: 'Three is very good. Four is a party.' },
   ]),
+  log(7, 'carnival-2', 74, 90, 'Forty-One Lights', [
+    { who: 'dot', text: 'night log seven. i have forty-one lights now.' },
+    { who: 'dot', mood: 'happy', text: 'a torch, some fairy lights, a very old bicycle lamp.' },
+    { who: 'dot', text: 'everybody who gets thrown away comes to my corner.' },
+    { who: 'dot', mood: 'worried', text: 'it is still dark at the edges. i think i need more.' },
+    { who: 'droid', text: 'Forty-one! That is more friends than I have teeth.' },
+    { who: 'pilot', text: 'You have no teeth.' },
+  ]),
+  log(8, 'carnival-4', 44, 690, 'The Magpies', [
+    { who: 'dot', text: 'night log eight. some bird robots crashed in my corner.' },
+    { who: 'dot', mood: 'happy', text: 'i gave them a lamp and a biscuit. now they follow me.' },
+    { who: 'dot', text: 'they say: SHINY THING, YOU ARE THE BOSS. am i?' },
+    { who: 'dot', mood: 'happy', text: 'i asked for one more light. they brought me SIX.' },
+    { who: 'mentor', mood: 'worried', text: 'Uh oh. I think I can see where this is going.' },
+    { who: 'droid', text: 'I would also do anything for a biscuit.' },
+  ]),
 ];
 
 /** The pages hidden in one level. */

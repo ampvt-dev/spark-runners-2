@@ -8,6 +8,7 @@
  *    A part marked `stub` leaves a broken, sparking stub behind (PartStub.ts),
  *    and shows it while it's out on a lunge too. The stub is the designer's
  *    '-stub' picture once it arrives, or a code-drawn socket until then.
+ *  - A part that ORBITS rides round and round the boss (Big Wheely's cabins).
  *  - A WEAK POINT wears a pulsing yellow target ring while the boss's core
  *    is guarded, so you know where to shoot.
  *
@@ -15,7 +16,7 @@
  */
 import Phaser from 'phaser';
 import type { BossPart } from '../../data/types';
-import { crackStage } from '../../systems/bossParts';
+import { crackStage, orbitSpot } from '../../systems/bossParts';
 import { addArt, displaySize, hasRealArt } from '../art';
 import { seeded } from '../drawKit';
 import { PartStub, stubKey } from './PartStub';
@@ -78,13 +79,14 @@ export class BossPartSprite {
   place(bossX: number, bossY: number, dt: number, showRing: boolean): void {
     // Shot off, or out on a lunge: its stub shows where it's bolted on
     const away = !this.alive || this.reach.x !== 0 || this.reach.y !== 0;
-    this.stub?.show(away, bossX + this.data.x, bossY + this.data.y, dt);
-    if (!this.alive) return;
     this.t += dt;
+    const home = orbitSpot(this.data, this.t);
+    this.stub?.show(away, bossX + home.x, bossY + home.y, dt);
+    if (!this.alive) return;
     // A badly cracked part wobbles, like it's hanging on by one bolt
     const wobble = this.crackShown === 2 ? Math.sin(this.t * 30) * 2 : 0;
-    const x = bossX + this.data.x + this.reach.x + wobble;
-    const y = bossY + this.data.y + this.reach.y;
+    const x = bossX + home.x + this.reach.x + wobble;
+    const y = bossY + home.y + this.reach.y;
     this.image.setPosition(x, y);
     this.cracks.setPosition(x, y);
     if (this.ring) {

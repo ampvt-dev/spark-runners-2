@@ -132,6 +132,9 @@ import { GROUND_TARGETS } from '../data/worlds';
 import { GlowBugs } from '../game/GlowBugs';
 import { LavaVents } from '../game/LavaVents';
 import { Moths } from '../game/Moths';
+import { Bumpers } from '../game/Bumpers';
+import { Twinkle } from '../game/Twinkle';
+import { BUMP } from '../systems/bumpers';
 import { VENT_HURTS } from '../systems/vents';
 import { type MothLight } from '../systems/moths';
 import { burnStep, elementMult, ignite, type Burning } from '../systems/elements';
@@ -224,6 +227,8 @@ export class LevelScene extends Phaser.Scene {
   private moths = new Moths(); // robots that fly at lights
   private bugs!: GlowBugs; // glow-bugs you've let out of jars
   private vents!: LavaVents; // cracks in the ground that spurt lava
+  private bumpers!: Bumpers; // bumper cars that are rolling away
+  private twinkle: Twinkle | null = null; // the little star to look after, in an escort level
   private starVisits: number[] = []; // when the Star Catcher still has to fly in
   private bossFire: Burning | null = null; // the boss is burning (a fire gun)
   private tricks!: NoseTricks; // lightning that hops, and popcorn that pops
@@ -367,6 +372,8 @@ export class LevelScene extends Phaser.Scene {
     });
     this.bugs = new GlowBugs(this);
     this.vents = new LavaVents(this, this.level.vents, startAt);
+    this.bumpers = new Bumpers((car, other) => this.bowlOver(car, other));
+    this.twinkle = this.level.escort ? this.makeTwinkle() : null;
     this.magpies = new Magpies(this, this.pickups, () => this.tips.once(this.profile, 'magpie', { mood: 'worried' }));
     this.createHud(); // first, because it decides how low the ship can fly
     this.createPlayer();
@@ -577,6 +584,8 @@ export class LevelScene extends Phaser.Scene {
         this.removeRobot(robot);
       }
     }
+    this.bumpers.update(worldDt, this.liveRobots());
+    if (!this.ending) this.twinkle?.update(worldDt, this.enemyBullets.live(), this.liveRobots());
     if (still) this.boss?.holdStill(dt);
     else if (this.boss) this.boss.step(dt, this.aimFor(this.boss), this.enemyBullets, this.worldDiff.bulletSpeed, this.worldDiff.enemyFireRate);
     this.updateSparkShield(worldDt);
@@ -585,7 +594,7 @@ export class LevelScene extends Phaser.Scene {
     this.updateVents(still);
     if (!this.downed) this.checkHits();
     this.updateStreak(dt);
-    this.night?.update(dt, this.shipsWithLights(), this.liveRobots(), [...this.buddies.lamps(), ...this.bugs.lamps(), ...this.vents.lamps()]);
+    this.night?.update(dt, this.shipsWithLights(), this.liveRobots(), [...this.buddies.lamps(), ...this.bugs.lamps(), ...this.vents.lamps(), ...(this.twinkle?.lamps() ?? [])]);
     this.checkLevelEnd(dt);
     this.updateHud(dt);
     this.boostBars.update(this.player.boosts, dt);
@@ -637,8 +646,58 @@ export class LevelScene extends Phaser.Scene {
     }
   }
 
-  /** Robots shoot at the closest ship that's still flying. */
+  /** A rolling bumper car ran into another robot: strike! */
+  private bowlOver(car: Robot, other: Robot): void {
+    this.fx.hitSpark((car.x + other.x) / 2, (car.y + other.y) / 2);
+    playSound(this, 'sfx-bonk');
+    this.hitRobot(other, BUMP.bowl * this.toughness());
+  }
+
+  /** A bumper car touched us: BOING! We go one way, it goes the other. Returns false if we were only just bumped. */
+  private bumpInto(car: Robot): boolean {
+    const p = this.player;
+    const bump = this.bumpers.bump(car, p);
+    if (!bump) return false;
+    p.target = dragTarget(p.target, bump.ship.x, bump.ship.y, 1, this.bounds);
+    this.fx.hitSpark((car.x + p.x) / 2, (car.y + p.y) / 2);
+    this.hud.floatText(p.x, p.y - 70, 'BOING!', '#FFD84D');
+    playSound(this, 'sfx-boing');
+    this.tips.once(this.profile, 'bumper');
+    this.damageShip(BUMP.hurtsShip * this.worldDiff.punch);
+    return true;
+  }
+
+  /** Twinkle joins us (an escort level): keep the robots off her light. */
+  private makeTwinkle(): Twinkle {
+    return new Twinkle(this, {
+      hit: (x, y) => {
+        this.fx.hitSpark(x, y);
+        playSound(this, 'sfx-twinkle-hit');
+      },
+      nap: (x, y) => {
+        this.hud.floatText(x, y - 60, 'Zzz...', '#C8D4FF');
+        this.tips.once(this.profile, 'twinkleNap');
+      },
+      woke: (x, y) => {
+        this.hud.floatText(x, y - 60, 'Yawn! Hello again!', '#FFE38A');
+        playSound(this, 'sfx-lantern');
+      },
+    });
+  }
+
+  /** The level is won: Twinkle says thank you with scrap. The more light she kept, the more there is. */
+  private twinkleThanks(): void {
+    if (!this.twinkle) return;
+    const { x, y, bonus } = this.twinkle;
+    const { big, small } = scrapPickups(bonus * this.diff.scrapMult);
+    for (let i = 0; i < big; i++) this.pickups.spawn('scrap-big', x, y, SCRAP_BIG);
+    for (let i = 0; i < small; i++) this.pickups.spawn('scrap', x, y, SCRAP_SMALL);
+    this.hud.floatText(x, y - 60, this.twinkle.light > 80 ? 'Still sparkling! Thank you!' : 'Thank you, pilot!', '#FFE38A');
+  }
+
+  /** Robots shoot at the closest ship that's still flying. Some would rather shoot at Twinkle. */
   private aimFor(from: Point): Point {
+    if (this.twinkle && from instanceof Robot && this.twinkle.tempts(from)) return this.twinkle;
     const mine = this.player.destroyed ? null : this.player;
     return closestShip<Point>(from, [mine, ...(this.crew?.living() ?? [])]) ?? this.player;
   }
@@ -924,6 +983,7 @@ export class LevelScene extends Phaser.Scene {
     if (this.robotById.get(r.id) === r) this.robotById.delete(r.id);
     this.magpies.remove(r); // (a Magpie Bot that got away keeps its loot)
     this.moths.remove(r);
+    this.bumpers.remove(r);
     r.remove();
   }
 
@@ -1141,6 +1201,11 @@ export class LevelScene extends Phaser.Scene {
     }
     for (const r of robots) {
       if (!r.active || r.kind.ground) continue;
+      if (r.kind.bumper) {
+        // A bumper car doesn't crash: it bounces (its whole rubber ring counts)
+        if (circlesOverlap(r.x, r.y, r.kind.hitRadius, p.x, p.y, p.hitRadius) && this.bumpInto(r)) break;
+        continue;
+      }
       if (circlesOverlap(r.x, r.y, r.kind.hitRadius * 0.8, p.x, p.y, p.hitRadius)) {
         this.hitRobot(r, T.CRASH_HURTS_ROBOT);
         this.damageShip(T.CRASH_DAMAGE * this.worldDiff.punch);
@@ -1601,6 +1666,7 @@ export class LevelScene extends Phaser.Scene {
     this.ending = true;
     this.endIn = T.LEVEL_END_DELAY;
     this.enemyBullets.clear();
+    this.twinkleThanks();
     this.hud.banner(this.level.timeLimit ? "Time's up!" : 'Level clear!', '#FFD277');
     playSound(this, 'sfx-level-clear');
     music.play(this, 'victory');

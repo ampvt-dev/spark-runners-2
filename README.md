@@ -24,6 +24,13 @@ Open http://localhost:5173 on this computer.
 - If your ship has a special move (**ZIP**, **BUBBLE**, **BONK**...), its button sits next to Spark. The ring shows when it's rested and ready.
 - On a computer you can also use the arrow keys or WASD, B for Spark Burst, V for the ship's move, T to switch the Tail Gun, and P to pause.
 
+**New since preview 4 (Chapter 4, Carnival Comet):**
+- **Carnival Comet:** a funfair on a comet, run by Razzle Dazzle, a jack-in-the-box with stage fright. 5 levels, one of them a secret.
+- **Bumper cars** (`src/systems/bumpers.ts`): they don't hurt much, they go BOING. Shoot one and it rolls away and bowls the other robots over.
+- **The Star Parade** (`src/systems/escort.ts`): Twinkle, the littlest star, flies with you. Robots dim her light. She never gets hurt: she just has a nap. The brighter she gets home, the more scrap.
+- **Pinball Launcher** (balls bounce off the walls), **Disco Blaster** (shots split in two) and **Mine Layer** (shots that stop and wait, `src/systems/mines.ts`).
+- **Night-Light Logs** 7 and 8.
+
 **From preview 4 (Chapters 1 to 3):**
 - **Three whole worlds at night:** **Rustfall by Night** (Clawdius, a claw machine that walks), **Glowshroom Bog** (moths that chase lights, and King Croak) and **Ember Forge** (lava vents that hurt robots too, and Old Smelty). 15 levels, with a fork in every trail: pick a path, and come back for the other one.
 - **Lost Stars:** Countess Candela keeps the stars in jars. Every trail level has one: scrap the Star Catcher, or beat the boss.

@@ -211,7 +211,7 @@ export class ResultsScene extends Phaser.Scene {
     if (grew) lines.push((at) => grewNews(this, cx, at, grew, mateLevel(flightsWith(profile, grew.id))));
     if (finale) lines.push((at) => addText(this, cx, at, finale, 26, '#FFD277'));
     if (starMissed) lines.push((at) => addText(this, cx, at, 'The Star Catcher got away! Fly again to free its star.', 22, '#B4BCDD'));
-    if (newParts.length > 0) lines[0]?.(newParts.length <= 4 ? 806 : 792);
+    if (newParts.length > 0) lines[0]?.(newParts.length <= 4 ? 800 : 790);
     else lines.forEach((show, i) => show(690 + i * 54));
     if (beatCampaign) {
       // The campaign is beaten! The ending story plays, then the credits roll, then home.
@@ -249,8 +249,8 @@ export class ResultsScene extends Phaser.Scene {
     const room = roomJustLit(before, total);
     const words = room ? `A Lost Star is home! It lit up the ${room.does === 'bedroom' ? 'last room' : room.name}!` : `A Lost Star is home! That's ${total} so far.`;
     const line = addText(this, GAME_W / 2 + 28, y, words, 26, '#FFE9A8');
-    if (line.width > GAME_W - 130) line.setScale((GAME_W - 130) / line.width);
-    const star = fitImage(addArt(this, line.x - line.displayWidth / 2 - 32, y, 'pickup-lost-star'), 52);
+    if (line.width > 530) line.setScale(530 / line.width); // stays inside the panel, star and all
+    const star = fitImage(addArt(this, line.x - line.displayWidth / 2 - 28, y, 'pickup-lost-star'), 42);
     this.tweens.add({ targets: star, angle: { from: -10, to: 10 }, scale: star.scale * 1.15, duration: 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     playSound(this, 'sfx-star-free');
   }

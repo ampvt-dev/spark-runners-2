@@ -12,7 +12,7 @@ Every picture the game needs is listed here with its exact filename and size.
 |---|---|---|
 | 1 | 99 | 99 |
 | 2 | 200 | 198 |
-| 3 | 82 | 82 |
+| 3 | 140 | 82 |
 | 4 | 9 | 1 |
 
 ## Rules for every picture
@@ -656,6 +656,22 @@ Make the later images as edits of the first one.
 | ⬜ | `bullets/shot-player-spark.png` | 128×128 | 12×24 | — | top-down, faces UP | yes | *Code draws it; art optional:* Spark Sprinkler shot, pointing UP: a small bright four-pointed cyan spark, stretched a bit. |
 | ✅ | `bullets/shot-player-toast.png` | 128×128 | 26×30 | 9 px | top-down | yes | A slice of toast, the rounded top pointing UP: golden brown with a darker crust, a pat of butter in the middle, a thin cyan #43EDFF outline. |
 
+### Gear sold on Carnival Comet
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `icons/icon-nose-pinball-launcher.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Pinball Launcher": a spring plunger and a little chute full of shiny steel balls, two red flippers on top. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-nose-disco-blaster.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Nose Cannon "Disco Blaster": a mirror ball sitting in a short fat purple barrel, little squares of light around it. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-tail-mine-layer.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Tail Gun "Mine Layer": a round metal chicken with a hatch underneath and a spiky little mine peeking out like an egg. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-shield-big-top.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Shield Core "Big Top": a tiny red-and-cream striped circus tent inside a shiny see-through bubble. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `icons/icon-power-carousel.png` | 256×256 | 96×96 | 5 px | 3/4 view | yes | Power Core "Carousel": a tiny gold merry-go-round with three little horses and sparks coming off the top. Shown about 104 units wide on shop cards and 64 on the results screen; while locked, the game tints it dark grey. |
+| ⬜ | `ships/mount-nose-pinball-launcher.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Pinball Launcher, bolted onto the nose: a short steel chute with a red spring behind it and a ball at the top, pointing UP. Sits over the nose tip. |
+| ⬜ | `ships/mount-nose-disco-blaster.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Disco Blaster, bolted onto the nose: a short fat purple barrel with a small mirror ball in its mouth, pointing UP. Sits over the nose tip. |
+| ⬜ | `ships/mount-tail-mine-layer.png` | 256×256 | 40×40 | 13 px | top-down, faces UP | yes | Mine Layer, on the tail: a small round steel hatch with two hinges, seen from above. |
+| ⬜ | `bullets/shot-player-pinball.png` | 128×128 | 20×20 | 13 px | top-down, any angle | yes | Pinball: a shiny round steel ball with a white glint and a cyan #43EDFF rim, thin dark outline. Evenly lit. |
+| ⬜ | `bullets/shot-player-disco.png` | 128×128 | 22×22 | 12 px | top-down, any angle | yes | Disco ball: a round mirror ball of small white and cyan #43EDFF squares with a thin dark outline. The code makes it bigger. Not pink. |
+| ⬜ | `bullets/shot-player-mine.png` | 128×128 | 17×17 | 15 px | top-down, any angle | yes | Mine: a small round steel ball with eight stubby cyan #43EDFF bumps round the edge and a white light in the middle, thin dark outline. The code makes it bigger and turns it slowly. |
+
 ### Galaxy map
 
 | Done | File | Size | On screen | Ink | View | Alpha | Description |
@@ -664,6 +680,7 @@ Make the later images as edits of the first one.
 | ✅ | `map/planet-rustfall.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Rustfall: orange desert planet with scrap-heap rings. |
 | ✅ | `map/planet-glowshroom.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Glowshroom Bog: a round, dark-teal swamp planet with fat glowing mushrooms growing out of its edge and lily-pad continents. Same size and drawing style as planet-rustfall. |
 | ✅ | `map/planet-emberforge.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Ember Forge: a dark volcanic planet with warm orange lava cracks and one chimney puffing a smoke ring. Same size and drawing style as planet-rustfall. |
+| ⬜ | `map/planet-carnival.png` | 512×512 | 140×140 | 7 px | 3/4 view | yes | Carnival Comet: a small icy comet with a striped big-top tent and a Ferris wheel on it, strings of light bulbs all round (half of them missing), and a long soft tail of confetti. Same size and drawing style as planet-rustfall. |
 | ✅ | `map/map-node-level.png` | 256×256 | 112×112 | 5 px | flat | yes | Level stop on a world map. The game writes the number or LOCK on it. |
 | ✅ | `map/map-node-level-lit.png` | 256×256 | 112×112 | 5 px | flat | yes | The same level stop, LIT: a level you have cleared. Edited on the same canvas, so it swaps in place. |
 | ✅ | `map/map-node-secret.png` | 256×256 | 96×96 | 5 px | flat | yes | Secret level stop: the game writes "???" on it until found. |
@@ -762,6 +779,72 @@ Make the later images as edits of the first one.
 | ✅ | `ground/ground-emberforge-spit-pipe.png` | 512×512 | 96×96 | 11 px | top-down | yes | Spit Pipe body: a round iron collar bolted onto hot rock with four fat rivets and a pressure dial, one ring eye on its front edge (the bottom). Body only: the gun is a separate picture on top, so leave the middle plain. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
 | ✅ | `ground/ground-emberforge-spit-pipe-gun.png` | 256×256 | 64×64 | 8 px | top-down, any angle | yes | Spit Pipe gun: a small round copper dome with one short, sooty barrel. The code spins it to aim, so make it round and evenly lit, barrel pointing DOWN. |
 | ✅ | `ground/ground-emberforge-oven-fort.png` | 512×512 | 128×128 | 8 px | top-down | yes | Oven Fort: a square brick oven turned into a little fort, a gun slit at the front (the bottom), a chimney with a tiny tattered orange flag, and one big ring eye on the roof. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+
+### Carnival Comet: the places
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `backgrounds/bg-carnival-midway-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The midway of a funfair at night, seen from straight above: wide planks painted in faded plum and teal diamonds, a worn path down the middle, a few trodden streamers toward the edges, patches of pale comet ice showing through. The middle plain and calm. No bright lights: the game adds them. |
+| ⬜ | `backgrounds/bg-carnival-parade-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | A parade street at night, seen from straight above: smooth dark blue paving with big faded painted stars in a row down both sides, confetti swept into the gutters. The middle 60% plain, even and dark enough for pink bullets to show. |
+| ⬜ | `backgrounds/bg-carnival-derby-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | A bumper-car floor seen from straight above: shiny dark teal metal sheets with a soft checker pattern, long curvy black tyre marks, a yellow-and-black painted rail along each edge. Calm middle. |
+| ⬜ | `backgrounds/bg-carnival-bigtop-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The inside floor of a circus tent seen from straight above: soft dark-amber sawdust with raked lines, a faint painted ring running off both edges, red-and-cream tent cloth folded along the outer edges. The middle plain. |
+| ⬜ | `backgrounds/bg-carnival-mirrors-far.png` | 1024×1536 | 768×1152 | — | top-down | **solid** | The floor of a hall of mirrors seen from straight above: big diamond tiles of pale silver-blue glass, each a slightly different shade, thin brass lines between them, soft smeary reflections. Cool, dreamy and not too bright, so white shots still show. |
+| ⬜ | `backgrounds/bg-carnival-mid.png` | 1024×1536 | 768×1152 | 3 px | top-down | yes | Striped tent edges and strings of triangle bunting leaning in from the left and right, a few dark (unlit) light bulbs on wires. Dusky plum, teal and cream. The middle 60% completely empty. |
+| ⬜ | `props/prop-carnival-tent.png` | 512×512 | 192×192 | 5 px | top-down | yes | A little round striped tent, plum and cream, with a flag on top, seen from above. |
+| ⬜ | `props/prop-carnival-bulb-sign.png` | 512×512 | 192×192 | 5 px | top-down | yes | A big arrow-shaped fairground sign edged with round bulbs, half of them missing, seen from above and a bit in front. No writing. (The game makes it glow.) |
+| ⬜ | `props/prop-carnival-candy-floss.png` | 512×512 | 192×192 | 5 px | top-down | yes | A candy-floss cart with a giant swirl of pale blue floss on a stick, seen from above. Blue, not pink. |
+| ⬜ | `props/prop-carnival-teacups.png` | 512×512 | 192×192 | 5 px | top-down | yes | Three empty teacup-ride cups on a round saucer platform, seen from above. |
+| ⬜ | `props/prop-carnival-ticket-roll.png` | 512×512 | 192×192 | 5 px | top-down | yes | A giant roll of paper tickets that has come undone, seen from above. No writing. |
+| ⬜ | `props/prop-carnival-float.png` | 512×512 | 192×192 | 5 px | top-down | yes | A parade float shaped like a sleepy crescent moon on wheels, seen from above. |
+| ⬜ | `props/prop-carnival-drum.png` | 512×512 | 192×192 | 5 px | top-down | yes | A huge marching drum with gold zigzags and two sticks lying on it, seen from above. |
+| ⬜ | `props/prop-carnival-bumper-wall.png` | 512×512 | 192×192 | 5 px | top-down | yes | A stack of striped yellow-and-black rubber bumpers, seen from above. |
+| ⬜ | `props/prop-carnival-tyres.png` | 512×512 | 192×192 | 5 px | top-down | yes | A wobbly pile of old tyres painted in bright colors, seen from above. |
+| ⬜ | `props/prop-carnival-cannon.png` | 512×512 | 192×192 | 5 px | top-down | yes | A circus cannon painted with stars, a cushion in front of it, seen from above. |
+| ⬜ | `props/prop-carnival-ball.png` | 512×512 | 192×192 | 5 px | top-down | yes | A giant circus ball, half teal and half cream with a gold star, seen from above. |
+| ⬜ | `props/prop-carnival-mirror.png` | 512×512 | 192×192 | 5 px | top-down | yes | A tall wonky funhouse mirror in a curly brass frame, seen from above and a bit in front, its silver glass bent into waves with a soft shine. It must look like you could fly right in. |
+
+### Carnival Comet: Twinkle
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `pickups/star-twinkle.png` | 512×512 | 84×84 | 12 px | straight from the front | yes | Twinkle, the littlest star: a small, round-pointed, chubby five-point star with a soft gold glow INSIDE her edges, two big happy eyes, rosy orange cheeks and a tiny paper party hat. She leads the parade, so she looks proud. Not a robot: no ring eye. |
+| ⬜ | `pickups/star-twinkle-asleep.png` | 512×512 | 84×84 | 12 px | straight from the front | yes | Twinkle, asleep: the same picture edited on the same canvas, so the two line up exactly. Eyes closed, little smile, hat slipped over one eye, her glow turned down to a dusky blue-gold. |
+
+### Carnival Comet: the robots
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-carnival-lantern.png` | 512×512 | 96×96 | 11 px | top-down | yes | Big Bulb, UNLIT: one giant fairground light bulb lying in a brass socket on a round wooden base, seen from above, its glass dark with one tiny glint. A friendly thing to light up, not a robot: no ring eye. |
+| ⬜ | `ground/ground-carnival-lantern-lit.png` | 512×512 | 96×96 | 11 px | top-down | yes | Big Bulb, LIT: the same bulb edited on the same canvas, so the two line up exactly. The glass now glows warm gold #FFD27A with a bright squiggle of wire inside. Keep the glow INSIDE the glass: the game adds the light around it. |
+| ⬜ | `enemies/enemy-carnival-balloon.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Balloon Bot: a round, shiny teal balloon seen from the front and a bit above, with one purple ring eye and a tiny gunmetal box of a body dangling on a short string. Cheeky. |
+| ⬜ | `enemies/enemy-carnival-dart.png` | 256×256 | 64×64 | 8 px | top-down, faces DOWN | yes | Dart Bot: a fat fairground dart seen from above, steel point facing DOWN, three stubby striped feather-fins at the top, one purple ring eye on its middle. |
+| ⬜ | `enemies/enemy-carnival-bumper.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Bumper Car: a round little fairground bumper car seen from above, facing DOWN, a thick black rubber ring all the way round it (this must read clearly: it bounces), yellow body with a star on the hood, a pole with a spark on top at the back, one purple ring eye as its headlight. |
+| ⬜ | `enemies/enemy-carnival-pony.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Merry Pony: a merry-go-round horse robot seen from the front and a bit above, on a short twisty brass pole, cream with a plum saddle and a gold mane, one purple ring eye, very pleased with itself. |
+| ⬜ | `enemies/enemy-carnival-juggler.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Juggler: a round gunmetal robot on one wheel with four thin arms, seen from above and a bit in front, five small colored balls (teal, gold, cream: NOT pink) in an arc over its head, one purple ring eye. |
+| ⬜ | `enemies/enemy-carnival-teacup.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Teacup: a giant teacup from a teacup ride seen from straight above, teal with a gold rim and a handle, a dizzy purple ring eye where the tea should be. The code spins it, so light it evenly. |
+| ⬜ | `enemies/enemy-carnival-strongbot.png` | 512×512 | 128×128 | 8 px | top-down, faces DOWN | yes | Mighty Boris: a big barrel-chested circus strongman robot seen from above and a bit in front, a curly moustache made of springs, a leopard-spot belt, holding up a bar with two big round "weights" that are secretly balloons (a tiny knot on each). One big purple ring eye. |
+| ⬜ | `enemies/enemy-carnival-hotdog.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Hot Dog Cart body: a wheeled hot dog cart seen from above, facing DOWN, a striped awning folded back, one purple ring eye on the front edge. The middle is flat and plain: the gun is a separate picture on top. |
+| ⬜ | `enemies/enemy-carnival-hotdog-turret.png` | 256×256 | 48×48 | 11 px | top-down, any angle | yes | Hot Dog Cart gun: a round yellow mustard bottle seen from above, its nozzle pointing DOWN. The code spins it to aim, so make it round and evenly lit. |
+| ⬜ | `enemies/enemy-carnival-wobbly.png` | 512×512 | 96×96 | 11 px | top-down, faces DOWN | yes | Wobbly: a robot that has gone wavy from looking in funhouse mirrors: tall, thin in the middle and wide at both ends like a squeezed tube, silvery-blue, one stretched purple ring eye and a wobbly smile. Seen from the front. |
+| ⬜ | `bosses/miniboss-carnival-big-wheely.png` | 512×512 | 224×224 | 7 px | straight from the front | yes | Big Wheely's face: the round hub of a Ferris wheel seen straight on, only the hub (about 160 units across in the middle of the canvas), brass rim with dark empty bulb sockets, one large cross purple ring eye with heavy eyebrow plates and a gritted grille mouth. The wheel behind it and the cabins are separate pictures. |
+| ⬜ | `bosses/miniboss-carnival-big-wheely-wheel.png` | 1024×1024 | 400×400 | 8 px | top-down, any angle | yes | Big Wheely's WHEEL: the rim and eight spokes of a Ferris wheel seen straight on, plum-and-gold painted steel with round bulbs (half of them missing) along the rim. Empty and see-through between the spokes. The middle 150 units are covered by his face. The code turns it slowly, so make it perfectly round and evenly lit. |
+| ⬜ | `bosses/boss-carnival-razzle-dazzle.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Razzle Dazzle, SHUT: a giant jack-in-the-box seen from above and a bit in front, facing DOWN the screen. A square wooden box painted plum and gold with big stars, a crank handle on the right side, the lid shut tight, and one big purple ring eye peeking out through a star-shaped hole in the front. Leave two plain brass hinges low on either side of the front: the latches are separate pictures. A fun present, never creepy. He is NOT a clown: no clown face, no clown paint. |
+| ⬜ | `bosses/boss-carnival-razzle-dazzle-attack.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Razzle Dazzle, OUT: the same box edited on the same canvas, the lid thrown open and a happy showman robot on a fat coil spring popping out of it: gunmetal head with one big purple ring eye, a tall gold top hat with a bulb on it, a huge bow tie, white-gloved hands spread wide. Still inside the same outline as far as possible. Not a clown. |
+| ⬜ | `bosses/boss-carnival-razzle-dazzle-damaged.png` | 1024×1024 | 448×448 | 7 px | top-down, faces DOWN | yes | Razzle Dazzle, worn out: the open picture edited on the same canvas. The spring is stretched and floppy, the top hat squashed like an accordion, the bow tie undone, stars peeling off the box, the crank bent. Funny, not sad. |
+| ⬜ | `bosses/bosspart-carnival-cabin.png` | 512×512 | 80×80 | 19 px | top-down, faces DOWN | yes | Big Wheely's cabin: one round Ferris wheel cabin seen straight on, teal with a gold roof and a little window with a red light in it. It is a weak point, so it must look shootable. It hangs upright and does not turn. |
+| ⬜ | `bosses/bosspart-carnival-balloon-bomb.png` | 256×256 | 64×64 | 12 px | top-down, faces DOWN | yes | A party balloon bomb: a round dark-blue balloon with gold stripes, a knot on top and a blinking light at the bottom. Round and evenly lit (the code spins it). Not pink. |
+| ⬜ | `bosses/bosspart-carnival-razzle-latch.png` | 512×512 | 88×88 | 17 px | top-down, faces DOWN | yes | Razzle Dazzle's latch: a chunky brass toggle latch with a red jewel in the middle, seen from the front. Weak point, so it must look shootable: bright rim, a little red light. |
+| ⬜ | `bosses/bosspart-carnival-razzle-glove.png` | 512×512 | 104×104 | 15 px | top-down, faces DOWN | yes | Razzle Dazzle's boxing glove: a big round red leather boxing glove punching DOWN, a ring on top where the spring hooks on, a gold star on the back. |
+| ⬜ | `bosses/bosspart-carnival-razzle-ball.png` | 512×512 | 68×68 | 23 px | top-down, faces DOWN | yes | A juggling ball: a fat round ball, half teal and half cream with a gold band, a few scuffs. Round and evenly lit. Not pink. |
+
+### Carnival Comet ground targets (things on the ground to blow up)
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ⬜ | `ground/ground-carnival-prize-heap.png` | 512×512 | 96×96 | 11 px | top-down | yes | Prize Heap: a shiny heap of unwon prizes (tin robots, a rubber duck, a coconut, a goldfish bowl with a toy fish), with bright glints so it looks worth blasting. No eye: it is just junk. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+| ⬜ | `ground/ground-carnival-popgun.png` | 512×512 | 96×96 | 11 px | top-down | yes | Popgun Stall body: a round striped stall counter with four fat bolts, one ring eye on its front edge (the bottom). Body only: the gun is a separate picture on top, so leave the middle plain. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
+| ⬜ | `ground/ground-carnival-popgun-gun.png` | 256×256 | 64×64 | 8 px | top-down, any angle | yes | Popgun Stall gun: a small round wooden dome with one short fat barrel and a cork in the end of it. The code spins it to aim, so make it round and evenly lit, barrel pointing DOWN. |
+| ⬜ | `ground/ground-carnival-ticket-fort.png` | 512×512 | 128×128 | 8 px | top-down | yes | Ticket Fort: a ticket booth turned into a little fort, striped roof, a ticket slot at the front (the bottom) that spits shots, a tiny tattered gold flag, and one big ring eye on the roof. It sits flat ON the ground, seen from straight above, and scrolls past with it. No pink anywhere (pink round dots are only robot bullets). |
 
 ## Priority 4: worlds 2–6 (M6)
 
@@ -916,6 +999,8 @@ Make the later images as edits of the first one.
 | Done | File | Seconds | Loops | Description |
 |---|---|---|---|---|
 | ⬜ | `audio/sfx-star-free.mp3` | 1.2 | no | A Lost Star gets out of its jar: a cork pop, then a happy twinkle that climbs up and away. |
+| ⬜ | `audio/sfx-boing.mp3` | 0.4 | no | A bumper car bounces off you: a big, rubbery cartoon "BOING!". |
+| ⬜ | `audio/sfx-twinkle-hit.mp3` | 0.2 | no | A shot dims Twinkle the star: a small, glassy "tink" going down. Sad for half a second, not scary. |
 | ⬜ | `audio/sfx-lava-spurt.mp3` | 0.7 | no | A lava vent spurts: a low bubbling "bloop" that turns into a whoosh. Fun, not scary. |
 
 ### Sounds: rare power-ups
@@ -951,3 +1036,12 @@ Make the later images as edits of the first one.
 | ⬜ | `audio/music-bottles.mp3` | 60–120, loops | yes | The Bottle Works: a busy factory tune going round and round like a conveyor belt. |
 | ⬜ | `audio/music-smelty.mp3` | 60–120, loops | yes | Old Smelty's boss song: big, slow, heavy feet, with a deep brass tune. |
 | ⬜ | `audio/music-mallow.mp3` | 60–120, loops | yes | The Marshmallow Mine: a cosy campfire song. |
+
+### Carnival Comet: songs
+
+| Done | File | Seconds | Loops | Description |
+|---|---|---|---|---|
+| ⬜ | `audio/music-carnival.mp3` | 60–120, loops | yes | Carnival Comet's main song: a fairground organ, oom-pah, bouncy and a bit too fast. |
+| ⬜ | `audio/music-parade.mp3` | 60–120, loops | yes | The Star Parade: a proud, happy marching band. |
+| ⬜ | `audio/music-razzle.mp3` | 60–120, loops | yes | Razzle Dazzle's boss song: a wind-up toy tune that keeps going faster, with a big POP in it. |
+| ⬜ | `audio/music-mirrors.mp3` | 60–120, loops | yes | The Hall of Mirrors: a dreamy tune that sounds the same forwards and backwards. |

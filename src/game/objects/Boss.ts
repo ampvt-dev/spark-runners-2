@@ -62,6 +62,7 @@ type State = 'entering' | 'fighting' | 'changing' | 'dying' | 'gone';
 export class BossRobot {
   readonly sprite: Phaser.GameObjects.Image;
   private shadow: Phaser.GameObjects.Image;
+  private spinner: Phaser.GameObjects.Image | null = null; // a picture that turns behind it (a Ferris wheel)
   private state: State = 'entering';
   private phaseIndex = 0;
   private armor: number;
@@ -101,9 +102,23 @@ export class BossRobot {
     this.parts = new BossParts(scene, 12.5);
     this.moves = new BossMoves(scene, 12);
     this.armor = this.parts.bolt(first, 0, this.phaseArmor); // the parts take their share, the core gets the rest
+    this.makeSpinner();
     this.resetAttacks();
     this.restoreTint();
     this.raiseShieldIfLast();
+  }
+
+  /** This phase's turning picture, if it has one. */
+  private makeSpinner(): void {
+    this.spinner?.destroy();
+    const spin = this.phase.spinner;
+    this.spinner = spin ? addArt(this.scene, this.sprite.x, this.sprite.y, spin.sprite).setDepth(11.6) : null;
+  }
+
+  /** How tall it is, wheel and all: it waits this far above the screen. */
+  private get tall(): number {
+    const wheel = this.phase.spinner ? displaySize(this.phase.spinner.sprite)[1] : 0;
+    return Math.max(wheel, displaySize(this.phase.sprite)[1]);
   }
 
   get x(): number {
@@ -155,7 +170,7 @@ export class BossRobot {
       case 'entering': {
         // Slide down from above the screen, gently slowing down
         const k = Math.min(1, this.timer / BOSS_ENTER_SECS);
-        const startY = -displaySize(this.phase.sprite)[1] / 2;
+        const startY = -this.tall / 2;
         this.sprite.y = startY + (move.y - startY) * (1 - (1 - k) * (1 - k));
         if (k >= 1) {
           this.state = 'fighting';
@@ -188,6 +203,7 @@ export class BossRobot {
           this.state = 'gone';
           this.sprite.setVisible(false);
           this.shadow.setVisible(false);
+          this.spinner?.setVisible(false);
           this.events.defeated(this.sprite.x, this.sprite.y);
         }
         break;
@@ -200,6 +216,10 @@ export class BossRobot {
       this.windup(dt);
     }
     this.shadow.setPosition(this.sprite.x + 30, this.sprite.y + 40);
+    if (this.spinner) {
+      this.spinner.setPosition(this.sprite.x, this.sprite.y).setAlpha(this.sprite.alpha);
+      this.spinner.angle += (this.phase.spinner?.speed ?? 0) * dt;
+    }
     this.shield?.update(this.sprite.x, this.sprite.y, dt);
     this.parts.place(this.sprite.x, this.sprite.y, dt);
   }
@@ -431,6 +451,7 @@ export class BossRobot {
     this.armor = this.parts.bolt(next, index, this.phaseArmor);
     this.sprite.setTexture(tex(this.scene, next.sprite)).setScale(artScale(this.scene, next.sprite));
     this.shadow.setTexture(next.sprite).setScale(this.sprite.scale);
+    this.makeSpinner();
     this.resetAttacks();
     this.restoreTint();
     this.raiseShieldIfLast();
@@ -479,6 +500,7 @@ export class BossRobot {
     this.moves.cancel();
     this.parts.clear();
     this.sprite.destroy();
+    this.spinner?.destroy();
     this.shadow.destroy();
     this.shield?.destroy();
   }

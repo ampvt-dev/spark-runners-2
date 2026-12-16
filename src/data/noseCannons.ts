@@ -340,4 +340,42 @@ export const NOSE_CANNONS: NoseCannon[] = [
       { from: 8, fireRate: 7, burn: { secs: 2.5, perSec: 0.5 }, shots: fan(1000, -13, -6, 0, 6, 13) },
     ]),
   },
+  // --- Carnival Comet (tier 4) --------------------------------------------------------
+  {
+    // PINBALL: steel balls that bounce off the sides and the top, again and again.
+    // Every bounce lets them hit everybody once more. Ding! Ding! Ding!
+    id: 'nose.pinball-launcher',
+    slot: 'nose',
+    name: 'Pinball Launcher',
+    blurb: 'Balls bounce off the walls. High score: you!',
+    icon: 'icon-nose-pinball-launcher',
+    price: 4400,
+    powerPrice: 370,
+    shotSprite: 'shot-player-pinball',
+    mount: 'mount-nose-pinball-launcher',
+    unlock: { kind: 'level', level: 'carnival-1' },
+    levels: climb(4, 0.92, [
+      { from: 1, fireRate: 4, bounce: 3, shots: fan(900, -9, 9) },
+      { from: 4, fireRate: 4, bounce: 4, shots: fan(920, -16, 0, 16) },
+      { from: 8, fireRate: 4.5, bounce: 5, shots: fan(940, -26, -9, 9, 26) },
+    ]),
+  },
+  {
+    // DISCO: a big slow ball of light. When it hits, it splits in two and the party spreads.
+    id: 'nose.disco-blaster',
+    slot: 'nose',
+    name: 'Disco Blaster',
+    blurb: 'Disco balls that split in two. Robots hate dancing.',
+    icon: 'icon-nose-disco-blaster',
+    price: 4900,
+    powerPrice: 390,
+    shotSprite: 'shot-player-disco',
+    mount: 'mount-nose-disco-blaster',
+    unlock: { kind: 'level', level: 'carnival-3' },
+    levels: climb(4, 1, [
+      { from: 1, fireRate: 3, big: 1.7, splits: 0.5, shots: [s(0, 0, 760)] },
+      { from: 4, fireRate: 3, big: 1.7, splits: 0.5, shots: [s(-2, -18, 760), s(2, 18, 760)] },
+      { from: 8, fireRate: 3.2, big: 1.8, splits: 0.55, shots: [s(-8, -28, 760), s(0, 0, 790), s(8, 28, 760)] },
+    ]),
+  },
 ];

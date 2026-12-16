@@ -16,6 +16,7 @@
  *
  * LANTERNS are ground targets that light up instead of bursting (light()).
  * MOTH DRONES are flown by src/game/Moths.ts.
+ * BUMPER CARS roll away when they bump you (roll(), src/game/Bumpers.ts).
  * A robot that's WEAK to fire, frost or zap wears a little icon (src/systems/elements.ts).
  * THIEVES (Magpie Bots) are flown by src/game/Magpies.ts, not by a path.
  */
@@ -28,6 +29,7 @@ import type { Point } from '../../systems/motion';
 import { fireAimed, fireFan, fireRing } from '../attacks';
 import { pathOffset } from '../../systems/paths';
 import { DIZZY_SPEED } from '../../systems/shipMoves';
+import { BUMP, rollSpeed } from '../../systems/bumpers';
 import { CHILL_SPEED } from '../../systems/gizmos';
 import { ELEMENTS, burnStep, ignite, type Burning } from '../../systems/elements';
 import type { BulletPool } from './Bullet';
@@ -104,6 +106,8 @@ export class Robot extends Phaser.GameObjects.Image {
   private flash = 0;
   private chillFor = 0; // seconds of being chilly (a Brr Box's shots): slow to fly and slow to shoot
   private dizzyFor = 0; // seconds of seeing stars (a Lantern Moth's Flare)
+  private rollFor = 0; // seconds left of rolling away after a bump (a bumper car)
+  private rollTo: Point = { x: 0, y: 0 }; // which way it rolls, units a second
   private fire: Burning | null = null; // it's burning (a fire gun's shots)
   private weakIcon?: Phaser.GameObjects.Image; // what it's weak to, for everyone to see
 
@@ -123,6 +127,7 @@ export class Robot extends Phaser.GameObjects.Image {
     this.flash = 0;
     this.dizzyFor = 0;
     this.chillFor = 0;
+    this.rollFor = 0;
     this.fire = null;
     this.elite = s.elite === true;
     this.lit = false;
@@ -189,7 +194,9 @@ export class Robot extends Phaser.GameObjects.Image {
     const dizzy = this.dizzyFor > 0;
     const chilly = this.chillFor > 0;
     const slow = (dizzy ? DIZZY_SPEED : 1) * (chilly ? CHILL_SPEED : 1);
-    this.t += this.kind.ground ? dt : dt * slow; // (ground robots roll with the ground, dizzy or not)
+    const rolling = this.isRolling;
+    if (rolling) this.rollOn(dt); // a bumped car forgets where it was going for a moment
+    else this.t += this.kind.ground ? dt : dt * slow; // (ground robots roll with the ground, dizzy or not)
     const before = { x: this.x, y: this.y };
     const speed = this.kind.ground || this.tag ? this.kind.speed : this.kind.speed * moveScale;
     if (!this.kind.thief && !this.kind.moth) {
@@ -206,6 +213,7 @@ export class Robot extends Phaser.GameObjects.Image {
     }
 
     if (dizzy) this.wobble(dt);
+    if (rolling) this.setRotation(this.isRolling ? this.rollFor * 14 : 0); // wheeeee!
 
     this.shadow?.setPosition(this.x + 18, this.y + 24).setRotation(this.rotation);
     // The elite's gold outline follows it and gently pulses
@@ -226,7 +234,7 @@ export class Robot extends Phaser.GameObjects.Image {
       this.chillFor -= dt;
       if (this.chillFor <= 0) this.restoreTint();
     }
-    if (!dizzy) this.fireIn -= dt * fireRate * (chilly ? CHILL_SPEED : 1);
+    if (!dizzy && !rolling) this.fireIn -= dt * fireRate * (chilly ? CHILL_SPEED : 1);
     if (this.fireIn <= 0 && this.kind.attack.kind !== 'none') {
       this.fireIn = Phaser.Math.FloatBetween(...this.kind.attack.every);
       this.shoot(player, bullets, bulletSpeedScale);
@@ -257,6 +265,27 @@ export class Robot extends Phaser.GameObjects.Image {
   chill(secs: number): void {
     if (this.kind.lantern) return;
     this.chillFor = Math.max(this.chillFor, secs);
+  }
+
+  /** BOING! It rolls away at this speed (units a second), slowing down, then carries on as if nothing happened. */
+  roll(vx: number, vy: number): void {
+    this.rollFor = BUMP.secs;
+    this.rollTo = { x: vx, y: vy };
+  }
+
+  get isRolling(): boolean {
+    return this.rollFor > 0;
+  }
+
+  /** Rolls on, and bounces off the sides and the top of the screen, like a pinball. */
+  private rollOn(dt: number): void {
+    const speed = rollSpeed(this.rollFor);
+    this.rollFor -= dt;
+    this.origin.x += this.rollTo.x * speed * dt;
+    this.origin.y += this.rollTo.y * speed * dt;
+    const edge = this.kind.hitRadius;
+    if ((this.x < edge && this.rollTo.x < 0) || (this.x > GAME_W - edge && this.rollTo.x > 0)) this.rollTo.x *= -1;
+    if (this.y < edge && this.rollTo.y < 0) this.rollTo.y *= -1;
   }
 
   /** How fast it's flying right now: 1 is normal, less when it's chilly or dizzy. */

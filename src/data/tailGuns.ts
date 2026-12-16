@@ -130,4 +130,37 @@ export const TAIL_GUNS: TailGun[] = [
       },
     ],
   },
+  {
+    // Carnival Comet (World 4): shots that stop and wait for somebody to fly into them
+    id: 'tail.mine-layer',
+    slot: 'tail',
+    name: 'Mine Layer',
+    blurb: 'Leaves little surprises behind. Like a very rude chicken.',
+    icon: 'icon-tail-mine-layer',
+    price: 2400,
+    powerPrice: 270,
+    shotSprite: 'shot-player-mine',
+    mount: 'mount-tail-mine-layer',
+    unlock: { kind: 'level', level: 'carnival-2' },
+    modes: [
+      {
+        label: 'Trail',
+        icon: 'icon-tailmode-back',
+        levels: climbTail(4, [
+          { from: 1, fireRate: 1.6, mine: 4, big: 2, shots: at(260, 180) },
+          { from: 5, fireRate: 1.8, mine: 4.5, big: 2.1, shots: at(300, 160, 200) },
+          { from: 9, fireRate: 2, mine: 5, big: 2.2, shots: at(320, 150, 180, 210) },
+        ]),
+      },
+      {
+        label: 'Scatter',
+        icon: 'icon-tailmode-ring',
+        levels: climbTail(4, [
+          { from: 1, fireRate: 0.8, mine: 4, big: 2, shots: at(620, -60, 60) },
+          { from: 4, fireRate: 0.8, mine: 4.5, big: 2, shots: at(640, -100, -35, 35, 100) },
+          { from: 8, fireRate: 0.9, mine: 5, big: 2.1, shots: at(680, -120, -70, -22, 22, 70, 120) },
+        ]),
+      },
+    ],
+  },
 ];

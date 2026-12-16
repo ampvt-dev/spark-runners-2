@@ -380,10 +380,8 @@ export class SceneryLayers {
   private makeDrift(kind: NonNullable<Scenery['drift']>): void {
     const scene = this.scene;
     makeSpeckTextures(scene);
-    if (kind === 'papers') {
-      this.makePapers();
-      return;
-    }
+    if (kind === 'papers') return this.makePapers();
+    if (kind === 'confetti') return this.makeConfetti();
     if (kind === 'leaves') {
       // A tiny leaf picture, made once: a pointy oval with a light middle vein
       if (!scene.textures.exists('px-leaf')) {
@@ -423,6 +421,34 @@ export class SceneryLayers {
         })
         .setDepth(DEPTH.weather);
     }
+  }
+
+  /**
+   * Confetti: bits of colored paper, still coming down after the party (Carnival
+   * Comet). Square, and never pink, so they never look like bullets.
+   */
+  private makeConfetti(): void {
+    const scene = this.scene;
+    if (!scene.textures.exists('px-confetti')) {
+      const g = scene.make.graphics({}, false);
+      g.fillStyle(0xffffff).fillRect(0, 0, 10, 6);
+      g.generateTexture('px-confetti', 10, 6);
+      g.destroy();
+    }
+    scene.add
+      .particles(0, 0, 'px-confetti', {
+        x: { min: -20, max: GAME_W + 20 },
+        y: -12,
+        speedY: { min: 80, max: 150 },
+        speedX: { min: -35, max: 35 },
+        rotate: { start: 0, end: 540 },
+        scaleX: { min: 0.5, max: 1.1 },
+        alpha: { min: 0.35, max: 0.7 },
+        lifespan: 13000,
+        frequency: 190,
+        tint: [0xffd84d, 0x5fd0c8, 0xf4e6c8, 0x8fe36b, 0xb48cff],
+      })
+      .setDepth(DEPTH.weather);
   }
 
   /**

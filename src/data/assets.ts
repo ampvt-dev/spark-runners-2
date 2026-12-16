@@ -545,6 +545,19 @@ const newWeapons = [
     pointedShot('player-spark', [12, 24], 'Spark Sprinkler shot, pointing UP: a small bright four-pointed cyan spark, stretched a bit.'),
     img('shot-player-toast', 'bullets', 128, [26, 30], 'top-down', 'A slice of toast, the rounded top pointing UP: golden brown with a darker crust, a pat of butter in the middle, a thin cyan #43EDFF outline.', { shape: 'circle', color: PALETTE.playerShot }),
   ]),
+  ...section(3, 'Gear sold on Carnival Comet', [
+    icon('icon-nose-pinball-launcher', 'Nose Cannon "Pinball Launcher": a spring plunger and a little chute full of shiny steel balls, two red flippers on top.'),
+    icon('icon-nose-disco-blaster', 'Nose Cannon "Disco Blaster": a mirror ball sitting in a short fat purple barrel, little squares of light around it.'),
+    icon('icon-tail-mine-layer', 'Tail Gun "Mine Layer": a round metal chicken with a hatch underneath and a spiky little mine peeking out like an egg.'),
+    icon('icon-shield-big-top', 'Shield Core "Big Top": a tiny red-and-cream striped circus tent inside a shiny see-through bubble.'),
+    icon('icon-power-carousel', 'Power Core "Carousel": a tiny gold merry-go-round with three little horses and sparks coming off the top.'),
+    mount('nose-pinball-launcher', 40, 'Pinball Launcher, bolted onto the nose: a short steel chute with a red spring behind it and a ball at the top, pointing UP. Sits over the nose tip.'),
+    mount('nose-disco-blaster', 40, 'Disco Blaster, bolted onto the nose: a short fat purple barrel with a small mirror ball in its mouth, pointing UP. Sits over the nose tip.'),
+    mount('tail-mine-layer', 40, 'Mine Layer, on the tail: a small round steel hatch with two hinges, seen from above.'),
+    img('shot-player-pinball', 'bullets', 128, [20, 20], 'top-down-round', 'Pinball: a shiny round steel ball with a white glint and a cyan #43EDFF rim, thin dark outline. Evenly lit.', { shape: 'circle', color: PALETTE.playerShot }),
+    img('shot-player-disco', 'bullets', 128, [22, 22], 'top-down-round', 'Disco ball: a round mirror ball of small white and cyan #43EDFF squares with a thin dark outline. The code makes it bigger. Not pink.', { shape: 'circle', color: PALETTE.playerShot }),
+    img('shot-player-mine', 'bullets', 128, [17, 17], 'top-down-round', 'Mine: a small round steel ball with eight stubby cyan #43EDFF bumps round the edge and a white light in the middle, thin dark outline. The code makes it bigger and turns it slowly.', { shape: 'circle', color: PALETTE.playerShot }),
+  ]),
   ...section(2, 'Spark Runners 2 sounds: ship moves, lanterns, streak, Magpie Bots', [
     sfx('move-zip', '0.2', 'Zip Dash: a quick "zzzip!" whoosh.'),
     sfx('move-bubble', '0.3', 'Bubble Guard opens: a rubbery "bloop".'),
@@ -570,6 +583,7 @@ const PLANETS: [string, string][] = [
   ['rustfall', 'Rustfall: orange desert planet with scrap-heap rings.'],
   ['glowshroom', 'Glowshroom Bog: a round, dark-teal swamp planet with fat glowing mushrooms growing out of its edge and lily-pad continents. Same size and drawing style as planet-rustfall.'],
   ['emberforge', 'Ember Forge: a dark volcanic planet with warm orange lava cracks and one chimney puffing a smoke ring. Same size and drawing style as planet-rustfall.'],
+  ['carnival', 'Carnival Comet: a small icy comet with a striped big-top tent and a Ferris wheel on it, strings of light bulbs all round (half of them missing), and a long soft tail of confetti. Same size and drawing style as planet-rustfall.'],
 ];
 
 const priority3 = [
@@ -675,6 +689,8 @@ const sounds = [
   ]),
   ...section(1, 'Sounds: Lost Stars, lava and weak spots', [
     sfx('star-free', '1.2', 'A Lost Star gets out of its jar: a cork pop, then a happy twinkle that climbs up and away.'),
+    sfx('boing', '0.4', 'A bumper car bounces off you: a big, rubbery cartoon "BOING!".'),
+    sfx('twinkle-hit', '0.2', 'A shot dims Twinkle the star: a small, glassy "tink" going down. Sad for half a second, not scary.'),
     sfx('lava-spurt', '0.7', 'A lava vent spurts: a low bubbling "bloop" that turns into a whoosh. Fun, not scary.'),
   ]),
   ...section(4, 'Sounds: rare power-ups', [

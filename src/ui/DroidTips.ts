@@ -66,6 +66,8 @@ export const TIPS = {
   catcher: 'Catchers keep glow-bugs in jars. Let them out!',
   moth: 'Moths love light! Light a lantern and they leave us alone.',
   vent: 'That crack is glowing. Hop off before it spurts!',
+  bumper: 'Bumper cars go BOING! Bump one into the other robots!',
+  twinkleNap: "Twinkle is having a nap. She's fine! Stars are sleepy.",
   weak: 'See that little icon? That robot hates that kind of shot!',
   zipDash: 'Tap ZIP to dash sideways. Bullets go right through us!',
   bubbleGuard: 'Tap BUBBLE to eat bullets in front. Tastes like pink!',

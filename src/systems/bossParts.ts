@@ -52,8 +52,21 @@ export function crackStage(left: number, full: number): 0 | 1 | 2 {
  * stick out below the core's edge (by `margin` units), facing you.
  */
 export function partReachable(part: BossPart, bossRadius: number, margin = 10): boolean {
+  // A part that goes round and round comes past the front: then only how far out it rides matters
+  if (part.orbit) return Math.hypot(part.x, part.y) + part.hitRadius >= bossRadius + margin;
   const edge = Math.sqrt(Math.max(0, bossRadius * bossRadius - part.x * part.x)); // how far down the core reaches at the part's x
   return part.y + part.hitRadius >= edge + margin;
+}
+
+/**
+ * Where a part sits, measured from the boss's middle, after `secs` seconds of
+ * this phase. Most parts stay put. One that ORBITS goes round in a circle.
+ */
+export function orbitSpot(part: Pick<BossPart, 'x' | 'y' | 'orbit'>, secs: number): { x: number; y: number } {
+  if (!part.orbit) return { x: part.x, y: part.y };
+  const turn = (part.orbit * secs * Math.PI) / 180;
+  const [c, s] = [Math.cos(turn), Math.sin(turn)];
+  return { x: part.x * c - part.y * s, y: part.x * s + part.y * c };
 }
 
 /**

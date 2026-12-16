@@ -47,13 +47,13 @@ export function withGizmos(stats: WeaponStats, ids: readonly string[]): WeaponSt
     energy += gizmo.energy;
     switch (gizmo.id) {
       case 'bounce':
-        w.bounce = BOUNCES;
+        w.bounce = (w.bounce ?? 0) + BOUNCES; // (a Pinball Launcher already bounces)
         break;
       case 'pierce':
         w.pierce = (w.pierce ?? 1) + 1;
         break;
       case 'split':
-        w.splits = SPLIT_SHARE;
+        w.splits = Math.max(w.splits ?? 0, SPLIT_SHARE);
         break;
       case 'seek':
         w.seek = SEEK_TURN;

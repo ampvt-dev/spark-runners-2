@@ -81,7 +81,73 @@ const lantern: Drawer = (g, w, h, ink) => {
   g.lineStyle(ink * 1.6, INK).strokeEllipse(w / 2, h * 0.2, w * 0.24, h * 0.2);
 };
 
+const pinball: Drawer = (g, w, h, ink) => {
+  ball(g, w / 2, h / 2, w * 0.42, STEEL, ink);
+  g.lineStyle(ink * 1.6, CYAN).strokeCircle(w / 2, h / 2, w * 0.36);
+};
+
+const disco: Drawer = (g, w, h, ink) => {
+  ball(g, w / 2, h / 2, w * 0.44, CYAN, ink);
+  for (let y = 0; y < 4; y++) {
+    for (let x = 0; x < 4; x++) if ((x + y) % 2) g.fillStyle(0xffffff, 0.9).fillRect(w * (0.2 + x * 0.155), h * (0.2 + y * 0.155), w * 0.13, h * 0.13);
+  }
+  g.lineStyle(ink, INK).strokeCircle(w / 2, h / 2, w * 0.44);
+};
+
+const mine: Drawer = (g, w, h, ink) => {
+  for (let i = 0; i < 8; i++) ball(g, w * (0.5 + Math.cos((i / 8) * Math.PI * 2) * 0.38), h * (0.5 + Math.sin((i / 8) * Math.PI * 2) * 0.38), w * 0.09, CYAN, ink * 0.7);
+  ball(g, w / 2, h / 2, w * 0.33, STEEL, ink);
+  ball(g, w / 2, h / 2, w * 0.13, 0xffffff, ink * 0.7);
+};
+
+const hatch: Drawer = (g, w, h, ink) => {
+  ball(g, w / 2, h * 0.46, w * 0.34, PALETTE.nullGunmetalLight, ink);
+  for (const x of [0.3, 0.7]) poly(g, w, h, [[x - 0.06, 0.1], [x + 0.06, 0.1], [x + 0.06, 0.26], [x - 0.06, 0.26]], BRASS, ink);
+  mine(g, w, h * 0.94, ink, 0, '');
+};
+
 export const GEAR_LOOKS: Record<string, Drawer> = {
+  // --- Carnival Comet ---
+  'shot-player-pinball': pinball,
+  'icon-nose-pinball-launcher': (g, w, h, ink) => {
+    poly(g, w, h, [[0.3, 0.2], [0.7, 0.2], [0.7, 0.94], [0.3, 0.94]], PALETTE.nullGunmetalLight, ink);
+    for (let i = 0; i < 4; i++) g.lineStyle(ink * 1.8, CORAL).lineBetween(w * 0.36, h * (0.66 + i * 0.07), w * 0.64, h * (0.69 + i * 0.07));
+    for (const s of [1, -1]) poly(g, w, h, [[0.5 + 0.1 * s, 0.24], [0.5 + 0.42 * s, 0.1], [0.5 + 0.4 * s, 0.22], [0.5 + 0.14 * s, 0.34]], CORAL, ink);
+    ball(g, w / 2, h * 0.46, w * 0.15, STEEL, ink);
+  },
+  'mount-nose-pinball-launcher': (g, w, h, ink) => {
+    barrel(g, w, h, ink, STEEL);
+    ball(g, w / 2, h * 0.18, w * 0.13, 0xffffff, ink);
+  },
+  'shot-player-disco': disco,
+  'icon-nose-disco-blaster': (g, w, h, ink) => {
+    poly(g, w, h, [[0.2, 0.5], [0.8, 0.5], [0.72, 0.95], [0.28, 0.95]], 0x7a4a9a, ink);
+    g.lineStyle(ink, INK).lineBetween(w / 2, 0, w / 2, h * 0.1);
+    disco(g, w, h * 0.78, ink, 0, '');
+  },
+  'mount-nose-disco-blaster': (g, w, h, ink) => {
+    barrel(g, w, h, ink, 0x7a4a9a, 0.28);
+    ball(g, w / 2, h * 0.16, w * 0.16, CYAN, ink);
+  },
+  'shot-player-mine': mine,
+  'icon-tail-mine-layer': hatch,
+  'mount-tail-mine-layer': hatch,
+  'icon-shield-big-top': (g, w, h, ink) => {
+    for (let i = 0; i < 5; i++) poly(g, w, h, [[0.5, 0.14], [0.14 + i * 0.144, 0.5], [0.284 + i * 0.144, 0.5]], i % 2 ? PAPER : CORAL, ink * 0.5);
+    for (let i = 0; i < 5; i++) poly(g, w, h, [[0.18 + i * 0.128, 0.5], [0.308 + i * 0.128, 0.5], [0.308 + i * 0.128, 0.86], [0.18 + i * 0.128, 0.86]], i % 2 ? PAPER : CORAL, ink * 0.5);
+    poly(g, w, h, [[0.44, 0.6], [0.56, 0.6], [0.6, 0.86], [0.4, 0.86]], 0x3a2f4c, ink * 0.7);
+    poly(g, w, h, [[0.5, 0.02], [0.68, 0.07], [0.5, 0.13]], 0xffd84a, ink * 0.7);
+  },
+  'icon-power-carousel': (g, w, h, ink) => {
+    poly(g, w, h, [[0.08, 0.36], [0.5, 0.08], [0.92, 0.36]], CORAL, ink);
+    poly(g, w, h, [[0.12, 0.8], [0.88, 0.8], [0.8, 0.93], [0.2, 0.93]], BRASS, ink);
+    for (const x of [0.24, 0.5, 0.76]) {
+      g.lineStyle(ink * 1.6, BRASS).lineBetween(w * x, h * 0.36, w * x, h * 0.8);
+      ball(g, w * x, h * (x === 0.5 ? 0.54 : 0.62), w * 0.1, PAPER, ink);
+    }
+    ball(g, w / 2, h * 0.07, w * 0.06, CYAN, ink * 0.8);
+  },
+
   // --- Ember Forge ---
   'shot-player-snowball': snowball,
   'icon-nose-snowball-cannon': (g, w, h, ink) => {

@@ -14,6 +14,7 @@
  *  - zap: when it hits, lightning hops on to more robots (Lightning Fork)
  *  - popcorn: pops into little shots after a moment (Popcorn Popper)
  *    (For both of those, the level scene does the hopping and popping.)
+ *  - mine: rolls to a stop and waits for a robot (Mine Layer)
  *  - GIZMOS (src/systems/gizmos.ts) add more: bounce, split in two, big, freeze
  *
  * DRAW ORDER: every bullet is drawn at its pool's depth. Player shots (15)
@@ -27,6 +28,7 @@ import type { BoomerangStats, MissileStats, PopStats, WeaponStats, ZapStats } fr
 import { artScale, tex } from '../art';
 import { glowShot, wantsGlow, type GlowShot } from '../shotGlow';
 import { BLADE_LIFE, bladeSpeed, caught, comingBack, homeward } from '../../systems/boomerang';
+import { mineBlinks, mineSpeed } from '../../systems/mines';
 import { missileSpeed } from '../../systems/missiles';
 import type { Point } from '../../systems/motion';
 
@@ -41,6 +43,7 @@ export interface ShotOptions {
   boomerang?: { stats: BoomerangStats; home: Point };
   zap?: ZapStats;
   popcorn?: PopStats;
+  mine?: number; // rolls to a stop, and waits this many seconds
   scale?: number; // drawn this much bigger or smaller than usual (1 = normal size)
   // What gizmos add
   bounce?: number; // bounces off the edges this many times
@@ -69,6 +72,7 @@ export class Bullet extends Phaser.GameObjects.Image {
   boomerang: { stats: BoomerangStats; home: Point } | null = null;
   zap: ZapStats | null = null;
   popcorn: PopStats | null = null;
+  mine = 0;
   bounce = 0;
   splits = 0;
   freeze = 0;
@@ -84,6 +88,7 @@ export class Bullet extends Phaser.GameObjects.Image {
     if (this.boomerang) return this.boomerangStep(dt);
     this.age += dt;
     if (this.missile) this.missileThrust();
+    if (this.mine > 0) this.mineWait(dt);
     this.x += this.vx * dt;
     this.y += this.vy * dt;
     if (this.bounce > 0) this.bounceEdge();
@@ -118,6 +123,17 @@ export class Bullet extends Phaser.GameObjects.Image {
     this.vx = Math.cos(now + step) * speed;
     this.vy = Math.sin(now + step) * speed;
     this.setRotation(Math.atan2(this.vx, -this.vy));
+  }
+
+  /** A mine rolls to a stop, turns slowly while it waits, then blinks and fizzles out. */
+  private mineWait(dt: number): void {
+    const speed = mineSpeed(this.age, this.topSpeed);
+    const now = Math.hypot(this.vx, this.vy) || 1;
+    this.vx = (this.vx / now) * Math.max(speed, 0.001); // (never quite zero, so it remembers which way it was going)
+    this.vy = (this.vy / now) * Math.max(speed, 0.001);
+    this.angle += 70 * dt;
+    this.setAlpha(mineBlinks(this.age, this.mine) ? 0.35 : 1);
+    if (this.age > this.mine) this.kill();
   }
 
   /** A missile keeps its direction but changes speed: slow out of the tube, then WHOOSH. */
@@ -221,6 +237,8 @@ export class BulletPool {
     b.boomerang = opts.boomerang ?? null;
     b.zap = opts.zap ?? null;
     b.popcorn = opts.popcorn ?? null;
+    b.mine = opts.mine ?? 0;
+    b.setAlpha(1); // (it may have been a blinking mine)
     b.bounce = opts.bounce ?? 0;
     b.splits = opts.splits ?? 0;
     b.freeze = opts.freeze ?? 0;

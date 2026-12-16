@@ -337,6 +337,7 @@ export class Player {
         freeze: weapon.freeze,
         burn: weapon.burn && { ...weapon.burn, perSec: weapon.burn.perSec * strength },
         string: weapon.string,
+        mine: weapon.mine,
       });
     }
   }

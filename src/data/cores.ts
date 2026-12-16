@@ -68,6 +68,20 @@ export const SHIELD_CORES: ShieldCore[] = [
     energyPerPoint: 4,
     rechargeDelay: 1.2,
   },
+  {
+    // Carnival Comet (World 4)
+    id: 'shield.big-top',
+    slot: 'shield',
+    name: 'Big Top',
+    blurb: 'A whole circus tent around your ship. Roomy!',
+    icon: 'icon-shield-big-top',
+    price: 3000,
+    unlock: { kind: 'level', level: 'carnival-2' },
+    capacity: 31,
+    rechargePerSec: 6.5,
+    energyPerPoint: 4,
+    rechargeDelay: 1.2,
+  },
 ];
 
 export const POWER_CORES: PowerCore[] = [
@@ -133,5 +147,18 @@ export const POWER_CORES: PowerCore[] = [
     outputPerSec: 74,
     flame: 0xff6a3c, // lava red
     capacity: 130,
+  },
+  {
+    // Carnival Comet (World 4): runs any Carnival cannon at power 11
+    id: 'power.carousel',
+    slot: 'power',
+    name: 'Carousel',
+    blurb: 'Round and round it goes. The horses make the power.',
+    icon: 'icon-power-carousel',
+    price: 5000,
+    unlock: { kind: 'level', level: 'carnival-1' },
+    outputPerSec: 94,
+    flame: 0xffd84d, // light-bulb gold
+    capacity: 162,
   },
 ];
