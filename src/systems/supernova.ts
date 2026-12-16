@@ -1,22 +1,22 @@
 /**
- * SUPERNOVA MODE: the game's second round, for pilots who beat the campaign.
+ * MIDNIGHT MODE: the game's second round, for pilots who finished the story.
+ *
+ * (In the code it's still called "supernova", its name in Spark Runners 1. The save
+ * files and save codes use that word, so it stays. Pilots only ever see "Midnight".)
  *
  * How it goes:
- *  1. Beat Emperor Null (the campaign's last level, FINAL_LEVEL below).
- *  2. The next time you open the galaxy map, a sparkly gold scene unlocks
- *     Supernova (src/scenes/SupernovaScene.ts).
- *  3. A gold SUPERNOVA switch appears on the galaxy map. With it on, you play
- *     every world again with tougher robots (gold ELITE leaders, an extra boss
- *     phase, extra waves) and 2.5 times the scrap. Supernova keeps its own
- *     progress in profile.supernova: levels open and done, secrets, chips.
- *     Your ship and scrap are shared (carry-over, src/data/difficulty.ts).
- *  4. Beat Emperor Null again, in Supernova, and World 7 opens: the Far Rift.
- *  5. Beat Static Prime at the end of the Far Rift for the TRUE ENDING: a
- *     legendary hull and a gold paint.
- *
- * Spark Runners 2: Supernova is asleep. It opens after FINAL_LEVEL, which isn't in
- * this game yet, and milestone S6 turns it into MIDNIGHT MODE (with Dawn, the true
- * ending, instead of the Far Rift). The rules stay so the tests keep them honest.
+ *  1. Finish the story (the Lantern Ark's last level, FINAL_LEVEL below). The stars
+ *     are home, but somebody has put the sun to bed, so it's still midnight.
+ *  2. The next time you open the galaxy map, Midnight mode opens
+ *     (src/scenes/SupernovaScene.ts).
+ *  3. A MIDNIGHT switch appears on the galaxy map. With it on, you play every world
+ *     again with overtired robots (gold ELITE leaders, an extra boss phase, extra
+ *     waves) and 2.5 times the scrap. Midnight keeps its own progress in
+ *     profile.supernova: levels open and done, secrets, logs. Your ship and scrap
+ *     are shared (carry-over, src/data/difficulty.ts).
+ *  4. Beat the Lantern Ark again, at Midnight, and the last world opens: the Snooze.
+ *  5. Wake up Lord Snooze there for the TRUE ENDING, dawn: a legendary ship and a
+ *     gold paint.
  *
  * No Phaser here, so tests/supernova.test.ts can check every rule.
  */
@@ -26,45 +26,44 @@ import { FIRST_LEVEL, newProfile, type Profile, type Progress } from './save';
 
 /**
  * THE CAMPAIGN'S LAST LEVEL: clear it and the campaign is beaten.
- * It lives in src/systems/unlocks.ts (Emperor Null's level); every Supernova
- * rule reads the campaign's end from there, and only there.
+ * It lives in src/systems/unlocks.ts; every Midnight rule reads the story's end
+ * from there, and only there.
  */
 import { FINAL_LEVEL } from './unlocks';
 export { FINAL_LEVEL };
 
-/** The Far Rift's first level: it opens when Emperor Null is beaten in Supernova. */
-export const FAR_RIFT_FIRST = 'far-rift-1';
+/** The Snooze's first level: it opens when the Lantern Ark is beaten at Midnight. */
+export const SNOOZE_FIRST = 'dawn-1';
 
-/** The Far Rift's last level: beat Static Prime there for the true ending. */
-export const FAR_RIFT_FINALE = 'far-rift-4';
+/** The Snooze's last level: wake Lord Snooze there for the true ending. */
+export const SNOOZE_FINALE = 'dawn-3';
 
 /** The true ending's rewards (they're at the END of their lists in src/data/). */
-export const LEGEND_HULL = 'hull.rift-runner';
+export const LEGEND_HULL = 'hull.dawnbreaker';
 export const GOLD_PAINT = 'paint.supernova-gold';
 
-/** A pilot's Supernova progress (profile.supernova). */
+/** A pilot's Midnight progress (profile.supernova). */
 export type SupernovaProgress = Profile['supernova'];
 
-// --- Unlocking Supernova -----------------------------------------------------------
+// --- Opening Midnight mode -----------------------------------------------------------
 
 /**
- * True once the pilot has beaten the campaign. The Citadel sets
- * campaignBeaten when Emperor Null falls; clearing FINAL_LEVEL counts too,
- * so an old save (or one from before that flag existed) can't get stuck.
+ * True once the pilot has finished the story: by the campaignBeaten flag, or by
+ * having cleared FINAL_LEVEL (so an old save can't get stuck).
  */
 export function isCampaignBeaten(p: Profile): boolean {
   return p.campaignBeaten || p.campaign.levelsDone.includes(FINAL_LEVEL);
 }
 
-/** True when the Supernova unlock scene should play (once, on the galaxy map). */
+/** True when the Midnight unlock scene should play (once, on the galaxy map). */
 export function needsSupernovaIntro(p: Profile): boolean {
   return isCampaignBeaten(p) && !p.supernova.unlocked;
 }
 
 /**
- * Opens Supernova mode for a pilot and switches it on.
+ * Opens Midnight mode for a pilot and switches it on.
  * With carry-over (the usual), the ship and scrap come along. Without it,
- * Supernova starts with the starter ship and no scrap (paint and stickers stay).
+ * Midnight starts with the starter ship and no scrap (paint and stickers stay).
  */
 export function unlockSupernova(p: Profile, carryOver: boolean = SUPERNOVA_CARRY_OVER): void {
   p.campaignBeaten = true;
@@ -79,20 +78,20 @@ export function unlockSupernova(p: Profile, carryOver: boolean = SUPERNOVA_CARRY
   p.loadout = { ...fresh.loadout, paint: p.loadout.paint, decal: p.loadout.decal };
 }
 
-// --- The Supernova switch -------------------------------------------------------------
+// --- The Midnight switch -------------------------------------------------------------
 
-/** True while the pilot is playing in Supernova mode. */
+/** True while the pilot is playing in Midnight mode. */
 export function isPlaying(p: Profile): boolean {
   return p.supernova.unlocked && p.supernova.playing;
 }
 
-/** Flips the galaxy map's Supernova switch. It can't go on before Supernova is unlocked. */
+/** Flips the galaxy map's Midnight switch. It can't go on before Midnight is unlocked. */
 export function setPlaying(p: Profile, on: boolean): void {
   p.supernova.playing = on && p.supernova.unlocked;
 }
 
 /**
- * The progress the game is playing with right now: the Supernova one while
+ * The progress the game is playing with right now: the Midnight one while
  * the switch is on, else the campaign one. Levels, secrets, chips and
  * checkpoints all read and write this.
  */
@@ -100,7 +99,7 @@ export function progressOf(p: Profile): Progress {
   return isPlaying(p) ? p.supernova : p.campaign;
 }
 
-/** The worlds on the galaxy map: Supernova-only worlds (the Far Rift) only show in Supernova. */
+/** The worlds on the galaxy map: the Snooze (supernovaOnly) only shows at Midnight. */
 export function worldsFor(p: Profile, worlds: World[]): World[] {
   return isPlaying(p) ? worlds : worlds.filter((w) => !w.supernovaOnly);
 }
@@ -115,7 +114,7 @@ export function logsFound(p: Profile): string[] {
 // --- How tough it is ----------------------------------------------------------------------
 
 /**
- * Cadet or Ace, with Supernova's multipliers on top when `supernova` is true
+ * Cadet or Ace, with Midnight's multipliers on top when `supernova` is true
  * (robot armor, bullet speed, flyers and scrap). Prices, shields and the
  * magnet stay the pilot's own.
  */
@@ -133,50 +132,56 @@ export function difficultyFor(id: DifficultyId, supernova: boolean): Difficulty 
 
 // --- Shop parts ------------------------------------------------------------------------------
 
-/** True for the Supernova Hangar tier and the legendary hull. */
+/** True for the Midnight gear, the Midnight Raven and the legendary Dawnbreaker. */
 export function isSupernovaPart(item: Item): boolean {
-  return item.unlock.kind === 'supernova' || item.unlock.kind === 'trueEnding';
+  return ['supernova', 'midnight', 'trueEnding'].includes(item.unlock.kind);
 }
 
-/** Supernova parts stay a surprise: they only show in the shop once Supernova is unlocked. */
+/**
+ * Midnight parts stay a surprise: they only show in the shop once Midnight is
+ * unlocked. A gift (the Rift Runner Classic) only shows if it's yours.
+ */
 export function shownInShop(item: Item, p: Profile): boolean {
+  if (item.unlock.kind === 'gift') return p.partsOwned.includes(item.id);
   return !isSupernovaPart(item) || p.supernova.unlocked;
 }
 
-// --- Clearing levels in Supernova ----------------------------------------------------------
+// --- Clearing levels at Midnight ----------------------------------------------------------
 
-/** Big news from clearing a level in Supernova: the Far Rift opened, or the true ending. */
-export type SupernovaNews = 'farRift' | 'trueEnding' | null;
+/** Big news from clearing a level at Midnight: the Snooze opened, or the true ending. */
+export type SupernovaNews = 'snooze' | 'trueEnding' | null;
 
 /**
- * Call when a level is cleared in Supernova mode. Beating Emperor Null opens
- * the Far Rift; beating Static Prime is the true ending (the gold paint is
- * given and put on, and the legendary hull appears in the shop).
+ * Call when a level is cleared in Midnight mode. Beating the Lantern Ark opens the
+ * Snooze; waking Lord Snooze is the true ending (the gold paint is given and put
+ * on, and the legendary hull is waiting in the garage). `farRiftUnlocked` means "the
+ * Snooze is open": it's the old name, kept for the save files.
  * Returns the news, the first time only.
  */
 export function supernovaClear(p: Profile, levelId: string): SupernovaNews {
   const sn = p.supernova;
   if (levelId === FINAL_LEVEL && !sn.farRiftUnlocked) {
     sn.farRiftUnlocked = true;
-    if (!sn.levelsOpen.includes(FAR_RIFT_FIRST)) sn.levelsOpen.push(FAR_RIFT_FIRST);
-    return 'farRift';
+    if (!sn.levelsOpen.includes(SNOOZE_FIRST)) sn.levelsOpen.push(SNOOZE_FIRST);
+    return 'snooze';
   }
-  if (levelId === FAR_RIFT_FINALE && !sn.trueEnding) {
+  if (levelId === SNOOZE_FINALE && !sn.trueEnding) {
     sn.trueEnding = true;
     if (!p.cosmeticsOwned.includes(GOLD_PAINT)) p.cosmeticsOwned.push(GOLD_PAINT);
     p.loadout.paint = GOLD_PAINT;
+    if (!p.partsOwned.includes(LEGEND_HULL)) p.partsOwned.push(LEGEND_HULL); // a present! (its price is just its "worth")
     return 'trueEnding';
   }
   return null;
 }
 
-/** The story scenes that play before the big news (they're in src/data/worlds/far-rift/story.ts). */
+/** The story scenes that play before the big news (they're in src/data/worlds/dawn/story.ts). */
 export const NEWS_SCENES: Record<Exclude<SupernovaNews, null>, string[]> = {
-  farRift: ['far-rift-opens'],
-  trueEnding: ['far-rift-true-ending'],
+  snooze: ['dawn-opens'],
+  trueEnding: ['dawn-true-ending'],
 };
 
-/** The Supernova levels a restored pilot has open, besides the trail: Rustfall 1, and the Far Rift once it's unlocked. */
+/** The Midnight levels a restored pilot has open, besides the trail: Rustfall 1, and the Snooze once it's unlocked. */
 export function supernovaOpenExtras(sn: SupernovaProgress): string[] {
-  return sn.farRiftUnlocked ? [FIRST_LEVEL, FAR_RIFT_FIRST] : [FIRST_LEVEL];
+  return sn.farRiftUnlocked ? [FIRST_LEVEL, SNOOZE_FIRST] : [FIRST_LEVEL];
 }

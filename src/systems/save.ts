@@ -100,7 +100,7 @@ export interface Profile {
   cosmeticsOwned: string[];
   campaign: Progress;
   supernova: Progress & { unlocked: boolean; farRiftUnlocked: boolean; trueEnding: boolean; playing: boolean };
-  // supernova.playing: true while the pilot has the galaxy map's Supernova switch on (src/systems/supernova.ts)
+  // supernova.playing: true while the pilot has the galaxy map's Midnight switch on (src/systems/supernova.ts)
   campaignBeaten: boolean;
   tutorialsSeen: string[];
   shopSeen: string[]; // parts this pilot has already seen in the shop (the rest get a NEW badge)

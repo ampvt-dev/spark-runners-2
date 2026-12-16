@@ -26,7 +26,7 @@ export const LEVEL_STEP = 1.26;
 /** Energy a second at power 1, for every cannon. */
 export const ENERGY_START = 12.75;
 /** What each tier's best Power Core makes a second (src/data/cores.ts). A cannon at power 11 needs a bit less. */
-export const CORE_OUTPUT: Record<number, number> = { 1: 40, 2: 56, 3: 74, 4: 94, 5: 116, 6: 140, 7: 168 };
+export const CORE_OUTPUT: Record<number, number> = { 1: 40, 2: 56, 3: 74, 4: 94, 5: 116, 6: 140, 7: 168, 8: 200 };
 const CORE_SHARE = 0.95;
 
 /** A Tail Gun does this share of a cannon's damage, for this much energy. */

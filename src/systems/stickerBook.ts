@@ -21,6 +21,8 @@ import { EARNABLE, goalText, progressToward } from './milestones';
 import type { Profile } from './save';
 import { masteredSprite } from './shipLook';
 import { trophies } from './station';
+import { shownInShop } from './supernova';
+import { hiddenWorldOpen } from './unlocks';
 import { LEVEL_AT, flightsWith } from './wingmates';
 
 export interface Sticker {
@@ -60,7 +62,8 @@ export function bookPages(p: Profile): BookPage[] {
       title: 'Worlds',
       stickers: WORLDS.map((world) => {
         const stars = withStars.filter((id) => world.levels.includes(id));
-        return { name: world.name, how: 'Bring all its Lost Stars home', art: `planet-${world.id}`, have: stars.filter(starHome).length, need: stars.length };
+        const secret = (world.hidden && !hiddenWorldOpen(p.campaign, world)) || (world.supernovaOnly && !p.supernova.farRiftUnlocked);
+        return { name: secret ? '???' : world.name, how: 'Bring all its Lost Stars home', art: `planet-${world.id}`, have: stars.filter(starHome).length, need: stars.length };
       }),
     },
     {
@@ -81,7 +84,7 @@ export function bookPages(p: Profile): BookPage[] {
     },
     {
       title: 'Evolved Nose Cannons',
-      stickers: EVOLUTIONS.map((e) => {
+      stickers: EVOLUTIONS.filter((e) => shownInShop(NOSE_CANNONS.find((n) => n.id === e.cannon)!, p)).map((e) => {
         const cannon = NOSE_CANNONS.find((n) => n.id === e.cannon)!;
         const evolved = isEvolved(p.loadout, cannon.id);
         const robots = Math.min(EVOLVE_ROBOTS, robotsWith(p, cannon.id));
@@ -98,7 +101,7 @@ export function bookPages(p: Profile): BookPage[] {
     },
     {
       title: 'Mastered ships',
-      stickers: HULLS.map((h) => ({ name: h.name, how: `Scrap ${MASTER_ROBOTS} robots with it`, art: masteredSprite(h.sprites), have: Math.min(MASTER_ROBOTS, robotsWith(p, h.id)), need: MASTER_ROBOTS })),
+      stickers: HULLS.filter((h) => shownInShop(h, p)).map((h) => ({ name: h.name, how: `Scrap ${MASTER_ROBOTS} robots with it`, art: masteredSprite(h.sprites), have: Math.min(MASTER_ROBOTS, robotsWith(p, h.id)), need: MASTER_ROBOTS })),
     },
     {
       title: 'Grown-up buddies',

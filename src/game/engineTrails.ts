@@ -21,6 +21,9 @@ const TRAILS: Record<string, { shape: Shape; colors: number[] }> = {
   'hull.blinkfox': { shape: 'paw', colors: [0xffb347, 0xfff0d0] },
   'hull.hive-hauler': { shape: 'drop', colors: [0xffd24a, 0xffb020] },
   'hull.rumble-rhino': { shape: 'puff', colors: [0xd8dce6, 0xa8b0c0] },
+  'hull.midnight-raven': { shape: 'puff', colors: [0x8a94e0, 0xb9a8ff] },
+  'hull.dawnbreaker': { shape: 'star', colors: [0xffc46b, 0xff9f6a] },
+  'hull.rift-runner': { shape: 'bolt', colors: [0x8897ff, 0xffffff] },
   'hull.lantern-moth': { shape: 'star', colors: [0xfff3b0, 0xffd98a] },
 };
 

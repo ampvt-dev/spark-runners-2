@@ -73,7 +73,7 @@ describe('tiers', () => {
     expect(CAMPAIGN.map(worldTier)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(SUPERNOVA_TIER).toBe(8);
     expect(worldTier('darkdrawer')).toBe(6);
-    expect(Object.keys(WORLD_TIERS).sort()).toEqual([...ALL_WORLDS, 'darkdrawer'].sort());
+    expect(Object.keys(WORLD_TIERS).sort()).toEqual([...ALL_WORLDS, 'darkdrawer', 'dawn'].sort());
   });
 
 });
@@ -114,7 +114,7 @@ describe('Power Cores, prices and new parts', () => {
   it("prices climb with tier: everything in a tier's shop costs more than the tier before's", () => {
     const slots: ItemSlot[] = ['hull', 'nose', 'tail', 'shield', 'power', 'wing'];
     for (const slot of slots) {
-      const forSale = ITEMS.filter((i) => i.slot === slot && i.price > 0 && i.unlock.kind !== 'start');
+      const forSale = ITEMS.filter((i) => i.slot === slot && i.price > 0 && i.unlock.kind !== 'start' && i.unlock.kind !== 'gift');
       for (const tier of TIERS.slice(1)) {
         const now = forSale.filter((i) => tierOf(i) === tier).map((i) => i.price);
         const before = forSale.filter((i) => tierOf(i) < tier).map((i) => i.price);

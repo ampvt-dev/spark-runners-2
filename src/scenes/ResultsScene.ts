@@ -4,9 +4,9 @@
  * Adds up the scrap (with bonuses), saves it to your pilot, and counts it
  * up with satisfying clinks.
  *
- * In Supernova the level is saved in the pilot's Supernova progress. Beating
- * Emperor Null there opens the Far Rift, and beating Static Prime is the true
- * ending: either way a gold Supernova scene comes next (src/scenes/SupernovaScene.ts).
+ * At Midnight the level is saved in the pilot's Midnight progress. Beating
+ * the Countess there opens the Snooze, and beating Lord Snooze is the true
+ * ending: either way a gold Midnight scene comes next (src/scenes/SupernovaScene.ts).
  *
  * A Star level (src/systems/stars.ts) pays a bigger clear bonus, plus a
  * one-time bonus the first time you clear that star. A gold line says so.
@@ -76,7 +76,7 @@ export class ResultsScene extends Phaser.Scene {
     this.cardUp = false;
     const level = getLevel(report.levelId);
     const profile = activeProfile();
-    const progress = progressOf(profile); // the campaign's, or Supernova's
+    const progress = progressOf(profile); // the campaign's, or Midnight's
     const stars = report.partner ? 0 : (report.stars ?? 0); // (Star levels are for flying alone)
     const newStar = clearStars(progress, level.id, stars); // the first time at this star? A one-time bonus
     const hits = report.hits ?? 1; // (an old checkpoint without a count can't be "Untouchable!")
@@ -87,12 +87,12 @@ export class ResultsScene extends Phaser.Scene {
     profile.scrap += pay.total;
     const firstClear = !progress.levelsDone.includes(level.id);
     if (firstClear) progress.levelsDone.push(level.id);
-    const beatCampaign = !isPlaying(profile) && updateCampaignBeaten(profile); // true only the very first time Emperor Null is beaten
+    const beatCampaign = !isPlaying(profile) && updateCampaignBeaten(profile); // true only the very first time the Countess is beaten
     const starsBefore = starCount(profile);
     const starHome = !!report.starFree && bringStarHome(progress, level.id); // the first time only
     const starMissed = !!report.hasStar && !starsHome(progress).includes(level.id);
     delete progress.checkpoint;
-    const news = isPlaying(profile) ? supernovaClear(profile, level.id) : null; // the Far Rift, or the true ending!
+    const news = isPlaying(profile) ? supernovaClear(profile, level.id) : null; // the Snooze, or the true ending!
     // Lifetime counts, and any paint or sticker they've just earned (src/systems/milestones.ts)
     const { nose, hull } = profile.loadout;
     const masteredBefore = isMastered(profile, hull);
@@ -203,7 +203,7 @@ export class ResultsScene extends Phaser.Scene {
     };
     const worlds = worldsFor(profile, WORLDS);
     const onTrail = nextLevel(level.id, worlds);
-    const next = onTrail && isLevelOpen(progress, worlds, onTrail) ? onTrail : null; // (the Far Rift doesn't open by the trail)
+    const next = onTrail && isLevelOpen(progress, worlds, onTrail) ? onTrail : null; // (the Snooze doesn't open by the trail)
     const y = 868;
     // The end of a world's trail (secret levels aren't on the trail, so they don't count).
     // "Next level" then flies on to the next world.
@@ -225,7 +225,7 @@ export class ResultsScene extends Phaser.Scene {
       const home = report.partner ? coopHome() : 'Hangar';
       new Button(this, cx, y, 'The End...', () => playStories(this, [after], 'Credits', { next: home }), { width: 340, height: 88, size: 32, style: 'gold' });
     } else if (news) {
-      // Big Supernova news: its story, then the gold Supernova scene
+      // Big Midnight news: its story, then the gold Midnight scene
       new Button(this, cx, y, 'Continue', () => playStories(this, [after, ...NEWS_SCENES[news]], 'Supernova', { show: news }), { width: 380, height: 88, size: 34, style: 'gold' });
     } else if (report.partner) {
       // Co-op: the host picks the next mission on the map; the guest waits in the lobby

@@ -4,17 +4,17 @@
  * Open worlds show their name and how far you've got (levels cleared,
  * secrets still hidden, Night-Light Logs found). Worlds you can't reach yet are
  * a dark "???" planet. Tap an open world to see its levels.
- * A hidden world (the Junk Dimension) is off the flight path: a "???" planet
+ * A hidden world (the Dark Drawer) is off the flight path: a "???" planet
  * that says how many more secrets you need, until you've found enough.
  *
  * On a tall phone the title bar goes to the top edge and the planets spread
  * out to fill the screen (src/systems/screenLayout.ts).
  *
  * SUPERNOVA (src/systems/supernova.ts): the first visit after beating the
- * campaign plays Supernova's unlock scene. After that, a gold switch under
- * the title flips between the campaign and Supernova. In Supernova the map
- * shows Supernova progress, gold stars, and the Far Rift (locked until
- * Emperor Null is beaten in Supernova).
+ * campaign plays Midnight's unlock scene. After that, a gold switch under
+ * the title flips between the campaign and Midnight. At Midnight the map
+ * shows Midnight progress, gold stars, and the Snooze (locked until
+ * the Countess is beaten at Midnight).
  *
  * READY BADGES (src/systems/power.ts): every open planet has a little pill
  * that compares your Ship Power with what that world suggests: green "Ready",
@@ -37,7 +37,7 @@ import { music } from '../game/music';
 import { activeProfile, commit } from '../game/session';
 import { isPlaying, needsSupernovaIntro, progressOf, setPlaying, worldsFor } from '../systems/supernova';
 import { readiness, shipPowerOf, suggestedPower, type Readiness } from '../systems/power';
-import { galaxySpots, isWorldOpen, worldStats, type Spot } from '../systems/galaxy';
+import { PLANET_R, galaxySpots, isWorldOpen, mapOrder, pathPoint, worldStats, type Spot } from '../systems/galaxy';
 import { secretsToGo } from '../systems/unlocks';
 import { pinBottom, pinTop, spread, type MenuLayout } from '../systems/screenLayout';
 import { drawEndlessGate } from '../ui/EndlessGate';
@@ -71,7 +71,7 @@ export class GalaxyScene extends Phaser.Scene {
   }
 
   create(): void {
-    // Just beat the campaign? Supernova's sparkly unlock scene comes first (once)
+    // Just beat the campaign? Midnight's sparkly unlock scene comes first (once)
     if (needsSupernovaIntro(activeProfile())) {
       this.scene.start('Supernova', { show: 'unlock' });
       return;
@@ -84,14 +84,14 @@ export class GalaxyScene extends Phaser.Scene {
     const cx = GAME_W / 2;
     addText(this, cx, pinTop(m, 60), 'The Galaxy', 56, '#FFD277');
     const p = activeProfile();
-    const worlds = worldsFor(p, WORLDS); // the Far Rift only shows in Supernova
+    const worlds = mapOrder(worldsFor(p, WORLDS)); // the Snooze only shows at Midnight
     if (p.supernova.unlocked) this.supernovaSwitch(pinTop(m, 116));
     else addText(this, cx, pinTop(m, 112), "Somebody is switching off the stars. Pick a world!", 22, '#F4ECD8');
     new Button(this, 100, pinTop(m, 60), '< Hangar', () => this.scene.start('Hangar'), { width: 170, height: 60, size: 22, style: 'quiet' });
     new Button(this, GAME_W - 100, pinTop(m, 60), 'Station', () => this.scene.start('Station'), { width: 170, height: 60, size: 22 });
 
     this.drawStars();
-    const spots = galaxySpots(worlds.length, GAME_W, spread(m, 235), spread(m, 815));
+    const spots = galaxySpots(worlds.length, GAME_W, spread(m, 320), spread(m, 790));
     // The flight path between the worlds (hidden worlds are off the path).
     // It's drawn first so it sits under the planets, but its dots go on after
     // them, so they can leave a gap round every planet and every label.
@@ -112,8 +112,7 @@ export class GalaxyScene extends Phaser.Scene {
       const b = spots[onPath[k]];
       g.fillStyle(isWorldOpen(progressOf(p), worlds, worlds[onPath[k]]) ? PALETTE.supernovaGold : 0x56608c, 1);
       for (let s = 1; s < 14; s++) {
-        const x = a.x + ((b.x - a.x) * s) / 14;
-        const y = a.y + ((b.y - a.y) * s) / 14;
+        const { x, y } = pathPoint(a, b, s / 14, GAME_W);
         if (!this.onPlanetOrLabel(x, y, spots)) g.fillCircle(x, y, 4);
       }
     }
@@ -122,7 +121,7 @@ export class GalaxyScene extends Phaser.Scene {
 
   /** True when (x, y) is on a planet, or on the writing under one: a dot there would be in the way. */
   private onPlanetOrLabel(x: number, y: number, spots: Spot[]): boolean {
-    const onDisc = spots.some((spot) => Math.hypot(x - spot.x, y - spot.y) < 80);
+    const onDisc = spots.some((spot) => Math.hypot(x - spot.x, y - spot.y) < PLANET_R + 14);
     const onLabel = this.labels.some((box) => Phaser.Geom.Rectangle.Contains(box, x, y));
     return onDisc || onLabel;
   }
@@ -134,13 +133,13 @@ export class GalaxyScene extends Phaser.Scene {
   }
 
   /**
-   * The Supernova switch: gold and glowing when it's on. Flipping it redraws
+   * The Midnight switch: gold and glowing when it's on. Flipping it redraws
    * the map for the other mode (each mode keeps its own progress).
    */
   private supernovaSwitch(y: number): void {
     const p = activeProfile();
     const on = isPlaying(p);
-    const label = on ? 'SUPERNOVA: ON' : 'Supernova: off';
+    const label = on ? 'MIDNIGHT: ON' : 'Midnight: off';
     const button = new Button(this, GAME_W / 2, y, label, () => {
       setPlaying(p, !on);
       commit();
@@ -149,7 +148,7 @@ export class GalaxyScene extends Phaser.Scene {
     if (on) this.tweens.add({ targets: button.container, scale: 1.05, duration: 800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
 
-  /** A few twinkly stars behind the planets (gold ones in Supernova). */
+  /** A few twinkly stars behind the planets (gold ones at Midnight). */
   private drawStars(): void {
     const color = isPlaying(activeProfile()) ? PALETTE.supernovaGold : 0xffffff;
     for (let i = 0; i < 40; i++) {
@@ -165,7 +164,7 @@ export class GalaxyScene extends Phaser.Scene {
     const open = isWorldOpen(progress, worldsFor(p, WORLDS), world);
     const stats = worldStats(progress, world, LEVELS, NIGHT_LOGS);
     const finished = stats.done === stats.total;
-    const r = 64;
+    const r = PLANET_R;
 
     // The designer's planet picture if it has arrived (map/planet-<world>.png), else a code-drawn one
     const art = `planet-${world.id}`;
@@ -187,13 +186,13 @@ export class GalaxyScene extends Phaser.Scene {
       // A hidden world whispers how to find it
       if (world.hidden) this.label(x, y + r + 26, this.secretsHint(world), 20, '#B4BCDD');
     } else {
-      this.label(x, y + r + 26, world.name, 28, '#FFFFFF');
+      this.label(x, y + r + 24, world.name, 27, '#FFFFFF');
       const bits = [`${stats.done}/${stats.total} levels`];
       if (stats.secretsLeft > 0) bits.push(`${stats.secretsLeft} secret${stats.secretsLeft === 1 ? '' : 's'} left`);
       if (stats.logsTotal > 0) bits.push(`${stats.logsFound}/${stats.logsTotal} logs`);
       // Two short lines, so the stats fit beside the other planets
       const line = `${bits[0]}\n${bits.slice(1).join(' · ')}`;
-      this.label(x, y + r + 58, line.trim(), 18, '#B4BCDD', 0.25);
+      this.label(x, y + r + 41, line.trim(), 18, '#B4BCDD', 0);
     }
 
     disc.setInteractive({ useHandCursor: true }).on('pointerup', () => {
@@ -203,8 +202,8 @@ export class GalaxyScene extends Phaser.Scene {
           this.note?.setText(`${this.secretsHint(world)} Something strange is out here...`);
           return;
         }
-        const rift = world.supernovaOnly ? 'Beat Emperor Null in Supernova to open it!' : null;
-        this.note?.setText(rift ?? (before ? `Beat ${before.name} to fly here!` : 'Not yet!'));
+        const locked = world.supernovaOnly ? 'Beat the Lantern Ark at Midnight to open it!' : null;
+        this.note?.setText(locked ?? (before ? `Beat ${before.name} to fly here!` : 'Not yet!'));
         return;
       }
       playSound(this, 'sfx-ui-tap');
@@ -235,7 +234,7 @@ export class GalaxyScene extends Phaser.Scene {
    * It remembers where it went, like a label, so the path's dots go round it.
    */
   private readyBadge(badge: { words: string; color: number }, planet: Spot, spots: Spot[]): void {
-    const r = 64; // a planet's size, the same as in planet()
+    const r = PLANET_R;
     const words = addText(this, 0, 0, badge.words, 18, '#FFFFFF').setDepth(3);
     const w = words.width + 22;
     const h = words.height + 6;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { WORLDS } from '../src/data/worlds';
 import type { Level, World } from '../src/data/types';
-import { currentWorld, galaxySpots, isWorldOpen, secretSpot, trailSpots, worldStats } from '../src/systems/galaxy';
+import { PLANET_R, currentWorld, galaxySpots, isWorldOpen, mapOrder, pathPoint, secretSpot, trailSpots, worldStats } from '../src/systems/galaxy';
 import type { Progress } from '../src/systems/save';
 
 const worlds: World[] = [
@@ -57,9 +58,45 @@ describe('the galaxy map', () => {
   });
 
   it('keeps every planet on the screen', () => {
-    for (const s of galaxySpots(7, 768)) {
+    for (const s of galaxySpots(9, 768)) {
       expect(s.x).toBeGreaterThan(80);
       expect(s.x).toBeLessThan(688);
     }
+    expect(galaxySpots(0, 768)).toEqual([]);
+  });
+
+  it('leaves room under every planet for its name and two lines of stats', () => {
+    const spots = galaxySpots(9, 768);
+    for (const a of spots) {
+      for (const b of spots) {
+        if (a === b) continue;
+        if (a.y === b.y) expect(Math.abs(a.x - b.x)).toBeGreaterThan(230); // as wide as "The Dark Drawer"
+        else expect(Math.abs(a.y - b.y)).toBeGreaterThan(PLANET_R * 2 + 90);
+      }
+    }
+  });
+
+  it('winds like a snake, so the next world is always right beside the last one, or just above it', () => {
+    const spots = galaxySpots(9, 768);
+    for (let i = 1; i < spots.length; i++) {
+      const [a, b] = [spots[i - 1], spots[i]];
+      expect(a.x === b.x || a.y === b.y, `world ${i + 1}`).toBe(true);
+    }
+  });
+
+  it('swings the path out to the edge between rows, but never off the screen', () => {
+    const [, , c, d] = galaxySpots(9, 768);
+    expect(pathPoint(c, d, 0, 768)).toEqual(c);
+    expect(pathPoint(c, d, 1, 768)).toEqual(d);
+    const middle = pathPoint(c, d, 0.5, 768);
+    expect(middle.x).toBeGreaterThan(c.x + 80);
+    expect(middle.x).toBeLessThan(768);
+  });
+
+  it('puts hidden worlds after the path, so the path never runs through them', () => {
+    const order = mapOrder(WORLDS);
+    const firstHidden = order.findIndex((w) => w.hidden);
+    expect(order.slice(firstHidden).every((w) => w.hidden)).toBe(true);
+    expect(order).toHaveLength(WORLDS.length);
   });
 });

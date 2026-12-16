@@ -28,16 +28,16 @@ import {
 } from '../src/systems/endless';
 import { isCallsign } from '../src/systems/callsigns';
 import { newProfile, newSaveFile, repairSave } from '../src/systems/save';
-import { unlockSupernova, supernovaClear, FAR_RIFT_FINALE } from '../src/systems/supernova';
+import { unlockSupernova, supernovaClear, SNOOZE_FINALE } from '../src/systems/supernova';
 
 describe('opening Endless', () => {
-  it('opens only with the true ending (Static Prime beaten)', () => {
+  it('opens only with the true ending (Lord Snooze beaten)', () => {
     const p = newProfile(1, 'Bolt', 'hero-1', 'cadet');
     expect(endlessOpen(p)).toBe(false);
     unlockSupernova(p);
-    expect(endlessOpen(p)).toBe(false); // Supernova alone isn't enough
+    expect(endlessOpen(p)).toBe(false); // Midnight alone isn't enough
     p.supernova.farRiftUnlocked = true;
-    supernovaClear(p, FAR_RIFT_FINALE);
+    supernovaClear(p, SNOOZE_FINALE);
     expect(p.supernova.trueEnding).toBe(true);
     expect(endlessOpen(p)).toBe(true);
   });

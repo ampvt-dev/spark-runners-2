@@ -2,13 +2,13 @@
  * THE ENDLESS GATE: a swirly warp ring on the galaxy map. Tap it to open
  * Endless mode (src/scenes/EndlessScene.ts).
  *
- * It only shows once the pilot has the true ending (Static Prime beaten),
+ * It only shows once the pilot has the true ending (Lord Snooze beaten),
  * and never while flying with a co-pilot (Endless runs are solo).
  *
  * It finds an empty patch of sky between the planets (the rule is in
- * src/systems/endlessGate.ts). With Supernova off, the top right corner is
- * empty (that's where the Far Rift goes in Supernova), so the gate sits there.
- * With Supernova on, it sits at the top in the middle instead.
+ * src/systems/endlessGate.ts). With Midnight off, the top row of planets has
+ * a gap at the right, so the gate sits there. With Midnight on, the rows are
+ * full, so it sits above them, under the Midnight switch.
  * The ring is on the left and its words are beside it, so it fits in a
  * short gap between planets.
  * Then it adds its space to the map's list of labels, so the flight path's
@@ -20,11 +20,12 @@ import { playSound } from '../game/audio';
 import { coop } from '../game/coop/coopSession';
 import { activeProfile } from '../game/session';
 import { endlessOpen } from '../systems/endless';
+import { PLANET_R } from '../systems/galaxy';
 import { freeGateSpot, type Box, type Disc, type Spot } from '../systems/endlessGate';
 import { pinBottom, pinTop, spread, type MenuLayout } from '../systems/screenLayout';
 import { addText } from './widgets';
 
-/** How big the ring is (a planet is 64). */
+/** How big the ring is (a planet is 58). */
 const RING = 40;
 
 /** The ring's swirl colors: cyan, pink and gold. */
@@ -46,15 +47,14 @@ export function drawEndlessGate(scene: Phaser.Scene, m: MenuLayout, labels: Phas
   const h = ringW;
   const boxAt = (s: Spot): Box => ({ x: s.x - w / 2, y: s.y - h / 2, w, h }); // a spot is the gate's middle
 
-  // Where it goes: the Far Rift's corner (empty with Supernova off), the top middle, or the bottom right
+  // Where it goes: the gap in the top row (with Midnight off), or above the top row in the middle
   const tries: Spot[] = [
-    { x: Math.round(GAME_W * 0.8) - 10, y: spread(m, 215) },
-    { x: Math.round(GAME_W * 0.48), y: spread(m, 215) },
-    { x: GAME_W - w / 2 - 8, y: pinBottom(m, 900) },
+    { x: GAME_W - w / 2 - 8, y: spread(m, 320) },
+    { x: GAME_W / 2, y: spread(m, 204) },
   ];
   const area: Box = { x: 4, y: pinTop(m, 150), w: GAME_W - 8, h: pinBottom(m, 935) - pinTop(m, 150) }; // under the title, above the message line
   const taken: Box[] = labels.map((r) => ({ x: r.x, y: r.y, w: r.width, h: r.height }));
-  const discs: Disc[] = planets.map((s) => ({ x: s.x, y: s.y, r: 64 + 8 }));
+  const discs: Disc[] = planets.map((s) => ({ x: s.x, y: s.y, r: PLANET_R + 4 }));
   const box = boxAt(freeGateSpot(tries, boxAt, area, taken, discs));
 
   // The ring: a dark hole with three swirls spinning round in it

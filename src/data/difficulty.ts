@@ -55,9 +55,9 @@ export const DIFFICULTY: Record<DifficultyId, Difficulty> = {
 };
 
 /**
- * SUPERNOVA MODE: unlocked by beating the campaign. These multiply ON TOP of
- * Cadet or Ace (design/spark-runners-1-plan.md section 3.5), so a Cadet can play Supernova too:
- * a Supernova Cadet's robots are about as tough as a campaign Ace's.
+ * MIDNIGHT MODE: unlocked by beating the campaign. These multiply ON TOP of
+ * Cadet or Ace (design/spark-runners-1-plan.md section 3.5), so a Cadet can play Midnight too:
+ * a Midnight Cadet's robots are about as tough as a campaign Ace's.
  * src/systems/supernova.ts puts the two together (difficultyFor).
  */
 export const SUPERNOVA = {
@@ -71,7 +71,7 @@ export const SUPERNOVA = {
 
 /**
  * Carry-over (decision D4): true = a pilot keeps their ship parts and scrap
- * when Supernova begins. false = Supernova starts with the starter ship and
+ * when Midnight begins. false = Midnight starts with the starter ship and
  * no scrap. It's this one switch.
  */
 export const SUPERNOVA_CARRY_OVER = true;

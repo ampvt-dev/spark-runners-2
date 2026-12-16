@@ -1,10 +1,12 @@
 /**
- * KEEPSAKES: thank-you paints for Spark Runners 1 pilots (src/systems/keepsakes.ts),
+ * KEEPSAKES: thank-you presents for Spark Runners 1 pilots (src/systems/keepsakes.ts),
  * from game 1's save on the same iPad or from a game 1 save code.
  */
 import { describe, expect, it } from 'vitest';
 import { PAINTS } from '../src/data/cosmetics';
+import { HULLS } from '../src/data/hulls';
 import {
+  CLASSIC_HULL,
   NULL_BUSTER_PAINT,
   VETERAN_PAINT,
   giveKeepsakes,
@@ -14,6 +16,8 @@ import {
   readGame1Save,
 } from '../src/systems/keepsakes';
 import { newProfile } from '../src/systems/save';
+import { MAX_WORDS, wordCount } from '../src/systems/story';
+import { shownInShop } from '../src/systems/supernova';
 import { makeSaveCode, readGame1Code, readSaveCode } from '../src/systems/saveCode';
 
 /** Real codes made by Spark Runners 1.1.0 (Dec 13, 2026). If these break, game 1 pilots can't come over! */
@@ -49,7 +53,7 @@ describe('keepsakes', () => {
   it('Veteran Teal for flying in game 1, and Null Buster too for beating Null', () => {
     expect(keepsakesFor({ levelsDone: 0, beatNull: false })).toEqual([]);
     expect(keepsakesFor({ levelsDone: 1, beatNull: false })).toEqual([VETERAN_PAINT]);
-    expect(keepsakesFor({ levelsDone: 33, beatNull: true })).toEqual([VETERAN_PAINT, NULL_BUSTER_PAINT]);
+    expect(keepsakesFor({ levelsDone: 33, beatNull: true })).toEqual([VETERAN_PAINT, NULL_BUSTER_PAINT, CLASSIC_HULL]);
   });
 
   it('are given once: a second time brings nothing new', () => {
@@ -79,6 +83,24 @@ describe('keepsakes', () => {
     const [veteran, buster] = PAINTS.slice(-2);
     expect(keepsakeLine([veteran])).toBe('A gift from game 1: Veteran Teal paint!');
     expect(keepsakeLine([veteran, buster])).toBe('Gifts from game 1: Veteran Teal and Null Buster paints!');
+    const classic = HULLS.find((h) => h.id === CLASSIC_HULL)!;
+    expect(keepsakeLine([classic])).toBe('A gift from game 1: your old Rift Runner Classic!');
+    expect(wordCount(keepsakeLine([veteran, buster, classic]))).toBeLessThanOrEqual(MAX_WORDS);
+  });
+
+  it('bring the old Rift Runner too, which flies exactly like the free Zipwing (looks only!)', () => {
+    const classic = HULLS.find((h) => h.id === CLASSIC_HULL)!;
+    const zipwing = HULLS.find((h) => h.id === 'hull.zipwing')!;
+    for (const stat of ['armor', 'speed', 'hitRadius', 'move'] as const) expect(classic[stat], stat).toBe(zipwing[stat]);
+
+    const p = newProfile(1, 'Bolt', 'hero-1', 'cadet');
+    expect(shownInShop(classic, p)).toBe(false); // nobody else even sees it
+    giveKeepsakes(p, [CLASSIC_HULL]);
+    expect(giveKeepsakes(p, [CLASSIC_HULL])).toEqual([]);
+    expect(shownInShop(classic, p)).toBe(true);
+    const back = readSaveCode(makeSaveCode(p), 1);
+    if (!back.ok) throw new Error(back.reason);
+    expect(back.profile.partsOwned).toContain(CLASSIC_HULL);
   });
 });
 

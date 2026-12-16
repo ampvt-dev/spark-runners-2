@@ -10,11 +10,11 @@
  *    either of them opens the level where the paths meet again.
  *  - Secret levels aren't on the trail: finding their secret opens them
  *    (they're kept in progress.levelsOpen).
- *  - A HIDDEN world (the Junk Dimension) isn't on the trail either. It opens
+ *  - A HIDDEN world (the Dark Drawer) isn't on the trail either. It opens
  *    once you've found enough secrets (hiddenWorldOpen, below), and then its
  *    own levels open one after another.
  *  - Shop parts unlock when you clear the level named in their `unlock` rule.
- *  - SUPERNOVA-ONLY worlds (the Far Rift) are on the trail too, but the trail
+ *  - MIDNIGHT-ONLY worlds (the Snooze) are on the trail too, but the trail
  *    never opens their first level: it opens by its own rule, when it's put in
  *    progress.levelsOpen (see src/systems/supernova.ts). After that, their
  *    levels open one by one like everywhere else.
@@ -84,7 +84,7 @@ export function secretsToGo(progress: Pick<Progress, 'secretsFound'>, world: Wor
   return Math.max(0, (world.hidden?.secretsNeeded ?? 0) - found);
 }
 
-/** True for the first level of a Supernova-only world (the Far Rift): the trail doesn't open it. */
+/** True for the first level of a Midnight-only world (the Snooze): the trail doesn't open it. */
 export function startsSupernovaWorld(levelId: string, worlds: World[]): boolean {
   return worlds.some((w) => w.supernovaOnly === true && w.levels[0] === levelId);
 }
@@ -112,21 +112,24 @@ export function isWorldFinale(levelId: string, worlds: World[]): boolean {
   return worlds.some((w) => w.levels[w.levels.length - 1] === levelId);
 }
 
-/** The Supernova flags a part's unlock rule can need (a pilot's profile.supernova has them). */
+/** The Midnight flags a part's unlock rule can need (a pilot's profile.supernova has them). */
 export interface SupernovaFlags {
-  unlocked: boolean; // Supernova mode is open
-  trueEnding: boolean; // Static Prime is beaten
+  unlocked: boolean; // Midnight mode is open
+  farRiftUnlocked: boolean; // the Lantern Ark is beaten at Midnight, so the Snooze is open
+  trueEnding: boolean; // Lord Snooze is awake
 }
 
 /**
- * True if a shop part is in the shop. Supernova parts need the pilot's
- * Supernova flags (pass profile.supernova); without them they stay locked.
+ * True if a shop part is in the shop. Midnight parts need the pilot's
+ * Midnight flags (pass profile.supernova); without them they stay locked.
  */
 export function isUnlocked(rule: UnlockRule, progress: Progress, supernova?: SupernovaFlags): boolean {
   if (rule.kind === 'start') return true;
   if (rule.kind === 'level') return progress.levelsDone.includes(rule.level);
   if (rule.kind === 'supernova') return supernova?.unlocked === true;
-  return supernova?.trueEnding === true; // 'trueEnding'
+  if (rule.kind === 'midnight') return supernova?.farRiftUnlocked === true;
+  if (rule.kind === 'trueEnding') return supernova?.trueEnding === true;
+  return false; // a 'gift' is never for sale (it's yours, or it isn't there)
 }
 
 /** The parts that clearing this level adds to the shop. */
@@ -136,9 +139,7 @@ export function unlockedBy(levelId: string, items: Item[]): Item[] {
 
 /**
  * The last level of the whole campaign. Beat it and the story is done.
- * Countess Candela's finale arrives in milestone S6. Until then no level has this
- * id, so the credits, Supernova and Endless stay asleep (they become Midnight mode
- * and races later).
+ * The credits roll, and Midnight mode opens (src/systems/supernova.ts).
  */
 export const FINAL_LEVEL = 'ark-4';
 

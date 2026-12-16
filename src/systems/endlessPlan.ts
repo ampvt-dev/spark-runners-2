@@ -10,7 +10,7 @@
  *   3. then a WARP to the next world (new scenery and music).
  * The worlds come in the order you met them in the campaign, then round again.
  *
- * Robots from early worlds are written weaker than the Far Rift's, so in
+ * Robots from early worlds are written weaker than the Snooze's, so in
  * Endless each world's robots get EVEN_OUT extra armor: then they're all
  * about as tough as each other, and only heat (src/systems/endless.ts)
  * makes the run harder.
@@ -29,7 +29,7 @@ import { ENDLESS_LEVEL_ID } from './endless';
  * Spark Runners 2: Endless is switched off for now (it opens after a true ending the
  * sequel doesn't have yet). Add worlds as they arrive.
  */
-export const ENDLESS_WORLDS = ['rustfall', 'glowshroom', 'emberforge', 'carnival', 'cloudtop', 'geode', 'ark', 'darkdrawer'];
+export const ENDLESS_WORLDS = ['rustfall', 'glowshroom', 'emberforge', 'carnival', 'cloudtop', 'geode', 'ark', 'darkdrawer', 'dawn'];
 
 /** Seconds of robots in each world before its guard (a boss) turns up. */
 export const STRETCH_SECS = 70;
@@ -43,7 +43,7 @@ export const SKIPPED_BOSSES: string[] = ['ark-old-gang', 'ark-candela'];
 /**
  * Extra armor for each world's robots in Endless, so every world's robots are
  * about as tough as each other. (In Spark Runners 1, Rustfall's robots got 2.5
- * times the armor to match the Far Rift's.) Retune as worlds arrive.
+ * times the armor to match the Snooze's.) Retune as worlds arrive.
  */
 export const EVEN_OUT: Record<string, number> = {
   rustfall: 2.5,
@@ -54,6 +54,7 @@ export const EVEN_OUT: Record<string, number> = {
   geode: 1.35,
   ark: 1.2,
   darkdrawer: 1.35,
+  dawn: 1.1,
 };
 
 /** Waves this close together (in seconds) arrive as one bunch. */
@@ -92,7 +93,7 @@ export interface Chunk {
 
 /**
  * Cuts levels' waves into chunks. Secret robots (tagged waves) and
- * Supernova-only waves are left out. Waves less than BUNCH_GAP apart are one
+ * Midnight-only waves are left out. Waves less than BUNCH_GAP apart are one
  * chunk, and so are all of one set piece's waves (a crossfire's second row
  * comes 2.5 s after its first).
  */

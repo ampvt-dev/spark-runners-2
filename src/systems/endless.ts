@@ -1,7 +1,7 @@
 /**
  * ENDLESS MODE: the rules (no Phaser here, so tests/endless.test.ts can check them).
  *
- * Endless opens after the TRUE ENDING (beating Static Prime in the Far Rift).
+ * Endless opens after the TRUE ENDING (beating Lord Snooze in the Snooze).
  * You fly through the worlds one after another, with your own ship, and it
  * keeps getting harder until you're knocked out. Then you get a score.
  *
@@ -33,7 +33,7 @@ export const ENDLESS_LEVEL_ID = 'endless';
 
 // --- Opening Endless ----------------------------------------------------------------
 
-/** Endless is open once the pilot has the true ending (Static Prime is beaten). */
+/** Endless is open once the pilot has the true ending (Lord Snooze is beaten). */
 export function endlessOpen(p: { supernova: { trueEnding: boolean } }): boolean {
   return p.supernova.trueEnding === true;
 }
@@ -133,7 +133,7 @@ export function endlessScore(t: RunTally): number {
 
 /**
  * The most scrap one Endless run can bank. About what a Null Citadel level
- * pays, and far less than replaying the Far Rift in Supernova, so the
+ * pays, and far less than replaying the Snooze at Midnight, so the
  * shop's prices still mean something.
  */
 export const ENDLESS_SCRAP_CAP = 3000;

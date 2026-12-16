@@ -170,6 +170,26 @@ export const NIGHT_PARTS_LOOKS: Record<string, Drawer> = {
     poly(g, w, h, [[0.5, 0.1], [0.66, 0.42], [0.84, 0.6], [0.78, 0.9], [0.22, 0.9], [0.16, 0.6], [0.34, 0.42]], 0xffffff, ink);
     for (const [x, y] of [[0.16, 0.22], [0.84, 0.22], [0.28, 0.06], [0.72, 0.06]]) g.fillStyle(INK).fillCircle(w * x, h * y, w * 0.07).fillStyle(0xff7a5a).fillCircle(w * x, h * y, w * 0.045);
   },
+  'icon-move-tiptoe': (g, w, h, ink) => {
+    poly(g, w, h, [[0.4, 0.1], [0.66, 0.16], [0.6, 0.52], [0.78, 0.8], [0.7, 0.92], [0.54, 0.88], [0.32, 0.56]], 0xffffff, ink);
+    g.lineStyle(ink * 1.6, INK).lineBetween(w * 0.38, h * 0.24, w * 0.62, h * 0.3);
+    for (const r of [0.16, 0.28]) {
+      g.lineStyle(ink * 3.4, INK).beginPath().arc(w * 0.36, h * 0.88, w * r, Math.PI * 0.95, Math.PI * 1.4).strokePath();
+      g.lineStyle(ink * 1.8, 0xb9a8ff).beginPath().arc(w * 0.36, h * 0.88, w * r, Math.PI * 0.95, Math.PI * 1.4).strokePath();
+    }
+  },
+  'icon-move-sunup': (g, w, h, ink) => {
+    for (let i = 0; i < 5; i++) {
+      const a = Math.PI + ((i + 0.5) / 5) * Math.PI;
+      const ray = (from: number, to: number) => [w / 2 + Math.cos(a) * w * from, h * 0.7 + Math.sin(a) * h * from, w / 2 + Math.cos(a) * w * to, h * 0.7 + Math.sin(a) * h * to] as const;
+      g.lineStyle(ink * 4.4, INK).lineBetween(...ray(0.36, 0.58));
+      g.lineStyle(ink * 2.4, 0xffc46b).lineBetween(...ray(0.37, 0.57));
+    }
+    g.fillStyle(0xffffff).slice(w / 2, h * 0.7, w * 0.28, Math.PI, 0, false).fillPath();
+    g.lineStyle(ink * 1.4, INK).beginPath().arc(w / 2, h * 0.7, w * 0.28, Math.PI, 0).strokePath();
+    g.lineStyle(ink * 4, INK).lineBetween(w * 0.1, h * 0.72, w * 0.9, h * 0.72);
+    g.lineStyle(ink * 2, 0xffffff).lineBetween(w * 0.1, h * 0.72, w * 0.9, h * 0.72);
+  },
   'fx-mini-bee': (g, w, h, ink) => bee(g, w / 2, h / 2, w * 0.42, ink),
 
   // --- The Streak meter: a shooting star ---

@@ -36,6 +36,8 @@ const FLAME = 0xffb050; // lantern light
 
 /** An open drawer takes away this share of the dark. */
 const DRAWER_LIGHT = 0.75;
+/** The last sunrise takes this many seconds. */
+const SUNRISE_SECS = 2.5;
 
 /** What the night needs to know about a robot (or a lantern). */
 export interface NightRobot extends Point {
@@ -62,6 +64,7 @@ export class NightLayer {
   gloom = 0;
   /** 1 = somebody opened the drawer, and light is pouring in (the Dark Drawer). */
   daylight = 0;
+  private morning: number | null = null; // the sun is coming up: 0 = still night, 1 = day, for good
   /** How far the headlights shine, next to the usual 1 (the Night Run: src/systems/nightRun.ts). */
   reach = 1;
 
@@ -87,7 +90,8 @@ export class NightLayer {
     this.sinceBurst += dt;
     for (const f of this.flashes) f.age += dt;
     this.flashes = this.flashes.filter((f) => f.age < FLASH_SECS);
-    this.dark.setAlpha(darknessNow(gloomy(this.night.dark, this.gloom) * (1 - DRAWER_LIGHT * this.daylight), this.sinceBurst));
+    if (this.morning !== null) this.morning = Math.min(1, this.morning + dt / SUNRISE_SECS);
+    this.dark.setAlpha(darknessNow(gloomy(this.night.dark, this.gloom) * (1 - DRAWER_LIGHT * this.daylight) * (1 - (this.morning ?? 0)), this.sinceBurst));
     if (this.dark instanceof Phaser.GameObjects.RenderTexture) this.cutLights(this.dark, ships, robots, lamps);
     this.colorLights(ships, robots);
   }
@@ -95,6 +99,11 @@ export class NightLayer {
   /** A robot burst here: a blink of light. `size` is about how big it was. */
   flash(x: number, y: number, size: number): void {
     if (this.flashes.length < 12) this.flashes.push({ x, y, size, age: 0 });
+  }
+
+  /** The sun comes up (the true ending), and this time it stays up. */
+  sunrise(): void {
+    this.morning ??= 0;
   }
 
   /** A Spark Burst: daylight for a moment. */

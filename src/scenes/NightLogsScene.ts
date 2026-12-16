@@ -8,8 +8,8 @@
  * On a tall phone the cards get taller (their text is bigger), the title
  * goes to the top edge and the buttons to the bottom (src/systems/screenLayout.ts).
  *
- * Chips found in the campaign AND in Supernova all show here (the Far Rift's
- * chips can only be found in Supernova).
+ * Chips found in the campaign AND in Midnight all show here (the Snooze's
+ * chips can only be found in Midnight).
  */
 import Phaser from 'phaser';
 import { GAME_W, currentMenuLayout, isSmallScreen, setupCamera } from '../config/display';

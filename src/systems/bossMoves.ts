@@ -14,7 +14,7 @@
  *   back  it comes back (the jaw reels in, the boss floats up)
  *
  * PACE: the robots' bullet speed for this difficulty (0.7 on Cadet, 1.15 on
- * Ace, more in Supernova). Moves go at that pace too, and the warnings get a
+ * Ace, more in Midnight). Moves go at that pace too, and the warnings get a
  * little shorter as the pace goes up. Cadets also get a wider gap in a sweep.
  *
  * CO-OP: the leading boss (the host's) decides when a move starts and where
@@ -34,7 +34,7 @@ export function isSignature(a: BossAttack): a is SignatureMove {
 /** The numbers for every move, at pace 1. Change them freely! */
 export const MOVES = {
   warnMost: 1.0, // the longest warning, in seconds (Cadet)
-  warnLeast: 0.6, // the shortest (Supernova Ace)
+  warnLeast: 0.6, // the shortest (Midnight Ace)
   restAfter: 1.2, // seconds after one move ends before another may start
   lungeOut: 900, // units a second as the piece shoots out
   lungeBack: 420, // units a second as it reels back in (slower, so you can see it)

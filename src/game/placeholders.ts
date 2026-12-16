@@ -667,7 +667,9 @@ const HULL_SHAPES: Record<string, { body: number; nose: number; tail: number; ro
   scrapper: { body: 0.1, nose: 0.12, tail: 0.84, root: 0.42, tip: 0.66, span: 0.36, engines: 1 },
   'dune-hopper': { body: 0.075, nose: 0.08, tail: 0.88, root: 0.46, tip: 0.8, span: 0.32, engines: 1 },
   'tin-turtle': { body: 0.17, nose: 0.18, tail: 0.84, root: 0.44, tip: 0.6, span: 0.34, engines: 2 },
-  'rift-runner': { body: 0.08, nose: 0.1, tail: 0.9, root: 0.38, tip: 0.6, span: 0.4, engines: 2 }, // the true ending's legendary hull
+  'midnight-raven': { body: 0.085, nose: 0.06, tail: 0.94, root: 0.34, tip: 0.78, span: 0.45, engines: 1 }, // long raven's wings
+  dawnbreaker: { body: 0.12, nose: 0.08, tail: 0.94, root: 0.5, tip: 0.22, span: 0.44, engines: 3 }, // wings wide open, like somebody stretching
+  'rift-runner': { body: 0.08, nose: 0.1, tail: 0.9, root: 0.38, tip: 0.6, span: 0.4, engines: 2 }, // Spark Runners 1's legendary hull, now a keepsake
   // One hull per world's shop (the depth pass)
   'snow-owl': { body: 0.12, nose: 0.13, tail: 0.84, root: 0.4, tip: 0.62, span: 0.4, engines: 1 }, // round, fluffy wings
   'tree-frog': { body: 0.13, nose: 0.15, tail: 0.82, root: 0.46, tip: 0.7, span: 0.38, engines: 2 }, // stubby jumper

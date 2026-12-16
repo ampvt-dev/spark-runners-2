@@ -88,6 +88,8 @@ export const TIPS = {
   launchBay: 'Tap BEES! Four tiny helpers. They work for honey.',
   flare: 'Tap FLARE! Small robots get dizzy and forget to shoot.',
   bonk: 'Tap BONK to charge! Bowling, but the pins are robots.',
+  tiptoe: 'Tap SHHH and nobody can see us! I will hold my breath.',
+  sunup: 'Tap SUNUP! Robot bullets turn into scrap. GOOD MORNING!',
   lightningFork: 'Lightning Fork zaps hop between robots. Aim for a crowd!',
   boomerangBlades: 'Boomerang Blades come back! Move to steer them home.',
   workshop: 'The Workshop! Turtle wings on a fox? Yes please!',
@@ -125,6 +127,8 @@ export const MOVE_TIPS: Record<MoveId, keyof typeof TIPS> = {
   'launch-bay': 'launchBay',
   flare: 'flare',
   bonk: 'bonk',
+  tiptoe: 'tiptoe',
+  sunup: 'sunup',
 };
 
 export class DroidTips {

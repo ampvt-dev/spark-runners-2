@@ -19,7 +19,7 @@ export const PALETTE = {
   enemyShotFill: 0xff9fbd, // pink: always the robots' bullets
   enemyShotRim: 0xff428d,
   rustfallLane: 0x794638, // the dark clay in the middle of Rustfall levels
-  supernovaGold: 0xffd277, // Supernova Mode's star-gold theme
+  supernovaGold: 0xffd277, // Midnight Mode's star-gold theme
   // The night menus (Spark Runners 2's makeover: design/sequel/art-brief-02-makeover.md)
   night: 0x1a1f3d, // the night sky, behind everything
   brass: 0xb8862f, // the rim round every window and card
@@ -37,6 +37,7 @@ export const WORLD_ACCENT = {
   geode: 0xb48cff, // crystal violet
   ark: 0xffc46b, // candle gold
   darkdrawer: 0xfff0c2, // night-light cream
+  dawn: 0xffb38a, // first light, peachy gold
 } as const;
 
 /** Turns 0xRRGGBB into "#RRGGBB" (for documents and CSS). */

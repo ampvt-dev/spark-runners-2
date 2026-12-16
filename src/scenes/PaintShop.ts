@@ -150,7 +150,7 @@ export class PaintShop {
 
     this.infoBox();
     this.tabs();
-    // A reward paint (the true ending's Supernova Gold) only shows once it's yours.
+    // A reward paint (the true ending's Midnight Gold) only shows once it's yours.
     // Earned paints and stickers have a tab of their own.
     const paints = PAINTS.filter((paint) => !paint.earn && (!paint.reward || this.profile.cosmeticsOwned.includes(paint.id)));
     const decals = DECALS.filter((decal) => !decal.earn);

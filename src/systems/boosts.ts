@@ -85,7 +85,7 @@ export function carrierMeans(c: Carrier, world: string, wave: Wave): boolean {
 
 /**
  * The power-up this wave's carrier holds, or null if the wave has no carrier.
- * Supernova's extra waves and echoes never carry one.
+ * Midnight's extra waves and echoes never carry one.
  */
 export function carrierBoost(level: Level, wave: Wave): BoostKind | null {
   if (wave.supernovaOnly) return null;

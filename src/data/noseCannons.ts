@@ -42,6 +42,9 @@ const pops = (damage: number): PopStats => ({ after: 0.45, count: 4, spread: 33,
 /** A crystal (the Crystal Chucker): it shatters into `count` shards that fly off up to `spread` degrees each way. */
 const shatter = (count: number, spread: number, damage: number): PopStats => ({ after: 0.75, count, spread, speed: 820, damage, look: 'shot-player-shard' });
 
+/** A clock going off (the Alarm Clock): `count` rings of sound fly out, evenly, in EVERY direction. */
+const brrring = (count: number, damage: number): PopStats => ({ after: 0.6, count, spread: (180 * (count - 1)) / count, speed: 640, damage, look: 'shot-player-brrring' });
+
 export const NOSE_CANNONS: NoseCannon[] = [
   {
     id: 'nose.rivet-blaster',
@@ -474,6 +477,25 @@ export const NOSE_CANNONS: NoseCannon[] = [
       { from: 1, fireRate: 4.5, pierce: 3, sunny: 2.2, shots: [s(0, 0, 1250)] },
       { from: 4, fireRate: 4.5, pierce: 3, sunny: 2.4, shots: [s(0, -15, 1250), s(0, 15, 1250)] },
       { from: 8, fireRate: 5, pierce: 4, sunny: 2.6, shots: [s(-4, -24, 1250), s(0, 0, 1300), s(4, 24, 1250)] },
+    ]),
+  },
+  // --- Midnight mode (tier 8) ----------------------------------------------------------
+  {
+    // Little clocks that bounce off the walls. When one hits something (or runs out of time) it goes BRRRING.
+    id: 'nose.alarm-clock',
+    slot: 'nose',
+    name: 'Alarm Clock',
+    blurb: 'Throws tiny clocks. They go BRRRING at robots.',
+    icon: 'icon-nose-alarm-clock',
+    price: 21000,
+    powerPrice: 900,
+    shotSprite: 'shot-player-clock',
+    mount: 'mount-nose-alarm-clock',
+    unlock: { kind: 'supernova' },
+    levels: climb(8, 1, [
+      { from: 1, fireRate: 3, bounce: 1, popcorn: brrring(6, 0.3), shots: [s(0, 0, 880)] },
+      { from: 4, fireRate: 3, bounce: 1, popcorn: brrring(8, 0.25), shots: [s(-6, -16, 880), s(6, 16, 880)] },
+      { from: 8, fireRate: 3.2, bounce: 2, popcorn: brrring(8, 0.25), shots: fan(900, -13, 0, 13) },
     ]),
   },
 ];

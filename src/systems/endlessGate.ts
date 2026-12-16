@@ -1,7 +1,7 @@
 /**
  * WHERE THE ENDLESS GATE GOES on the galaxy map (no Phaser here, so it can be tested).
  *
- * The map already has up to 8 planets, each with its name and stats under
+ * The map already has up to 9 planets, each with its name and stats under
  * it. The gate needs an empty patch of sky. We give it a few places to try,
  * in order, and it takes the first one where its box:
  *   - stays on the map (not off the sides, not on the title),

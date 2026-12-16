@@ -20,7 +20,7 @@
  *  - Star 1 opens once you've cleared a level the normal way. Star 2 opens
  *    after you clear Star 1, and Star 3 after Star 2.
  *  - A pilot's progress remembers the most stars cleared on each level
- *    (progress.stars). The campaign and Supernova each keep their own.
+ *    (progress.stars). The campaign and Midnight each keep their own.
  *  - The first time you clear a level at a new star, you get a one-time bonus.
  *  - Flying alone only, for now: in co-op every level plays at 0 stars.
  *
@@ -108,7 +108,7 @@ export function starScrap(stars: number): number {
 }
 
 /**
- * Cadet or Ace (with Supernova, if it's on) plus a Star level's extras:
+ * Cadet or Ace (with Midnight, if it's on) plus a Star level's extras:
  * much stronger robots that shoot a bit more often, more flyers, and more scrap.
  * At 0 stars nothing changes.
  */

@@ -24,7 +24,12 @@ Open http://localhost:5173 on this computer.
 - If your ship has a special move (**ZIP**, **BUBBLE**, **BONK**...), its button sits next to Spark. The ring shows when it's rested and ready.
 - On a computer you can also use the arrow keys or WASD, B for Spark Burst, V for the ship's move, T to switch the Tail Gun, and P to pause.
 
-**New since preview 4 (Chapters 4 to 7, and the hidden one):**
+**New since preview 4 (Chapters 4 to 7, the hidden one, and the very last one):**
+- **Midnight mode:** after the credits, the sun doesn't come up. Flip the switch on the galaxy map and fly every world again, with grumpy gold robots and 2.5 times the scrap (`src/systems/supernova.ts`: its old name).
+- **The Snooze, the very last chapter:** beat the Lantern Ark at Midnight to find the sun, fast asleep. 3 levels in the biggest bed in the galaxy, where the wind is yawns. Boss: Lord Snooze, the alarm clock who won't get up. Then comes the true ending.
+- **Three more ships:** the **Midnight Raven** (Tiptoe: nothing can touch her), the **Dawnbreaker** (Sunup: robot bullets turn into scrap; a present for waking up the sun), and the **Rift Runner Classic**, a keepsake for pilots who beat Emperor Null in game 1.
+- **Midnight gear:** the **Alarm Clock** cannon (BRRRING!), the **Big Duvet** and the **Midnight Oil**.
+- **Endless** opens after the true ending, and the galaxy map is laid out in neat rows.
 - **The Dark Drawer, a hidden world:** find five secrets, anywhere, and it opens. 3 levels at the back of a drawer. Somebody keeps opening it: light pours in, and everything slides sideways. Boss: the Dust Bunny, who does not want to be hoovered.
 - **Bear, a sixth Wingmate:** he was in the drawer all along. His hugs top up your shield.
 - **The Lantern Ark, the finale:** Countess Candela's house-ship, where nothing matches and everything is loved. 5 levels, one of them a secret (the Magpies' tea party). The story ends here, and then the new credits roll.
@@ -33,7 +38,7 @@ Open http://localhost:5173 on this computer.
 - **The Old Gang** (`src/systems/bossRush.ts`): all six big bosses, rebuilt and back for a rematch, one after the other.
 - **The last fight ends gently:** nobody shoots Dot. You light her four lamps.
 - **Sunbeam** (a legendary cannon that grows with your Streak), **Comet Tail**, the **Jar Bot**, **Chandelier Dome**, **Fairy Lights** and **Grand Piano Plating**.
-- **Night-Light Logs** 13 to 15.
+- **Night-Light Logs** 13 to 16. That's all of Dot's diary.
 - **Geode Mines:** a dark, sparkly mine full of lost things. 5 levels, one of them a secret (it's all socks). Boss: the Big Digger, a giant mole who can't find his glasses.
 - **Crystal pillars** (`src/systems/pillars.ts`): nothing can shoot through them, not even robots. Hide behind one, or Zip Dash right through it.
 - **The Mine Cart:** a trail at three times the speed, with no brakes. Steer for the gaps! The 3:15, a very late train, is at the end of it.
@@ -78,11 +83,11 @@ Open http://localhost:5173 on this computer.
 - **A new title:** the logo wears a gold **2** badge, and the app icon has one too, so the two games look different side by side on the iPad. The Home Screen name is **Spark 2**.
 - **The opening, *Freedom Day*:** the party, the first star switching off, and the party crashers. (Preview 1 flew over Spark Runners 1's Rustfall after that. Preview 4 replaced it with Rustfall by Night.)
 - **Its own saves:** Spark Runners 2 saves under new names (`spark-runners-2.save`), so Spark Runners 1's pilots on the same iPad stay safe. Its save codes are different too: a Spark Runners 1 code can never load the wrong parts.
-- **Keepsakes for Spark Runners 1 pilots** (looks only, `src/systems/keepsakes.ts`): **Veteran Teal** paint for anyone who cleared a level in game 1, and shimmering **Null Buster** paint for beating Emperor Null. They arrive two ways:
+- **Keepsakes for Spark Runners 1 pilots** (looks only, `src/systems/keepsakes.ts`): **Veteran Teal** paint for anyone who cleared a level in game 1, and shimmering **Null Buster** paint and the **Rift Runner Classic** ship for beating Emperor Null. They arrive two ways:
   - on the same iPad and browser, the Hangar finds game 1's save by itself (it only reads it) and the droid announces the gift;
   - or type a **Spark Runners 1 save code** into **Restore** (Grown-ups area): the pilot comes over with the same name, picture and Cadet/Ace, a fresh ship and scrap, and their keepsakes. This is the way for games added to the Home Screen, which can't see each other's saves.
 - **Everything else from Spark Runners 1's engine:** the Hangar and garage, Paint Shop, earned paints and stickers (goals sized to Rustfall for now), Star levels, power-ups, boss moves and weak points, two pilots, play time, online co-op (Spark Runners 2 iPads only: a game 1 iPad can't join a game 2 room), Fast and Steady graphics.
-- **Asleep until later milestones:** Supernova (becomes **Midnight** mode in S6), Endless and the world leaderboard (race mode in S7; the published game keeps the leaderboard off), and the credits (rewritten for the finale in S6). Their rules and tests are kept so nothing rots.
+- **Asleep until later milestones:** the world leaderboard (race mode in S7; the published game keeps it off). Its rules and tests are kept so nothing rots.
 
 ## Supported devices
 

@@ -180,9 +180,9 @@ export class Player {
   get isFlashing(): boolean {
     return this.hurtTimer > 0 || this.bounceWait > 0 || this.isDashing || this.domed;
   }
-  /** Zip Dashing, Blinking or Bonking (or only just landed): everything flies right through us. */
+  /** Zip Dashing, Blinking, Bonking or on Tiptoe (or only just landed): everything flies right through us. */
   get isDashing(): boolean {
-    return this.trip !== null || this.dashGrace > 0;
+    return this.trip !== null || this.dashGrace > 0 || this.doing('tiptoe');
   }
   /** Is this move happening right now? */
   private doing(move: MoveId): boolean {
@@ -400,6 +400,8 @@ export class Player {
     this.dashGrace = Math.max(0, this.dashGrace - dt);
     if (!this.move) return next;
     const over = this.move.tick(dt);
+    if (this.move.move.id === 'tiptoe') this.model.setAlpha(this.move.active ? 0.35 : 1); // you can hardly see us!
+    if (over && this.move.move.id === 'tiptoe') this.dashGrace = DASH_GRACE;
     if (!this.trip) return next;
     const { from, to, minY } = this.trip;
     const id = this.move.move.id;

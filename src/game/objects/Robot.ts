@@ -58,7 +58,7 @@ export interface RobotSpawn {
   group: WaveGroup | null;
   tag: string | null; // from the wave, for secrets
   id: string; // its name, the same on both iPads in co-op (src/systems/coop.ts)
-  elite?: boolean; // a gold Supernova elite (its `kind` is already the tougher elite version)
+  elite?: boolean; // a gold Midnight elite (its `kind` is already the tougher elite version)
 }
 
 /** An elite robot's light gold tint, and how much bigger its gold outline is. */
@@ -93,7 +93,7 @@ export class Robot extends Phaser.GameObjects.Image {
   id = ''; // the same name on both iPads in co-op
   shadow?: Phaser.GameObjects.Image;
   turret?: Phaser.GameObjects.Image;
-  elite = false; // a gold Supernova elite
+  elite = false; // a gold Midnight elite
   private aura?: Phaser.GameObjects.Image; // an elite's gold outline, behind it
   lit = false; // a lantern that's been lit
   carries: BoostKind | null = null; // a rare power-up it carries (it always drops it)

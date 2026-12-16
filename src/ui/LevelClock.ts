@@ -1,6 +1,6 @@
 /**
  * LEVEL CLOCK: the countdown for a level with a time limit (Level.timeLimit,
- * like the Junk Dimension's Lost and Found).
+ * like the Dark Drawer's Lost and Found).
  *
  * It sits just under the progress bar and shows the time left, like "0:42".
  * For the last 10 seconds it turns orange-red and gets bigger, so you know

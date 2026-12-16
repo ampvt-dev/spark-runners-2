@@ -19,9 +19,9 @@
  * On a tall phone the title bar and the info panel move to the screen's
  * edges and the trail stretches out between them (src/systems/screenLayout.ts).
  *
- * SUPERNOVA: with the galaxy map's gold switch on, this map shows the pilot's
- * Supernova progress (src/systems/supernova.ts), the title line says so in
- * gold, and "Play together" is hidden (Supernova is for flying alone).
+ * MIDNIGHT: with the galaxy map's gold switch on, this map shows the pilot's
+ * Midnight progress (src/systems/supernova.ts), the title line says so in
+ * gold, and "Play together" is hidden (Midnight is for flying alone).
  *
  * STAR LEVELS (src/systems/stars.ts): a beaten level's panel has a star
  * picker (src/ui/starPicker.ts): Normal, or Star 1–3, tougher and paying
@@ -78,7 +78,7 @@ export class MissionsScene extends Phaser.Scene {
     super('Missions');
   }
 
-  /** The worlds on the map in this mode (the Far Rift only in Supernova). */
+  /** The worlds on the map in this mode (the Snooze only at Midnight). */
   private get worlds(): World[] {
     return worldsFor(this.profile, WORLDS);
   }
@@ -118,14 +118,14 @@ export class MissionsScene extends Phaser.Scene {
     // The trail runs up the screen (stretched taller on a phone)
     this.spots = mapSpots(world, spread(m, 230), spread(m, 650));
     const title = addText(this, GAME_W / 2, pinTop(m, 60), world.name, 56, '#FFD277');
-    // A long world name (like The Junk Dimension) shrinks to fit between the two buttons
+    // A long world name (like The Dark Drawer) shrinks to fit between the two buttons
     const titleRoom = GAME_W - 400;
     if (title.width > titleRoom) title.setScale(titleRoom / title.width);
     const together = coop.active;
     const names = coop.others.flatMap((p) => (p.card ? [p.card.name] : []));
     const partnerLine = names.length > 0 ? `Playing with ${crewLine(names)}!` : 'Waiting for your co-pilot...';
     const supernova = isPlaying(this.profile);
-    if (supernova && !together) addText(this, GAME_W / 2, pinTop(m, 112), 'SUPERNOVA: gold robots, extra waves, lots more scrap!', 22, '#FFE9A8');
+    if (supernova && !together) addText(this, GAME_W / 2, pinTop(m, 112), 'MIDNIGHT: overtired gold robots, and lots more scrap!', 22, '#FFE9A8');
     else addText(this, GAME_W / 2, pinTop(m, 112), together ? partnerLine : world.blurb, 22, together ? '#9BE7FF' : '#F4ECD8');
     new Button(this, 100, pinTop(m, 60), '< Galaxy', () => this.scene.start('Galaxy'), { width: 170, height: 60, size: 22, style: 'quiet' });
     if (!supernova || together) {
@@ -233,7 +233,7 @@ export class MissionsScene extends Phaser.Scene {
     if (!source) return;
     const from: Spot | undefined = this.spots[this.world.levels.indexOf(source.level.id)];
     const fixed = SECRET_SPOTS[id];
-    // Its secret hides in another world (like the Junk Dimension's, in Rustfall)? Then it needs a fixed spot here.
+    // Its secret hides in another world (like the Dark Drawer's, in Rustfall)? Then it needs a fixed spot here.
     if (!from && !fixed) return;
     const spot = fixed ? { x: fixed.x, y: spread(this.m, fixed.y) } : (this.world.fork ? forkSecretSpot : secretSpot)(from!, GAME_W);
     const progress = progressOf(this.profile);

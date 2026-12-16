@@ -9,7 +9,7 @@
  * scenery file, like src/data/worlds/rustfall/scenery.ts.
  * Neon Bazaar added rain (it mixes with any weather) and neon signs that flicker.
  * The Null Citadel added clockwork cogs that turn, and papers fluttering down.
- * The Far Rift added 'static' weather: TV-snow specks and glitchy lines at the edges.
+ * The Snooze added 'static' weather: TV-snow specks and glitchy lines at the edges.
  *
  * In Fast graphics (Settings), the cloud shadows, weather and moving light
  * are left out, so older iPads have less to draw.
@@ -40,7 +40,7 @@ export class SceneryLayers {
   private flash?: Phaser.GameObjects.Rectangle;
   private bolt?: Phaser.GameObjects.Graphics;
   private neonOn = new Map<Phaser.GameObjects.Image, boolean>(); // each neon sign's glow, and whether it's lit
-  private glitchLines: Phaser.GameObjects.Rectangle[] = []; // the Far Rift's static: lines that blink at the edges
+  private glitchLines: Phaser.GameObjects.Rectangle[] = []; // the Snooze's static: lines that blink at the edges
 
   constructor(
     private scene: Phaser.Scene,
@@ -532,7 +532,7 @@ export class SceneryLayers {
     }
   }
 
-  // --- Static (the Far Rift) ---------------------------------------------------------
+  // --- Static (the Snooze) ---------------------------------------------------------
 
   /**
    * TV-snow: tiny white specks blinking on and off, thick at the edges and

@@ -60,7 +60,7 @@ export function worldDifficulty(...pilots: DifficultyId[]): DifficultyId {
  * its moves.
  *
  * It multiplies on top of everything else: the world's toughness
- * (src/systems/toughness.ts), Cadet or Ace, and Supernova.
+ * (src/systems/toughness.ts), Cadet or Ace, and Midnight.
  */
 export const CREW_TOUGHNESS: readonly number[] = [1, 1.4, 1.8, 2.2];
 

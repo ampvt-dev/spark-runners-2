@@ -578,6 +578,23 @@ const newWeapons = [
     pointedShot('player-shard', [10, 20], 'A shard of the broken crystal, pointing UP: a thin pale cyan sliver.'),
     pointedShot('player-drill', [26, 36], 'Mole Drill shot, pointing UP: a short steel drill bit with a cyan #43EDFF spiral.'),
   ]),
+  ...section(3, 'Midnight mode: three ships', [
+    ...hullLooks('midnight-raven', 'Midnight Raven (its move is Tiptoe: it goes see-through)', 'a sleek, quiet raven: long swept wings with feather-shaped edges, a short pointed beak for a nose, matte midnight blue panels, two sleepy cyan cockpit windows like half-shut eyes. Elegant and a bit cheeky, never scary.', 0x4a5690),
+    ...hullLooks('dawnbreaker', 'Dawnbreaker, THE LEGENDARY SHIP (its move is Sunup: robot bullets turn into scrap)', 'the grandest ship of all, like a rooster made of sunrise: proud wings that sweep FORWARD like opening arms, a rounded red comb-shaped fin on top, a tail of five fanned-out feathers, a round warm glowing window in the middle like a little sun.', 0xf0a050),
+    ...hullLooks('rift-runner', 'Rift Runner Classic, a keepsake from Spark Runners 1. Same pictures as that game', 'the sleek star fighter from Spark Runners 1.', 0x8a90d8),
+    glyph('icon-move-tiptoe', 'Tiptoe (the Midnight Raven\'s move): one little boot standing on its toes, with two small quiet curved lines by it.'),
+    glyph('icon-move-sunup', 'Sunup (the Dawnbreaker\'s move): half a round sun coming up over a line, with five bold rays.'),
+    sfx('move-tiptoe', '0.35', 'Tiptoe: a soft, sneaky "shhhp" going down.'),
+    sfx('move-sunup', '0.7', 'Sunup: a short, proud, silly rooster crow on a toy trumpet.'),
+  ]),
+  ...section(3, 'Midnight mode: gear', [
+    icon('icon-nose-alarm-clock', 'Nose Cannon "Alarm Clock": a short fat teal cannon with a round brass alarm clock for a mouth, two little bells on top, ringing. No numbers on the clock.'),
+    icon('icon-shield-big-duvet', 'Shield Core "Big Duvet": a puffy folded quilt in midnight blue and cream squares, wrapped snugly round a small shiny bubble.'),
+    icon('icon-power-midnight-oil', 'Power Core "Midnight Oil": an old brass oil lamp with a tall glass chimney, a soft blue flame with a star in it.'),
+    mount('nose-alarm-clock', 40, 'Alarm Clock, bolted onto the nose: a short teal barrel pointing UP with a round brass clock rim at its mouth and two tiny bells. Sits over the nose tip.'),
+    shot('player-clock', [30, 32], 'Alarm Clock shot: a tiny round clock with two bells, white face, thick cyan #43EDFF rim, two hands, thin dark outline. Evenly lit (the code turns it). No numbers.', PALETTE.playerShot, 'designer'),
+    pointedShot('player-brrring', [24, 16], 'A ring of sound from the Alarm Clock, flying UP: one thick curved cyan #43EDFF arc like a "(" lying on its side, with a smaller white arc inside it.'),
+  ]),
   ...section(3, 'Gear sold on the Lantern Ark', [
     icon('icon-nose-sunbeam', 'Nose Cannon "Sunbeam" (LEGENDARY): a fat brass cannon with a small smiling sun sitting in its mouth, chunky rays, warm and friendly.'),
     icon('icon-tail-comet-tail', 'Tail Gun "Comet Tail": a small round icy comet with a swishy three-part sparkly tail.'),
@@ -601,6 +618,11 @@ const newWeapons = [
     illustration('story-dot-jars', 'THE ENDING, 1: tiny Dot the night-light, seen from behind, standing all alone in front of a giant wall of shelves with hundreds of glowing jars, a sleepy star in each. The huge empty ball gown lies in a heap beside her. She looks very small. Cozy and a bit sad, never scary. Keep the bottom third calm and dark: the talking goes there.', 0x27305c),
     illustration('story-stars-home', 'THE ENDING, 2: hundreds of little gold stars streaming UP out of open jars, out through a big round window and into a deep blue night sky that is filling up with light. Small happy robots (magpies, a teacup, a lamp post) hold jar lids and look up. Joyful. Keep the bottom third calm and dark: the talking goes there.', 0x27305c),
     illustration('story-dot-shelf', 'THE ENDING, 3: a small wooden shelf by a round window full of stars, in a cozy bedroom. On it, side by side: Dot the night-light, glowing warm gold and smiling with her eyes closed, and Lefty the stripy odd sock leaning on her. There is an empty space next to them, just the size of a bear. Keep the bottom third calm and dark: the talking goes there.', 0x3a2f55),
+  ]),
+  ...section(3, 'The true ending', [
+    illustration('story-sunrise', 'THE TRUE ENDING: the very first sunrise. Seen from behind, on a wide wooden windowsill: tiny Dot the night-light in the middle, Lefty the stripy odd sock leaning on her, and a brass alarm clock in a nightcap beside them, all small and dark against an ENORMOUS warm sun coming up over soft pink clouds. Gold light pours into a cozy bedroom. Quiet, huge and happy. Keep the bottom third calm and dark: the words go there.', 0xf0a860),
+    portrait('snooze', 'happy', 'Lord Snooze, a round old brass alarm clock in a striped nightcap: cream clock face with no numbers, one purple ring eye wide open and pleased, two black clock hands turned up like a happy moustache. Deep blue night behind him.'),
+    portrait('snooze', 'worried', 'Lord Snooze, the same clock, very tired and grumpy: the ring eye half shut, the clock hands drooping like a sad moustache, the nightcap slipping. Funny, never mean.'),
   ]),
   ...section(3, 'Lefty', [
     portrait('sock', 'happy', 'Lefty, a friendly old odd sock standing up on his own: coral wool with cream stripes, one darned teal patch, two mismatched button eyes, a stitched smile. Warm brown mine behind him, one lit lamp. He has been waiting a long time, and he is cheerful about it.'),
@@ -646,6 +668,7 @@ const PLANETS: [string, string][] = [
   ['cloudtop', 'Cloudtop Isles: a round blue planet that is nearly all cloud, with little green islands floating above it and one tall red-and-white lighthouse (dark) on the biggest. Same size and drawing style as planet-rustfall.'],
   ['ark', 'The Lantern Ark: not a planet but a great big round flying house-ship, patched together out of lanterns, prams, chimneys and one piano, with warm light in its little windows and a striped flag. Same size and drawing style as planet-rustfall.'],
   ['darkdrawer', 'The Dark Drawer: an old wooden chest of drawers floating in space, one drawer pulled open a little way with warm light, buttons, string and a tuft of fluff spilling out. Same size and drawing style as planet-rustfall.'],
+  ['dawn', 'The Snooze: an enormous four-poster bed floating in space with a patchwork quilt, a big round glowing lump under it (the sun, asleep), gold light leaking out round the edges. Same size and drawing style as planet-rustfall.'],
   ['geode', 'Geode Mines: a dark, lumpy rock planet cracked open on one side like a geode, violet and teal crystals sparkling inside, a tiny wooden mine lift on the edge. Same size and drawing style as planet-rustfall.'],
 ];
 

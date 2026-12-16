@@ -18,7 +18,7 @@ import {
   stretchAt } from '../src/systems/endlessPlan';
 
 describe('the worlds in Endless', () => {
-  it('are every campaign world plus the secret world and the Far Rift, in campaign order', () => {
+  it('are every campaign world plus the hidden world and the Snooze, in campaign order', () => {
     expect(ENDLESS_WORLDS).toEqual(WORLD_MODULES.map((m) => m.world.id));
   });
 

@@ -124,6 +124,20 @@ export const SHIELD_CORES: ShieldCore[] = [
     energyPerPoint: 4,
     rechargeDelay: 1.1,
   },
+  {
+    // Midnight mode (tier 8)
+    id: 'shield.big-duvet',
+    slot: 'shield',
+    name: 'Big Duvet',
+    blurb: 'Nothing can get you under the duvet. That is science.',
+    icon: 'icon-shield-big-duvet',
+    price: 13500,
+    unlock: { kind: 'supernova' },
+    capacity: 80,
+    rechargePerSec: 15.5,
+    energyPerPoint: 4,
+    rechargeDelay: 1,
+  },
 ];
 
 export const POWER_CORES: PowerCore[] = [
@@ -241,5 +255,18 @@ export const POWER_CORES: PowerCore[] = [
     outputPerSec: 168,
     flame: 0xffe9a0, // candlelight
     capacity: 300,
+  },
+  {
+    // Midnight mode (tier 8): runs the Alarm Clock at power 11
+    id: 'power.midnight-oil',
+    slot: 'power',
+    name: 'Midnight Oil',
+    blurb: 'For staying up very, very late. Smells of toast.',
+    icon: 'icon-power-midnight-oil',
+    price: 21500,
+    unlock: { kind: 'supernova' },
+    outputPerSec: 200,
+    flame: 0x8ab0ff, // midnight blue
+    capacity: 360,
   },
 ];

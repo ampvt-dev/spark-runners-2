@@ -24,7 +24,7 @@ The engine (Phaser 3.90, TypeScript, Vite, Vitest, an installable web app) comes
 | **S3: The Workshop** | ✅ Built Dec 15, 2026 (version 2.0 preview 3); art still code-drawn | All 8 ship moves; the Workshop (wings and engines from any ship you own); 7 Gizmos; 5 Spark Bursts; 5 Wingmates who grow; save codes version 5 |
 | **S4: Chapters 1 to 3** | ✅ Built Dec 15, 2026 (version 2.0 preview 4); art still code-drawn | Rustfall by Night, Glowshroom Bog and Ember Forge: 15 levels, 3 big bosses and 4 smaller ones; forks on the map; Lost Stars; weak spots and fire; lava vents; the Spark Station's ten rooms; Plating; Night-Light Logs 1 to 6 ([build sheet](design/sequel/s4-chapters-1-to-3.md)) |
 | **S5: Chapters 4 to 6** | ✅ Done Dec 16, 2026 ([build sheet](design/sequel/s5-chapters-4-to-6.md)) | Carnival Comet, Cloudtop Isles, Geode Mines, weapon evolution, mastered ships, the Sticker Book. Some art still on order |
-| S6: The finale and Midnight | | The Lantern Ark, Countess Candela, the ending and credits; Midnight mode, the Dark Drawer, the true ending "Dawn" |
+| **S6: The finale and Midnight** | ✅ Built Dec 16, 2026; art still code-drawn | The Lantern Ark, Countess Candela, the ending and credits; Midnight mode, the Dark Drawer, the Snooze and Lord Snooze, the true ending "Dawn"; three more ships and Midnight gear |
 | S7: Together | | Co-op 2.0; Spark Runs race mode with ghosts and leaderboards |
 | S8: 2.0 ship | | Difficulty pass, older-iPad speed, save-code check, docs, version 2.0.0 |
 
@@ -32,9 +32,7 @@ The engine (Phaser 3.90, TypeScript, Vite, Vitest, an installable web app) comes
 
 These Spark Runners 1 systems are still in the code, with their tests, but nothing in the game reaches them yet:
 
-- **Supernova** (`src/systems/supernova.ts`): opens after `FINAL_LEVEL`, which isn't in this game. It becomes Midnight mode in S6.
-- **Endless and the world leaderboard** (`src/systems/endless*.ts`, `leaderboard.ts`): open after the true ending. The deploy doesn't set `VITE_LEADERBOARD_URL`, so the leaderboard stays off. Races replace them in S7.
-- **The credits** (`src/data/credits.ts`): Spark Runners 1's roll, rewritten for the finale in S6.
+- **The world leaderboard** (`src/systems/leaderboard.ts`): the deploy doesn't set `VITE_LEADERBOARD_URL`, so it stays off. Races use it in S7. (Midnight, Endless and the credits woke up in S6.)
 - **Tiers and threat** (`src/data/tiers.ts`, `src/systems/toughness.ts`): Spark Runners 1's worlds are kept as the template for how fast gear and danger climb. Each new world takes over a row.
 
 ## Spark Runners 1 on the same iPad

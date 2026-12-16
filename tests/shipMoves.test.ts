@@ -164,12 +164,12 @@ describe('Flare', () => {
 });
 
 describe('the ships with moves', () => {
-  const movers = HULLS.filter((h) => h.move);
+  const movers = HULLS.filter((h) => h.move && h.unlock.kind !== 'gift'); // (a keepsake borrows somebody else's move)
 
-  it('are eight ships, each with its own move, button picture and sound', () => {
-    expect(movers).toHaveLength(8);
-    expect(new Set(movers.map((h) => h.move)).size).toBe(8);
-    expect(Object.keys(SHIP_MOVES)).toHaveLength(8);
+  it('are ten ships, each with its own move, button picture and sound', () => {
+    expect(movers).toHaveLength(10);
+    expect(new Set(movers.map((h) => h.move)).size).toBe(10);
+    expect(Object.keys(SHIP_MOVES)).toHaveLength(10);
     for (const h of movers) {
       expect(ASSETS.some((a) => a.key === SHIP_MOVES[h.move!].icon)).toBe(true);
       expect(ASSETS.some((a) => a.key === SHIP_MOVES[h.move!].sound)).toBe(true);

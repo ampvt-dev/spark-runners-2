@@ -13,7 +13,7 @@
  *  - being knocked out ends the run, and the results screen shows the score
  *    (src/scenes/EndlessResultsScene.ts).
  *
- * It's always a solo run with the pilot's own ship. Supernova doesn't apply.
+ * It's always a solo run with the pilot's own ship. Midnight doesn't apply.
  */
 import type Phaser from 'phaser';
 import { DIFFICULTY, type Difficulty, type DifficultyId } from '../../data/difficulty';

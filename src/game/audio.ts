@@ -70,6 +70,8 @@ const SYNTHS: Record<string, Synth> = {
   'sfx-move-bees': { wave: 'sawtooth', from: 190, to: 250, secs: 0.5, vol: 0.09 },
   'sfx-move-flare': { wave: 'triangle', from: 900, to: 2400, secs: 0.5, vol: 0.16 },
   'sfx-move-bonk': { wave: 'sawtooth', from: 120, to: 420, secs: 0.3, vol: 0.16 },
+  'sfx-move-tiptoe': { wave: 'sine', from: 520, to: 240, secs: 0.35, vol: 0.12 },
+  'sfx-move-sunup': { wave: 'triangle', from: 520, to: 1560, secs: 0.7, vol: 0.17 },
   'sfx-bonk': { wave: 'square', from: 260, to: 90, secs: 0.12, vol: 0.16, minGap: 0.05 },
   'sfx-bubble-eat': { wave: 'sine', from: 900, to: 420, secs: 0.07, vol: 0.1, minGap: 0.04 },
   'sfx-clap': { wave: 'square', from: 190, to: 70, secs: 0.12, vol: 0.2 },

@@ -19,6 +19,9 @@
  *    and can't shoot for a moment. Bosses wear sunglasses.
  *  - BONK: the ship charges forward and springs back. It knocks over every
  *    robot it touches and bats bullets away.
+ *  - TIPTOE: the ship goes see-through, and nothing can touch it. (It can still shoot!)
+ *  - SUNUP: night turns into day, and every robot bullet on the screen turns
+ *    into a bit of scrap (up to SUNUP_SCRAP of them; the rest just pop).
  *
  * Moves that hurt robots (Split, Launch Bay, Bonk) hit as hard as the Nose
  * Cannon you're flying with, so they stay useful all the way to the finale.
@@ -36,6 +39,9 @@ export const DASH_MIN_ROOM = 90;
 export const DASH_GRACE = 0.14;
 /** Steering counts as "just now" for this many seconds. */
 export const STEER_MEMORY = 0.7;
+
+/** The most bullets a Sunup turns into scrap. (Any more than this just pop.) */
+export const SUNUP_SCRAP = 20;
 
 /** How far the Bubble Guard reaches from the middle of the ship. */
 export const GUARD_RADIUS = 82;

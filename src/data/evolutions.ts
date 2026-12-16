@@ -173,4 +173,11 @@ export const EVOLUTIONS: Evolution[] = [
     look: 'a smiling gold half-sun coming up over the end of the cannon, with chunky rays',
     change: (w) => ({ ...bigger(w, 1.35), sunny: (w.sunny ?? 1) + 0.5 }),
   },
+  {
+    cannon: 'nose.alarm-clock',
+    name: 'Grandfather Clock',
+    trick: 'Great big clocks. Every ring rings AGAIN. BONG!',
+    look: 'a tall gold and white grandfather clock laid along the gun, its round face at the front and a swinging pendulum behind a little glass door',
+    change: (w) => popsInto(bigger(w, 1.3), () => ({ twice: true })),
+  },
 ];

@@ -13,7 +13,9 @@ export type MoveId =
   | 'blink' // Blinkfox
   | 'launch-bay' // Hive Hauler
   | 'flare' // Lantern Moth
-  | 'bonk'; // Rumble Rhino
+  | 'bonk' // Rumble Rhino
+  | 'tiptoe' // Midnight Raven
+  | 'sunup'; // Dawnbreaker
 
 export interface ShipMove {
   id: MoveId;
@@ -115,5 +117,27 @@ export const SHIP_MOVES: Record<MoveId, ShipMove> = {
     rest: 5,
     color: 0xff7a5a,
     sound: 'sfx-move-bonk',
+  },
+  tiptoe: {
+    id: 'tiptoe',
+    name: 'Tiptoe',
+    label: 'SHHH',
+    blurb: 'Shhh! Nobody can see you. Everything goes right through.',
+    icon: 'icon-move-tiptoe',
+    secs: 2.2,
+    rest: 8,
+    color: 0xb9a8ff,
+    sound: 'sfx-move-tiptoe',
+  },
+  sunup: {
+    id: 'sunup',
+    name: 'Sunup',
+    label: 'SUNUP',
+    blurb: 'Good MORNING! Every robot bullet turns into scrap.',
+    icon: 'icon-move-sunup',
+    secs: 1.2,
+    rest: 13,
+    color: 0xffc46b,
+    sound: 'sfx-move-sunup',
   },
 };

@@ -39,8 +39,8 @@ import { robotArmorMult } from './toughness';
 export function tierOf(item: Item): number {
   const rule = item.unlock;
   if (rule.kind === 'level') return worldTier(getLevel(rule.level).world);
-  if (rule.kind === 'start') return START_TIER;
-  return SUPERNOVA_TIER; // Supernova's Hangar tier and the true ending's hull
+  if (rule.kind === 'start' || rule.kind === 'gift') return START_TIER;
+  return SUPERNOVA_TIER; // Midnight's gear and ships
 }
 
 export { gunDamage } from './gunDamage';
@@ -161,7 +161,7 @@ export function shipPowerOf(l: Loadout): ShipPower {
  *    it gets there. 42 in Rustfall, and 10 more for each tier after that.
  *  - THE DAMAGE PART: the damage a second it takes to scrap that world's robots
  *    in good time. 35 for Rustfall's robots as written, times how much tougher
- *    the robots are (the world's toughness, Cadet or Ace, Supernova), and 4%
+ *    the robots are (the world's toughness, Cadet or Ace, Midnight), and 4%
  *    more for each tier, because later worlds send more robots a minute.
  *    (Before the Dec 2026 threat pass toughness grew slower, so this was 16%.
  *    Now toughness itself grows about as fast as the gear.)

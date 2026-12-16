@@ -419,4 +419,51 @@ export const GEAR_LOOKS: Record<string, Drawer> = {
     poly(g, w, h, [[0.3, 0.12], [0.7, 0.12], [0.74, 0.3], [0.26, 0.3]], CORAL, ink);
     for (const s of [-1, 1]) g.fillStyle(CYAN).fillCircle(w * (0.5 + s * 0.12), h * 0.44, w * 0.06);
   },
+  // --- Midnight mode ---
+  'shot-player-clock': (g, w, h, ink) => {
+    for (const s of [-1, 1]) ball(g, w * (0.5 + s * 0.26), h * 0.17, w * 0.14, CYAN, ink);
+    ball(g, w / 2, h * 0.56, w * 0.42, CYAN, ink);
+    g.fillStyle(0xffffff).fillCircle(w / 2, h * 0.56, w * 0.28);
+    g.lineStyle(ink * 1.3, INK).lineBetween(w / 2, h * 0.56, w / 2, h * 0.36).lineBetween(w / 2, h * 0.56, w * 0.66, h * 0.62);
+  },
+  'shot-player-brrring': (g, w, h, ink) => {
+    const arc = (r: number, width: number, color: number) => g.lineStyle(width, color).beginPath().arc(w / 2, h * 1.1, r, Math.PI * 1.2, Math.PI * 1.8).strokePath();
+    arc(h * 0.86, h * 0.26 + ink * 2, INK);
+    arc(h * 0.86, h * 0.26, CYAN);
+    arc(h * 0.5, h * 0.2, 0xffffff);
+  },
+  'icon-nose-alarm-clock': (g, w, h, ink) => {
+    for (const s of [-1, 1]) ball(g, w * (0.5 + s * 0.2), h * 0.14, w * 0.1, BRASS, ink);
+    poly(g, w, h, [[0.26, 0.56], [0.74, 0.56], [0.7, 0.95], [0.3, 0.95]], 0x3f9a98, ink);
+    ball(g, w / 2, h * 0.43, w * 0.31, BRASS, ink);
+    ball(g, w / 2, h * 0.43, w * 0.22, PAPER, ink * 0.8);
+    g.lineStyle(ink * 1.8, INK).lineBetween(w / 2, h * 0.43, w / 2, h * 0.28).lineBetween(w / 2, h * 0.43, w * 0.62, h * 0.48);
+    for (const s of [-1, 1]) g.lineStyle(ink * 1.3, CYAN).beginPath().arc(w * (0.5 + s * 0.3), h * 0.2, w * 0.14, s > 0 ? -1 : Math.PI - 0.5, s > 0 ? 0.5 : Math.PI + 1).strokePath(); // BRRRING
+  },
+  'mount-nose-alarm-clock': (g, w, h, ink) => {
+    barrel(g, w, h * 1.02, ink, 0x3f9a98, 0.17);
+    for (const s of [-1, 1]) ball(g, w * (0.5 + s * 0.13), h * 0.07, w * 0.065, BRASS, ink);
+    ball(g, w / 2, h * 0.24, w * 0.2, BRASS, ink);
+    ball(g, w / 2, h * 0.24, w * 0.12, PAPER, ink * 0.7);
+  },
+  'icon-shield-big-duvet': (g, w, h, ink) => {
+    g.fillStyle(ICE, 0.35).fillCircle(w / 2, h / 2, w * 0.45);
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        g.fillStyle((r + c) % 2 ? PAPER : 0x4a5fa8).fillRoundedRect(w * (0.2 + c * 0.2), h * (0.24 + r * 0.18), w * 0.2, h * 0.18, w * 0.06);
+        g.lineStyle(ink, INK).strokeRoundedRect(w * (0.2 + c * 0.2), h * (0.24 + r * 0.18), w * 0.2, h * 0.18, w * 0.06);
+      }
+    }
+    g.lineStyle(ink, INK).strokeCircle(w / 2, h / 2, w * 0.45);
+    g.fillStyle(0xffffff, 0.6).fillEllipse(w * 0.32, h * 0.2, w * 0.16, h * 0.07);
+  },
+  'icon-power-midnight-oil': (g, w, h, ink) => {
+    g.fillStyle(ICE, 0.45).fillRoundedRect(w * 0.34, h * 0.08, w * 0.32, h * 0.5, w * 0.12);
+    g.lineStyle(ink, INK).strokeRoundedRect(w * 0.34, h * 0.08, w * 0.32, h * 0.5, w * 0.12);
+    poly(g, w, h, [[0.5, 0.16], [0.6, 0.38], [0.5, 0.52], [0.4, 0.38]], 0x8ab0ff, ink * 0.8);
+    ball(g, w / 2, h * 0.4, w * 0.045, 0xffffff, 0);
+    poly(g, w, h, [[0.3, 0.56], [0.7, 0.56], [0.88, 0.78], [0.7, 0.9], [0.3, 0.9], [0.12, 0.78]], BRASS, ink);
+    g.lineStyle(ink * 2, INK).strokeCircle(w * 0.9, h * 0.7, w * 0.07);
+    g.fillStyle(0xffffff, 0.35).fillEllipse(w * 0.36, h * 0.68, w * 0.12, h * 0.06);
+  },
 };

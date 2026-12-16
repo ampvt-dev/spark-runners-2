@@ -166,7 +166,7 @@ describe('picking a path', () => {
 
   it('is in every world, with real levels', () => {
     for (const w of WORLDS) {
-      if (w.hidden) continue;
+      if (w.hidden || w.supernovaOnly) continue; // (the little worlds are just three in a row)
       expect(w.fork, w.id).toBeDefined();
       for (const id of [w.fork!.after, ...w.fork!.paths, w.fork!.then]) expect(w.levels, id).toContain(id);
     }

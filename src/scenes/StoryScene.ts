@@ -50,6 +50,7 @@ const NAME_COLORS: Record<Speaker, string> = {
   dot: '#FFF3C4', // Dot, the little night-light
   vega: '#7CF2C9', // Vega Vroom: her ship's stripe
   sock: '#FF9F8F', // Lefty: coral wool
+  snooze: '#FFCF7A', // Lord Snooze: polished brass
 };
 const LETTERS_PER_SEC = 45;
 const PORTRAIT = 300;
@@ -274,6 +275,8 @@ export class StoryScene extends Phaser.Scene {
         return 'Countess Candela';
       case 'sock':
         return 'Lefty';
+      case 'snooze':
+        return 'Lord Snooze';
       case 'dot':
         return 'Dot';
       case 'vega':

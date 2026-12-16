@@ -1,10 +1,10 @@
 /**
- * THE SPARK SHIELD: Static Prime's last trick. Its final phase starts behind
+ * THE SPARK SHIELD: Lord Snooze's last trick. Its final phase starts behind
  * a crackly shield that bullets bounce off. Only a Spark Burst breaks it.
  *
  * Nobody may get stuck with an empty Spark meter, so while the shield is up:
- *  - Static Prime calls in Spark Plug robots, and each one drops a Spark
- *    shard when scrapped (see the Far Rift's bosses.ts);
+ *  - Lord Snooze calls in Spark Plug robots, and each one drops a Spark
+ *    shard when scrapped (see the Snooze's bosses.ts);
  *  - and if your meter still isn't full, {mentor} beams a Spark shard down
  *    to you every few seconds, until it is.
  * The droid explains it when the shield goes up, and reminds you now and then.

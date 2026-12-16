@@ -47,7 +47,7 @@ export class BossPartSprite {
     readonly key: string, // its co-op name (see partKey)
     armor: number,
     depth: number,
-    private glow?: number, // the boss's glow color this phase (Supernova gold), if any
+    private glow?: number, // the boss's glow color this phase (Midnight gold), if any
   ) {
     this.armor = this.full = armor;
     this.image = addArt(scene, 0, 0, data.sprite).setDepth(depth).setFlipX(data.flip === true);

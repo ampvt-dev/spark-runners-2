@@ -56,7 +56,7 @@ export function worldStats(progress: Progress, world: World, levels: Level[], ch
 /**
  * The world to show first: the one with your checkpoint, or else the newest
  * open world that still has a level to clear, or else the last open one.
- * (A hidden world like the Junk Dimension is a side trip: it's only shown
+ * (A hidden world like the Dark Drawer is a side trip: it's only shown
  * first if your checkpoint is there.)
  */
 export function currentWorld(progress: Progress, worlds: World[]): World {
@@ -126,15 +126,40 @@ export function secretSpot(source: Spot, screenW: number): Spot {
   return { x: goRight ? screenW - 110 : 110, y: source.y + 70 };
 }
 
-/** Where each world sits on the galaxy map: a winding path from the bottom up. */
-export function galaxySpots(count: number, screenW: number, top = 250, bottom = 800): Spot[] {
-  if (count <= 0) return [];
-  const step = count > 1 ? (bottom - top) / (count - 1) : 0;
-  // left, right, middle, again... The side lanes sit wide apart, so a planet's
-  // name and stats never run into the planet in the middle lane next to it.
-  const lanes = [0.2, 0.8, 0.5];
-  return Array.from({ length: count }, (_, i) => ({
-    x: Math.round(screenW * lanes[i % lanes.length]),
-    y: Math.round(count > 1 ? bottom - i * step : (top + bottom) / 2),
-  }));
+/** How big a planet is on the galaxy map (from its middle to its edge). */
+export const PLANET_R = 58;
+
+/**
+ * Where each world sits on the galaxy map: rows of three, from the bottom up.
+ * The path goes along the rows like a snake: left to right, then right to
+ * left, then left to right again. Each planet has room for its name and stats
+ * below it.
+ */
+export function galaxySpots(count: number, screenW: number, top = 320, bottom = 790): Spot[] {
+  const lanes = [0.17, 0.5, 0.83];
+  const rows = Math.ceil(count / lanes.length);
+  const step = rows > 1 ? (bottom - top) / (rows - 1) : 0;
+  return Array.from({ length: Math.max(0, count) }, (_, i) => {
+    const row = Math.floor(i / lanes.length);
+    const along = i % lanes.length;
+    const lane = row % 2 === 0 ? along : lanes.length - 1 - along; // every other row goes back the other way
+    return { x: Math.round(screenW * lanes[lane]), y: Math.round(rows > 1 ? bottom - row * step : (top + bottom) / 2) };
+  });
+}
+
+/**
+ * A point on the flight path between two planets (t = 0 at the first, 1 at the
+ * second). Along a row it's a straight line. Up to the next row it swings out
+ * to the edge of the screen, round the writing under the planet.
+ */
+export function pathPoint(a: Spot, b: Spot, t: number, screenW: number): Spot {
+  const y = a.y + (b.y - a.y) * t;
+  if (a.x !== b.x) return { x: a.x + (b.x - a.x) * t, y };
+  const edge = a.x < screenW / 2 ? 16 : screenW - 16;
+  return { x: a.x + (edge - a.x) * 4 * t * (1 - t), y }; // furthest out in the middle
+}
+
+/** The worlds in the order the map draws them: the flight path first, then the hidden worlds (which aren't on it). */
+export function mapOrder(worlds: World[]): World[] {
+  return [...worlds.filter((w) => !w.hidden), ...worlds.filter((w) => w.hidden)];
 }

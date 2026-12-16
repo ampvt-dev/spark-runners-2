@@ -4,7 +4,7 @@
  * A pilot counts things up over all their play:
  *   robots      robots scrapped (bosses count too)
  *   scrap       scrap earned (pickups and bonuses)
- *   secrets     different secrets found (campaign and Supernova together)
+ *   secrets     different secrets found (campaign and Midnight together)
  *   chips       different Night-Light Logs read
  *   closeCalls  robot bullets dodged by a whisker (src/systems/closeCalls.ts)
  *   flawless    levels cleared without losing any armor

@@ -56,7 +56,7 @@ export function clueText(level: Level, tag: string, tagged: string[]): string {
  * Every secret's id, in the order save codes number them: grouped by the
  * world each secret LEADS TO, world after world (level order inside a world).
  * That way a new world's secrets go at the END, even when they hide in an
- * older world's levels (the Junk Dimension's secrets hide in Rustfall).
+ * older world's levels (the Dark Drawer's secrets hide in Rustfall).
  */
 export function secretSaveOrder(levels: Level[], worlds: World[]): string[] {
   const all = levels.flatMap((level) => level.secrets ?? []);

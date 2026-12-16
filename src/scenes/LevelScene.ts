@@ -22,8 +22,8 @@
  * SUPERNOVA (src/systems/supernova.ts): with the galaxy map's gold switch on,
  * robots are tougher and pay more (difficultyFor), formation leaders are gold
  * elites, bosses get an extra phase, some waves come twice (elites.ts), and
- * levels, secrets, chips and checkpoints go in the pilot's Supernova progress.
- * Static Prime's Spark shield and its helpers are in updateSparkShield().
+ * levels, secrets, chips and checkpoints go in the pilot's Midnight progress.
+ * Lord Snooze's Spark shield and its helpers are in updateSparkShield().
  *
  * RARE POWER-UPS (src/systems/boosts.ts): each level's carrier robots glow and
  * wear a badge (makeCarrier), and drop Full Blast, Shimmer Shell or Zoom Juice
@@ -157,7 +157,8 @@ import { NightLayer } from '../game/NightLayer';
 import { NoseTricks } from '../game/NoseTricks';
 import { countLanterns } from '../systems/light';
 import { kernelDamage } from '../systems/popcorn';
-import { BONK_RADIUS, bonkTouches, dizzySecs, guardEats } from '../systems/shipMoves';
+import { makeGlowTexture } from '../game/fxTextures';
+import { BONK_RADIUS, SUNUP_SCRAP, bonkTouches, dizzySecs, guardEats } from '../systems/shipMoves';
 import { StreakMeter } from '../systems/streak';
 import { MOVE_TIPS } from '../ui/DroidTips';
 
@@ -217,7 +218,7 @@ export class LevelScene extends Phaser.Scene {
   private run!: RunCarry;
   private startedAt = 0;
   private logsLeft: NightLog[] = []; // Night-Light Logs still to float in on this go
-  private supernova = false; // playing in Supernova mode (see the top of this file)
+  private supernova = false; // playing in Midnight mode (see the top of this file)
   private shieldHelp: SparkShieldHelper | null = null; // while a boss's Spark shield is up
   private groundPlan!: GroundPlan; // scrap heaps, gun turrets and little bases on the ground
   private endless: EndlessRun | null = null; // an Endless run (src/game/endless/EndlessRun.ts), or null in a normal level
@@ -312,8 +313,8 @@ export class LevelScene extends Phaser.Scene {
     this.levelId = data.levelId ?? FIRST_LEVEL;
     this.profile = activeProfile();
     this.endless = this.levelId === ENDLESS_LEVEL_ID ? new EndlessRun(this, this.profile.difficulty) : null;
-    this.supernova = !this.endless && isPlaying(this.profile); // (Endless ignores Supernova)
-    this.level = this.endless?.level ?? levelFor(getLevel(this.levelId), this.supernova); // Supernova adds its extra waves
+    this.supernova = !this.endless && isPlaying(this.profile); // (Endless ignores Midnight)
+    this.level = this.endless?.level ?? levelFor(getLevel(this.levelId), this.supernova); // Midnight adds its extra waves
     this.diff = difficultyFor(this.profile.difficulty, this.supernova);
     this.coopWorld = data.coop && coop.ready && !this.endless ? data.coop.world : null; // (Endless is solo only)
     this.crewSeats = this.coopWorld && data.coop ? [...data.coop.crew] : [];
@@ -867,6 +868,18 @@ export class LevelScene extends Phaser.Scene {
     this.net?.send({ type: 'move' });
     this.bonked.clear();
     if (this.player.move.move.id === 'flare') this.flare(this.player.move.move.secs);
+    if (this.player.move.move.id === 'sunup') this.sunup(true);
+  }
+
+  /** A Dawnbreaker's Sunup: daylight, and every robot bullet turns into scrap (it's ours if it's `mine`). */
+  private sunup(mine: boolean): void {
+    this.night?.sparkBurst();
+    this.cameras.main.flash(420, 255, 214, 150);
+    this.enemyBullets.live().forEach((b, i) => {
+      if (mine && i < SUNUP_SCRAP) this.pickups.spawn('scrap', b.x, b.y, SCRAP_SMALL);
+      this.fx.hitSpark(b.x, b.y);
+      b.kill();
+    });
   }
 
   /** A Lantern Moth's Flare (ours or a co-pilot's): daylight, dizzy robots, and secrets shine. */
@@ -1027,7 +1040,7 @@ export class LevelScene extends Phaser.Scene {
 
   /**
    * Sends one wave: a formation, plus its mirror copy if it has one. `name` names each robot.
-   * With `elites` on (Supernova), each formation's leader is a gold elite (never secret robots).
+   * With `elites` on (Midnight), each formation's leader is a gold elite (never secret robots).
    */
   private spawnWave(wave: Wave, name: (copy: number, slot: number) => string, elites = false): void {
     const kind = getEnemy(wave.enemy);
@@ -1074,7 +1087,7 @@ export class LevelScene extends Phaser.Scene {
     const side = Math.random() < 0.5 ? 1 : -1;
     const x = side === 1 ? -50 : GAME_W + 50;
     const y = Phaser.Math.Between(80, 360);
-    const elite = this.supernova && isEliteFlyer(this.flyerCount); // Supernova: every 4th flyer is a gold elite
+    const elite = this.supernova && isEliteFlyer(this.flyerCount); // Midnight: every 4th flyer is a gold elite
     const id = flyerRobotId(this.flyerCount++);
     this.net?.send({ type: 'flyer', id, enemy, x, y, side });
     this.spawnRobot(enemy, x, y, 'cross', side, null, id, undefined, elite);
@@ -1123,7 +1136,7 @@ export class LevelScene extends Phaser.Scene {
 
   private spawnBoss(): void {
     if (!this.level.boss || this.boss) return;
-    const data = bossFor(getBoss(this.level.boss), this.supernova); // Supernova: one more phase
+    const data = bossFor(getBoss(this.level.boss), this.supernova); // Midnight: one more phase
     this.hud.banner('WARNING!', '#FF428D');
     playSound(this, 'sfx-boss-warning');
     this.tips.say(data.intro, { mood: 'panic' });
@@ -1202,6 +1215,15 @@ export class LevelScene extends Phaser.Scene {
     this.bossFire = null;
     for (const r of this.liveRobots()) this.scrapRobot(r);
     if (starHolder(this.level) === 'boss') this.freeStar(x, y); // it was keeping a Lost Star!
+    if (boss.data.sunrise) this.sunrise();
+  }
+
+  /** THE SUN COMES UP. (Lord Snooze is awake.) The night fades away for good, and a huge warm sun rises behind everything. */
+  private sunrise(): void {
+    this.night?.sunrise();
+    makeGlowTexture(this);
+    const sun = this.add.image(GAME_W / 2, -300, 'px-glow').setTint(0xffc46b).setBlendMode(Phaser.BlendModes.ADD).setDepth(1.5).setDisplaySize(1500, 1500).setAlpha(0);
+    this.tweens.add({ targets: sun, y: 60, alpha: 0.85, duration: 2600, ease: 'Sine.easeOut' });
   }
 
   /**
@@ -1630,7 +1652,7 @@ export class LevelScene extends Phaser.Scene {
 
   /** Did that complete a secret? Then its secret level opens on the map, saved straight away. */
   private checkSecrets(): void {
-    const campaign = progressOf(this.profile); // (Supernova keeps its own secrets)
+    const campaign = progressOf(this.profile); // (Midnight keeps its own secrets)
     for (const secret of newlyFoundSecrets(this.level.secrets, this.run.tagged, campaign.secretsFound)) {
       campaign.secretsFound.push(secret.id);
       if (!campaign.levelsOpen.includes(secret.destination)) campaign.levelsOpen.push(secret.destination);
@@ -1749,7 +1771,7 @@ export class LevelScene extends Phaser.Scene {
     this.cameras.main.flash(350, 255, 240, 190);
     const burst = this.bursts.start(this.mySeat, this.player, this.profile.loadout.burst, true);
     if (burst.id === 'nova') this.nova();
-    // Static Prime's Spark shield: a Spark Burst (any kind) is the only thing that breaks it
+    // Lord Snooze's Spark shield: a Spark Burst (any kind) is the only thing that breaks it
     if (this.boss?.breakShield()) this.shieldBroken();
     if (!this.boss?.shielded) this.hud.banner(burst.id === 'nova' ? 'Spark Burst!' : `${burst.name}!`, toHex(burst.color));
     this.net?.send({ type: 'spark', burst: burst.id });
@@ -2020,7 +2042,7 @@ export class LevelScene extends Phaser.Scene {
           if (ship) this.bursts.start(from, ship, msg.burst, false);
         }
         this.hud.banner(`${name}: ${getBurst(msg.burst).name}!`, toHex(getBurst(msg.burst).color));
-        if (this.boss?.breakShield()) this.shieldBroken(); // it breaks Static Prime's shield on our screen too
+        if (this.boss?.breakShield()) this.shieldBroken(); // it breaks Lord Snooze's shield on our screen too
         break;
       case 'down': {
         const ship = this.crew?.get(from);
@@ -2061,6 +2083,7 @@ export class LevelScene extends Phaser.Scene {
           const ship = this.crew?.get(from)?.ship;
           ship?.showMove(); // their Zip Dash trail, their Bubble Guard, their twin...
           if (ship?.move?.move.id === 'flare') this.flare(ship.move.move.secs); // robots get dizzy on every iPad
+          if (ship?.move?.move.id === 'sunup') this.sunup(false); // the bullets pop on ours too
         }
         break;
       case 'boost':

@@ -41,7 +41,7 @@ function looksPink(color: number): boolean {
 
 describe('the bosses we know', () => {
   it('finds one big boss at the end of every world, and the rest are mini-bosses', () => {
-    expect(WORLD_BOSS_IDS).toEqual(['rustfall-clawdius', 'glowshroom-king-croak', 'emberforge-old-smelty', 'carnival-razzle-dazzle', 'cloudtop-baron-weathervane', 'geode-big-digger', 'ark-candela', 'darkdrawer-dust-bunny']); // more as Spark Runners 2's worlds arrive
+    expect(WORLD_BOSS_IDS).toEqual(['rustfall-clawdius', 'glowshroom-king-croak', 'emberforge-old-smelty', 'carnival-razzle-dazzle', 'cloudtop-baron-weathervane', 'geode-big-digger', 'ark-candela', 'darkdrawer-dust-bunny', 'dawn-lord-snooze']); // more as Spark Runners 2's worlds arrive
     expect(miniBosses.length).toBeGreaterThan(0);
   });
 });

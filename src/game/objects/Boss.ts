@@ -6,8 +6,8 @@
  * and the next phase begins. It can't be hurt while sliding in or changing.
  * Beat the last phase and it bursts into a shower of scrap.
  *
- * SUPERNOVA: a phase can glow a color (`glow`, like the gold extra phase).
- * A boss with `needsSparkBurst` (Static Prime) starts its last phase behind
+ * MIDNIGHT: a phase can glow a color (`glow`, like the gold extra phase).
+ * A boss with `needsSparkBurst` (Lord Snooze) starts its last phase behind
  * a Spark shield: bullets bounce off until a Spark Burst breaks it.
  *
  * PARTS (BossParts.ts): a phase can bolt on parts, like armor plates. While a
@@ -77,7 +77,7 @@ export class BossRobot {
   private spiralAngle = 0;
   private flash = 0;
   private swayX = 0;
-  private shield: SparkShield | null = null; // Static Prime's Spark shield, while it's up
+  private shield: SparkShield | null = null; // Lord Snooze's Spark shield, while it's up
   private parts: BossParts; // this phase's parts (armor plates, arm cannons...)
   private moves: BossMoves; // its signature move, while one is on
   private slots: MoveSlot[] = []; // this phase's signature moves, numbered
@@ -311,7 +311,7 @@ export class BossRobot {
     else this.sprite.clearTint();
   }
 
-  /** Static Prime: its last phase starts behind a Spark shield. */
+  /** Lord Snooze: its last phase starts behind a Spark shield. */
   private raiseShieldIfLast(): void {
     const last = this.phaseIndex === this.data.phases.length - 1;
     if (!this.data.needsSparkBurst || !last || this.shield) return;

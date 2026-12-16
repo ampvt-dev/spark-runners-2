@@ -194,7 +194,7 @@ function latePilot(): Profile {
     paint: CATALOG.paints[3], decal: CATALOG.decals[2],
   });
   for (const id of [l.hull, l.nose, l.tail!, l.shield, l.power, l.wingL!]) p.partsOwned.push(id);
-  p.campaign.levelsDone = CATALOG.levels.filter((id) => !id.startsWith('far-rift'));
+  p.campaign.levelsDone = CATALOG.levels.filter((id) => !id.startsWith('dawn'));
   p.campaign.secretsFound = [...CATALOG.secrets];
   p.campaign.memoryChips = CATALOG.chips.slice(0, 12);
   p.cosmeticsOwned = [...CATALOG.paints.slice(1, 6), ...CATALOG.decals.slice(0, 4)];

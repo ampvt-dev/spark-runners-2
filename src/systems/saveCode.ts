@@ -7,11 +7,11 @@
  *
  * What's in a code: name, picture, Cadet or Ace, scrap, the parts on the ship
  * (with power levels), cleared levels, secrets found, paint and stickers
- * (worn and owned), Night-Light Logs found, Supernova progress (version 3:
- * beaten the campaign?, Supernova levels, secrets and chips, the Far Rift and
+ * (worn and owned), Night-Light Logs found, Midnight progress (version 3:
+ * beaten the campaign?, Midnight levels, secrets and chips, the Snooze and
  * the true ending), the garage (version 4: every part you own, and the
  * power level of each gun resting there) and Star levels (also version 4: the
- * most stars cleared on each level, in the campaign and in Supernova), and the
+ * most stars cleared on each level, in the campaign and in Midnight), and the
  * Workshop (version 5: the Spark Burst, wings, engine, gizmos and buddies).
  * Everything else is worked out again when the code is read (which story
  * scenes you've seen...).
@@ -61,11 +61,11 @@ import { supernovaOpenExtras } from './supernova';
  *  2: adds paint, stickers and Night-Light Logs, and room for more levels and secrets.
  *  3: adds Supernova (at the very end, so everything before reads like version 2):
  *       1 bit   campaign beaten?
- *       1 bit   Supernova unlocked?   ...and only if it is:
- *       1 bit   Far Rift unlocked?
+ *       1 bit   Midnight unlocked?   ...and only if it is:
+ *       1 bit   Snooze unlocked?
  *       1 bit   true ending?
- *       flags   Supernova levels cleared (7-bit count), secrets (6), Night-Light Logs (6)
- *     A pilot without Supernova only adds 2 bits.
+ *       flags   Midnight levels cleared (7-bit count), secrets (6), Night-Light Logs (6)
+ *     A pilot without Midnight only adds 2 bits.
  *  4: adds the garage (at the very end again, so everything before reads
  *     like version 3): every part you own, and the power level of each gun
  *     resting there. See writeGarage below for the layout. A pilot with
@@ -302,7 +302,7 @@ export function cleanCode(code: string): string {
  *  - the story scenes you've seen (the ones for levels you've cleared),
  *  - the shop: everything already seen (no wall of NEW badges).
  *  - whether the campaign is beaten (cleared the final level, so it isn't stored).
- *  - Supernova's open levels: its secret levels, and the Far Rift once unlocked.
+ *  - Midnight's open levels: its secret levels, and the Snooze once unlocked.
  */
 function fillInTheRest(p: Profile): void {
   const sn = p.supernova;
@@ -327,11 +327,11 @@ function fillInTheRest(p: Profile): void {
   for (const progress of [p.campaign, sn]) repairLostStars(progress, starLevels(WORLDS, LEVELS));
 }
 
-// --- Version 3: Supernova --------------------------------------------------------------
+// --- Version 3: Midnight --------------------------------------------------------------
 
 type FlagBits = { levels: number; secrets: number; chips: number };
 
-/** Writes the Supernova part of a version 3 code (see CODE_VERSION for the layout). */
+/** Writes the Midnight part of a version 3 code (see CODE_VERSION for the layout). */
 function writeSupernova(out: BitWriter, p: Profile, bits: FlagBits): void {
   const sn = p.supernova;
   out.write(p.campaignBeaten ? 1 : 0, 1);
@@ -344,7 +344,7 @@ function writeSupernova(out: BitWriter, p: Profile, bits: FlagBits): void {
   writeFlags(out, CATALOG.chips, sn.memoryChips, bits.chips);
 }
 
-/** Reads it back. A restored pilot starts with the Supernova switch off. */
+/** Reads it back. A restored pilot starts with the Midnight switch off. */
 function readSupernova(r: BitReader, p: Profile, bits: FlagBits): void {
   const sn = p.supernova;
   p.campaignBeaten = r.read(1) === 1;
@@ -475,7 +475,7 @@ function readLevel(r: BitReader): number {
 
 // --- Version 4 (still): Star levels ------------------------------------------------------
 
-/** The progress lists that keep stars, in the order a code writes them (Supernova's only once it's unlocked). */
+/** The progress lists that keep stars, in the order a code writes them (Midnight's only once it's unlocked). */
 const starLists = (p: Profile): Progress[] => (p.supernova.unlocked ? [p.campaign, p.supernova] : [p.campaign]);
 
 /**
@@ -587,7 +587,7 @@ function readWorkshop(r: BitReader, p: Profile): void {
  *   1 bit    anything to say?   ...and only if there is:
  *   4 bits   how many platings are bought (src/data/platings.ts)
  *   flags    the levels whose Lost Star is home (7-bit count), in the campaign
- *            and then, only if it's unlocked, the same for Supernova
+ *            and then, only if it's unlocked, the same for Midnight
  *   flags    the Nose Cannons that have evolved (5-bit count)
  *   flags    the ships that are mastered (5-bit count)
  * How many robots you've scrapped with the others isn't kept: they start again.

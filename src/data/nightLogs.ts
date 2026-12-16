@@ -150,6 +150,14 @@ export const NIGHT_LOGS: NightLog[] = [
     { who: 'dot', mood: 'happy', text: 'well. he sneezed. i think it meant yes.' },
     { who: 'droid', text: 'It DID mean yes! I speak a little Sneeze.' },
   ]),
+  log(16, 'dawn-2', 80, 690, 'Night Night', [
+    { who: 'dot', text: 'night log sixteen. this is the last page.' },
+    { who: 'dot', text: 'i always get switched off before the morning.' },
+    { who: 'dot', mood: 'worried', text: 'so i do not know how a night ends. not really.' },
+    { who: 'dot', mood: 'happy', text: 'i think somebody opens a door. and it is lighter.' },
+    { who: 'dot', mood: 'happy', text: 'and they say: there you are. night night.' },
+    { who: 'droid', mood: 'worried', text: 'I need a minute. My eye has got a drip in it.' },
+  ]),
 ];
 
 /** The pages hidden in one level. */

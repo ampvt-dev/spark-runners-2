@@ -31,8 +31,8 @@ export const PAINTS: Paint[] = [
   { kind: 'paint', id: 'paint.snowcap', name: 'Snowcap White', blurb: 'Clean and bright, like fresh snow.', price: 450, color: 0xf2f4fa },
   { kind: 'paint', id: 'paint.robot-chrome', name: 'Robot Chrome', blurb: 'Shiny silver that shimmers. Robots will be jealous!', price: 800, color: 0xc4ccd8, shimmer: true },
   // The true ending's reward: never sold (the Paint Shop hides it until it's yours),
-  // given when Static Prime is beaten (src/systems/supernova.ts). Its price is just its "worth".
-  { kind: 'paint', id: 'paint.supernova-gold', name: 'Supernova Gold', blurb: 'Pure star-gold. Only true heroes wear this.', price: 5000, color: PALETTE.supernovaGold, shimmer: true, reward: 'trueEnding' },
+  // given when Lord Snooze is woken up (src/systems/supernova.ts). Its price is just its "worth".
+  { kind: 'paint', id: 'paint.supernova-gold', name: 'Sunrise Gold', blurb: 'The color of the very first morning.', price: 5000, color: PALETTE.supernovaGold, shimmer: true, reward: 'trueEnding' },
   // Earned by playing (playtest feedback, Dec 2026): src/systems/milestones.ts
   // Spark Runners 2, milestone S1: the worlds are still arriving, so the secret, log and
   // star goals ask for what's there (1 secret, 2 logs, 15 stars). Raise them as worlds arrive.

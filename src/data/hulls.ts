@@ -15,6 +15,9 @@
  */
 import type { Hull } from './types';
 
+/** How the Zipwing flies (and the Rift Runner Classic, which is just a Zipwing in its old costume). */
+const ZIPWING = { armor: 9, speed: 1050, hitRadius: 13 };
+
 export const HULLS: Hull[] = [
   {
     id: 'hull.scrapper',
@@ -75,9 +78,7 @@ export const HULLS: Hull[] = [
     icon: 'hull-zipwing-1',
     price: 0,
     unlock: { kind: 'start' },
-    armor: 9,
-    speed: 1050,
-    hitRadius: 13,
+    ...ZIPWING,
     sprites: ['hull-zipwing-1', 'hull-zipwing-2', 'hull-zipwing-3', 'hull-zipwing-4'],
     muzzle: { x: 0, y: -40 },
     thruster: { x: 0, y: 36 },
@@ -202,5 +203,59 @@ export const HULLS: Hull[] = [
     thruster: { x: 0, y: 34 },
     decalSpot: { x: 26, y: 2 },
     move: 'flare',
+  },
+  // --- Midnight mode's ships ----------------------------------------------------------
+  {
+    // Beat the Lantern Ark at Midnight, and she's in the shop
+    id: 'hull.midnight-raven',
+    slot: 'hull',
+    name: 'Midnight Raven',
+    blurb: 'Tiptoe: goes see-through. Nothing can touch her.',
+    icon: 'hull-midnight-raven-1',
+    price: 9000,
+    unlock: { kind: 'midnight' },
+    armor: 16,
+    speed: 980,
+    hitRadius: 13,
+    sprites: ['hull-midnight-raven-1', 'hull-midnight-raven-2', 'hull-midnight-raven-3', 'hull-midnight-raven-4'],
+    muzzle: { x: 0, y: -42 },
+    thruster: { x: 0, y: 34 },
+    decalSpot: { x: 26, y: 6 },
+    move: 'tiptoe',
+  },
+  {
+    // THE LEGEND: a present for waking up the sun (src/systems/supernova.ts). Never sold, so its price is just its "worth".
+    id: 'hull.dawnbreaker',
+    slot: 'hull',
+    name: 'Dawnbreaker',
+    blurb: 'Sunup: robot bullets turn into scrap. Good MORNING!',
+    icon: 'hull-dawnbreaker-1',
+    price: 12000,
+    unlock: { kind: 'trueEnding' },
+    armor: 19,
+    speed: 920,
+    hitRadius: 14,
+    sprites: ['hull-dawnbreaker-1', 'hull-dawnbreaker-2', 'hull-dawnbreaker-3', 'hull-dawnbreaker-4'],
+    muzzle: { x: 0, y: -42 },
+    thruster: { x: 0, y: 34 },
+    decalSpot: { x: 26, y: 6 },
+    move: 'sunup',
+  },
+  {
+    // A KEEPSAKE: the best ship of Spark Runners 1, for pilots who beat Emperor Null there. Looks only:
+    // it flies exactly like the Zipwing, which everybody has. (src/systems/keepsakes.ts)
+    id: 'hull.rift-runner',
+    slot: 'hull',
+    name: 'Rift Runner Classic',
+    blurb: 'Your old ship! It missed you. It zips like a Zipwing.',
+    icon: 'hull-rift-runner-1',
+    price: 3000,
+    unlock: { kind: 'gift' },
+    ...ZIPWING,
+    sprites: ['hull-rift-runner-1', 'hull-rift-runner-2', 'hull-rift-runner-3', 'hull-rift-runner-4'],
+    muzzle: { x: 0, y: -42 },
+    thruster: { x: 0, y: 34 },
+    decalSpot: { x: 24, y: 8 },
+    move: 'zip-dash',
   },
 ];

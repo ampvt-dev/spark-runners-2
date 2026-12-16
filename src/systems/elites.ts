@@ -5,14 +5,14 @@
  * can change the rule for itself with `elite` or `supernovaPhase`
  * (see src/data/types.ts).
  *
- *   ELITE ROBOTS: in Supernova, the robot leading each formation is an ELITE
+ *   ELITE ROBOTS: at Midnight, the robot leading each formation is an ELITE
  *     (and every 4th loose flyer). It glows gold, has 1.5× armor and 1.5×
  *     scrap, and its attack is tougher: an aimed shot becomes a fan of 3, a
  *     fan gets 2 more shots, a ring gets 4 more, and it fires a bit more often.
  *   EXTRA BOSS PHASE: every boss gets one more phase after its last one. It
  *     copies the last phase, glows gold, sways faster and adds a slow ring
  *     of shots, with a bit less armor (so the fight isn't twice as long).
- *   EXTRA WAVES: waves marked `supernovaOnly` only come in Supernova. And
+ *   EXTRA WAVES: waves marked `supernovaOnly` only come at Midnight. And
  *     every 4th wave of a level gets an ECHO: the same wave again 2 seconds
  *     later (secret robots and robots sneaking up from behind are never echoed).
  *
@@ -40,7 +40,7 @@ export const SUPERNOVA_PHASE = {
   rate: 1.25, // × how fast it sways
   maxRange: 260, // it never sways further than this from the middle
   ring: { kind: 'ring', every: [3.2, 4.0], bulletSpeed: 170, count: 12 } as EnemyAttack, // the new slow ring of shots
-  line: 'Supernova power! It has one more phase. Keep going!',
+  line: 'It is too tired to stop! One more go! Keep dodging!',
 };
 
 /** Every 4th wave gets an echo, 2 seconds later. */
@@ -83,12 +83,12 @@ export function eliteOf(kind: Enemy): Enemy {
   return elite;
 }
 
-/** In Supernova, the robot leading a formation (slot 0 of each copy) is an elite. */
+/** At Midnight, the robot leading a formation (slot 0 of each copy) is an elite. */
 export function isEliteSlot(slot: number): boolean {
   return slot === 0;
 }
 
-/** In Supernova, every 4th loose flyer (the 4th, 8th, 12th...) is an elite. */
+/** At Midnight, every 4th loose flyer (the 4th, 8th, 12th...) is an elite. */
 export function isEliteFlyer(n: number): boolean {
   return (n + 1) % ELITE.flyerEvery === 0;
 }
@@ -111,7 +111,7 @@ export function autoSupernovaPhase(boss: Boss): BossPhase {
 /** A boss's phases that are a real fight: a gentle one at the end (lighting Dot's lamps) doesn't count. */
 const fightPhases = (boss: Boss): BossPhase[] => boss.phases.filter((p) => !p.gentle);
 
-/** The boss as it's fought: in Supernova, with its extra phase after the last real one (unless it says 'none'). */
+/** The boss as it's fought: at Midnight, with its extra phase after the last real one (unless it says 'none'). */
 export function bossFor(boss: Boss, supernova: boolean): Boss {
   if (!supernova || boss.supernovaPhase === 'none') return boss;
   const extra = boss.supernovaPhase ?? autoSupernovaPhase(boss);
@@ -127,7 +127,7 @@ function canEcho(w: Wave): boolean {
 
 /**
  * A level's waves for this mode. In the campaign, waves marked supernovaOnly
- * are left out. In Supernova they all come, plus an echo of every 4th wave.
+ * are left out. At Midnight they all come, plus an echo of every 4th wave.
  */
 export function wavesFor(level: Level, supernova: boolean): Wave[] {
   if (!supernova) return level.waves.filter((w) => !w.supernovaOnly);

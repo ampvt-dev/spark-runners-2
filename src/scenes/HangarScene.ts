@@ -460,21 +460,22 @@ export class HangarScene extends Phaser.Scene {
     );
   }
 
-  /** The parts in a slot's shop. Supernova parts stay a surprise until Supernova is unlocked. */
+  /** The parts in a slot's shop. Midnight parts stay a surprise until Midnight is unlocked. */
   private shopItems(slot: HangarSlot): Item[] {
     return itemsFor(itemSlotFor(slot)).filter((item) => shownInShop(item, this.profile));
   }
 
-  /** True if a part is unlocked (by a level, or by Supernova and its true ending). */
+  /** True if a part is yours, or unlocked (by a level, or by Midnight and its true ending). */
   private isOpen(item: Item): boolean {
-    return isUnlocked(item.unlock, this.profile.campaign, this.profile.supernova);
+    return this.profile.partsOwned.includes(item.id) || isUnlocked(item.unlock, this.profile.campaign, this.profile.supernova);
   }
 
   /** What a locked card says. */
   private lockedText(item: Item): string {
     if (item.unlock.kind === 'level') return `Locked. Clear ${getLevel(item.unlock.level).name} to unlock!`;
-    if (item.unlock.kind === 'trueEnding') return 'Locked. A reward for beating Static Prime!';
-    return 'Locked. Beat the campaign to unlock Supernova!';
+    if (item.unlock.kind === 'midnight') return 'Locked. Beat the Lantern Ark at Midnight!';
+    if (item.unlock.kind === 'trueEnding') return 'Locked. Wake up the sun to get it!';
+    return 'Locked. Finish the story to unlock Midnight!';
   }
 
   /**
@@ -681,8 +682,8 @@ export class HangarScene extends Phaser.Scene {
     const icon = keep(fitImage(addArt(this, cx - w / 2 + 70, y, item.icon), 104).setDepth(depth));
     if (!unlocked) icon.setTint(0x333333);
     const name = keep(addText(this, cx - w / 2 + 136, y + look.nameY, item.name, 28, unlocked ? '#FFFFFF' : '#7F88AE').setOrigin(0, 0.5).setDepth(depth));
-    // Supernova's parts wear a gold tag
-    if (isSupernovaPart(item)) keep(addText(this, name.x + name.width + 12, y + look.nameY, 'SUPERNOVA', 16, '#FFD277').setOrigin(0, 0.5).setDepth(depth));
+    // Midnight's parts wear a gold tag
+    if (isSupernovaPart(item)) keep(addText(this, name.x + name.width + 12, y + look.nameY, 'MIDNIGHT', 16, '#FFD277').setOrigin(0, 0.5).setDepth(depth));
 
     if (!unlocked) {
       keep(addText(this, cx - w / 2 + 136, y + 4, this.lockedText(item), 20, '#B4BCDD').setOrigin(0, 0.5).setAlign('left').setWordWrapWidth(330).setDepth(depth));
@@ -808,7 +809,7 @@ export class HangarScene extends Phaser.Scene {
  * [label, value, biggest value in the shop] for each stat shown on a card.
  * The biggest values are worked out from the part lists, so new parts fit in.
  *
- * Power climbs a LOT from Rustfall to the Far Rift (each world's gear is about
+ * Power climbs a LOT from Rustfall to the Snooze (each world's gear is about
  * half again as strong), so Power pips count the square root: otherwise every
  * early part would show just one pip. Energy shows what a gun needs at power 11,
  * where later worlds' guns need bigger Power Cores.

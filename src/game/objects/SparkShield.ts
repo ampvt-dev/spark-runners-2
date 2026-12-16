@@ -1,6 +1,6 @@
 /**
  * THE SPARK SHIELD, as you see it: a crackly bubble of static around a boss
- * (Static Prime's last phase). Little lightning zig-zags run round its edge
+ * (Lord Snooze's last phase). Little lightning zig-zags run round its edge
  * and change shape a few times a second, so it fizzes.
  *
  * Bullets bounce off it. Only a Spark Burst breaks it (see src/systems/sparkShield.ts),

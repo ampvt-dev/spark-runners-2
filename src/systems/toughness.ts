@@ -48,6 +48,7 @@ export const THREAT: Record<string, WorldThreat> = {
   geode: { armor: 6, punch: 4, fireRate: 1.4, bulletSpeed: 1.2, robotSpeed: 1.2 },
   ark: { armor: 8.5, punch: 5, fireRate: 1.5, bulletSpeed: 1.25, robotSpeed: 1.24 }, // World 7: the finale
   darkdrawer: { armor: 6, punch: 4, fireRate: 1.4, bulletSpeed: 1.2, robotSpeed: 1.2 }, // the secret world: the same tier as the Geode Mines
+  dawn: { armor: 11, punch: 5.5, fireRate: 1.55, bulletSpeed: 1.27, robotSpeed: 1.26 }, // the Midnight world: a step past the Lantern Ark
 };
 
 /** A world that isn't in the table: robots as written. */
@@ -64,7 +65,7 @@ const TOP_WORLD = 'ark';
 
 /**
  * In SUPERNOVA you fly with your best gear, so every world is at least as
- * dangerous as the Lantern Ark (Supernova's own multipliers, in
+ * dangerous as the Lantern Ark (Midnight's own multipliers, in
  * src/data/difficulty.ts, come on top of this).
  */
 export const SUPERNOVA_TOUGHNESS = TOUGHNESS[TOP_WORLD];
@@ -76,7 +77,7 @@ export function toughnessOf(worldId: string): number {
 
 /**
  * How much tougher a world's robots are right now: the world's own number,
- * raised to the Lantern Ark's in Supernova. This is what the level uses
+ * raised to the Lantern Ark's at Midnight. This is what the level uses
  * when robots and bosses arrive.
  */
 export function toughnessFor(worldId: string, supernova: boolean): number {
@@ -86,7 +87,7 @@ export function toughnessFor(worldId: string, supernova: boolean): number {
 
 /**
  * Everything that makes a world's robots tough, multiplied together:
- * the world, Cadet or Ace (`difficultyArmor`), and Supernova.
+ * the world, Cadet or Ace (`difficultyArmor`), and Midnight.
  * The galaxy map uses this to suggest how strong a ship should be.
  */
 export function robotArmorMult(worldId: string, difficultyArmor: number, supernova: boolean): number {
@@ -99,7 +100,7 @@ const soften = (x: number, share: number) => 1 + (x - 1) * share;
 
 /**
  * A world's threat as a level uses it: raised to the Lantern Ark's in
- * Supernova, and gentler for Cadets (everything but armor).
+ * Midnight, and gentler for Cadets (everything but armor).
  */
 export function threatFor(worldId: string, difficulty: DifficultyId, supernova: boolean): WorldThreat {
   const own = THREAT[worldId] ?? AS_WRITTEN;
@@ -123,7 +124,7 @@ export function threatFor(worldId: string, difficulty: DifficultyId, supernova: 
 }
 
 /**
- * Cadet or Ace (with Supernova and Star levels) plus a world's threat:
+ * Cadet or Ace (with Midnight and Star levels) plus a world's threat:
  * harder-hitting, faster bullets, shot more often, from faster robots.
  * (Armor comes separately, from toughnessFor, as each robot arrives.)
  */

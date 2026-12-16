@@ -1,7 +1,7 @@
 /**
- * SUPERNOVA MODE: how it unlocks, the switch, its own progress, how tough it
+ * MIDNIGHT MODE: how it unlocks, the switch, its own progress, how tough it
  * is (stacked on Cadet or Ace), elite robots, the extra boss phase, extra
- * waves, the Supernova Hangar tier, the big news (Far Rift, true ending),
+ * waves, the Midnight Hangar tier, the big news (the Snooze, true ending),
  * the Spark shield helper, and save codes version 3 (still reading 1 and 2).
  */
 import { describe, expect, it } from 'vitest';
@@ -15,8 +15,8 @@ import { CATALOG, CODE_VERSION, cleanCode, makeSaveCode, readSaveCode, type Code
 import { FIRST_SHARD_AFTER, REMIND_EVERY, SHARD_EVERY, SparkShieldHelper } from '../src/systems/sparkShield';
 import { MAX_WORDS, wordCount } from '../src/systems/story';
 import {
-  FAR_RIFT_FINALE,
-  FAR_RIFT_FIRST,
+  SNOOZE_FINALE,
+  SNOOZE_FIRST,
   FINAL_LEVEL,
   logsFound,
   difficultyFor,
@@ -31,7 +31,7 @@ import { isLevelOpen } from '../src/systems/unlocks';
 
 const pilot = (): Profile => newProfile(1, 'Nova', 'hero-2', 'cadet');
 
-/** A pilot who has just beaten Emperor Null (the campaign). */
+/** A pilot who has just beaten the Countess (the campaign). */
 function champion(): Profile {
   const p = pilot();
   p.campaignBeaten = true;
@@ -54,7 +54,7 @@ describe('unlocking Supernova', () => {
     expect(needsSupernovaIntro(champion())).toBe(true);
   });
 
-  it('plays the unlock scene once, then switches Supernova on with Rustfall 1 open', () => {
+  it('plays the unlock scene once, then switches Midnight on with Rustfall 1 open', () => {
     const p = champion();
     unlockSupernova(p);
     expect(needsSupernovaIntro(p)).toBe(false);
@@ -80,19 +80,19 @@ describe('unlocking Supernova', () => {
   });
 });
 
-describe('the Supernova switch', () => {
-  it("can't be switched on before Supernova is unlocked", () => {
+describe('the Midnight switch', () => {
+  it("can't be switched on before Midnight is unlocked", () => {
     const p = pilot();
     setPlaying(p, true);
     expect(isPlaying(p)).toBe(false);
   });
 
-  it('swaps between campaign progress and Supernova progress', () => {
+  it('swaps between campaign progress and Midnight progress', () => {
     const p = champion();
     p.campaign.levelsDone = ['rustfall-1', 'rustfall-2'];
     unlockSupernova(p);
     expect(progressOf(p)).toBe(p.supernova);
-    expect(isLevelOpen(progressOf(p), WORLDS, 'rustfall-2')).toBe(false); // Supernova starts at the beginning
+    expect(isLevelOpen(progressOf(p), WORLDS, 'rustfall-2')).toBe(false); // Midnight starts at the beginning
     setPlaying(p, false);
     expect(progressOf(p)).toBe(p.campaign);
     expect(isLevelOpen(progressOf(p), WORLDS, 'rustfall-3')).toBe(true);
@@ -106,7 +106,7 @@ describe('the Supernova switch', () => {
   });
 });
 
-describe('how tough Supernova is', () => {
+describe('how tough Midnight is', () => {
   it('stacks on top of Cadet and Ace (PLAN 3.5)', () => {
     expect(SUPERNOVA).toMatchObject({ enemyArmor: 1.6, bulletSpeed: 1.25, waveDensity: 1.4, scrapMult: 2.5, extraWaves: true, eliteVariants: true });
     for (const id of ['cadet', 'ace'] as const) {
@@ -161,7 +161,7 @@ describe('elite robots', () => {
 });
 
 describe('the extra boss phase', () => {
-  it('gives every boss one more gold phase in Supernova (and none in the campaign)', () => {
+  it('gives every boss one more gold phase in Midnight (and none in the campaign)', () => {
     for (const boss of BOSSES) {
       expect(bossFor(boss, false)).toBe(boss);
       const sn = bossFor(boss, true);
@@ -191,12 +191,12 @@ describe('the extra boss phase', () => {
 describe('extra waves', () => {
   const rust1 = getLevel('rustfall-1');
 
-  it('leaves Supernova-only waves out of the campaign', () => {
+  it('leaves Midnight-only waves out of the campaign', () => {
     expect(rust1.waves.some((w) => w.supernovaOnly)).toBe(true);
     expect(wavesFor(rust1, false).some((w) => w.supernovaOnly)).toBe(false);
   });
 
-  it('brings them in Supernova, plus an echo of every 4th wave', () => {
+  it('brings them in Midnight, plus an echo of every 4th wave', () => {
     const sn = wavesFor(rust1, true);
     const echoes = sn.length - rust1.waves.length;
     expect(echoes).toBeGreaterThan(0);
@@ -252,13 +252,13 @@ describe('the Spark shield helper (nobody gets stuck)', () => {
 });
 
 describe('save codes, version 3', () => {
-  /** A Supernova pilot with everything filled in. */
+  /** A Midnight pilot with everything filled in. */
   function supernovaPilot(): Profile {
     const p = champion();
     unlockSupernova(p);
     supernovaClear(p, FINAL_LEVEL);
-    supernovaClear(p, FAR_RIFT_FINALE);
-    p.supernova.levelsDone = ['rustfall-1', 'rustfall-2', 'far-rift-1'];
+    supernovaClear(p, SNOOZE_FINALE);
+    p.supernova.levelsDone = ['rustfall-1', 'rustfall-2', 'dawn-1'];
     p.supernova.secretsFound = [CATALOG.secrets[0]];
     p.supernova.memoryChips = ['log-14', 'log-15'];
     return p;
@@ -270,11 +270,11 @@ describe('save codes, version 3', () => {
     return result.profile;
   }
 
-  it('is older than the code version now (the garage and the Workshop came after Supernova)', () => {
+  it('is older than the code version now (the garage and the Workshop came after Midnight)', () => {
     expect(CODE_VERSION).toBe(5);
   });
 
-  it('keeps a beaten campaign without Supernova, and makes a code at most one letter longer', () => {
+  it('keeps a beaten campaign without Midnight, and makes a code at most one letter longer', () => {
     const p = champion();
     const back = roundTrip(p);
     expect(back.campaignBeaten).toBe(true);
@@ -284,13 +284,13 @@ describe('save codes, version 3', () => {
     expect(grew).toBeLessThanOrEqual(1);
   });
 
-  it('keeps the Far Rift closed for a Supernova pilot who has not reached it', () => {
+  it('keeps the Snooze closed for a Midnight pilot who has not reached it', () => {
     const p = champion();
     unlockSupernova(p);
     const back = roundTrip(p);
     expect(back.supernova.unlocked).toBe(true);
     expect(back.supernova.farRiftUnlocked).toBe(false);
-    expect(back.supernova.levelsOpen).not.toContain(FAR_RIFT_FIRST);
+    expect(back.supernova.levelsOpen).not.toContain(SNOOZE_FIRST);
   });
 
   it('still reads version 1 and version 2 codes (made by this game today)', () => {
@@ -302,7 +302,7 @@ describe('save codes, version 3', () => {
       expect(back.name, `v${version}`).toBe('Nova');
       expect(back.scrap).toBe(p.scrap);
       expect(back.campaign.levelsDone).toEqual(['rustfall-1', 'rustfall-2']);
-      expect(back.supernova.unlocked).toBe(false); // old codes know nothing of Supernova
+      expect(back.supernova.unlocked).toBe(false); // old codes know nothing of Midnight
     }
     expect(roundTrip(p, 2).campaign.memoryChips).toEqual(['log-1']);
     expect(roundTrip(p, 1).campaign.memoryChips).toEqual([]);

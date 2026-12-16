@@ -1,7 +1,7 @@
 // Where the Endless gate goes on the galaxy map: the first empty patch of sky.
 import { describe, expect, it } from 'vitest';
 import { boxInside, boxTouchesDisc, boxesOverlap, freeGateSpot, type Box, type Spot } from '../src/systems/endlessGate';
-import { galaxySpots } from '../src/systems/galaxy';
+import { PLANET_R, galaxySpots } from '../src/systems/galaxy';
 
 const AREA: Box = { x: 4, y: 150, w: 760, h: 785 };
 const boxAt = (s: Spot): Box => ({ x: s.x - 130, y: s.y - 48, w: 260, h: 96 });
@@ -54,9 +54,10 @@ describe('freeGateSpot', () => {
     expect(freeGateSpot(tries, boxAt, AREA, everywhere, [])).toEqual(tries[0]);
   });
 
-  it('finds room on the real map: the top right with 7 planets, the top middle with 8', () => {
-    const discsFor = (n: number) => galaxySpots(n, 768, 235, 815).map((s) => ({ ...s, r: 72 }));
-    expect(freeGateSpot(tries, boxAt, AREA, [], discsFor(7))).toEqual(tries[0]);
-    expect(freeGateSpot(tries, boxAt, AREA, [], discsFor(8))).toEqual(tries[1]);
+  it('finds room on the real map: the gap in the top row with 8 planets, above the rows with 9', () => {
+    const real: Spot[] = [{ x: 630, y: 320 }, { x: 384, y: 204 }]; // the same places as src/ui/EndlessGate.ts
+    const discsFor = (n: number) => galaxySpots(n, 768).map((s) => ({ ...s, r: PLANET_R + 4 }));
+    expect(freeGateSpot(real, boxAt, AREA, [], discsFor(8))).toEqual(real[0]);
+    expect(freeGateSpot(real, boxAt, AREA, [], discsFor(9))).toEqual(real[1]);
   });
 });

@@ -14,6 +14,7 @@ import { ARK_LOOKS } from './ark/looks';
 import { CARNIVAL_LOOKS } from './carnival/looks';
 import { CLOUDTOP_LOOKS } from './cloudtop/looks';
 import { DARKDRAWER_LOOKS } from './darkdrawer/looks';
+import { DAWN_LOOKS, snoozePortrait } from './dawn/looks';
 import { EMBERFORGE_LOOKS } from './emberforge/looks';
 import { GEODE_LOOKS } from './geode/looks';
 import { GLOWSHROOM_LOOKS } from './glowshroom/looks';
@@ -28,4 +29,7 @@ export const WORLD_LOOKS: Record<string, Drawer> = {
   ...GEODE_LOOKS,
   ...ARK_LOOKS,
   ...DARKDRAWER_LOOKS,
+  ...DAWN_LOOKS,
+  'portrait-snooze-happy': snoozePortrait,
+  'portrait-snooze-worried': snoozePortrait,
 };
