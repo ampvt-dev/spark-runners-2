@@ -63,6 +63,13 @@ interface AttackSpot {
 
 type State = 'entering' | 'fighting' | 'changing' | 'dying' | 'gone';
 
+/**
+ * A boss flashes white when you hit it, but never more than 3 times a second.
+ * Bosses are big, and a fast gun hits 10 times a second: that much blinking is
+ * hard on the eyes, and can make some people ill.
+ */
+const FLASH_REST = 0.34;
+
 export class BossRobot {
   readonly sprite: Phaser.GameObjects.Image;
   private shadow: Phaser.GameObjects.Image;
@@ -76,6 +83,7 @@ export class BossRobot {
   private attackIn: number[] = [];
   private spiralAngle = 0;
   private flash = 0;
+  private flashRest = 0; // how long until the next hit may flash (see FLASH_REST)
   private swayX = 0;
   private shield: SparkShield | null = null; // Lord Snooze's Spark shield, while it's up
   private parts: BossParts; // this phase's parts (armor plates, arm cannons...)
@@ -248,6 +256,7 @@ export class BossRobot {
         break;
     }
 
+    this.flashRest -= dt;
     if (this.flash > 0) {
       this.flash -= dt;
       if (this.flash <= 0) this.restoreTint();
@@ -265,6 +274,7 @@ export class BossRobot {
 
   /** Time is frozen: the boss hangs there, and only the white flash of a hit fades. */
   holdStill(dt: number): void {
+    this.flashRest -= dt;
     if (this.flash > 0) {
       this.flash -= dt;
       if (this.flash <= 0) this.restoreTint();
@@ -298,8 +308,8 @@ export class BossRobot {
       return;
     }
     this.windupClock += dt;
-    // A quick bright blink, four times a second (in between you still see the boss itself)
-    const blink = this.windupClock % 0.25 < 0.08;
+    // A quick bright blink, up to three times a second (in between you still see the boss itself)
+    const blink = this.windupClock % FLASH_REST < 0.1;
     if (blink) this.sprite.setTintFill(WINDUP_TINT);
     else this.restoreTint();
   }
@@ -472,8 +482,11 @@ export class BossRobot {
   hit(damage: number): boolean {
     if (!this.vulnerable) return false;
     this.armor -= damage;
-    this.flash = 0.05;
-    this.sprite.setTintFill(0xffffff);
+    if (this.flashRest <= 0 && this.windupClock === 0) {
+      this.flash = 0.05;
+      this.flashRest = FLASH_REST;
+      this.sprite.setTintFill(0xffffff);
+    }
     if (this.armor > 0) return false;
     this.phaseBeaten();
     return true;

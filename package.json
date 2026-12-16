@@ -1,7 +1,7 @@
 {
   "name": "spark-runners-2",
   "private": true,
-  "version": "2.0.0-preview.4",
+  "version": "2.0.0-preview.5",
   "description": "An original, kid-friendly vertical space shooter for iPad.",
   "type": "module",
   "scripts": {

@@ -59,9 +59,9 @@ export class SaveCodeScene extends Phaser.Scene {
     addText(this, cx, pinTop(m, 120), 'Type the save code. Dashes are added for you.', 22, '#B4BCDD');
 
     const codeY = spread(m, 210);
-    box(this, cx, codeY, 700, 100, PALETTE.canopy, 0x10302f);
+    box(this, cx, codeY, 700, 140, PALETTE.canopy, 0x10302f); // tall enough for five lines
     this.codeText = addText(this, cx, codeY, '', 34).setAlign('center');
-    this.note = addText(this, cx, codeY + 80, '', 24, '#FF9F8F');
+    this.note = addText(this, cx, codeY + 94, '', 24, '#FF9F8F');
     this.refresh();
 
     const keyW = 78;
@@ -102,7 +102,7 @@ export class SaveCodeScene extends Phaser.Scene {
     // A long code is split onto two, three or four lines, the same way the Grown-ups screen shows it
     this.codeText.setText(shown ? codeLines(shown) : '....-....-....').setColor(shown ? '#FFFFFF' : '#5A4E72');
     // Smaller letters so a long code fits the box (three lines for a late-game code, up to five for the very longest)
-    this.codeText.setFontSize(this.code.length > 128 ? 15 : this.code.length > 96 ? 18 : this.code.length > 64 ? 22 : this.code.length > 36 ? 26 : 34);
+    this.codeText.setFontSize(this.code.length > 128 ? 17 : this.code.length > 96 ? 18 : this.code.length > 64 ? 22 : this.code.length > 36 ? 26 : 34);
   }
 
   /** Pastes a code copied from somewhere else (a message, a note). */

@@ -17,6 +17,7 @@ import { playSound } from '../game/audio';
 import { DROID_NAME, MENTOR_NAME } from '../data/names';
 import { activeProfile, commit } from '../game/session';
 import { fillNames } from '../systems/story';
+import { BUBBLE, GLASS, glassStep, shipUnderBubble, solidness } from '../systems/seeThrough';
 import type { Profile } from '../systems/save';
 import type { BoostKind } from '../data/types';
 import type { MoveId } from '../data/shipMoves';
@@ -141,6 +142,8 @@ export class DroidTips {
   private queue: { text: string; opts: TipOptions }[] = [];
   private showing = false;
   private hurry?: () => void; // sends the bubble on screen away early
+  /** Flying? Say where the ship is, and the bubble turns to glass when the ship is under it (src/systems/seeThrough.ts). */
+  ship?: () => { x: number; y: number };
 
   constructor(
     private scene: Phaser.Scene,
@@ -191,8 +194,7 @@ export class DroidTips {
     const text = fillNames(item.text, { pilot: activeProfile().name, droid: DROID_NAME, mentor: MENTOR_NAME });
     const scene = this.scene;
 
-    const w = 640;
-    const h = 92;
+    const { w, h } = BUBBLE;
     const bg = scene.add.graphics();
     bg.fillStyle(PALETTE.outline, 0.92).fillRoundedRect(-w / 2, -h / 2, w, h, 20);
     bg.lineStyle(4, PALETTE.heroEnamel, 1).strokeRoundedRect(-w / 2, -h / 2, w, h, 20);
@@ -206,6 +208,18 @@ export class DroidTips {
       const { x, y } = opts.pointAt;
       arrow = scene.add.triangle(x, y - 92, 0, 0, 44, 0, 22, 34, PALETTE.supernovaGold).setStrokeStyle(4, PALETTE.outline).setDepth(this.depth + 1);
       scene.tweens.add({ targets: arrow, y: y - 76, duration: 300, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    }
+
+    if (this.ship) {
+      let glass = 0;
+      const look = (_time: number, ms: number) => {
+        glass = glassStep(glass, shipUnderBubble(bubble, this.ship!()), ms / 1000);
+        bg.setAlpha(solidness(glass, GLASS.box));
+        face.setAlpha(solidness(glass, GLASS.face));
+        line.setAlpha(solidness(glass, GLASS.words));
+      };
+      scene.events.on('update', look);
+      bubble.once('destroy', () => scene.events.off('update', look));
     }
 
     playSound(scene, 'sfx-droid-blip-1');

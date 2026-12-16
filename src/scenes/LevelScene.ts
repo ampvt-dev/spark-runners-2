@@ -422,6 +422,7 @@ export class LevelScene extends Phaser.Scene {
     this.createPlayer();
     this.createInput();
     this.tips = new DroidTips(this, this.layout.tipsY); // on a phone: in the drag pad, not over the robots
+    this.tips.ship = () => this.player;
     this.endless?.start(this.hud, this.tips, this.layout); // Endless: the score at the top left
     this.speaker = new Loudspeaker(this, this.level.announcements, startAt, 150);
     this.spots = new SecretSpots(this, this.level, startAt, this.run.tagged, this.fx, (tag) => this.clueHint(tag), (tag, x, y) => this.foundClue(tag, x, y));

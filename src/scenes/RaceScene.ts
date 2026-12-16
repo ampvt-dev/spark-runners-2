@@ -153,6 +153,7 @@ export class RaceScene extends Phaser.Scene {
     this.ship = new ShipModel(this, this.shipX, RACE_LINE, shipPartsFor(this.profile.loadout, shipLookOf(this.profile), 0), { depth: 30 });
     this.dash = new RaceDash(this, layout, this.course.name, this.crew ? null : () => this.pause());
     this.tips = new DroidTips(this, layout.tipsY);
+    this.tips.ship = () => this.ship;
     this.tips.once(this.profile, 'race');
     for (const key of ['race-cup-bronze', 'race-cup-silver', 'race-cup-gold']) tex(this, key);
     this.steering();
