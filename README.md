@@ -115,6 +115,8 @@ While developing, add `?safe=47,34` to the address to pretend the screen has a n
 
 ## For grown-ups: save codes
 
+**Want to skip ahead?** [design/progress-codes.md](design/progress-codes.md) has a code for every world, Midnight, the true ending and 100%.
+
 Hold the **Spark Runners 2 logo** on the title screen for 3 seconds, then answer the grown-up question (a sum like "23 × 4" on a number pad; a wrong answer gets a new one), to open the **Grown-ups** area. For each pilot it shows:
 
 - a **save code** like `8B8J-0Q5S-G000-0000-0010-00C0-4268-C3`. Write it down (or tap **Copy code**). If Safari clears the game, or you get a new iPad, tap **Restore** and type it in to get the pilot back with their scrap, ship parts, paint and stickers, cleared levels, secrets, Lost Stars and Night-Light Logs. A typo is caught, so a wrong code never loads the wrong pilot. Codes written down before (from the M4 version) still work.
