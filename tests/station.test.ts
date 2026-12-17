@@ -1,7 +1,7 @@
 /** The Spark Station: rooms light up as Lost Stars come home. */
 import { describe, expect, it } from 'vitest';
 import { SNACK_JOKES, STATION_ROOMS } from '../src/data/station';
-import { LEVELS, STORY, WORLDS } from '../src/data/worlds';
+import { BOSSES, LEVELS, STORY, WORLDS } from '../src/data/worlds';
 import { newProfile } from '../src/systems/save';
 import { doorLine, helloId, isLit, litRooms, moviesFor, newRooms, nextRoom, nextStarLevel, radioSongs, roomJustLit, starCount, trophies } from '../src/systems/station';
 
@@ -85,11 +85,14 @@ describe('what the rooms do', () => {
 
   it('the radio learns the songs of the places you have flown', () => {
     const p = pilot();
-    expect(radioSongs(p, LEVELS)).toEqual(['title', 'hangar']);
+    expect(radioSongs(p, LEVELS, BOSSES)).toEqual(['title', 'hangar', 'map', 'station']);
     p.campaign.levelsDone = ['rustfall-1', 'rustfall-2'];
-    const songs = radioSongs(p, LEVELS);
+    const songs = radioSongs(p, LEVELS, BOSSES);
     expect(songs).toContain(LEVELS[0].music);
+    expect(songs).not.toContain('mini');
     expect(new Set(songs).size).toBe(songs.length);
+    p.campaign.levelsDone.push('rustfall-3'); // the Magnet Crane's level
+    expect(radioSongs(p, LEVELS, BOSSES)).toContain('mini');
   });
 
   it('the Trophy Room counts each thing once, and never more than there are', () => {

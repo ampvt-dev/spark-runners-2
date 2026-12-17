@@ -84,8 +84,8 @@ export const ARK_ASSETS = [
   ...section(3, 'The Lantern Ark: songs', [
     music('ark', 'The Lantern Ark\'s main song: creeping through somebody\'s very nice house.'),
     music('night-run', 'The Night Run: quick, quiet steps and one little lamp.'),
-    music('old-gang', 'The Old Gang: six old friends who want a rematch. Loud and happy.'),
-    music('candela', 'Countess Candela\'s boss song: grand and galloping, with the Night-Light song hidden inside it.'),
+    music('old-gang', 'The Old Gang: a big band in a ballroom. Six old friends who want a rematch.'),
+    music('candela', 'Countess Candela\'s boss song: the grandest waltz in the galaxy, with the Night-Light song hidden in the middle.'),
     music('night-light', 'The Night-Light song: a slow, simple lullaby. The gentlest tune in the game.'),
     music('tea-party', 'The Magpies\' Tea Party: clinking cups and somebody slurping.'),
   ]),

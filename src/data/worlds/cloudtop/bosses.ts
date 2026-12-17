@@ -36,6 +36,7 @@ export const CLOUDTOP_BOSSES: Boss[] = [
   {
     id: 'cloudtop-pelican-fight',
     name: 'Postmaster Pelican',
+    music: 'mini',
     hitRadius: 80,
     scrap: 420,
     intro: "He's turning round! This time he means business!",

@@ -75,7 +75,7 @@ export const EMBERFORGE_ASSETS = [
     base: ['oven-fort', 'Oven Fort: a square brick oven turned into a little fort, a gun slit at the front (the bottom), a chimney with a tiny tattered orange flag, and one big ring eye on the roof.'],
   })),
   ...section(3, 'Ember Forge: songs', [
-    music('forge', 'Ember Forge\'s main song: fast and clanky, hammers keeping time.'),
+    music('forge', 'Ember Forge\'s main song: a fast, stampy guitar dance with an anvil keeping time.'),
     music('bottles', 'The Bottle Works: a busy factory tune going round and round like a conveyor belt.'),
     music('smelty', 'Old Smelty\'s boss song: big, slow, heavy feet, with a deep brass tune.'),
     music('mallow', 'The Marshmallow Mine: a cosy campfire song.'),

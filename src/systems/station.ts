@@ -5,7 +5,7 @@
  * No Phaser here, so tests/station.test.ts can check every rule.
  */
 import { STATION_ROOMS, type StationRoom } from '../data/station';
-import type { Level, StoryScene, World } from '../data/types';
+import type { Boss, Level, StoryScene, World } from '../data/types';
 import { starLevels, starsHome } from './lostStars';
 import type { Profile } from './save';
 import { isLevelOpen } from './unlocks';
@@ -72,10 +72,12 @@ export function moviesFor(p: Pick<Profile, 'storySeen'>, story: StoryScene[]): {
   return reels;
 }
 
-/** The songs the radio knows: the two you always hear, then one for each kind of place you've flown. */
-export function radioSongs(p: Pick<Profile, 'campaign' | 'supernova'>, levels: Level[]): string[] {
+/** The songs the radio knows: the ones you always hear, then each place you've flown and each boss you've beaten. */
+export function radioSongs(p: Pick<Profile, 'campaign' | 'supernova'>, levels: Level[], bosses: Pick<Boss, 'id' | 'music'>[]): string[] {
   const done = [...p.campaign.levelsDone, ...p.supernova.levelsDone];
-  return [...new Set(['title', 'hangar', ...levels.filter((l) => done.includes(l.id)).map((l) => l.music)])];
+  const flown = levels.filter((l) => done.includes(l.id));
+  const fights = flown.filter((l) => l.boss).map((l) => bosses.find((b) => b.id === l.boss)?.music ?? 'boss');
+  return [...new Set(['title', 'hangar', 'map', 'station', ...flown.map((l) => l.music), ...fights])];
 }
 
 export interface Trophy {

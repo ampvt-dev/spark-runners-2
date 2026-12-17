@@ -43,6 +43,7 @@ export const RUSTFALL_BOSSES: Boss[] = [
   {
     id: 'rustfall-magnet-crane',
     name: 'Magnet Crane',
+    music: 'mini',
     hitRadius: 80,
     scrap: 200,
     intro: "A Magnet Crane! Don't let it pull you in!",
@@ -124,6 +125,7 @@ export const RUSTFALL_BOSSES: Boss[] = [
     // He's really sorry about this. He gets like this when he's hungry.
     id: 'rustfall-scrapjaw',
     name: 'Scrapjaw',
+    music: 'mini',
     hitRadius: 150,
     scrap: 400,
     intro: 'Uh-oh. Scrapjaw skipped lunch. And now WE look tasty!',

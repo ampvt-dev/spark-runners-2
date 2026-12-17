@@ -85,7 +85,7 @@ export class GalaxyScene extends Phaser.Scene {
     // The designer's deep-space picture if it has arrived, else the usual scrolling ground
     if (hasRealArt('bg-galaxy-map')) fullScreenPicture(this, 'bg-galaxy-map');
     else drawMenuBackground(this);
-    music.play(this, 'hangar');
+    music.play(this, 'map');
     const cx = GAME_W / 2;
     const p = activeProfile();
     addText(this, cx, pinTop(m, p.supernova.unlocked ? 50 : 60), 'The Galaxy', 56, '#FFD277'); // (a little higher, above the Midnight switch)

@@ -443,7 +443,7 @@ export interface Boss {
   scrap: number; // the big scrap shower when it's beaten
   intro: string; // the droid's warning (12 words or fewer)
   phases: BossPhase[];
-  /** This fight's own song (see src/data/music.ts). Until the level scene reads it, every fight plays 'boss'. */
+  /** This fight's song (see src/data/music.ts): its own, 'mini' for a middle-sized boss, or 'boss' if not set. */
   music?: string;
   /**
    * MIDNIGHT: the extra phase this boss gets in Midnight mode. Leave it out and

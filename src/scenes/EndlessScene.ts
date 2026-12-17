@@ -39,7 +39,7 @@ export class EndlessScene extends Phaser.Scene {
 
   create(): void {
     setupCamera(this);
-    music.play(this, 'hangar');
+    music.play(this, 'map');
     this.draw();
   }
 

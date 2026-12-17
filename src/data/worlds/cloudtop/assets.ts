@@ -79,10 +79,10 @@ export const CLOUDTOP_ASSETS = [
     base: ['bell-tower', 'Bell Tower: a square little stone fort with a brass bell on its roof, shutters that open at the front (the bottom), a tiny tattered blue flag, and one big ring eye on the bell.'],
   })),
   ...section(3, 'Cloudtop Isles: songs', [
-    music('cloudtop', 'Cloudtop Isles\' main song: big, breezy and a bit wobbly.'),
-    music('special-delivery', 'The pelican chase: a postman\'s knock that never stops running.'),
-    music('lighthouse', 'Lighthouse Row: slow and lonely, going round and round like a lighthouse beam.'),
-    music('baron', 'Baron Weathervane\'s boss song: very grand and golden, with a cock-a-doodle in it.'),
+    music('cloudtop', 'Cloudtop Isles\' main song: a fiddle and a flute, big and breezy, for dancing on a rope bridge.'),
+    music('special-delivery', 'The pelican chase: a tinkly old piano running for its life, with a knock-knock-knock.'),
+    music('lighthouse', 'Lighthouse Row: a slow sea waltz that goes one long, two short, like the light.'),
+    music('baron', 'Baron Weathervane\'s boss song: a posh harpsichord and a brass cock-a-doodle-DOO.'),
     music('lullaby', 'Cloud Nine: a lullaby for sheep.'),
   ]),
 ];

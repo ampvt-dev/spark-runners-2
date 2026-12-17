@@ -45,7 +45,7 @@ export class StickerBookScene extends Phaser.Scene {
     setupCamera(this);
     this.m = currentMenuLayout();
     this.drawn = [];
-    music.play(this, 'hangar');
+    music.play(this, 'station');
     drawMenuBackground(this, true);
 
     const all = bookPages(activeProfile());

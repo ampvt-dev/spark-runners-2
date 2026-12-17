@@ -84,7 +84,7 @@ export const GEODE_ASSETS = [
   })),
   ...section(3, 'Geode Mines: songs', [
     music('geode', 'The Geode Mines\' main song: tiptoeing down a ladder toward something sparkly.'),
-    music('mine-cart', 'The Mine Cart: a clackety-clack gallop with no brakes.'),
+    music('mine-cart', 'The Mine Cart: a runaway banjo with no brakes.'),
     music('echo-cavern', 'Echo Cavern: slow and spacious. Every phrase is answered by a quieter copy.'),
     music('big-digger', 'The Big Digger\'s boss song: heavy feet, a drill, and no idea where he is going.'),
     music('sock-seam', 'The Sock Seam: soft, stripy and a bit fluffy.'),

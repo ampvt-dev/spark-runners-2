@@ -50,7 +50,7 @@ export class NightLogsScene extends Phaser.Scene {
   create(data: { page?: number; back?: string } = {}): void {
     this.back = data.back ?? 'Galaxy';
     setupCamera(this);
-    music.play(this, 'hangar');
+    music.play(this, 'night-light');
     this.page = data.page ?? 0;
     this.draw();
   }

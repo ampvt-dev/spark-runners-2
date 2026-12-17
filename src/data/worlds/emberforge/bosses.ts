@@ -27,6 +27,7 @@ export const EMBERFORGE_BOSSES: Boss[] = [
   {
     id: 'emberforge-huff-and-puff',
     name: 'Huff and Puff',
+    music: 'mini',
     hitRadius: 94,
     scrap: 320,
     intro: 'Giant bellows! One blows and one sucks. Rude, both ways.',

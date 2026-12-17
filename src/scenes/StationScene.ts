@@ -17,7 +17,7 @@ import { SONGS } from '../data/music';
 import { avatarPortrait } from '../data/names';
 import { PALETTE } from '../data/palette';
 import { SNACK_JOKES, STATION_ROOMS, type RoomJob, type StationRoom } from '../data/station';
-import { LEVELS, STORY, WORLDS } from '../data/worlds';
+import { BOSSES, LEVELS, STORY, WORLDS } from '../data/worlds';
 import { addArt, hasRealArt, loadBigArt } from '../game/art';
 import { playSound } from '../game/audio';
 import { music } from '../game/music';
@@ -53,7 +53,7 @@ export class StationScene extends Phaser.Scene {
   private profile!: Profile;
   private m!: MenuLayout;
   private tips!: DroidTips;
-  private songAt = 0;
+  private songAt = -1;
   private panel: Phaser.GameObjects.GameObject[] = []; // the Movie Room's window, when it's open
 
   constructor() {
@@ -68,11 +68,11 @@ export class StationScene extends Phaser.Scene {
     const m = (this.m = setupCamera(this));
     this.profile = activeProfile();
     this.panel = [];
-    this.songAt = 0;
+    this.songAt = -1; // (the Station's own song is on)
     if (hasRealArt('bg-galaxy-map')) fullScreenPicture(this, 'bg-galaxy-map');
     else drawMenuBackground(this);
     music.duck(false);
-    music.play(this, 'hangar');
+    music.play(this, 'station');
 
     const cx = GAME_W / 2;
     const stars = starCount(this.profile);
@@ -224,9 +224,8 @@ export class StationScene extends Phaser.Scene {
 
   /** Plays the next song the radio knows. */
   private nextSong(): void {
-    const songs = radioSongs(this.profile, LEVELS);
+    const songs = radioSongs(this.profile, LEVELS, BOSSES);
     this.songAt = (this.songAt + 1) % songs.length;
-    if (songs[this.songAt] === 'hangar' && songs.length > 2) this.songAt = (this.songAt + 1) % songs.length; // (that's the one that's already on)
     const id = songs[this.songAt];
     music.play(this, id);
     this.say('mate-static-jr', `NOW PLAYING: ${(SONGS.find((s) => s.id === id)?.name ?? id).toUpperCase()}!`);

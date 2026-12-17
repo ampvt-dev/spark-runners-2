@@ -26,6 +26,8 @@ Open http://localhost:5173 on this computer.
 - If your ship has a special move (**ZIP**, **BUBBLE**, **BONK**...), its button sits next to Spark. The ring shows when it's rested and ready.
 - On a computer you can also use the arrow keys or WASD, B for Spark Burst, V for the ship's move, T to switch the Tail Gun, and P to pause.
 
+**New in 2.1: a real band.** All 44 songs are new or rewritten, and they're all different: a surf guitar for Rustfall, steel pans in the bog, an anvil in the forge, a runaway banjo in the Mine Cart, a waltz for the Countess. The galaxy map, the Station and the middle-sized bosses have songs of their own now. Dot's lullaby is hidden in seven of them. And there are [progress codes](design/progress-codes.md) for jumping ahead.
+
 **New in 2.0, since preview 4 (racing, better co-op, Chapters 4 to 7, the hidden one, and the very last one):**
 - **Balanced from end to end:** a pretend pilot flew the whole story as Cadet and Ace, buying gear as it went. Each big boss is now a longer fight than the last, late-game gear costs about a third less, and Midnight robots get tougher world by world, all the way to Lord Snooze (`tests/balance.test.ts`).
 - **Kinder to older iPads:** robots, bosses and scenery load one level at a time, so the game starts with a third of the pictures in memory (`src/systems/worldArt.ts`).
@@ -227,8 +229,8 @@ Files already at the right size can go straight into `public/assets/` instead. A
 | `src/game/coop/` | Co-op inside a level: the partner's ship, sharing robots and hits, and the messages the two games send |
 | `leaderboard/` | The world leaderboard server (another Cloudflare Worker), not deployed yet. Game 1 has its own |
 | `relay/` | The co-op relay server (a Cloudflare Worker). Its own README says how to deploy and test it |
-| `src/systems/` | Pure game rules with no Phaser, covered by the tests: saving, **save codes** (`saveCode.ts`), **secrets** (`secrets.ts`), energy, scrap, the shop, unlocks, ship looks, paint and stickers (`cosmetics.ts`, `paintMask.ts`), graphics settings, **play time** (`playTime.ts`: break reminders, daily limits, the grown-up question), story rules, music notes, formations, paths, the level timeline |
-| `src/game/` | Things that live in the game world: the ship (`ShipModel.ts`), robots, bosses, bullets, effects, scenery layers and lights, the music player, and the code-drawn placeholder art |
+| `src/systems/` | Pure game rules with no Phaser, covered by the tests: saving, **save codes** (`saveCode.ts`), **secrets** (`secrets.ts`), the band's instruments (`instruments.ts`, all made from math) and the arranger who turns a written song into a performance (`arranger.ts`), energy, scrap, the shop, unlocks, ship looks, paint and stickers (`cosmetics.ts`, `paintMask.ts`), graphics settings, **play time** (`playTime.ts`: break reminders, daily limits, the grown-up question), story rules, music notes, formations, paths, the level timeline |
+| `src/game/` | Things that live in the game world: the ship (`ShipModel.ts`), robots, bosses, bullets, effects, scenery layers and lights, the band that plays the music (`band.ts`), and the code-drawn placeholder art |
 | `src/scenes/` | One file per screen: title, pilots, hangar, missions, story, level, pause, settings, the galaxy map (`GalaxyScene.ts`), the co-op lobby (`CoopScene.ts`), the race board and a race (`RacesScene.ts`, `RaceScene.ts`), Dot's logs (`NightLogsScene.ts`), the Spark Station (`StationScene.ts`), the Sticker Book (`StickerBookScene.ts`), the Workshop (`Workshop.ts`), the Paint Shop (`PaintShop.ts`), the grown-ups area (`ParentsScene.ts`), its code keyboard (`SaveCodeScene.ts`) and play time (`PlayTimeScene.ts`)... |
 | `src/ui/` | The cockpit dashboard, droid tips, buttons and text |
 | `public/assets/` | The designer's art and sounds |

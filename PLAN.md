@@ -27,6 +27,7 @@ The engine (Phaser 3.90, TypeScript, Vite, Vitest, an installable web app) comes
 | **S6: The finale and Midnight** | ✅ Built Dec 16, 2026 | The Lantern Ark, Countess Candela, the ending and credits; Midnight mode, the Dark Drawer, the Snooze and Lord Snooze, the true ending "Dawn"; three more ships and Midnight gear |
 | **S7: Together** | ✅ Built Dec 16, 2026 | Co-op 2.0 (Mega Burst, waking up a friend, stickers); Spark Runs: 7 courses, cups, ghosts, ghost codes, racing live with friends, and a world board for each course (off until its server is deployed) |
 | **S8: 2.0 ship** | ✅ Done Dec 16, 2026 (version 2.0.0) | Difficulty pass (bosses, prices, Midnight's climb); older-iPad pass (each level loads its own world's pictures: 286 MB at the start became 95); save codes checked against the published preview, and shorter ones for finished pilots; every level flown by a test pilot; all the designer's art in; backgrounds ship as WebP, so the download is 36 MB instead of 90 |
+| **2.1: A real band** | ✅ Built Dec 17, 2026 (version 2.1.0) | Game 1's songs and its four beeps are gone: 44 songs with their own tunes and bands (39 instruments and 26 drums made from math, swing, echo, harmonies, drum fills, key changes), new songs for the map, the Station and the middle-sized bosses; progress codes |
 
 ## What S1 left asleep (on purpose)
 

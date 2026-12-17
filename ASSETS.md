@@ -1453,7 +1453,7 @@ Make the later images as edits of the first one.
 | ⬜ | `audio/sfx-race-miss.mp3` | 0.2 | no | Missing a gate: a soft, low "bwop". |
 | ⬜ | `audio/sfx-race-bump.mp3` | 0.3 | no | Bumping a Conebot: a rubbery "boing-honk". |
 | ⬜ | `audio/sfx-race-finish.mp3` | 0.8 | no | Crossing the finish line: a happy little fanfare. |
-| ⬜ | `audio/music-race.mp3` | 60–120, loops | yes | Spark Runs: fast, bouncy and cheeky. |
+| ⬜ | `audio/music-race.mp3` | 60–120, loops | yes | Spark Runs: very fast, bright and bleepy, with disco drums. |
 
 ### Midnight mode: three ships
 
@@ -1508,21 +1508,22 @@ Make the later images as edits of the first one.
 | ⬜ | `audio/sfx-spark-burst.mp3` | 1.0 | no | Spark Burst whoosh that clears the screen. |
 | ⬜ | `audio/sfx-boss-warning.mp3` | 2.0 | no | Boss incoming siren. |
 | ⬜ | `audio/sfx-level-clear.mp3` | 2.0 | no | Level complete fanfare. |
-| ⬜ | `audio/music-hangar.mp3` | 60–120, loops | yes | Hangar: chill junkyard workshop groove. |
-| ⬜ | `audio/music-rustfall.mp3` | 60–120, loops | yes | Rustfall levels: upbeat desert adventure. |
-| ⬜ | `audio/music-boss.mp3` | 60–120, loops | yes | Boss fight: big and heroic. |
-| ⬜ | `audio/music-canyon.mp3` | 60–120, loops | yes | Crawler Canyon: echoing, galloping desert chase. |
-| ⬜ | `audio/music-storm.mp3` | 60–120, loops | yes | Scrap Storm: fast and windy. |
-| ⬜ | `audio/music-den.mp3` | 60–120, loops | yes | Scrapjaw's Den: tense, sneaking up on the boss. |
-| ⬜ | `audio/music-victory.mp3` | 6 | no | Level clear jingle (about 6 seconds, does not loop). |
+| ⬜ | `audio/music-hangar.mp3` | 60–120, loops | yes | The Hangar and most menus: a bouncy workshop groove with a ukulele and a plucked bass. On a lot, so it must be easy company. |
+| ⬜ | `audio/music-rustfall.mp3` | 60–120, loops | yes | Rustfall: a surf guitar and a banjo racing across the desert. |
+| ⬜ | `audio/music-boss.mp3` | 60–120, loops | yes | The big bosses without a song of their own: heavy brass, stomping drums, heroic chorus. |
+| ⬜ | `audio/music-mini.mp3` | 60–120, loops | yes | The middle-sized bosses: cheeky ska brass. Mighty silly, not mighty. |
+| ⬜ | `audio/music-canyon.mp3` | 60–120, loops | yes | Lantern Canyon: somebody whistling, clip-clop drums, and lots of echo. |
+| ⬜ | `audio/music-storm.mp3` | 60–120, loops | yes | Scrap Storm: a very fast barn dance with a fiddle. |
+| ⬜ | `audio/music-den.mp3` | 60–120, loops | yes | Sneaking up on a boss: a tiptoeing bassoon and a nosy xylophone. |
+| ⬜ | `audio/music-victory.mp3` | 6 | no | Level clear: a brass fanfare (about 6 seconds, does not loop). |
 
 ### Sounds: story + map
 
 | Done | File | Seconds | Loops | Description |
 |---|---|---|---|---|
-| ⬜ | `audio/music-title.mp3` | 60–120, loops | yes | Title theme: epic and fun. |
-| ⬜ | `audio/music-map.mp3` | 60–120, loops | yes | Galaxy map: wonder and adventure. |
-| ⬜ | `audio/music-story.mp3` | 60–120, loops | yes | Cutscenes: light, comic. |
+| ⬜ | `audio/music-title.mp3` | 60–120, loops | yes | Title theme: a music box in the dark, then BOOM, the whole band. Its chorus is the Night-Light song played fast. |
+| ⬜ | `audio/music-map.mp3` | 60–120, loops | yes | Galaxy map: a flute and a harp, full of wonder. The Night-Light song is hidden in the middle. |
+| ⬜ | `audio/music-station.mp3` | 60–120, loops | yes | Lantern Station: cosy, swinging slippers-and-cocoa jazz. |
 | ⬜ | `audio/sfx-power-stall.mp3` | 0.5 | no | Power Core runs dry: a sad engine sputter going down (plays rarely). |
 
 ### Sounds: boss parts and signature moves
@@ -1564,16 +1565,16 @@ Make the later images as edits of the first one.
 
 | Done | File | Seconds | Loops | Description |
 |---|---|---|---|---|
-| ⬜ | `audio/music-bog.mp3` | 60–120, loops | yes | Glowshroom Bog's main song: bouncy, squelchy and warm, like hopping from mushroom to mushroom. |
-| ⬜ | `audio/music-soggy.mp3` | 60–120, loops | yes | Soggy Bottom and the Croak Pond: slow, rainy, a bit spooky in a friendly way. |
-| ⬜ | `audio/music-croak.mp3` | 60–120, loops | yes | King Croak's boss song: a stompy frog march with a croaky bass. |
+| ⬜ | `audio/music-bog.mp3` | 60–120, loops | yes | Glowshroom Bog's main song: marimbas and steel pans, like hopping from mushroom to mushroom. |
+| ⬜ | `audio/music-soggy.mp3` | 60–120, loops | yes | Soggy Bottom and the Croak Pond: slow, rainy and splashy, with lots of echo. |
+| ⬜ | `audio/music-croak.mp3` | 60–120, loops | yes | King Croak's boss song: a very grand tuba march with ribbits in it. |
 | ⬜ | `audio/music-disco.mp3` | 60–120, loops | yes | The Glow-Bug Disco: cheerful disco with a bouncing bass line. |
 
 ### Ember Forge: songs
 
 | Done | File | Seconds | Loops | Description |
 |---|---|---|---|---|
-| ⬜ | `audio/music-forge.mp3` | 60–120, loops | yes | Ember Forge's main song: fast and clanky, hammers keeping time. |
+| ⬜ | `audio/music-forge.mp3` | 60–120, loops | yes | Ember Forge's main song: a fast, stampy guitar dance with an anvil keeping time. |
 | ⬜ | `audio/music-bottles.mp3` | 60–120, loops | yes | The Bottle Works: a busy factory tune going round and round like a conveyor belt. |
 | ⬜ | `audio/music-smelty.mp3` | 60–120, loops | yes | Old Smelty's boss song: big, slow, heavy feet, with a deep brass tune. |
 | ⬜ | `audio/music-mallow.mp3` | 60–120, loops | yes | The Marshmallow Mine: a cosy campfire song. |
@@ -1591,10 +1592,10 @@ Make the later images as edits of the first one.
 
 | Done | File | Seconds | Loops | Description |
 |---|---|---|---|---|
-| ⬜ | `audio/music-cloudtop.mp3` | 60–120, loops | yes | Cloudtop Isles' main song: big, breezy and a bit wobbly. |
-| ⬜ | `audio/music-special-delivery.mp3` | 60–120, loops | yes | The pelican chase: a postman's knock that never stops running. |
-| ⬜ | `audio/music-lighthouse.mp3` | 60–120, loops | yes | Lighthouse Row: slow and lonely, going round and round like a lighthouse beam. |
-| ⬜ | `audio/music-baron.mp3` | 60–120, loops | yes | Baron Weathervane's boss song: very grand and golden, with a cock-a-doodle in it. |
+| ⬜ | `audio/music-cloudtop.mp3` | 60–120, loops | yes | Cloudtop Isles' main song: a fiddle and a flute, big and breezy, for dancing on a rope bridge. |
+| ⬜ | `audio/music-special-delivery.mp3` | 60–120, loops | yes | The pelican chase: a tinkly old piano running for its life, with a knock-knock-knock. |
+| ⬜ | `audio/music-lighthouse.mp3` | 60–120, loops | yes | Lighthouse Row: a slow sea waltz that goes one long, two short, like the light. |
+| ⬜ | `audio/music-baron.mp3` | 60–120, loops | yes | Baron Weathervane's boss song: a posh harpsichord and a brass cock-a-doodle-DOO. |
 | ⬜ | `audio/music-lullaby.mp3` | 60–120, loops | yes | Cloud Nine: a lullaby for sheep. |
 
 ### Geode Mines: songs
@@ -1602,7 +1603,7 @@ Make the later images as edits of the first one.
 | Done | File | Seconds | Loops | Description |
 |---|---|---|---|---|
 | ⬜ | `audio/music-geode.mp3` | 60–120, loops | yes | The Geode Mines' main song: tiptoeing down a ladder toward something sparkly. |
-| ⬜ | `audio/music-mine-cart.mp3` | 60–120, loops | yes | The Mine Cart: a clackety-clack gallop with no brakes. |
+| ⬜ | `audio/music-mine-cart.mp3` | 60–120, loops | yes | The Mine Cart: a runaway banjo with no brakes. |
 | ⬜ | `audio/music-echo-cavern.mp3` | 60–120, loops | yes | Echo Cavern: slow and spacious. Every phrase is answered by a quieter copy. |
 | ⬜ | `audio/music-big-digger.mp3` | 60–120, loops | yes | The Big Digger's boss song: heavy feet, a drill, and no idea where he is going. |
 | ⬜ | `audio/music-sock-seam.mp3` | 60–120, loops | yes | The Sock Seam: soft, stripy and a bit fluffy. |
@@ -1613,8 +1614,8 @@ Make the later images as edits of the first one.
 |---|---|---|---|---|
 | ⬜ | `audio/music-ark.mp3` | 60–120, loops | yes | The Lantern Ark's main song: creeping through somebody's very nice house. |
 | ⬜ | `audio/music-night-run.mp3` | 60–120, loops | yes | The Night Run: quick, quiet steps and one little lamp. |
-| ⬜ | `audio/music-old-gang.mp3` | 60–120, loops | yes | The Old Gang: six old friends who want a rematch. Loud and happy. |
-| ⬜ | `audio/music-candela.mp3` | 60–120, loops | yes | Countess Candela's boss song: grand and galloping, with the Night-Light song hidden inside it. |
+| ⬜ | `audio/music-old-gang.mp3` | 60–120, loops | yes | The Old Gang: a big band in a ballroom. Six old friends who want a rematch. |
+| ⬜ | `audio/music-candela.mp3` | 60–120, loops | yes | Countess Candela's boss song: the grandest waltz in the galaxy, with the Night-Light song hidden in the middle. |
 | ⬜ | `audio/music-night-light.mp3` | 60–120, loops | yes | The Night-Light song: a slow, simple lullaby. The gentlest tune in the game. |
 | ⬜ | `audio/music-tea-party.mp3` | 60–120, loops | yes | The Magpies' Tea Party: clinking cups and somebody slurping. |
 

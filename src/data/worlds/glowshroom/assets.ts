@@ -69,9 +69,9 @@ export const GLOWSHROOM_ASSETS = [
     base: ['stump-fort', 'Stump Fort: a huge hollow tree stump turned into a robot fort, metal bands round it, a gun slit at the front (the bottom), a tiny tattered green flag and one big ring eye on top.'],
   })),
   ...section(3, 'Glowshroom Bog: songs', [
-    music('bog', 'Glowshroom Bog\'s main song: bouncy, squelchy and warm, like hopping from mushroom to mushroom.'),
-    music('soggy', 'Soggy Bottom and the Croak Pond: slow, rainy, a bit spooky in a friendly way.'),
-    music('croak', 'King Croak\'s boss song: a stompy frog march with a croaky bass.'),
+    music('bog', 'Glowshroom Bog\'s main song: marimbas and steel pans, like hopping from mushroom to mushroom.'),
+    music('soggy', 'Soggy Bottom and the Croak Pond: slow, rainy and splashy, with lots of echo.'),
+    music('croak', 'King Croak\'s boss song: a very grand tuba march with ribbits in it.'),
     music('disco', 'The Glow-Bug Disco: cheerful disco with a bouncing bass line.'),
   ]),
 ];

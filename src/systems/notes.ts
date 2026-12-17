@@ -1,9 +1,11 @@
 /**
- * NOTES: music math for the built-in synthesizer.
+ * NOTES: music math for the band.
  *
  *  - noteFrequency('A4') → 440 (how fast the speaker wiggles, in Hz)
  *  - chordNotes('Am', 3) → the notes of A minor, starting in octave 3
- *  - the bass, arpeggio and drum styles that songs pick from
+ *  - countUp('Am', 5) → how far the 5th note of an A minor tune is above A
+ *  - closeChord('F', 60) → the notes of F that are nearest to middle C
+ *  - readTune('C5 - . | E5') → a written tune as notes with lengths
  *
  * No Phaser and no sound in here, so it's easy to test.
  */
@@ -33,6 +35,8 @@ const CHORD_SHAPES: Record<string, number[]> = {
   '7': [0, 4, 7, 10],
   m7: [0, 3, 7, 10],
   maj7: [0, 4, 7, 11],
+  '6': [0, 4, 7, 9],
+  m6: [0, 3, 7, 9],
   sus4: [0, 5, 7],
   dim: [0, 3, 6],
 };
@@ -46,55 +50,65 @@ export function chordNotes(chord: string, octave: number): number[] {
   return shape.map((step) => root + step);
 }
 
-// --- Styles: 16 steps per bar (sixteenth notes) ------------------------------------
+/** The chord's own note, 0 to 11 (C = 0). */
+export const chordRoot = (chord: string): number => chordNotes(chord, 0)[0] % 12;
 
 /**
- * Bass styles. Each number is which chord note to play on that step
- * (0 = root, 1 = next chord note...), +12 for an octave up, or null for silence.
+ * Counts up from the chord's own note, the way musicians do: 1 is the note
+ * itself, 3 and 5 are the rest of the chord, 8 is the same note an octave up,
+ * 10 and 12 are the 3 and 5 above that. Gives the distance in half steps.
  */
-export const BASS_STYLES = {
-  pulse: [0, null, 0, null, 0, null, 0, null, 0, null, 0, null, 0, null, 0, null],
-  octave: [0, null, 12, null, 0, null, 12, null, 0, null, 12, null, 0, null, 12, null],
-  gallop: [0, null, 0, 0, 0, null, 0, 0, 0, null, 0, 0, 0, null, 12, 0],
-  walk: [0, null, null, null, 1, null, null, null, 2, null, null, null, 1, null, null, null],
-} satisfies Record<string, (number | null)[]>;
-
-/** Arpeggio styles: which chord notes to cycle through, one per step. 'chord' strums on beats 1 and 3. */
-export const ARP_STYLES = {
-  up: [0, 1, 2, 3],
-  updown: [0, 1, 2, 3, 2, 1],
-  chord: [],
-  none: [],
-} satisfies Record<string, number[]>;
-
-/** Drum styles: k = kick, s = snare, h = hi-hat, . = nothing. */
-export const DRUM_STYLES = {
-  rock: { k: 'x.......x.x.....', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' },
-  march: { k: 'x...x...x...x...', s: '....x.......x.xx', h: '..x...x...x...x.' },
-  chill: { k: 'x.......x.......', s: '....x.......x...', h: 'x.xxx.x.x.xxx.x.' },
-  fast: { k: 'x.x.x.x.x.x.x.x.', s: '....x.......x...', h: 'xxxxxxxxxxxxxxxx' },
-  none: { k: '................', s: '................', h: '................' },
-} satisfies Record<string, { k: string; s: string; h: string }>;
-
-/** The note to play for chord-note index `i` (wraps up into the next octave). */
-export function chordTone(notes: number[], i: number): number {
-  const octaves = Math.floor(i / notes.length);
-  return notes[i % notes.length] + octaves * 12;
+export function countUp(chord: string, n: number): number {
+  const shape = chordNotes(chord, 4).map((m, _i, all) => m - all[0]);
+  const steps = [0, 2, shape[1], 5, shape[2], 9, shape[3] === 11 ? 11 : 10];
+  return steps[(n - 1) % 7] + Math.floor((n - 1) / 7) * 12;
 }
 
 /**
- * Reads a melody bar (8 eighth notes) into notes with lengths, in eighths.
- * 'C5 - - .' → one C5 lasting 3 eighths, then a rest.
+ * A chord with its notes shuffled so they all sit close to `middle`. Piano
+ * players do this so their hands hardly have to move between chords.
  */
-export function readMelody(bar: string[]): { step: number; midi: number; length: number }[] {
-  const out: { step: number; midi: number; length: number }[] = [];
-  bar.forEach((token, i) => {
-    if (token === '-' && out.length && out[out.length - 1].step + out[out.length - 1].length === i) {
-      out[out.length - 1].length++;
-      return;
-    }
-    const midi = noteNumber(token);
-    if (midi !== null) out.push({ step: i, midi, length: 1 });
+export function closeChord(chord: string, middle: number): number[] {
+  return chordNotes(chord, 4)
+    .map((m) => middle - 6 + ((((m - middle + 6) % 12) + 12) % 12))
+    .sort((a, b) => a - b);
+}
+
+/** A second singer: the nearest note of the chord that's at least 3 half steps under the tune. */
+export function singUnder(midi: number, chord: string): number {
+  const notes = chordNotes(chord, 4).map((m) => m % 12);
+  for (let down = 3; down <= 12; down++) if (notes.includes((((midi - down) % 12) + 12) % 12)) return midi - down;
+  return midi - 12;
+}
+
+export interface TuneNote {
+  bar: number;
+  at: number; // how far into the bar, 0 to 1
+  length: number; // in bars
+  word: string; // what was written: 'C#5', 'x', '1'...
+}
+
+/**
+ * Reads a written line. Bars are split by |, and each bar is shared out
+ * evenly between its words, so 'C5 E5 | G5' is two half bars and a whole one.
+ * '.' is a rest. '-' holds the note before it, even over a bar line.
+ */
+export function readTune(text: string): TuneNote[] {
+  const out: TuneNote[] = [];
+  let held: TuneNote | null = null;
+  text.split('|').forEach((written, bar) => {
+    const words = written.trim().split(/\s+/).filter(Boolean);
+    words.forEach((word, i) => {
+      if (word === '-') {
+        if (held) held.length += 1 / words.length;
+        return;
+      }
+      held = word === '.' ? null : { bar, at: i / words.length, length: 1 / words.length, word };
+      if (held) out.push(held);
+    });
   });
   return out;
 }
+
+/** Cuts a written line into its bars, each a list of words. */
+export const readBars = (text: string): string[][] => text.split('|').map((b) => b.trim().split(/\s+/).filter(Boolean));

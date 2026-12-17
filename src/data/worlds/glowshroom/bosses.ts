@@ -26,6 +26,7 @@ export const GLOWSHROOM_BOSSES: Boss[] = [
   {
     id: 'glowshroom-mothilda',
     name: 'Mothilda',
+    music: 'mini',
     hitRadius: 92,
     scrap: 260,
     intro: 'A moth as big as a bus! And she likes our headlight!',
