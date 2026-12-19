@@ -11,6 +11,8 @@
  * The Null Citadel added clockwork cogs that turn, and papers fluttering down.
  * The Snooze added 'static' weather: TV-snow specks and glitchy lines at the edges.
  *
+ * In December it also snows on the outdoor places (src/systems/holiday.ts).
+ *
  * In Fast graphics (Settings), the cloud shadows, weather and moving light
  * are left out, so older iPads have less to draw.
  */
@@ -22,6 +24,8 @@ import { addArt, displaySize, tex } from './art';
 import { ScrollingLayer } from './ScrollingLayer';
 import { makeBeamTexture, makeEdgeGlowTexture, makeGlowTexture, makeSpeckTextures } from './fxTextures';
 import { makeBubbleTexture } from './fxTextures';
+import { levelSnow } from './holidayFx';
+import { isSnowingOn } from '../systems/holiday';
 
 /** Depths: everything else in the level is drawn relative to these. */
 export const DEPTH = { ground: 0, mid: 2, props: 3, clouds: 5, shade: 8, light: 8.5, weather: 45 };
@@ -84,6 +88,8 @@ export class SceneryLayers {
     if (s.drift && FANCY_FX) this.makeDrift(s.drift);
     // 9. Rain, as near as the weather (Neon Bazaar)
     if (s.rain && FANCY_FX) this.makeRain(s.rain);
+    // 10. Holiday snow, just above the ground
+    if (FANCY_FX && isSnowingOn(s.ground)) levelSnow(scene, DEPTH.shade + 0.2, GAME_H);
   }
 
   /** Which way things scroll: 1 = down the screen (flying forward), -1 = up (an upside-down level). */

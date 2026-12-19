@@ -6,6 +6,7 @@
  */
 import { STATION_ROOMS, type StationRoom } from '../data/station';
 import type { Boss, Level, StoryScene, World } from '../data/types';
+import { isHolidayTime } from './holiday';
 import { starLevels, starsHome } from './lostStars';
 import type { Profile } from './save';
 import { isLevelOpen } from './unlocks';
@@ -72,12 +73,12 @@ export function moviesFor(p: Pick<Profile, 'storySeen'>, story: StoryScene[]): {
   return reels;
 }
 
-/** The songs the radio knows: the ones you always hear, then each place you've flown and each boss you've beaten. */
-export function radioSongs(p: Pick<Profile, 'campaign' | 'supernova'>, levels: Level[], bosses: Pick<Boss, 'id' | 'music'>[]): string[] {
+/** The songs the radio knows: the holiday one in December, the ones you always hear, then each place you've flown and each boss you've beaten. */
+export function radioSongs(p: Pick<Profile, 'campaign' | 'supernova'>, levels: Level[], bosses: Pick<Boss, 'id' | 'music'>[], today = new Date()): string[] {
   const done = [...p.campaign.levelsDone, ...p.supernova.levelsDone];
   const flown = levels.filter((l) => done.includes(l.id));
   const fights = flown.filter((l) => l.boss).map((l) => bosses.find((b) => b.id === l.boss)?.music ?? 'boss');
-  return [...new Set(['title', 'hangar', 'map', 'station', ...flown.map((l) => l.music), ...fights])];
+  return [...new Set([...(isHolidayTime(today) ? ['holiday'] : []), 'title', 'hangar', 'map', 'station', ...flown.map((l) => l.music), ...fights])];
 }
 
 export interface Trophy {

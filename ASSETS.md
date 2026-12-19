@@ -1522,6 +1522,7 @@ Make the later images as edits of the first one.
 | Done | File | Seconds | Loops | Description |
 |---|---|---|---|---|
 | ⬜ | `audio/music-title.mp3` | 60–120, loops | yes | Title theme: a music box in the dark, then BOOM, the whole band. Its chorus is the Night-Light song played fast. |
+| ⬜ | `audio/music-holiday.mp3` | 60–120, loops | yes | Title screen in December: a wobbly brass band with sleigh bells. A brand new tune, not a carol. |
 | ⬜ | `audio/music-map.mp3` | 60–120, loops | yes | Galaxy map: a flute and a harp, full of wonder. The Night-Light song is hidden in the middle. |
 | ⬜ | `audio/music-station.mp3` | 60–120, loops | yes | Lantern Station: cosy, swinging slippers-and-cocoa jazz. |
 | ⬜ | `audio/sfx-power-stall.mp3` | 0.5 | no | Power Core runs dry: a sad engine sputter going down (plays rarely). |

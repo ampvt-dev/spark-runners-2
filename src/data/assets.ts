@@ -809,6 +809,7 @@ const sounds = [
   ]),
   ...section(3, 'Sounds: story + map', [
     music('title', 'Title theme: a music box in the dark, then BOOM, the whole band. Its chorus is the Night-Light song played fast.'),
+    music('holiday', 'Title screen in December: a wobbly brass band with sleigh bells. A brand new tune, not a carol.'),
     music('map', 'Galaxy map: a flute and a harp, full of wonder. The Night-Light song is hidden in the middle.'),
     music('station', 'Lantern Station: cosy, swinging slippers-and-cocoa jazz.'),
     sfx('power-stall', '0.5', 'Power Core runs dry: a sad engine sputter going down (plays rarely).'),

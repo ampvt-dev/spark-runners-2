@@ -85,7 +85,8 @@ describe('what the rooms do', () => {
 
   it('the radio learns the songs of the places you have flown', () => {
     const p = pilot();
-    expect(radioSongs(p, LEVELS, BOSSES)).toEqual(['title', 'hangar', 'map', 'station']);
+    const june = new Date(2026, 5, 1); // (December has a song of its own: see holiday.test.ts)
+    expect(radioSongs(p, LEVELS, BOSSES, june)).toEqual(['title', 'hangar', 'map', 'station']);
     p.campaign.levelsDone = ['rustfall-1', 'rustfall-2'];
     const songs = radioSongs(p, LEVELS, BOSSES);
     expect(songs).toContain(LEVELS[0].music);

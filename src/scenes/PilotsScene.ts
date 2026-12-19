@@ -12,6 +12,7 @@ import { getSave, setActiveSlot } from '../game/session';
 import type { Profile } from '../systems/save';
 import { pinBottom, pinTop, spread } from '../systems/screenLayout';
 import { addText, box, Button, fitImage } from '../ui/widgets';
+import { titleSong } from '../systems/holiday';
 import { drawMenuBackground, menuBackgroundArt } from './menuBackground';
 import { playStories } from './StoryScene';
 import { currentWorld } from '../systems/galaxy';
@@ -33,7 +34,7 @@ export class PilotsScene extends Phaser.Scene {
     // (On a phone: the back button goes up by the notch and the cards spread out. iPads: unchanged.)
     const m = setupCamera(this);
     drawMenuBackground(this);
-    music.play(this, 'title');
+    music.play(this, titleSong());
 
     addText(this, GAME_W / 2, spread(m, 150), "Who's flying?", 60, '#FFD277');
     new Button(this, 110, pinTop(m, 60), '< Title', () => this.scene.start('Title'), { width: 160, height: 64, size: 24, style: 'quiet' });

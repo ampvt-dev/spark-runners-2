@@ -7,6 +7,9 @@
  * Grown-ups: hold the logo for 3 seconds, then answer a grown-up question
  * (like "23 × 4"), to open the Parent area.
  *
+ * In December there's snow, colored lights and a holiday song, and on New
+ * Year's Eve there are fireworks (src/systems/holiday.ts).
+ *
  * On a tall phone the buttons go to the top and bottom edges and the logo,
  * ship and "Tap to start!" spread out to fill the screen (pinTop, pinBottom
  * and spread, from src/systems/screenLayout.ts). On an iPad they change nothing.
@@ -17,7 +20,9 @@ import { PALETTE, toHex } from '../data/palette';
 import { addArt, displaySize, hasRealArt, loadBigArt, tex } from '../game/art';
 import { ScrollingLayer } from '../game/ScrollingLayer';
 import { playSound } from '../game/audio';
+import { fireworks, snowfall, stringLights } from '../game/holidayFx';
 import { music } from '../game/music';
+import { isHolidayTime, isNewYearsEve, titleSong } from '../systems/holiday';
 import { pinBottom, pinTop, spread } from '../systems/screenLayout';
 import { musicToggle } from '../ui/musicToggle';
 import { askGrownUp } from '../ui/grownUpGate';
@@ -41,7 +46,7 @@ export class TitleScene extends Phaser.Scene {
   create(): void {
     const m = setupCamera(this);
     music.duck(false);
-    music.play(this, 'title');
+    music.play(this, titleSong());
 
     // Background: the title picture once it exists, otherwise scrolling Rustfall ground
     this.ground = undefined;
@@ -49,6 +54,14 @@ export class TitleScene extends Phaser.Scene {
       fullScreenPicture(this, 'bg-title');
     } else {
       this.ground = new ScrollingLayer(this, tex(this, 'bg-rustfall-far'), displaySize('bg-rustfall-far')[0], m.top, m.bottom);
+    }
+
+    // The holidays: all behind the logo and the buttons
+    if (isNewYearsEve()) fireworks(this, m.top, m.bottom);
+    if (isHolidayTime()) {
+      snowfall(this, m.top, m.bottom);
+      const y = m.top + 92; // just under the corner buttons
+      stringLights(this, [{ x: -10, y }, { x: 200, y }, { x: 568, y }, { x: GAME_W + 10, y }], 22);
     }
 
     // Logo

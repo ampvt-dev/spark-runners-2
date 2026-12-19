@@ -26,6 +26,8 @@ Open http://localhost:5173 on this computer.
 - If your ship has a special move (**ZIP**, **BUBBLE**, **BONK**...), its button sits next to Spark. The ring shows when it's rested and ready.
 - On a computer you can also use the arrow keys or WASD, B for Spark Burst, V for the ship's move, T to switch the Tail Gun, and P to pause.
 
+**New in 2.3: holiday time.** All December it snows on the menus and in the outdoor levels, colored lights hang on the title screen and in the Hangar, and there's a holiday song, "Mittens for Robots". New Year's Eve has fireworks. On January 1 it packs itself away until next December. It goes by the iPad's own calendar, so it works with no internet (`src/systems/holiday.ts`).
+
 **New in 2.2: the pilots grew up.** It's five years since Emperor Null, and all six pilots show it: older, tougher, with mended suits, dented armor, and a keepsake each from game 1.
 
 **New in 2.1: a real band.** All 44 songs are new or rewritten, and they're all different: a surf guitar for Rustfall, steel pans in the bog, an anvil in the forge, a runaway banjo in the Mine Cart, a waltz for the Countess. The galaxy map, the Station and the middle-sized bosses have songs of their own now. Dot's lullaby is hidden in seven of them. And there are [progress codes](design/progress-codes.md) for jumping ahead.

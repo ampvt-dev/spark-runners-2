@@ -86,6 +86,89 @@ const MAIN_SONGS: Song[] = [
     },
   },
   {
+    // December only (src/systems/holiday.ts): a wobbly brass band in woolly hats
+    id: 'holiday',
+    name: 'Mittens for Robots',
+    bpm: 126,
+    swing: 0.7,
+    echo: 0.14,
+    room: 0.3,
+    loud: 0.95,
+    loop: true,
+    band: {
+      lead: { play: 'clarinet' },
+      under: null,
+      answer: { play: 'glock' },
+      chords: { play: 'pizzicato', does: '. . x . . . x .' },
+      twinkle: null,
+      bass: { play: 'tuba', does: '1 . . . 5 . . .' },
+      drums: { sleigh: 'x.x. x.x. x.x. x.xo', kick: 'x... .... x... ....', brush: '.... x... .... x...' },
+      fill: { sleigh: 'x.x. x.x. xxxx X...', kick: 'x... .... x... ....', rattle: '.... x... x.xo xxx.' },
+    },
+    order: ['Bells', 'A', 'A2', 'Big', 'Ding', 'Hush', 'A2', 'Big', 'Big+2'],
+    parts: {
+      // Here they come, down the road
+      Bells: {
+        chords: 'G | D7',
+        tune: 'D6 . B5 . G5 . B5 . | A5 . F#5 . D5 . . .',
+        band: { lead: { play: 'glock' }, chords: null, bass: null, drums: { sleigh: 'x.x. x.x. x.x. x.xo' } },
+      },
+      A: {
+        chords: 'G | G | Am | D7 | G | G7 | C Cm6 | G D7',
+        tune: `B4 . D5 . G5 - F#5 E5 | D5 - B4 - . . . . | C5 . E5 . A5 - G5 E5 | F#5 - D5 - . . . . |
+               B4 . D5 . G5 - F#5 G5 | B5 - G5 - F5 - . . | E5 . G5 C6 A5 . G5 Eb5 | D5 - - - . . . .`,
+        answer: '. . . . . . . . | . . . . G5 . B5 . | . . . . . . . . | . . . . A5 . C6 . | . . . . . . . . | . . . . . . . . | . . . . . . . . | . . . . F#5 . A5 .',
+      },
+      A2: {
+        chords: 'G | G | Am | D7 | G | G7 | C Cm6 | G',
+        tune: `B4 . D5 . G5 - F#5 E5 | D5 - B4 - . . . . | C5 . E5 . A5 - G5 E5 | F#5 - D5 - . . . . |
+               B4 . D5 . G5 - F#5 G5 | B5 - G5 - F5 - . . | E5 . G5 C6 A5 . G5 Eb5 | G5 - - - . . . .`,
+        answer: '. . . . . . . . | . . . . G5 . B5 . | . . . . . . . . | . . . . A5 . C6 . | . . . . . . . . | . . . . . . D6 B5 | . . . . . . . . | . . . . D6 . G6 .',
+        band: { lead: { play: 'fiddle' }, under: { play: 'clarinet' }, twinkle: { play: 'banjo', does: '1 5 8 5 10 5 8 5', loud: 0.6 } },
+      },
+      // The bit to sing along to
+      Big: {
+        chords: 'G | B7 | C | Cm6 | G | E7 | Am7 D7 | G',
+        tune: `D5 - - B4 D5 - G5 - | F#5 - - D#5 B4 - . . | E5 - - C5 E5 - G5 - | A5 - - G5 Eb5 - . . |
+               D5 - - G5 B5 - D6 - | B5 - - G#5 E5 - . . | C6 . B5 A5 F#5 - A5 - | G5 - - - - - . .`,
+        answer: '. . . . . . . . | . . . . . . B5 D#6 | . . . . . . . . | . . . . . . G5 C6 | . . . . . . . . | . . . . . . B5 E6 | . . . . . . . . | . . . . . . D6 G6',
+        band: {
+          lead: { play: 'brass' },
+          under: { play: 'brass' },
+          answer: { play: 'bell', loud: 0.8 },
+          chords: { play: 'accordion', does: '. . x . . . x .', loud: 0.9 },
+          twinkle: { play: 'glock', does: '8 . 10 . 12 . 10 .', loud: 0.5 },
+          bass: { play: 'tuba', does: '1 . 3 . 5 . 3 .' },
+          drums: { sleigh: 'x.x. x.x. x.x. x.xo', boom: 'x... .... x... ....', snare: '.... x... .... x..o' },
+          fill: { sleigh: 'x.x. x.x. xxxx X...', boom: 'x... .... x... ....', snare: '.... x... x.xo xxxX' },
+          crash: true,
+        },
+      },
+      // Ding! (Somebody at the door.) Ding!
+      Ding: {
+        chords: 'C | G | D7 | G | C | G | A7 | D7',
+        tune: `E5 - G5 - C6 - - . | B5 . G5 . D5 - . . | F#5 - A5 - C6 - - . | B5 . G5 . . . . . |
+               E5 - G5 - C6 - B5 C6 | D6 - B5 - G5 - . . | E5 . G5 . C#6 - B5 A5 | F#5 - A5 - D6 - . .`,
+        answer: '. . . . . . . . | . . . . . . D6 D6 | . . . . . . . . | . . . . G6 . G6 . | . . . . . . . . | . . . . . . D6 D6 | . . . . . . . . | . . . . . . A5 A5',
+        band: { lead: { play: 'whistle' }, answer: { play: 'bell' }, chords: { play: 'ukulele', does: '. x . x . x . x' } },
+      },
+      // Shh. Snow
+      Hush: {
+        chords: 'Em | Bm | C | G | Em | Bm | Am7 | D7',
+        tune: `G5 - - - B5 - A5 G5 | F#5 - - - D5 - - - | E5 - - - G5 - F#5 E5 | D5 - - - - - . . |
+               G5 - - - B5 - A5 G5 | F#5 - - - B5 - - - | C6 - B5 - A5 - G5 - | F#5 - - - A5 - - -`,
+        band: {
+          lead: { play: 'musicBox', loud: 1.3 },
+          under: { play: 'choir', loud: 1.1 },
+          chords: { play: 'glowPad', does: 'x - - - - - - -', loud: 0.7 },
+          twinkle: { play: 'harp', does: '1 5 8 10 12 10 8 5', loud: 0.7 },
+          bass: { play: 'roundBass', does: '1 - - - - - - -' },
+          drums: { sleigh: 'o... o... o... o...' },
+        },
+      },
+    },
+  },
+  {
     // Pottering about with a spanner. It's on a lot, so it's easy company
     id: 'hangar',
     name: 'Tighten the Wobbly Bit',

@@ -3,12 +3,15 @@
  * strings down the sides, scrolling slowly (or another world's ground, if one is
  * asked for). It's darkened a little, so the buttons stand out.
  * Uses the designer's Hangar picture when `hangar` is true and it exists.
+ * In December it snows out there, and the Hangar gets colored lights.
  * On a tall phone screen it fills the extra height above and below too.
  */
 import Phaser from 'phaser';
 import { GAME_W, currentMenuLayout } from '../config/display';
 import { displaySize, hasRealArt, tex } from '../game/art';
 import { ScrollingLayer } from '../game/ScrollingLayer';
+import { fireworks, snowfall, stringLights } from '../game/holidayFx';
+import { isHolidayTime, isNewYearsEve, isSnowingOn } from '../systems/holiday';
 import { fullScreenPicture } from '../ui/screenFill';
 
 /** The party yard at night: the designer's picture, or plain Rustfall if it's missing. */
@@ -25,6 +28,7 @@ export function menuBackgroundArt(hangar = false, groundKey = NIGHT_YARD): strin
 export function drawMenuBackground(scene: Phaser.Scene, hangar = false, groundKey = NIGHT_YARD, shiftY = 0): void {
   if (hangar && hasRealArt('bg-hangar')) {
     fullScreenPicture(scene, 'bg-hangar', shiftY); // shiftY lines the workbench up under the ship on a phone
+    if (isHolidayTime()) hangarLights(scene);
     return;
   }
   if (hangar) {
@@ -37,6 +41,17 @@ export function drawMenuBackground(scene: Phaser.Scene, hangar = false, groundKe
   const scroll = (_t: number, delta: number) => ground.scroll((delta / 1000) * 20);
   scene.events.on(Phaser.Scenes.Events.UPDATE, scroll);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.UPDATE, scroll));
+  if (isSnowingOn(groundKey)) {
+    if (isNewYearsEve()) fireworks(scene, top, bottom);
+    snowfall(scene, top, bottom);
+  }
+}
+
+/** A string of holiday lights across the workshop, under the "Ship look" words and behind the ship. */
+function hangarLights(scene: Phaser.Scene): void {
+  const m = currentMenuLayout();
+  const y = m.top + (m.upBy > 0 ? 166 : 138); // the words can take two lines on a phone
+  stringLights(scene, [{ x: -10, y }, { x: 250, y }, { x: 518, y }, { x: GAME_W + 10, y }], 20);
 }
 
 /** A cozy junkyard workshop, drawn by code until the designer's Hangar picture arrives. */
