@@ -362,9 +362,9 @@ const priority2 = [
       'The cockpit dashboard along the bottom of the screen (see design/hud-cockpit.svg). Riveted dark console, amber trim, a raised screen housing in the middle. Leave the recessed panels plain: the game draws the bars, buttons and text on top.'),
   ]),
   ...section(2, 'Story characters (the story scenes start in M3)', [
-    portrait('kestrel', 'neutral', 'Old Kestrel (name may change): gruff old junkyard owner and retired ace pilot. Goggles on the forehead, big gloves.'),
-    portrait('kestrel', 'happy', 'Kestrel, secretly proud (trying not to smile).'),
-    portrait('kestrel', 'worried', 'Kestrel, worried.'),
+    portrait('kestrel', 'neutral', 'Old Kestrel, five years after Spark Runners 1: gruff old junkyard owner and retired ace pilot. All-white hair and beard, a faded scar, goggles with one cracked lens, a sheepskin flight jacket covered in patches, big oily gloves.'),
+    portrait('kestrel', 'happy', 'Kestrel, the same man, secretly proud (trying not to smile).'),
+    portrait('kestrel', 'worried', 'Kestrel, the same man, worried.'),
     portrait('null', 'neutral', 'Emperor Null, neutral: cold, sleek robot brain with a huge ring eye. Dramatic, not scary.'),
     portrait('null', 'happy', 'Emperor Null, smug.'),
     portrait('null', 'worried', 'Emperor Null, glitching and annoyed.'),
@@ -374,8 +374,8 @@ const priority2 = [
     portrait('candela', 'neutral', 'Countess Candela: a tall, grand, theatrical robot lady like a fancy standing lamp. A pleated lampshade for a hat, cream porcelain face-plate with one warm gold ring eye and one brass monocle, a high coral collar like a stage curtain. Grand and dramatic, never scary or mean: she truly thinks she is helping.'),
     portrait('candela', 'happy', 'Countess Candela taking a bow: the same robot, lampshade tilted, one arm thrown wide, her light glowing bright.'),
     portrait('candela', 'worried', 'Countess Candela, shocked: the same robot clutching a little glass jar of light to her chest, her own light flickering.'),
-    portrait('vega', 'happy', 'Vega Vroom, a young racing pilot about 12, medium brown skin, big curly dark hair squashed under a mint-green racing helmet with a white stripe, goggles up, huge grin, two thumbs up. Fast, friendly, a bit of a show-off.'),
-    portrait('vega', 'worried', 'Vega Vroom, the same racer: eyebrows up, biting her lip, helmet crooked.'),
+    portrait('vega', 'happy', 'Vega Vroom, a racing pilot about 17: auburn hair in a ponytail, teal racing goggles pushed up, a tiny healed scratch, a scorched purple racing suit with gold stripes and one dented gunmetal shoulder guard, a huge cheeky grin. Fast, friendly, a bit of a show-off.'),
+    portrait('vega', 'worried', 'Vega Vroom, the same racer: eyebrows up, eyes wide, biting her lip.'),
     portrait('dot', 'happy', 'Dot, a tiny old night-light robot: a round cream glass dome on a little wooden plug base, two small soft eyes and a tiny smile inside the glow, stubby feet. The coziest character in the game. Dark blue night behind her.'),
     portrait('dot', 'worried', 'Dot, the same night-light, dimmer, eyes wide and looking up into the dark. Small and brave, never sad enough to upset a young child.'),
   ]),
@@ -431,10 +431,10 @@ const priority2 = [
     farLayer('bg-rustfall-night-far', 'Rustfall by Night ground (level 1 of Spark Runners 2; your Desert Signal look): indigo dunes, dark calm lane. Same tiling rules.', 0x221d33),
   ]),
   ...section(2, 'Droid sidekick (name to be decided)', [
-    portrait('droid', 'neutral', 'Droid sidekick, neutral. Nervous-but-brave co-pilot. Must not look like any famous movie droid.'),
-    portrait('droid', 'happy', 'Droid, happy.'),
-    portrait('droid', 'worried', 'Droid, worried.'),
-    portrait('droid', 'panic', 'Droid, full panic (for "WARP DETECTED!").'),
+    portrait('droid', 'neutral', 'Droid sidekick, neutral, five years after Spark Runners 1. Nervous-but-brave co-pilot: chipped orange paint, dents, a riveted brass patch, one gunmetal shoulder, a stitched-up chest and a brass bolt medal on a teal ribbon. Must not look like any famous movie droid.'),
+    portrait('droid', 'happy', 'The same droid, happy.'),
+    portrait('droid', 'worried', 'The same droid, worried.'),
+    portrait('droid', 'panic', 'The same droid, full panic (for "WARP DETECTED!").'),
   ]),
   // The same six pilots as Spark Runners 1, five years later: older, calmer and a bit battered.
   ...section(2, 'Hero avatars (the six pilots of Spark Runners 1, about 17 now; range of skin tones, hair, gender-neutral flight suits)', [

@@ -30,6 +30,7 @@ The engine (Phaser 3.90, TypeScript, Vite, Vitest, an installable web app) comes
 | **2.1: A real band** | ✅ Built Dec 17, 2026 (version 2.1.0) | Game 1's songs and its four beeps are gone: 44 songs with their own tunes and bands (39 instruments and 26 drums made from math, swing, echo, harmonies, drum fills, key changes), new songs for the map, the Station and the middle-sized bosses; progress codes |
 | **2.2: Five years later** | ✅ Built Dec 19, 2026 (version 2.2.0) | The six pilots redrawn about 17, battle-worn, with a keepsake each from game 1; the story now says five years since Emperor Null, not one |
 | **2.3: Holiday time** | ✅ Built Dec 19, 2026 (version 2.3.0) | Snow, colored lights and a holiday song from December 1 to 31, and fireworks on New Year's Eve, by the iPad's own calendar |
+| **2.4: Old friends, five years older** | ✅ Built Dec 19, 2026 (version 2.4.0) | Sprocket, Old Kestrel and Vega Vroom redrawn to match the grown-up pilots (nine pictures) |
 
 ## What S1 left asleep (on purpose)
 
