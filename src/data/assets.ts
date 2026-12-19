@@ -130,6 +130,16 @@ const portrait = (who: string, mood: string, desc: string) =>
     color: PALETTE.canopy,
   });
 
+/** What makes each of the six pilots easy to tell apart (their hair, and a keepsake from Spark Runners 1). */
+const PILOT_LOOKS = [
+  'deep brown skin, full dark curls, an orange hair clip mended with wire.',
+  'fair freckled skin, wild ginger hair with singed tips, a woolly collar and cracked goggles round the neck.',
+  'warm tan skin, long brown bob with one bold pale streak, a torn collar.',
+  'dark brown skin, long braids tied back with steel nuts in them, a leaf-green scarf.',
+  'olive skin, black curls, strong eyebrows with a gap in one, a battered radio headset.',
+  'light tan skin, long blue-black ponytail, a frayed coral headband and goggles pushed up.',
+];
+
 const pickup = (id: string, display: number, desc: string, color: number) =>
   img(`pickup-${id}`, 'pickups', 128, [display, display], 'top-down', desc, { shape: 'diamond', color });
 
@@ -426,9 +436,10 @@ const priority2 = [
     portrait('droid', 'worried', 'Droid, worried.'),
     portrait('droid', 'panic', 'Droid, full panic (for "WARP DETECTED!").'),
   ]),
-  ...section(2, 'Hero avatars (6 choices; range of skin tones, hair, gender-neutral flight suits)', [
-    ...[1, 2, 3, 4, 5, 6].map((n) =>
-      portrait(`hero-${n}`, 'neutral', `Hero avatar ${n} of 6: junkyard kid in a patched flight suit, neutral face.`),
+  // The same six pilots as Spark Runners 1, five years later: older, calmer and a bit battered.
+  ...section(2, 'Hero avatars (the six pilots of Spark Runners 1, about 17 now; range of skin tones, hair, gender-neutral flight suits)', [
+    ...PILOT_LOOKS.map((look, i) =>
+      portrait(`hero-${i + 1}`, 'neutral', `Hero avatar ${i + 1} of 6, five years after Spark Runners 1: ${look} Calm, sure face, one small healed scar. Mended rust-red and teal flight suit, one dented gunmetal shoulder plate, the same cream chest patch, a brass bolt medal on a teal ribbon.`),
     ),
   ]),
 ];

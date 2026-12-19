@@ -25,7 +25,7 @@ House rules carry over: robots only, no blood, nothing scary, lines of 12 words 
 
 **One line:** the stars are going out, one by one, because somebody is collecting them.
 
-**Opening.** A year after the true ending, the whole galaxy throws a Freedom Day party on Rustfall. NUL-1 tidied the party (only a little, as promised) and Static is the DJ. Halfway through the party, a star blinks out. Then another. Sprocket's lights flicker. Old Kestrel explains that every ship and robot runs on **Spark**, and Spark comes from the stars. Somebody is catching them in jars.
+**Opening.** Five years after the true ending, the whole galaxy throws a Freedom Day party on Rustfall. NUL-1 tidied the party (only a little, as promised) and Static is the DJ. Halfway through the party, a star blinks out. Then another. Sprocket's lights flicker. Old Kestrel explains that every ship and robot runs on **Spark**, and Spark comes from the stars. Somebody is catching them in jars.
 
 **The villain: Countess Candela** (names to vote on below). She's a grand robot with a lantern for a heart, sailing a giant nest-ship called the **Lantern Ark**, built from every shiny thing in the galaxy. Her helpers:
 - **Catchers:** robots with nets and jars that scoop up stars and glow-bugs.
@@ -54,7 +54,7 @@ House rules carry over: robots only, no blood, nothing scary, lines of 12 words 
 | Pilot | Then we'll switch it back on. Suit up, Sprocket! |
 
 **The crew:**
-- **The pilot.** A year older, with new pictures to pick from.
+- **The pilot.** Five years older (about 17), with new pictures: the same six faces, stronger, wiser and a bit battered.
 - **Sprocket.** Secretly scared of the dark: "I'm not scared. My lights are just... wobbly."
 - **Old Kestrel.** The mentor.
 - **NUL-1.** Reformed and helpful. He scans robots for weak spots and feels bad about Dot.

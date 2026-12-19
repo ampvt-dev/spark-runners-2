@@ -1,6 +1,6 @@
 # Spark Runners 2: Lights Out
 
-The sequel to [Spark Runners](https://github.com/ampvt-dev/spark-runners), an original, kid-friendly vertical space shooter for iPad. A year after Emperor Null rebooted as little NUL-1, the galaxy throws a Freedom Day party on Rustfall. Then the stars start switching off, one by one. Somebody is catching them in jars.
+The sequel to [Spark Runners](https://github.com/ampvt-dev/spark-runners), an original, kid-friendly vertical space shooter for iPad. Five years after Emperor Null rebooted as little NUL-1, the galaxy throws a Freedom Day party on Rustfall. Then the stars start switching off, one by one. Somebody is catching them in jars.
 
 **Play it:** https://ampvt-dev.github.io/spark-runners-2/ (Spark Runners 1 stays at https://ampvt-dev.github.io/spark-runners/).
 
@@ -25,6 +25,8 @@ Open http://localhost:5173 on this computer.
 - Once you own a Tail Gun, tap the weapon screen (the middle of the cockpit) to switch between shooting backwards and sideways.
 - If your ship has a special move (**ZIP**, **BUBBLE**, **BONK**...), its button sits next to Spark. The ring shows when it's rested and ready.
 - On a computer you can also use the arrow keys or WASD, B for Spark Burst, V for the ship's move, T to switch the Tail Gun, and P to pause.
+
+**New in 2.2: the pilots grew up.** It's five years since Emperor Null, and all six pilots show it: older, tougher, with mended suits, dented armor, and a keepsake each from game 1.
 
 **New in 2.1: a real band.** All 44 songs are new or rewritten, and they're all different: a surf guitar for Rustfall, steel pans in the bog, an anvil in the forge, a runaway banjo in the Mine Cart, a waltz for the Countess. The galaxy map, the Station and the middle-sized bosses have songs of their own now. Dot's lullaby is hidden in seven of them. And there are [progress codes](design/progress-codes.md) for jumping ahead.
 

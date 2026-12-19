@@ -1,7 +1,7 @@
 /**
  * THE STORY, CHAPTER 1: Rustfall by Night.
  *
- * It's Freedom Day, a year after Spark Runners 1, and the stars start
+ * It's Freedom Day, five years after Spark Runners 1, and the stars start
  * switching off. Then robots crash the party and switch that off too! You
  * find out who's collecting shiny things, and where they went next.
  *
@@ -33,7 +33,7 @@ export const RUSTFALL_STORY: StoryScene[] = [
     music: 'title',
     lines: [
       { who: 'droid', mood: 'happy', text: 'Happy Freedom Day! I brought snacks. Mostly bolts.' },
-      { who: 'mentor', mood: 'happy', text: 'One whole year without Emperor Null. Party time!' },
+      { who: 'mentor', mood: 'happy', text: 'Five whole years without Emperor Null. Party time!' },
       { who: 'droid', mood: 'worried', text: 'Um. Did that star just... switch off?' },
       { who: 'mentor', mood: 'worried', text: "Stars don't switch off. Somebody switched it off." },
       { who: 'pilot', text: "Then we'll switch it back on. Suit up, {droid}!" },
@@ -163,7 +163,7 @@ export const RUSTFALL_STORY: StoryScene[] = [
     title: "Secret: Scrapjaw's Snack Bar",
     place: 'rustfall',
     lines: [
-      { who: 'droid', mood: 'panic', text: 'That is SCRAPJAW! He ate half our ship last year!' },
+      { who: 'droid', mood: 'panic', text: 'That is SCRAPJAW! He ate half our ship once!' },
       { who: 'scrapjaw', text: 'I AM GOOD NOW. I RUN A SNACK BAR. LOOK. NAPKINS.' },
       { who: 'scrapjaw', text: 'I ONLY EAT SNACKS. AND ONE SPOON. IT WAS AN ACCIDENT.' },
       { who: 'mentor', mood: 'worried', text: 'Robots are after his buns. Help him out, {pilot}.' },
