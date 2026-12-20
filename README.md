@@ -26,6 +26,8 @@ Open http://localhost:5173 on this computer.
 - If your ship has a special move (**ZIP**, **BUBBLE**, **BONK**...), its button sits next to Spark. The ring shows when it's rested and ready.
 - On a computer you can also use the arrow keys or WASD, B for Spark Burst, V for the ship's move, T to switch the Tail Gun, and P to pause.
 
+**Fixed in 2.4.1: new pictures reach every iPad.** iPads that already had the game kept their old copy of any picture or sound that changed. Now each file carries a fingerprint, so updates bring the new ones (`scripts/code-files.ts`). Pilots and scrap aren't touched.
+
 **New in 2.4: old friends, five years older.** Sprocket, Old Kestrel and Vega Vroom have been redrawn to match the pilots: more dents, more patches, whiter hair, and a medal for Sprocket.
 
 **New in 2.3: holiday time.** All December it snows on the menus and in the outdoor levels, colored lights hang on the title screen and in the Hangar, and there's a holiday song, "Mittens for Robots". New Year's Eve has fireworks. On January 1 it packs itself away until next December. It goes by the iPad's own calendar, so it works with no internet (`src/systems/holiday.ts`).

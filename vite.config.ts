@@ -14,6 +14,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { readFileSync } from 'node:fs';
 import { assetListPlugin } from './scripts/vite-asset-list';
+import { CODE_FILES } from './scripts/code-files';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
 // Local time, so you can tell at a glance whether the iPad has the newest build
@@ -54,6 +55,7 @@ export default defineConfig(({ command }) => ({
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,jpg,webp,mp3,m4a,webmanifest}'],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
+        dontCacheBustURLsMatching: CODE_FILES, // everything else gets a fingerprint, so changed pictures reach every iPad
       },
     }),
   ],

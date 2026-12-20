@@ -31,6 +31,7 @@ The engine (Phaser 3.90, TypeScript, Vite, Vitest, an installable web app) comes
 | **2.2: Five years later** | ✅ Built Dec 19, 2026 (version 2.2.0) | The six pilots redrawn about 17, battle-worn, with a keepsake each from game 1; the story now says five years since Emperor Null, not one |
 | **2.3: Holiday time** | ✅ Built Dec 19, 2026 (version 2.3.0) | Snow, colored lights and a holiday song from December 1 to 31, and fireworks on New Year's Eve, by the iPad's own calendar |
 | **2.4: Old friends, five years older** | ✅ Built Dec 19, 2026 (version 2.4.0) | Sprocket, Old Kestrel and Vega Vroom redrawn to match the grown-up pilots (nine pictures) |
+| **2.4.1: Updates bring the new pictures** | ✅ Built Dec 19, 2026 (version 2.4.1) | A bug fix: iPads that already had the game kept old copies of changed pictures. Tested by updating a 2.1 copy: all 805 saved files matched afterwards |
 
 ## What S1 left asleep (on purpose)
 
