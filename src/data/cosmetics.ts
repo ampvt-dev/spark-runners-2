@@ -69,6 +69,10 @@ export const DECALS: Decal[] = [
   { kind: 'decal', id: 'decal.star-collector', name: 'Star Collector', blurb: 'Three gold stars, all in a row.', price: 0, art: 'decal-star-collector', earn: { stat: 'stars', count: 10 } },
   { kind: 'decal', id: 'decal.vroom', name: 'Vroom!', blurb: 'You beat Vega. She says her shoelace was undone.', price: 0, art: 'decal-vroom', earn: { stat: 'cups', count: 1 } },
   { kind: 'decal', id: 'decal.gold-cup', name: 'Champion', blurb: 'Every gold cup there is. Vega wants a rematch!', price: 0, art: 'decal-gold-cup', earn: { stat: 'cups', count: 7 } },
+  // Christmas (version 2.6): only earned in December, kept forever (src/systems/holiday.ts)
+  { kind: 'decal', id: 'decal.snowflake', name: 'Snowflake', blurb: 'Six little wrenches make one snowflake. Brrr!', price: 0, art: 'decal-snowflake', earn: { stat: 'decFlights', count: 1 } },
+  { kind: 'decal', id: 'decal.present', name: 'Present', blurb: 'From a robot with a bow. It was full of bolts!', price: 0, art: 'decal-present', earn: { stat: 'presents', count: 10 } },
+  { kind: 'decal', id: 'decal.mitten', name: 'Mitten', blurb: 'A mitten for a robot. Where is the other one?', price: 0, art: 'decal-mitten', earn: { stat: 'decRobots', count: 300 } },
 ];
 
 export const COSMETICS: Cosmetic[] = [...PAINTS, ...DECALS];

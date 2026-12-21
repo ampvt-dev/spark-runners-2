@@ -33,6 +33,7 @@ The engine (Phaser 3.90, TypeScript, Vite, Vitest, an installable web app) comes
 | **2.4: Old friends, five years older** | ✅ Built Dec 19, 2026 (version 2.4.0) | Sprocket, Old Kestrel and Vega Vroom redrawn to match the grown-up pilots (nine pictures) |
 | **2.4.1: Updates bring the new pictures** | ✅ Built Dec 19, 2026 (version 2.4.1) | A bug fix: iPads that already had the game kept old copies of changed pictures. Tested by updating a 2.1 copy: all 805 saved files matched afterwards |
 | **2.5: Endless gets serious** | ✅ Built Dec 19, 2026 (version 2.5.0) | No more limit on Endless scrap. Robots' armor doubles about every two minutes and their bullets' punch every three or four, with no top; how fast and how often they shoot still tops out, so there's always a way to dodge. Bosses climb more slowly. A test pilot in an endgame ship flew 10 minutes of the old Endless without losing any armor. Now it lasts 5 to 9 minutes as an Ace and 8 to 12 as a Cadet |
+| **2.6: Christmas makeover** | ✅ Built Dec 20, 2026 (version 2.6.0) | 43 Christmas pictures from the designer (ORDER19): 20 faces in hats and scarves, the title, Hangar and town screens, the logo, the ten Station rooms. Every ship wears a hat and scarf; one robot in ten wears a bow and drops a present (25 scrap, or 50 from a tough one); three December-only stickers. All by the iPad's calendar, December 1 to 31 |
 
 ## What S1 left asleep (on purpose)
 

@@ -37,6 +37,7 @@ export interface RunSoFar {
   scrapped: number; // robots scrapped (bosses too)
   collected: number; // scrap picked up
   closeCalls?: number; // robot bullets dodged by a whisker
+  presents?: number; // December: presents opened
 }
 
 /** The seed for the next run: picked in preload (to load the right pictures), used when the run starts. */
@@ -153,6 +154,7 @@ export class EndlessRun {
       secs,
       collected: run.collected,
       closeCalls: run.closeCalls ?? 0,
+      presents: run.presents ?? 0,
     };
   }
 

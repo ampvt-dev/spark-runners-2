@@ -2,7 +2,7 @@
  * MILESTONES (src/systems/milestones.ts): paints and stickers you earn by
  * playing, from counts over all your play. (Playtest, Dec 2026.)
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { COSMETICS, DECALS, PAINTS } from '../src/data/cosmetics';
 import { getAsset } from '../src/data/assets';
 import { LEVELS } from '../src/data/levels';
@@ -23,6 +23,13 @@ import { newProfile, repairSave } from '../src/systems/save';
 import { makeSaveCode, readSaveCode } from '../src/systems/saveCode';
 
 const pilot = () => newProfile(1, 'Mo', 'hero-1', 'ace');
+
+// Most of these tests pretend it's March, so the Christmas stickers (December only) stay out of the way.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2027, 2, 10));
+});
+afterEach(() => vi.useRealTimers());
 const words = (line: string) => line.split(/\s+/).filter(Boolean).length;
 const ALL_STATS: MilestoneStat[] = ['robots', 'scrap', 'secrets', 'chips', 'closeCalls', 'flawless', 'bosses', 'stars'];
 
@@ -91,7 +98,7 @@ describe('counting', () => {
     const p = pilot();
     countRun(p, { robots: 40, scrap: 300, closeCalls: 12, flawless: true, bosses: 1, secs: 95.6 });
     countRun(p, { robots: 10, scrap: 50, closeCalls: 3 });
-    expect(p.stats).toEqual({ playSecs: 96, robotsScrapped: 50, scrapEarned: 350, closeCalls: 15, flawless: 1, bossesBeaten: 1 });
+    expect(p.stats).toEqual({ playSecs: 96, robotsScrapped: 50, scrapEarned: 350, closeCalls: 15, flawless: 1, bossesBeaten: 1, decFlights: 0, decRobots: 0, presents: 0 });
   });
 
   it('ignores strange numbers', () => {
@@ -165,5 +172,54 @@ describe('saves and codes', () => {
     expect(p.cosmeticsOwned).toContain('paint.rumble-orange');
     expect(p.cosmeticsOwned).toContain('paint.scrapper-steel'); // 5000 is past 500 too
     expect(earnCosmetics(p)).toEqual([]);
+  });
+});
+
+describe('the Christmas stickers', () => {
+  const december = new Date(2026, 11, 20);
+  const march = new Date(2027, 2, 10);
+  const owned = (p: ReturnType<typeof pilot>) => p.cosmeticsOwned.filter((id) => ['decal.snowflake', 'decal.present', 'decal.mitten'].includes(id));
+
+  it('come last of all, after every other paint and sticker (save codes number them by place)', () => {
+    expect(DECALS.slice(-3).map((d) => d.id)).toEqual(['decal.snowflake', 'decal.present', 'decal.mitten']);
+    expect(COSMETICS.slice(-3).map((d) => d.id)).toEqual(['decal.snowflake', 'decal.present', 'decal.mitten']);
+  });
+
+  it('give the Snowflake for flying in December, and nothing for flying in March', () => {
+    const p = pilot();
+    countRun(p, { robots: 5, scrap: 10, closeCalls: 0 }, march);
+    expect(owned(p)).toEqual([]);
+    countRun(p, { robots: 5, scrap: 10, closeCalls: 0 }, december);
+    expect(owned(p)).toEqual(['decal.snowflake']);
+  });
+
+  it('give the Present for opening 10 presents, and the Mitten for 300 robots in December', () => {
+    const p = pilot();
+    countRun(p, { robots: 299, scrap: 0, closeCalls: 0, presents: 9 }, december);
+    expect(owned(p)).toEqual(['decal.snowflake']);
+    countRun(p, { robots: 1, scrap: 0, closeCalls: 0, presents: 1 }, december);
+    expect(owned(p).sort()).toEqual(['decal.mitten', 'decal.present', 'decal.snowflake']);
+  });
+
+  it("only count December's robots for the Mitten", () => {
+    const p = pilot();
+    countRun(p, { robots: 1000, scrap: 0, closeCalls: 0 }, march);
+    expect(p.stats.decRobots).toBe(0);
+    expect(goalText({ stat: 'decRobots', count: 300 })).toBe('Scrap 300 robots in December');
+    expect(goalText({ stat: 'decFlights', count: 1 })).toBe('Fly a level in December');
+    expect(goalText({ stat: 'presents', count: 10 })).toBe('Open 10 presents');
+  });
+
+  it('are kept in save codes, and an old save without the new counts loads fine', () => {
+    const p = pilot();
+    countRun(p, { robots: 300, scrap: 0, closeCalls: 0, presents: 10 }, december);
+    const back = readSaveCode(makeSaveCode(p), 1);
+    expect(back.ok && owned(back.profile).sort()).toEqual(['decal.mitten', 'decal.present', 'decal.snowflake']);
+    const old = pilot() as unknown as { stats: Record<string, number> };
+    delete old.stats.decFlights;
+    delete old.stats.decRobots;
+    delete old.stats.presents;
+    repairMilestones(old as unknown as ReturnType<typeof pilot>);
+    expect(old.stats.presents).toBe(0);
   });
 });

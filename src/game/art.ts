@@ -15,6 +15,10 @@
  *   preload() { loadBigArt(this, ['bg-title']); }
  * When the screen closes, its big pictures are let go (see systems/bigArt.ts).
  *
+ * CHRISTMAS: in December a picture with a Christmas version ("-holiday", see
+ * src/systems/holiday.ts) loads that file instead, under the usual name. So
+ * every screen shows it without knowing.
+ *
  * WORLD PICTURES (robots, bosses, ground things, scenery) work the same way:
  * a level loads its own world's, and lets go of the last world's.
  * src/systems/worldArt.ts works out which ones a level needs.
@@ -28,12 +32,19 @@ import { BigArtKeeper } from '../systems/bigArt';
 import { isWorldArt } from '../systems/worldArt';
 import { shippedFile } from '../systems/shippedArt';
 import { goldPlate } from '../systems/goldPlate';
+import { holidayKey, isHolidayVersion } from '../systems/holiday';
 
 const present = new Set(presentFiles);
 /** The file to load: in the finished game the big backgrounds are WebP, which is quicker to download. */
 const fileOf = (a: { file: string }) => shippedFile(a.file, import.meta.env.PROD);
 const images = new Map<string, ImageAsset>();
 for (const a of ASSETS) if (a.kind === 'image') images.set(a.key, a);
+
+/** The picture whose file `a` really loads: in December, its Christmas version (if there's one). */
+function sourceOf(a: ImageAsset): ImageAsset {
+  const christmas = images.get(holidayKey(a.key));
+  return christmas && present.has(fileOf(christmas)) ? christmas : a;
+}
 
 function imageAsset(key: string): ImageAsset {
   const asset = images.get(key);
@@ -89,7 +100,7 @@ export function dropPictures(scene: Phaser.Scene, keys: string[]): void {
 export function loadBigArt(scene: Phaser.Scene, keys: string[]): void {
   scene.load.setPath(import.meta.env.BASE_URL);
   for (const key of keys) {
-    const asset = imageAsset(key);
+    const asset = sourceOf(imageAsset(key));
     const shownElsewhere = keeperOf(key).inUse(key); // by another screen that's still open
     useBig(scene, key);
     if (!present.has(fileOf(asset))) continue;
@@ -115,7 +126,8 @@ export function queueAssetLoads(scene: Phaser.Scene): void {
   for (const a of ASSETS) {
     if (!a.file.startsWith('assets/') || !present.has(fileOf(a))) continue;
     if (a.kind === 'image' && isBig(a)) continue; // big pictures load per screen: see loadBigArt()
-    if (a.kind === 'image') scene.load.image(a.key, a.file);
+    if (a.kind === 'image' && isHolidayVersion(a.key)) continue; // loaded under the usual name, in December
+    if (a.kind === 'image') scene.load.image(a.key, sourceOf(a).file);
     else scene.load.audio(a.key, a.file);
   }
 }

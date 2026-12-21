@@ -845,7 +845,54 @@ const sounds = [
 
 // Rustfall's art came first, so it lives above with the shared art. Newer worlds
 // keep their own list in their folder (e.g. src/data/worlds/rustfall/assets.ts).
-const bought: Asset[] = [...priority1, ...priority2, ...newWeapons, ...priority3, ...sounds, ...WORLD_ASSETS];
+/**
+ * CHRISTMAS (version 2.6, ORDER19): shown only in December. Each "-holiday"
+ * picture is an edit of the usual one, and is shown in its place
+ * (src/systems/holiday.ts, src/game/art.ts).
+ */
+const XMAS = 'Christmas version, shown only in December: an edit of the usual picture, same canvas and place.';
+const holidayPortrait = (who: string, mood: string, extra: string) => portrait(who, `${mood}-holiday`, `${XMAS} ${extra}`);
+const christmas = [
+  ...section(4, 'Christmas: the pilots and Sprocket', [
+    holidayPortrait('hero-1', 'neutral', 'An orange-and-cream knitted bobble hat pushed back, a chunky cream scarf.'),
+    holidayPortrait('hero-2', 'neutral', 'A green knitted hat with ear flaps; goggles and woolly collar kept.'),
+    holidayPortrait('hero-3', 'neutral', 'A red beanie worn far back so the pale streak shows, a striped scarf.'),
+    holidayPortrait('hero-4', 'neutral', 'A knitted ear warmer, the green scarf with red stripes and holly.'),
+    holidayPortrait('hero-5', 'neutral', 'A blue knitted hat under the radio headset, a jingle bell on the aerial.'),
+    holidayPortrait('hero-6', 'neutral', 'Fluffy cream earmuffs, snowflakes in the ponytail.'),
+    ...['neutral', 'happy', 'worried', 'panic'].map((mood) =>
+      holidayPortrait('droid', mood, 'Sprocket in a striped knitted hat with the aerial poking through, and a long scarf.')),
+  ]),
+  ...section(4, 'Christmas: old friends', [
+    ...['neutral', 'happy', 'worried'].map((mood) => holidayPortrait('kestrel', mood, 'Old Kestrel in a fleece-lined pilot cap and a thick knitted scarf.')),
+    ...['happy', 'worried'].map((mood) => holidayPortrait('vega', mood, 'Vega in a purple bobble hat with her goggles over it, a scarf flying out behind.')),
+    ...['happy', 'worried'].map((mood) => holidayPortrait('dot', mood, 'Dot with a teeny knitted hat on the glass dome.')),
+    ...['neutral', 'happy', 'worried'].map((mood) => holidayPortrait('candela', mood, 'Countess Candela with tiny colored bulbs round her lampshade and a sprig of holly.')),
+  ]),
+  ...section(4, 'Christmas: ships, robots, presents and stickers', [
+    img('holiday-ship-hat', 'fx', 256, [32, 32], 'top-down', 'A red knitted bobble hat seen from straight above. Every ship wears it on its cockpit in December (src/game/ShipModel.ts).', { shape: 'circle', color: 0xff4426 }),
+    img('holiday-ship-scarf', 'fx', [256, 512], [32, 64], 'top-down', 'A red-and-white striped scarf seen from above, trailing down behind the ship from the top middle of the canvas.', { shape: 'rect', color: 0xff4426 }),
+    img('holiday-bow-red', 'fx', 128, [28, 28], 'top-down', 'A shiny red ribbon bow seen from above. Some robots wear one in December.', { shape: 'circle', color: 0xff4426 }),
+    img('holiday-bow-green', 'fx', 128, [28, 28], 'top-down', 'The same bow in green.', { shape: 'circle', color: 0x7fe36b }),
+    pickup('present', 44, 'A present: a small red box with a gold bow, a bolt peeking out. A robot with a bow drops it; it is full of scrap.', 0xff4426),
+    pickup('present-big', 52, 'A big present: a green box, lid lifting, scrap bursting out. Tough robots with a bow drop it.', 0x7fe36b),
+    decal('snowflake', 'Snowflake: a white-and-blue snowflake made of six little wrenches.'),
+    decal('present', 'Present: a red present with a gold bow.'),
+    decal('mitten', 'Mitten: one fat knitted red mitten with a white cuff.'),
+  ]),
+  ...section(4, 'Christmas: screens and logo', [
+    illustration('bg-title-holiday', `${XMAS} Snow everywhere, and a Christmas tree built from scrap beside the launch pad.`, LANE),
+    illustration('bg-hangar-holiday', `${XMAS} A garland, a little scrap tree and a work-sock stocking.`, LANE),
+    illustration('bg-menu-night-holiday', `${XMAS} Snow on the ground and rooftops, wreaths on the doors.`, LANE),
+    ui('ui-logo-holiday', [1024, 512], [840, 420], `${XMAS} Snow along the tops of the letters and the lantern, and a sprig of holly.`),
+  ]),
+  ...section(4, 'Christmas: the Spark Station rooms', STATION_PICTURES.map(([id]) =>
+    img(`station-${id}-holiday`, 'backgrounds', [1024, 364], [344, 122], 'front', `${XMAS} One or two Christmas touches in the ${id} room.`,
+      { shape: 'rect', color: 0x7a4e3a }),
+  )),
+];
+
+const bought: Asset[] = [...priority1, ...priority2, ...newWeapons, ...priority3, ...christmas, ...sounds, ...WORLD_ASSETS];
 
 /**
  * The same picture, gone gold: an evolved cannon's, or a mastered ship's. It has

@@ -206,6 +206,7 @@ export interface EndlessReport {
   secs: number; // seconds flown
   collected: number; // scrap picked up
   closeCalls?: number; // robot bullets dodged by a whisker (src/systems/closeCalls.ts)
+  presents?: number; // December: presents opened (src/systems/holiday.ts)
 }
 
 /** What banking a run did. */
@@ -223,7 +224,7 @@ export interface Banked {
 export function bankEndlessRun(p: Profile, r: EndlessReport): Banked {
   const scrap = endlessScrap(r.collected);
   p.scrap += scrap;
-  const earned = countRun(p, { robots: r.robots + r.bosses, scrap, closeCalls: r.closeCalls ?? 0, bosses: r.bosses, secs: r.secs });
+  const earned = countRun(p, { robots: r.robots + r.bosses, scrap, closeCalls: r.closeCalls ?? 0, bosses: r.bosses, secs: r.secs, presents: r.presents });
   const newBest = recordRun(p.endless, { score: r.score, metres: r.metres, robots: r.robots });
   return { scrap, newBest, earned };
 }

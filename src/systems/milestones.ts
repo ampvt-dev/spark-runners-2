@@ -11,6 +11,9 @@
  *   bosses      bosses beaten
  *   stars       Star level stars earned (src/systems/stars.ts)
  *   cups        gold cups won in Spark Runs (src/systems/race.ts)
+ *   decFlights  goes at a level (or Endless) in December
+ *   decRobots   robots scrapped in December
+ *   presents    presents opened (robots with a bow drop them in December, src/systems/holiday.ts)
  *
  * Some paints and stickers (the ones with `earn` in src/data/cosmetics.ts)
  * are never sold. Reach the goal, like "Scrap 500 robots", and it's yours.
@@ -28,6 +31,7 @@ import type { Cosmetic, Milestone, MilestoneStat } from '../data/types';
 import { countRobots } from './evolution';
 import { goldCups } from './race';
 import type { Profile } from './save';
+import { isHolidayTime } from './holiday';
 
 /** Everything a pilot counts up that isn't worked out from progress (kept in profile.stats). */
 export interface PlayStats {
@@ -37,10 +41,13 @@ export interface PlayStats {
   closeCalls: number;
   flawless: number;
   bossesBeaten: number;
+  decFlights: number; // December only
+  decRobots: number; // December only
+  presents: number;
 }
 
 export function newPlayStats(): PlayStats {
-  return { playSecs: 0, robotsScrapped: 0, scrapEarned: 0, closeCalls: 0, flawless: 0, bossesBeaten: 0 };
+  return { playSecs: 0, robotsScrapped: 0, scrapEarned: 0, closeCalls: 0, flawless: 0, bossesBeaten: 0, decFlights: 0, decRobots: 0, presents: 0 };
 }
 
 /** The counts kept in profile.stats, by milestone stat (the others come from progress). */
@@ -50,6 +57,9 @@ const COUNTED: Partial<Record<MilestoneStat, keyof PlayStats>> = {
   closeCalls: 'closeCalls',
   flawless: 'flawless',
   bosses: 'bossesBeaten',
+  decFlights: 'decFlights',
+  decRobots: 'decRobots',
+  presents: 'presents',
 };
 
 /** Every id in either list, once. */
@@ -112,6 +122,12 @@ export function goalText(goal: Milestone): string {
       return `Earn ${n} Star level stars`;
     case 'cups':
       return goal.count === 1 ? 'Win a gold cup in Spark Runs' : `Win ${n} gold cups in Spark Runs`;
+    case 'decFlights':
+      return goal.count === 1 ? 'Fly a level in December' : `Fly ${n} levels in December`;
+    case 'decRobots':
+      return `Scrap ${n} robots in December`;
+    case 'presents':
+      return goal.count === 1 ? 'Open a present' : `Open ${n} presents`;
   }
 }
 
@@ -139,6 +155,7 @@ export interface RunStats {
   flawless?: boolean; // cleared without losing armor
   bosses?: number; // bosses beaten
   secs?: number; // seconds played
+  presents?: number; // presents opened (December)
 }
 
 /** Whole, never negative (so a strange number can't spoil the counts). */
@@ -147,8 +164,9 @@ const count = (n: number | undefined) => (Number.isFinite(n) ? Math.max(0, Math.
 /**
  * Adds one go's numbers to the pilot's counts, then hands out anything
  * newly earned. Returns the new paints and stickers, for the results screen.
+ * (`today` is only there so tests can pretend it's December.)
  */
-export function countRun(p: Profile, run: RunStats): Cosmetic[] {
+export function countRun(p: Profile, run: RunStats, today = new Date()): Cosmetic[] {
   p.stats.robotsScrapped += count(run.robots);
   countRobots(p, count(run.robots)); // (and for the cannon and the ship they were scrapped with)
   p.stats.scrapEarned += count(run.scrap);
@@ -156,6 +174,11 @@ export function countRun(p: Profile, run: RunStats): Cosmetic[] {
   if (run.flawless) p.stats.flawless++;
   p.stats.bossesBeaten += count(run.bosses);
   p.stats.playSecs += count(Math.round(run.secs ?? 0));
+  p.stats.presents += count(run.presents);
+  if (isHolidayTime(today)) {
+    p.stats.decFlights++;
+    p.stats.decRobots += count(run.robots);
+  }
   return earnCosmetics(p);
 }
 

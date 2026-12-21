@@ -20,6 +20,7 @@
  * BUMPER CARS roll away when they bump you (roll(), src/game/Bumpers.ts).
  * A robot that's WEAK to fire, frost or zap wears a little icon (src/systems/elements.ts).
  * THIEVES (Magpie Bots) are flown by src/game/Magpies.ts, not by a path.
+ * In DECEMBER some robots wear a bow, and drop a present (src/systems/holiday.ts).
  */
 import Phaser from 'phaser';
 import type { BoostKind, Enemy, PathName, WeaponStats } from '../../data/types';
@@ -35,6 +36,7 @@ import { CHILL_SPEED } from '../../systems/gizmos';
 import { ELEMENTS, burnStep, ignite, type Burning } from '../../systems/elements';
 import type { BulletPool } from './Bullet';
 import { ELITE } from '../../systems/elites';
+import { bowFor } from '../../systems/holiday';
 
 /** Keeps score of one formation, so wiping out the whole group can earn a bonus. */
 export class WaveGroup {
@@ -113,6 +115,8 @@ export class Robot extends Phaser.GameObjects.Image {
   private fleeFor = -1; // seconds since it turned and fled (a runaway; -1 = it hasn't)
   private fire: Burning | null = null; // it's burning (a fire gun's shots)
   private weakIcon?: Phaser.GameObjects.Image; // what it's weak to, for everyone to see
+  gift = false; // December: it wears a bow, and drops a present when scrapped
+  private bow?: Phaser.GameObjects.Image;
 
   /** Sets up a pooled robot as a fresh one. */
   spawn(s: RobotSpawn): this {
@@ -168,6 +172,16 @@ export class Robot extends Phaser.GameObjects.Image {
       this.weakIcon.setTexture(tex(scene, icon)).setScale(artScale(scene, icon)).setDepth(14).setVisible(true); // (over the dark)
     } else {
       this.weakIcon?.setVisible(false);
+    }
+    // December: some robots wear a bow (the same ones on every iPad in co-op)
+    const bow = bowFor(s.id, kind, s.tag !== null);
+    this.gift = bow !== null;
+    if (bow) {
+      const key = `holiday-bow-${bow}`;
+      if (!this.bow) this.bow = scene.add.image(0, 0, tex(scene, key));
+      this.bow.setTexture(tex(scene, key)).setScale(artScale(scene, key)).setDepth(this.depth + 0.6).setVisible(true);
+    } else {
+      this.bow?.setVisible(false);
     }
     this.carries = null; // (the level makes it a carrier afterwards, if it is one)
     this.badge?.hide();
@@ -229,6 +243,7 @@ export class Robot extends Phaser.GameObjects.Image {
     // The elite's gold outline follows it and gently pulses
     if (this.elite) this.aura?.setPosition(this.x, this.y).setRotation(this.rotation).setAlpha(0.45 + Math.sin(this.t * 6) * 0.2);
     if (this.carries) this.badge?.follow(this, this.t);
+    if (this.gift) this.bow?.setPosition(this.x, this.y - this.displayHeight * 0.12);
     if (this.kind.weakTo) this.weakIcon?.setPosition(this.x - this.displayWidth * 0.4, this.y - this.displayHeight * 0.42 + Math.sin(this.t * 4) * 3);
     if (this.turret?.visible) {
       this.turret.setPosition(this.x, this.y);
@@ -411,5 +426,6 @@ export class Robot extends Phaser.GameObjects.Image {
     this.aura?.setVisible(false);
     this.badge?.hide();
     this.weakIcon?.setVisible(false);
+    this.bow?.setVisible(false);
   }
 }

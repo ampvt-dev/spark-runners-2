@@ -22,7 +22,8 @@ describe('asset manifest', () => {
   it('puts sprites on square canvases', () => {
     for (const a of ASSETS) {
       const layer = a.kind === 'image' && a.file.includes('/backgrounds/'); // see-through background layers are tall
-      if (a.kind === 'image' && a.transparent && Array.isArray(a.display) && a.view !== 'flat' && !layer) {
+      const scarf = a.key === 'holiday-ship-scarf'; // the Christmas scarf trails out behind the ship, so it's long
+      if (a.kind === 'image' && a.transparent && Array.isArray(a.display) && a.view !== 'flat' && !layer && !scarf) {
         expect(a.size[0], a.key).toBe(a.size[1]);
       }
     }

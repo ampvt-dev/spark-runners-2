@@ -17,7 +17,7 @@ Jump to any part of the game. Each code is a Cadet pilot with a ship that suits 
 | **Midnight** | Story finished. Midnight is open (the switch on the galaxy map) | 90,000 | `NCRM-641P-M33S-HBY8-4GA1-M766`<br>`68KV-VVVV-VR00-0001-G000-6697`<br>`SPAV-8000-0000-0R80-5800-000` |
 | **Snooze** | Midnight cleared as far as the Lantern Ark. The Snooze is open (turn Midnight on) | 90,000 | `N3MV-96Q7-CJ1B-Y84R-A3M8-9668-KVVV`<br>`VVVR-0000-01S2-FFFF-FFF0-066C-7SKH`<br>`X39S-BD00-0000-0031-00Q0-0000-0` |
 | **Sunrise** | The true ending is done: the Dawnbreaker is yours, and Endless is on the galaxy map | 90,000 | `PKS3-SA6R-M921-BY86-8A3M-8966-8KVV-VVVV`<br>`R141-8020-0YMQ-QQQQ-QQGW-00TH-0C7S-KHX3`<br>`9SBD-0000-0000-3100-Q000-000` |
-| **Everything** | **100%.** Every level at 3 stars in both modes, every star, secret, log, part, paint and gold cup, every cannon evolved. The Sticker Book is full | 999,999 | `PFSD-2AJ8-W9KM-6KF8-8ZP9-A3M8-9669-MF9J`<br>`KSA3-X9HX-1VK7-ZTFZ-ZZZZ-ZZKF-ZX39-SEKA`<br>`KG00-7G00-039K-MVEF-T5MQ-BZZZ` |
+| **Everything** | **100%.** Every level at 3 stars in both modes, every star, secret, log, part, paint and gold cup, every cannon evolved. The Sticker Book is full | 999,999 | `NY9D-2AJ8-W9KM-6KF8-8ZP9-A3M8-9669-MF9J`<br>`KTT3-X9HX-1VK7-ZTFZ-ZZZZ-ZZKF-ZX39-SEKA`<br>`KG00-7G00-039K-MVEF-T5MQ-BZZZ` |
 
 The world pilots haven't found any Lost Stars, secrets or Night-Light Logs, so there's still plenty to find. (That's why their Spark Station is dark.)
 

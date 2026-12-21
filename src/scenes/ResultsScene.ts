@@ -104,6 +104,7 @@ export class ResultsScene extends Phaser.Scene {
       flawless: !report.armorLost,
       bosses: level.boss ? 1 : 0,
       secs: report.secs,
+      presents: report.presents,
     });
     const grew = countFlight(profile); // the ship and the buddy each flew one more level
     commit();

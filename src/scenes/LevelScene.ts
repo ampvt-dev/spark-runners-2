@@ -64,6 +64,7 @@ import * as T from '../config/tuning';
 import { type Difficulty, type DifficultyId } from '../data/difficulty';
 import { getBoss, getEnemy, getHull, getLevel, getScenery, getTailGun, getWingbot } from '../data/registry';
 import type { BossAttack, Level, PickupKind, Wave } from '../data/types';
+import { presentFor } from '../systems/holiday';
 import { addArt, displaySize, loadBigArt, tex } from '../game/art';
 import { playSound } from '../game/audio';
 import { Effects } from '../game/fx';
@@ -184,6 +185,7 @@ export interface RunCarry {
   tagged: string[]; // clues for secrets: tags of special robots scrapped, keys grabbed, walls flown through; checkpoint retries keep them
   found: string[]; // lines about secrets found on this go, for the results screen
   starFree?: boolean; // this level's Lost Star is out of its jar (src/systems/lostStars.ts)
+  presents?: number; // December: presents opened (src/systems/holiday.ts)
 }
 
 /** How to start a level: from the beginning, or from a checkpoint. */
@@ -1556,6 +1558,11 @@ export class LevelScene extends Phaser.Scene {
     const { big, small } = scrapPickups(kind.scrap * this.diff.scrapMult * bonus);
     for (let i = 0; i < big; i++) this.pickups.spawn('scrap-big', r.x, r.y, SCRAP_BIG);
     for (let i = 0; i < small; i++) this.pickups.spawn('scrap', r.x, r.y, SCRAP_SMALL);
+    if (r.gift) {
+      // December: a robot with a bow drops a present full of scrap
+      const present = presentFor(kind.armor);
+      this.pickups.spawn(present.kind, r.x, r.y, present.scrap);
+    }
     this.dropLoot(r);
     if (kind.jar === 'glow-bugs') this.bugs.release(r.x, r.y);
     if (kind.jar === 'star') this.freeStar(r.x, r.y);
@@ -1734,6 +1741,13 @@ export class LevelScene extends Phaser.Scene {
       case 'shimmer-shell':
       case 'zoom-juice':
         this.grabBoost(item.kind);
+        break;
+      case 'present':
+      case 'present-big':
+        this.gotScrap(item.value);
+        this.run.presents = (this.run.presents ?? 0) + 1;
+        this.hud.floatText(p.x, p.y - 60, `A present! +${item.value}`, '#FF4426');
+        playSound(this, 'sfx-pickup-power');
         break;
     }
   }
@@ -1933,7 +1947,7 @@ export class LevelScene extends Phaser.Scene {
     if (this.endless) return this.endless.bank(this.run); // Endless: the run counts (scrap, best score)
     const kept = scrapAfterFail(this.run.collected, this.diff.keepOnFail);
     this.profile.scrap += kept;
-    countRun(this.profile, { robots: this.run.scrapped, scrap: kept, closeCalls: this.run.closeCalls }); // (new paints show in the Paint Shop)
+    countRun(this.profile, { robots: this.run.scrapped, scrap: kept, closeCalls: this.run.closeCalls, presents: this.run.presents }); // (new paints show in the Paint Shop)
     commit();
   }
 

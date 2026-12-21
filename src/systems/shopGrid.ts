@@ -17,8 +17,11 @@ export interface TileGrid {
 export const ROWS = 2;
 export const BIG_TILES: TileGrid = { perRow: 5, rowStep: 140, w: 124, h: 128, step: 136 };
 export const SMALL_TILES: TileGrid = { perRow: 9, rowStep: 128, w: 78, h: 112, step: 83 };
+/** Ten in a row, for when nine aren't enough (the Earned tab, since the Christmas stickers). */
+export const TINY_TILES: TileGrid = { perRow: 10, rowStep: 128, w: 70, h: 112, step: 75 };
 
-/** The tiles to use for this many things (the Earned tab always has the small ones). */
+/** The tiles to use for this many things (the Earned tab always has the small ones, or tiny ones if it's very full). */
 export function gridFor(count: number, earned = false): TileGrid {
-  return earned || count > ROWS * BIG_TILES.perRow ? SMALL_TILES : BIG_TILES;
+  if (!earned && count <= ROWS * BIG_TILES.perRow) return BIG_TILES;
+  return count > ROWS * SMALL_TILES.perRow ? TINY_TILES : SMALL_TILES;
 }

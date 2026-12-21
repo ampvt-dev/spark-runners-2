@@ -28,6 +28,8 @@ Open http://localhost:5173 on this computer.
 
 **New in 2.5: Endless is a real challenge.** Robots now get twice as tough about every two minutes and never stop, so even the best ship in the shop meets its match. Bullets still top out at a speed you can dodge, and Cadets get a gentler climb. You also keep all the scrap you collect: the old limit of 3,000 a run is gone (`src/systems/endless.ts`).
 
+**New in 2.6: a Christmas makeover.** All December the pilots, Sprocket and their friends wear knitted hats and scarves, the title screen has a tree made of scrap, and the Hangar, the town and every Station room are dressed up. Every ship wears a bobble hat and a scarf. About one robot in ten wears a bow: scrap it and it drops a present full of scrap. Three stickers (Snowflake, Present, Mitten) can only be earned in December, and you keep them. On January 1 it all goes back to normal (`src/systems/holiday.ts`).
+
 **Fixed in 2.4.1: new pictures reach every iPad.** iPads that already had the game kept their old copy of any picture or sound that changed. Now each file carries a fingerprint, so updates bring the new ones (`scripts/code-files.ts`). Pilots and scrap aren't touched.
 
 **New in 2.4: old friends, five years older.** Sprocket, Old Kestrel and Vega Vroom have been redrawn to match the pilots: more dents, more patches, whiter hair, and a medal for Sprocket.

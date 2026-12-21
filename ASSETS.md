@@ -13,7 +13,7 @@ Every picture the game needs is listed here with its exact filename and size.
 | 1 | 99 | 99 |
 | 2 | 201 | 201 |
 | 3 | 424 | 424 |
-| 4 | 64 | 64 |
+| 4 | 107 | 107 |
 
 ## Rules for every picture
 
@@ -1301,6 +1301,74 @@ Make the later images as edits of the first one.
 | ⬜ | `pickups/pickup-full-blast.png` | 128×128 | 52×52 | — | top-down | yes | *Code draws it; art optional:* Full Blast pickup (every gun at full power for 10 seconds): a round orange #FF9A3C badge with three white up-arrows stacked inside, on a soft orange glow. Also shown smaller as the badge on a robot that carries it. |
 | ⬜ | `pickups/pickup-shimmer-shell.png` | 128×128 | 52×52 | — | top-down | yes | *Code draws it; art optional:* Shimmer Shell pickup (nothing can hurt you for 5 seconds): a see-through pink #FF8FD8 bubble with pink, cyan and gold stripes and a white star inside, on a soft pink glow. |
 | ⬜ | `pickups/pickup-zoom-juice.png` | 128×128 | 52×52 | — | top-down | yes | *Code draws it; art optional:* Zoom Juice pickup (your ship zips twice as fast for 20 seconds): a lime-green #9FE04A juice bottle with a red cap and a white up-arrow, with white speed lines behind it, on a soft green glow. |
+
+### Christmas: the pilots and Sprocket
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ✅ | `portraits/portrait-hero-1-neutral-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. An orange-and-cream knitted bobble hat pushed back, a chunky cream scarf. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-hero-2-neutral-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. A green knitted hat with ear flaps; goggles and woolly collar kept. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-hero-3-neutral-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. A red beanie worn far back so the pale streak shows, a striped scarf. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-hero-4-neutral-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. A knitted ear warmer, the green scarf with red stripes and holly. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-hero-5-neutral-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. A blue knitted hat under the radio headset, a jingle bell on the aerial. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-hero-6-neutral-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Fluffy cream earmuffs, snowflakes in the ponytail. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-droid-neutral-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Sprocket in a striped knitted hat with the aerial poking through, and a long scarf. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-droid-happy-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Sprocket in a striped knitted hat with the aerial poking through, and a long scarf. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-droid-worried-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Sprocket in a striped knitted hat with the aerial poking through, and a long scarf. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-droid-panic-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Sprocket in a striped knitted hat with the aerial poking through, and a long scarf. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+
+### Christmas: old friends
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ✅ | `portraits/portrait-kestrel-neutral-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Old Kestrel in a fleece-lined pilot cap and a thick knitted scarf. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-kestrel-happy-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Old Kestrel in a fleece-lined pilot cap and a thick knitted scarf. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-kestrel-worried-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Old Kestrel in a fleece-lined pilot cap and a thick knitted scarf. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-vega-happy-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Vega in a purple bobble hat with her goggles over it, a scarf flying out behind. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-vega-worried-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Vega in a purple bobble hat with her goggles over it, a scarf flying out behind. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-dot-happy-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Dot with a teeny knitted hat on the glass dome. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-dot-worried-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Dot with a teeny knitted hat on the glass dome. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-candela-neutral-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Countess Candela with tiny colored bulbs round her lampshade and a sprig of holly. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-candela-happy-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Countess Candela with tiny colored bulbs round her lampshade and a sprig of holly. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+| ✅ | `portraits/portrait-candela-worried-holiday.png` | 1024×1024 | 320×320 | 6 px | 3/4 view | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Countess Candela with tiny colored bulbs round her lampshade and a sprig of holly. Shown 300 wide in the story's round frame: keep the character inside the circle. |
+
+### Christmas: ships, robots, presents and stickers
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ✅ | `fx/holiday-ship-hat.png` | 256×256 | 32×32 | 16 px | top-down | yes | A red knitted bobble hat seen from straight above. Every ship wears it on its cockpit in December (src/game/ShipModel.ts). |
+| ✅ | `fx/holiday-ship-scarf.png` | 256×512 | 32×64 | 16 px | top-down | yes | A red-and-white striped scarf seen from above, trailing down behind the ship from the top middle of the canvas. |
+| ✅ | `fx/holiday-bow-red.png` | 128×128 | 28×28 | 9 px | top-down | yes | A shiny red ribbon bow seen from above. Some robots wear one in December. |
+| ✅ | `fx/holiday-bow-green.png` | 128×128 | 28×28 | 9 px | top-down | yes | The same bow in green. |
+| ✅ | `pickups/pickup-present.png` | 128×128 | 44×44 | 6 px | top-down | yes | A present: a small red box with a gold bow, a bolt peeking out. A robot with a bow drops it; it is full of scrap. |
+| ✅ | `pickups/pickup-present-big.png` | 128×128 | 52×52 | 5 px | top-down | yes | A big present: a green box, lid lifting, scrap bursting out. Tough robots with a bow drop it. |
+| ✅ | `decals/decal-snowflake.png` | 128×128 | 20×20 | 13 px | top-down | yes | Snowflake: a white-and-blue snowflake made of six little wrenches. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
+| ✅ | `decals/decal-present.png` | 128×128 | 20×20 | 13 px | top-down | yes | Present: a red present with a gold bow. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
+| ✅ | `decals/decal-mitten.png` | 128×128 | 20×20 | 13 px | top-down | yes | Mitten: one fat knitted red mitten with a white cuff. Round die-cut sticker: white edge, then ink. Bold and simple: it's tiny on the ship. |
+
+### Christmas: screens and logo
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ✅ | `backgrounds/bg-title-holiday.png` | 1024×1536 | full screen | — | illustration | **solid** | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Snow everywhere, and a Christmas tree built from scrap beside the launch pad. |
+| ✅ | `backgrounds/bg-hangar-holiday.png` | 1024×1536 | full screen | — | illustration | **solid** | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. A garland, a little scrap tree and a work-sock stocking. |
+| ✅ | `backgrounds/bg-menu-night-holiday.png` | 1024×1536 | full screen | — | illustration | **solid** | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Snow on the ground and rooftops, wreaths on the doors. |
+| ✅ | `ui/ui-logo-holiday.png` | 1024×512 | 840×420 | 2 px | flat | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. Snow along the tops of the letters and the lantern, and a sprig of holly. |
+
+### Christmas: the Spark Station rooms
+
+| Done | File | Size | On screen | Ink | View | Alpha | Description |
+|---|---|---|---|---|---|---|---|
+| ✅ | `backgrounds/station-bedroom-holiday.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. One or two Christmas touches in the bedroom room. |
+| ✅ | `backgrounds/station-radio-holiday.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. One or two Christmas touches in the radio room. |
+| ✅ | `backgrounds/station-movies-holiday.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. One or two Christmas touches in the movies room. |
+| ✅ | `backgrounds/station-nest-holiday.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. One or two Christmas touches in the nest room. |
+| ✅ | `backgrounds/station-trophies-holiday.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. One or two Christmas touches in the trophies room. |
+| ✅ | `backgrounds/station-nook-holiday.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. One or two Christmas touches in the nook room. |
+| ✅ | `backgrounds/station-paint-holiday.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. One or two Christmas touches in the paint room. |
+| ✅ | `backgrounds/station-snacks-holiday.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. One or two Christmas touches in the snacks room. |
+| ✅ | `backgrounds/station-workshop-holiday.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. One or two Christmas touches in the workshop room. |
+| ✅ | `backgrounds/station-door-holiday.png` | 1024×364 | 344×122 | 6 px | straight from the front | yes | Christmas version, shown only in December: an edit of the usual picture, same canvas and place. One or two Christmas touches in the door room. |
 
 ### Evolved Nose Cannons (an edit of the old picture, grown up and golden)
 

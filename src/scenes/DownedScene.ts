@@ -51,7 +51,7 @@ export class DownedScene extends Phaser.Scene {
       // The checkpoint stays saved: Missions offers "Continue!" from it.
       const profile = activeProfile();
       profile.scrap += data.carry.collected;
-      countRun(profile, { robots: data.carry.scrapped, scrap: data.carry.collected, closeCalls: data.carry.closeCalls ?? 0 }); // (new paints show in the Paint Shop)
+      countRun(profile, { robots: data.carry.scrapped, scrap: data.carry.collected, closeCalls: data.carry.closeCalls ?? 0, presents: data.carry.presents }); // (new paints show in the Paint Shop)
       commit();
       this.scene.stop('Level');
       this.scene.start('Hangar');

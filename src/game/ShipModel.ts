@@ -24,6 +24,11 @@
  * the co-op lobby) the blade sits snug on the nose tip instead, so it
  * doesn't poke into the writing above the ship.
  *
+ * In December every ship wears a knitted bobble hat on its cockpit, and a
+ * striped scarf that flaps out behind it (src/systems/holiday.ts). The scarf
+ * goes under the ship, so only its ends show, and the hat sits under the
+ * glowing heart, so you can still see where bullets hit.
+ *
  * Used in levels (src/game/objects/Player.ts) and in the Hangar preview.
  */
 import Phaser from 'phaser';
@@ -36,6 +41,7 @@ import { makeGlowTexture } from './fxTextures';
 import { trailTexture, trailTint } from './engineTrails';
 import { enamelColor, paintMask } from './paintLayer';
 import { activeProfile } from './session';
+import { isHolidayTime } from '../systems/holiday';
 
 export interface ShipModelParts {
   hull: Hull;
@@ -54,6 +60,12 @@ export interface ShipModelParts {
   wingsFrom?: Hull | null;
   engineFrom?: Hull | null;
 }
+
+/** The Christmas hat sits this far up from the ship's middle, on the cockpit (in units, at normal size). */
+const HAT_UP = 6;
+/** The scarf: how much longer than its picture's size it's drawn, and how far it swings (degrees). */
+const SCARF_LONGER = 1.3;
+const SCARF_SWING = 7;
 
 /** How big the engine flame is for each look. */
 const FLAME_SIZE = [1, 1.12, 1.3, 1.5, 1.6];
@@ -95,6 +107,8 @@ export class ShipModel {
   private preview: boolean; // a big ship to look at (Hangar, Paint Shop), not one that flies
   private paint: Phaser.GameObjects.Image | null = null;
   private decals: Phaser.GameObjects.Image[] = [];
+  private hat: Phaser.GameObjects.Image | null = null; // December only
+  private scarf: Phaser.GameObjects.Image | null = null; // December only
   private kit: KitPart[] = []; // another ship's wings or engine, behind the body
   private shimmer: number | null = null; // the paint color, if it shimmers
   private trail: Phaser.GameObjects.Particles.ParticleEmitter | null = null;
@@ -170,6 +184,14 @@ export class ShipModel {
     if (parts.tail?.mount) this.tailMount = addArt(scene, x, y, parts.tail.mount).setDepth(d + 0.5);
     for (const m of [this.noseMount, this.tailMount]) m?.setScale(m.scale * size);
 
+    // December: a bobble hat on the cockpit, and a scarf trailing out behind (under the ship)
+    if (isHolidayTime()) {
+      this.scarf = addArt(scene, x, y, 'holiday-ship-scarf').setOrigin(0.5, 0).setDepth(d - 0.6);
+      this.scarf.setScale(this.scarf.scale * SCARF_LONGER * size);
+      this.hat = addArt(scene, x, y, 'holiday-ship-hat').setDepth(d + 0.55);
+      this.hat.setScale(this.hat.scale * size);
+    }
+
     // A Wrench Saw: its blade spins in front of the nose (shotSprite is the blade picture)
     if (parts.nose.levels.some((level) => level.saw)) {
       this.blade = addArt(scene, x, y, parts.nose.shotSprite).setDepth(d + 0.6);
@@ -218,6 +240,8 @@ export class ShipModel {
       this.blade.setPosition(x + muzzle.x * s, y + (muzzle.y - reach) * s);
     }
     this.tailMount?.setPosition(x, y + TAIL_MOUNT_Y * s);
+    this.hat?.setPosition(x, y - HAT_UP * s);
+    this.scarf?.setPosition(x, y - HAT_UP * s);
     this.paint?.setPosition(x, y);
     const spot = this.parts.hull.decalSpot;
     this.decals.forEach((sticker, i) => sticker.setPosition(x + (i === 0 ? -spot.x : spot.x) * s, y + spot.y * s));
@@ -247,7 +271,7 @@ export class ShipModel {
     this.shrunk = size;
     this.size *= k;
     this.flameScale *= k;
-    for (const part of [this.hull, this.paint, ...this.kitImages, ...this.decals, this.shadow, this.glow, this.noseMount, this.tailMount, this.blade]) part?.setScale(part.scaleX * k, part.scaleY * k);
+    for (const part of [this.hull, this.paint, ...this.kitImages, ...this.decals, this.shadow, this.glow, this.noseMount, this.tailMount, this.blade, this.hat, this.scarf]) part?.setScale(part.scaleX * k, part.scaleY * k);
     this.setPosition(this.x, this.y);
   }
 
@@ -255,6 +279,7 @@ export class ShipModel {
   update(dt: number): void {
     this.time += dt;
     this.blade?.setAngle(this.blade.angle + BLADE_SPIN * dt);
+    this.scarf?.setAngle(Math.sin(this.time * 7) * SCARF_SWING); // flapping in the wind
     this.flame.setScale(this.flameScale, this.flameScale * (0.75 + Math.random() * 0.5));
     if (this.glow) this.glow.setAlpha(0.28 + Math.sin(this.time * 4) * 0.1);
     const base = this.shimmer;
@@ -274,7 +299,7 @@ export class ShipModel {
 
   /** See-through while flashing after a hit. */
   setAlpha(a: number): void {
-    for (const part of [this.hull, this.paint, ...this.kitImages, ...this.decals, this.noseMount, this.tailMount, this.blade]) part?.setAlpha(a);
+    for (const part of [this.hull, this.paint, ...this.kitImages, ...this.decals, this.noseMount, this.tailMount, this.blade, this.hat, this.scarf]) part?.setAlpha(a);
   }
 
   /** A quick bright flash, for power-ups. */
@@ -288,13 +313,13 @@ export class ShipModel {
   }
 
   setVisible(on: boolean): void {
-    for (const part of [this.hull, this.paint, ...this.kitImages, ...this.decals, this.shadow, this.flame, this.glow, this.noseMount, this.tailMount]) part?.setVisible(on);
+    for (const part of [this.hull, this.paint, ...this.kitImages, ...this.decals, this.shadow, this.flame, this.glow, this.noseMount, this.tailMount, this.hat, this.scarf]) part?.setVisible(on);
     this.blade?.setVisible(on && this.saw !== null);
     if (this.trail) this.trail.emitting = on;
   }
 
   destroy(): void {
-    for (const part of [this.hull, this.paint, ...this.kitImages, ...this.decals, this.shadow, this.flame, this.glow, this.noseMount, this.tailMount, this.blade, this.trail]) part?.destroy();
+    for (const part of [this.hull, this.paint, ...this.kitImages, ...this.decals, this.shadow, this.flame, this.glow, this.noseMount, this.tailMount, this.blade, this.trail, this.hat, this.scarf]) part?.destroy();
   }
 
   // --- Pieces of other ships ----------------------------------------------------------

@@ -44,7 +44,7 @@ import {
 } from '../systems/cosmetics';
 import type { Profile } from '../systems/save';
 import { pinBottom, pinTop, spread } from '../systems/screenLayout';
-import { BIG_TILES, SMALL_TILES, gridFor, type TileGrid } from '../systems/shopGrid';
+import { BIG_TILES, gridFor, type TileGrid } from '../systems/shopGrid';
 import { EARNABLE, goalText, isEarnable, progressToward } from '../systems/milestones';
 import { addText, box, Button, coverScreen, fitImage } from '../ui/widgets';
 
@@ -224,7 +224,7 @@ export class PaintShop {
     const { scene, profile: p } = this;
     const item = choice === 'no-decal' ? null : choice;
     const worn = item ? isWorn(p.loadout, item) : wornDecal(p.loadout) === null;
-    const small = grid === SMALL_TILES; // the Earned tab's smaller tiles
+    const small = grid !== BIG_TILES; // the Earned tab's smaller tiles
     const k = grid.w / BIG_TILES.w; // how much smaller
     const locked = item !== null && isEarnable(item) && !ownsCosmetic(p, item);
     // Gold edge = wearing it, white edge = trying it on

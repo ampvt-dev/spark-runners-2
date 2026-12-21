@@ -232,7 +232,7 @@ export interface Paint {
 }
 
 /** Something a pilot counts up over all their play (src/systems/milestones.ts). */
-export type MilestoneStat = 'robots' | 'scrap' | 'secrets' | 'chips' | 'closeCalls' | 'flawless' | 'bosses' | 'stars' | 'cups';
+export type MilestoneStat = 'robots' | 'scrap' | 'secrets' | 'chips' | 'closeCalls' | 'flawless' | 'bosses' | 'stars' | 'cups' | 'decFlights' | 'decRobots' | 'presents';
 
 /** An earned paint or sticker's goal: reach `count` of `stat`. */
 export interface Milestone {
@@ -268,7 +268,7 @@ export type EnemyAttack =
   /** A ring of shots in every direction. */
   | { kind: 'ring'; every: [number, number]; bulletSpeed: number; count: number };
 
-export type PickupKind = 'scrap' | 'scrap-big' | 'power' | 'shield' | 'repair' | 'spark-shard' | 'night-log' | BoostKind;
+export type PickupKind = 'scrap' | 'scrap-big' | 'power' | 'shield' | 'repair' | 'spark-shard' | 'night-log' | BoostKind | 'present' | 'present-big';
 
 export interface Enemy {
   id: string;
